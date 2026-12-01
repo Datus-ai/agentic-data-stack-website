@@ -128,6 +128,9 @@ def footer(loc):
 def forms(node, loc):
     t = T[loc]
     for fm in node.find_all('form'):
+        if fm.has('resource-request-form'):
+            fm.attrs['data-resource-request'] = ''
+            continue
         fm.attrs.update({'data-subscribe': '', 'method': 'post', 'action': 'https://buttondown.com/api/emails/embed-subscribe/' + BUTTONDOWN_USERNAME}); fm.attrs.pop('novalidate', None)
         dom.add_class(fm, 'compact-subscribe')
         inp = fm.find('input')
@@ -224,15 +227,21 @@ def arch_diagram(loc, png_href, caption, story=''):
   </div>
   {('<figcaption class="arch-foot">' + arch_story(loc, story) + '</figcaption>') if story else ''}
 </figure>'''
+def _event_ended():
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).date().isoformat() > EVENT["date_iso"]
+
 def ticket(loc):
     zh = loc == 'zh'
+    from datetime import datetime, timezone
+    ended = datetime.now(timezone.utc).date().isoformat() > EVENT['date_iso']
     rows = [('时间' if zh else 'Time', EVENT['time']), ('地点' if zh else 'Venue', EVENT['venue_short_zh'] if zh else EVENT['venue_short_en']), ('报名' if zh else 'Admission', '免费参加' if zh else 'Free to attend')]
     return f'''<aside class="ticket" aria-label="{'活动信息' if zh else 'Event pass'}">
   <div class="ticket-top">{G.logo_mark('ticket-mark', 24)}</div>
   <p class="ticket-city">{'杭州' if zh else 'Hangzhou'}</p>
   <p class="ticket-date">2026.11.28 <span>{EVENT['weekday_en'].upper()}</span></p>
   <dl class="ticket-facts">{''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in rows)}</dl>
-  <div class="ticket-stub"><a class="button button-signal" href="#register">{'报名参加活动' if zh else 'Register to attend'}<span class="arr" aria-hidden="true">↓</span></a></div>
+  <div class="ticket-stub"><a class="button button-signal" href="{('/zh' if zh else '') + '/resources/events/hangzhou/2026' if ended else '#register'}">{('获取活动资料' if zh else 'Get event resources') if ended else ('报名参加活动' if zh else 'Register to attend')}<span class="arr" aria-hidden="true">↓</span></a></div>
 </aside>'''
 def agenda_html(loc):
     zh = loc == 'zh'; t = T[loc]; out = ['<ol class="agenda">']
@@ -243,7 +252,8 @@ def agenda_html(loc):
         name = a['speaker_zh'] if zh else a['speaker_en']; role = a['role_zh'] if zh else a['role_en']
         initial = a['speaker_zh'][0] if zh else ''.join(w[0] for w in a['speaker_en'].split())[:2]
         av = f'<img class="avatar avatar-photo" src="/images/speakers/{a["photo"]}.png" alt="" width="56" height="56" loading="lazy" decoding="async"/>' if a.get('photo') else f'<span class="avatar" aria-hidden="true">{E(initial)}</span>'
-        sp = f'<p class="agenda-speaker">{av}<span><strong>{E(name)}</strong>{("<span>" + E(role) + "</span>") if role else ""}</span></p>'
+        linked_name = f'<a href="{('/zh' if zh else '')}/speakers/{E(a["speakerId"])}">{E(name)}</a>' if a.get('speakerId') else E(name)
+        sp = f'<p class="agenda-speaker">{av}<span><strong>{linked_name}</strong>{("<span>" + E(role) + "</span>") if role else ""}</span></p>'
         det = ''
         if zh and (a.get('points_zh') or a.get('para_zh')):
             inner = ('<ul>' + ''.join(f'<li>{E(p)}</li>' for p in a['points_zh']) + '</ul>') if a.get('points_zh') else f'<p>{E(a["para_zh"])}</p>'
@@ -279,7 +289,9 @@ def transform(main, rel):
             fm.children.append(Raw('<strong class="organization-name" aria-hidden="true">Datus</strong>'))
         im.attrs.setdefault('loading', 'lazy'); im.attrs.setdefault('decoding', 'async')
     for fr in main.find_all('iframe'):
-        fr.attrs.update({'loading': 'lazy', 'title': 'Luma'}); fr.attrs.pop('style', None)
+        fr.attrs['loading'] = 'lazy'
+        fr.attrs.setdefault('title', 'Video player' if 'player.bilibili.com' in fr.attrs.get('src', '') else 'Luma')
+        fr.attrs.pop('style', None)
         sh = fr.parent
         if sh and sh.has('embed-shell'): fr.attrs['title'] = (sh.find('div', 'embed-caption').find('span').t() if sh.find('div', 'embed-caption') else 'Luma')
     for pre in main.find_all('pre', 'code-block'):
@@ -301,13 +313,7 @@ def transform(main, rel):
     if kind == 'home':
         hv = main.find('div', 'hero-visual')
         if hv: dom.set_inner(hv, G.hero_diagram(loc))
-        card = main.find('article', 'event-card'); eb = main.find('p', 'eyebrow')
-        if card and eb:
-            ds = [s.t() for s in card.find('div', 'event-date').kids()]
-            a = card.find('h3').find('a'); up = main.find('section', 'home-upcoming').find('h2').t()
-            when = f'{ds[0]}{ds[1]}日' if zh else f'{ds[0]} {ds[1]}'
-            dom.insert_before(eb, f'<a class="hero-notice" href="{E(a.attrs["href"])}"><span class="hero-notice-tag">{E(up)}</span><span>{E(a.t())} · {E(when)}</span><span class="arr" aria-hidden="true">→</span></a>')
-    if kind == 'event':
+    if kind == 'event' and main.find('dl', 'event-facts') is not None:
         hero = main.find('section', 'page-hero')
         wrap = Node('div', {'class': 'event-hero-main'}); wrap.children = hero.children
         for c in wrap.children:
@@ -327,7 +333,11 @@ def transform(main, rel):
         for n in [c for c in ap.kids('p') if c.has('muted-copy')]: dom.remove(n)
         ap.children.append(Raw(agenda_html(loc)))
         btn = wrap.find('a', 'button')
-        main.children.append(Raw(f'<a class="sticky-cta" href="#register">{E(btn.t().rstrip(" ↓"))}<span class="arr" aria-hidden="true">↓</span></a>'))
+        main.children.append(Raw(f'<a class="sticky-cta" href="{('/zh' if zh else '') + '/resources/events/hangzhou/2026' if _event_ended() else '#register'}">{E(("获取活动资料" if zh else "Get event resources") if _event_ended() else btn.t().rstrip(" ↓"))}<span class="arr" aria-hidden="true">↓</span></a>'))
+    archive = main.find('section', 'event-archive-agenda')
+    if archive is not None:
+        old_agenda = archive.find('ol', 'agenda')
+        if old_agenda is not None: dom.replace(old_agenda, agenda_html(loc))
     if kind == 'newsletter':
         box = main.find('div', pred=lambda n: n.has('rounded-2xl'))
         if box:
@@ -469,7 +479,9 @@ def wrap_main(inner): return f'<main id="main-content" class="community-main">{i
 def en_resources(rel, root):
     main = root.find('main'); h1 = main.find('h1'); lead = h1.parent.find('p')
     cards = [a for a in main.find_all('a') if re.match(r'^/resources/[^/]+$', a.attrs.get('href') or '')]
-    out = [f'<section class="page-hero site-width has-pattern"><h1>{E(h1.t())}</h1><p class="hero-copy">{inline_html(lead)}</p></section>', '<section class="site-section"><div class="site-width topic-grid">']
+    entry = main.find(cls='event-resource-entry')
+    entry_html = entry.outer_html() if entry else ''
+    out = [f'<section class="page-hero site-width has-pattern">{entry_html}<h1>{E(h1.t())}</h1><p class="hero-copy">{inline_html(lead)}</p></section>', '<section class="site-section"><div class="site-width topic-grid">']
     for a in cards:
         tx = texts(a); h3 = a.find('h3').t(); desc = a.find('p').t(); rest = tx[tx.index(desc) + 1:] if desc in tx else tx[2:]
         count = ' '.join(rest[:2]); more = rest[2] if len(rest) > 2 else 'Explore →'

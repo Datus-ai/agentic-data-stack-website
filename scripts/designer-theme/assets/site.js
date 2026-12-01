@@ -198,3 +198,28 @@
     });
   }
 })();
+
+// Frontend-only resource flow. Do not transmit or persist form values.
+document.querySelectorAll('form.resource-request-form').forEach(form => {
+  form.addEventListener('submit', event => event.preventDefault());
+  const button = form.querySelector('.resource-preview-submit');
+  button?.addEventListener('click', () => {
+    if (form.reportValidity()) location.assign((document.documentElement.lang.startsWith('zh') ? '/zh' : '') + '/resources/events/hangzhou/2026/request/success');
+  });
+});
+document.querySelectorAll('.resource-demo-resend').forEach(button => {
+  button.addEventListener('click', () => {
+    const message = document.querySelector('.resource-demo-message');
+    if (message) message.textContent = document.documentElement.lang.startsWith('zh') ? '预览：正式接入后，将向原邮箱重新发送资料链接。目前未发送邮件。' : 'Preview: once connected, a new resource link will be emailed. No email has been sent.';
+  });
+});
+
+// Pause/resume the speaker rail in the designer static export.
+document.querySelectorAll('.home-speakers').forEach(section => {
+  const button=section.querySelector('.speakers-pause'), rail=section.querySelector('.speakers-window');
+  button?.addEventListener('click',()=>{
+    const paused=rail.classList.toggle('is-paused');
+    button.setAttribute('aria-pressed',String(paused));
+    button.textContent=document.documentElement.lang.startsWith('zh')?(paused?'继续滚动':'暂停滚动'):(paused?'Resume scrolling':'Pause scrolling');
+  });
+});

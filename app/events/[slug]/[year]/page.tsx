@@ -8,7 +8,7 @@ type Props = { params: Promise<{ slug: string; year: string }> };
 export async function generateMetadata({ params }: Props) {
   const { slug, year } = await params;
   const event = getEvent(`${slug}/${year}`);
-  return event ? pageMetadata(event.title,event.description,`/events/${event.slug}`,"en") : {};
+  return event ? pageMetadata(event.recap?.title || event.title,event.recap?.seoDescription || event.description,`/events/${event.slug}`,"en") : {};
 }
 export default async function Page({ params }: Props) {
   const { slug, year } = await params;

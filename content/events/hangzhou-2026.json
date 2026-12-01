@@ -16,14 +16,14 @@
     "zh": "中国 · 杭州"
   },
   "venue": {
-    "en": "Hangzhou · Venue details will be shared on Luma.",
-    "zh": "杭州 · 具体场地请关注 Luma 活动页。"
+    "zh": "杭州市余杭区奥克斯写字楼 22 层",
+    "en": "22F, AUX Building, Yuhang District, Hangzhou"
   },
   "language": {
     "en": "Chinese",
     "zh": "中文"
   },
-  "registrationStatus": "open",
+  "registrationStatus": "closed",
   "registrationUrl": "https://luma.com/event/evt-dwoJFiooN0NPAJE",
   "registrationEmbed": "https://luma.com/embed/event/evt-dwoJFiooN0NPAJE/simple",
   "lumaId": "evt-dwoJFiooN0NPAJE",
@@ -73,7 +73,8 @@
       "speaker": {
         "en": "Zhao Heng",
         "zh": "赵恒"
-      }
+      },
+      "speakerId": "zhao-heng"
     },
     {
       "time": "13:50–14:20",
@@ -100,7 +101,8 @@
       "speaker": {
         "en": "Ran Panfeng",
         "zh": "冉攀峰"
-      }
+      },
+      "speakerId": "ran-panfeng"
     },
     {
       "time": "14:20–14:50",
@@ -115,15 +117,16 @@
         "title_en": "Teaching agents the business: building the Datus semantic layer",
         "speaker_zh": "何京珂",
         "role_zh": "产品市场经理",
-        "speaker_en": "He Jingke",
+        "speaker_en": "Joanna (Jingke) He",
         "role_en": "Product Marketing Manager",
         "para_zh": "Agent 要高效完成数据分析，首先需要理解业务。本次分享将介绍 Datus 语义层的构建实践，结合产品主流程 Demo，展示如何将业务知识转化为 Agent 可理解、可复用的分析基础，帮助业务人员开展可信的自助分析。",
         "photo": "hejingke"
       },
       "speaker": {
-        "en": "He Jingke",
+        "en": "Joanna (Jingke) He",
         "zh": "何京珂"
-      }
+      },
+      "speakerId": "joanna-he"
     },
     {
       "time": "14:50–15:10",
@@ -169,7 +172,8 @@
       "speaker": {
         "en": "Fang Yang",
         "zh": "方扬"
-      }
+      },
+      "speakerId": "fang-yang"
     },
     {
       "time": "15:40–16:00",
@@ -195,7 +199,8 @@
         "title_zh": "AI 加速迭代，谁来保证业务、数据与实现一致？",
         "title_en": "As AI accelerates iteration, who keeps business, data, and implementation aligned?",
         "photo": "limin"
-      }
+      },
+      "speakerId": "limin"
     },
     {
       "time": "16:00–16:30",
@@ -222,7 +227,8 @@
       "speaker": {
         "en": "Zhang Chen",
         "zh": "张晨"
-      }
+      },
+      "speakerId": "zhang-chen"
     },
     {
       "time": "16:30–17:30",
@@ -245,7 +251,511 @@
     }
   ],
   "agendaConfirmed": true,
-  "recap": null,
+  "recap": {
+    "title": {
+      "zh": "Agent 需要怎样的 Data Stack？Agentic Data Stack 杭州站回顾",
+      "en": "What Data Stack Do Agents Need? Hangzhou Meetup Recap"
+    },
+    "summary": {
+      "zh": "上周六（11 月 28 日），我们和 NebulaGraph、StarRocks 一起在杭州举办了 Agentic Data Stack Meetup，邀请了几个做数据库、语义层、本体和 Agent Memory 的团队来分享各自的实践。很有意思的是，这几个过去看起来并没有太多交集的技术方向，在 AI 时代都开始关注一个问题：如何让 Agent 更好地理解和使用企业的数据和知识。借着这次 Meetup 做个总结，也聊聊我们对下一代 Data Stack 的一些思考。",
+      "en": "Last Saturday, November 28, we hosted an Agentic Data Stack Meetup in Hangzhou with NebulaGraph and StarRocks, bringing together teams working on databases, semantic layers, ontology and agent memory. Interestingly, these technical directions, which once seemed to have little overlap, are all beginning to ask the same question in the AI era: how can agents better understand and use enterprise data and knowledge? This recap brings together the meetup and some of our thinking about the next generation of data stacks."
+    },
+    "takeaways": [
+      {
+        "zh": "把业务知识、指标口径与概念关系组织成 Agent 可复用的上下文。",
+        "en": "Make business knowledge, metric definitions and conceptual relationships reusable by agents."
+      },
+      {
+        "zh": "连接语义查询、图与本体，让分析可以追溯到定义和证据。",
+        "en": "Connect semantic queries, graphs and ontology to definitions and evidence."
+      },
+      {
+        "zh": "从业务一致性到长期记忆，关注 Agent 在实际系统中的持续工作。",
+        "en": "Explore business alignment and long-term memory for agents working in real systems."
+      }
+    ],
+    "photos": [
+      {
+        "src": "/images/events/hangzhou-2026/group.jpg",
+        "alt": {
+          "zh": "杭州站参与者合照",
+          "en": "Hangzhou meetup group photo"
+        }
+      },
+      {
+        "src": "/images/events/hangzhou-2026/qa.jpg",
+        "alt": {
+          "zh": "杭州站现场提问与交流",
+          "en": "Audience questions at the Hangzhou meetup"
+        }
+      }
+    ],
+    "sessions": [
+      {
+        "title": {
+          "en": "Agentic Data Stack: technical evolution & why this community",
+          "zh": "Agentic Data Stack：技术演进与社区初衷"
+        },
+        "speaker": "赵恒 · Datus.AI 创始人",
+        "summary": {
+          "zh": "从 Snowflake、Databricks、Palantir 看 Data Agent 的发展；Modern Data Stack 与 Agentic Data Stack 的差异；知识图谱、语义层、本体和多模态湖仓的挑战；社区的初衷。",
+          "en": "A look at data-agent evolution, the shift from Modern Data Stack to Agentic Data Stack, and the community’s purpose."
+        },
+        "photo": "/images/events/hangzhou-2026/zhaoheng.jpg",
+        "speakerId": "zhao-heng"
+      },
+      {
+        "title": {
+          "zh": "MirrorShip SemanticView：探索与实践",
+          "en": "MirrorShip SemanticView: exploration and practice"
+        },
+        "speaker": "冉攀峰 · StarRocks Committer · 镜舟科技高级工程师",
+        "summary": {
+          "zh": "介绍基于 StarRocks 社区版研发的企业级 Semantic View，及其在 MirrorShip MIP 语义层中的定位；展示 YAML 定义、语义查询与开放互通，以及将语义查询降级转换（lowering）为标准 StarRocks SQL 的过程；分享在 StarRocks 现有优化器之上实现的 Table Pruning、Aggregation Elimination 语义优化；介绍 SV 推荐与合并的实践，探讨语义层与 Data Agent 协同演进的方向。",
+          "en": "Enterprise Semantic View on StarRocks: YAML definitions, semantic queries, SQL lowering, query optimization and collaboration with data agents."
+        },
+        "photo": "/images/events/hangzhou-2026/starrocks.jpg",
+        "speakerId": "ran-panfeng"
+      },
+      {
+        "title": {
+          "en": "Teaching agents the business: building the Datus semantic layer",
+          "zh": "让 Agent 懂业务：Datus 语义层构建实践"
+        },
+        "speaker": "何京珂 · Datus 产品市场经理",
+        "summary": {
+          "zh": "Agent 要高效完成数据分析，首先需要理解业务。本次分享将介绍 Datus 语义层的构建实践，结合产品主流程 Demo，展示如何将业务知识转化为 Agent 可理解、可复用的分析基础，帮助业务人员开展可信的自助分析。",
+          "en": "How to turn business knowledge into reusable context for agents, illustrated through the Datus workflow and a self-service analysis demo."
+        },
+        "photo": "/images/events/hangzhou-2026/hejingke.jpg",
+        "blogSlug": "datus-business-context-hangzhou",
+        "speakerId": "joanna-he"
+      },
+      {
+        "title": {
+          "en": "Ontology × Graph: practice and exploration",
+          "zh": "Ontology × Graph：实践与探索"
+        },
+        "speaker": "方扬 · NebulaGraph 产品负责人",
+        "summary": {
+          "zh": "分享本体在企业数据组织与 AI 应用的实践；以图数据库为承载，介绍如何进行本体构建、语义推理、业务洞察与图计算，将业务转化为机器可理解、可计算的知识体系；展示本体与 AI Agent 结合的 Demo。",
+          "en": "Enterprise ontology and graph practice: concept modeling, semantic reasoning, graph computation and an AI-agent demo."
+        },
+        "photo": null,
+        "speakerId": "fang-yang"
+      },
+      {
+        "title": {
+          "zh": "AI 加速迭代，谁来保证业务、数据与实现一致？",
+          "en": "As AI accelerates iteration, who keeps business, data, and implementation aligned?"
+        },
+        "speaker": "Limin · Bonjour! 技术负责人",
+        "summary": {
+          "zh": "分享借鉴 Ontology 与关系建模方法，以探索语义世界图的小团队经验；以真实产品变更为例，分享小团队减少理解偏差与返工的探索，以及模型持续维护的挑战。",
+          "en": "A small-team perspective on ontology and relationship modeling to reduce misunderstandings and rework as product changes accelerate."
+        },
+        "photo": "/images/events/hangzhou-2026/bonjour.jpg",
+        "speakerId": "limin"
+      },
+      {
+        "title": {
+          "en": "Building agent memory with Milvus in practice",
+          "zh": "Milvus 构建 Agent 记忆的落地实践"
+        },
+        "speaker": "张晨 · Zilliz 高级算法工程师",
+        "summary": {
+          "zh": "用 Milvus 构建 AI Agent 的长期记忆；从对话历史、用户偏好到任务经验，探讨记忆的存储、检索与更新，分享落地方案，让智能体记得住、找得准、用得上。；MemSearch 项目落地方案介绍。",
+          "en": "Long-term memory for AI agents with Milvus: storing, retrieving and updating conversation history, preferences and task experience, including memsearch."
+        },
+        "photo": "/images/events/hangzhou-2026/zhangchen.jpg",
+        "speakerId": "zhang-chen"
+      }
+    ],
+    "seoDescription": {
+      "zh": "赵恒回顾 Agentic Data Stack 杭州站：从 Modern Data Stack 到以 Agent 为核心的数据基础设施，串联 StarRocks 语义层、Datus 业务上下文、NebulaGraph 本体与图、Bonjour 业务一致性和 Zilliz Agent Memory 实践。",
+      "en": "Zhao Heng reflects on the Hangzhou Agentic Data Stack meetup: semantic layers, business context, ontology, graphs, business alignment and agent memory."
+    },
+    "article": {
+      "author": "赵恒",
+      "role": "Datus.AI 创始人",
+      "quote": "Data Infra 的框架，正在从以人为核心，转向以 Agent 为核心。",
+      "sections": [
+        {
+          "title": "从 Modern Data Stack 到 Agentic Data Stack，本体和语义层的崛起",
+          "paragraphs": [
+            "几年前 Modern Data Stack 火热的时候，从 ETL 到 ELT，从 dbt 到 Data Catalog，各种工具的设计都是围绕数据工程师和分析师的工作方式展开的。这里有一个隐含的假设，就是背后有一个懂业务的人在使用这些工具，他知道哪些表可以关联，哪些指标应该用什么口径，以及哪些数据是不可信的。而当 Agent 开始成为数据系统的使用者，甚至是建设者的时候，这些 hidden knowledge 就需要被显式地表达出来。",
+            "如果你关注最近 Snowflake 和 Databricks 的产品进展，会发现两家在 11 月都重点介绍了自己的 Ontology 产品。Snowflake 的 Business Ontology（Private Preview）把业务上下文分成了三个部分，Cortex Sense 从历史 SQL、Dashboard 等资产中发现知识，Business Ontology 管理经过审批的业务概念和关系，Semantic Views 负责指标的确定性计算。Databricks 的 Genie Ontology（GA）则强调 Learned Knowledge 和 Modeled Knowledge，通过 OntoRank 在自动发现的知识和显式建模的知识中，根据权威性、相关性和时效性等信息选择当前 Agent 所需要的上下文。对比两家的架构，Snowflake 更强调业务定义的治理和计算的分工，Databricks 更强调 Agent 自己构建知识的能力，两家都在已有的指标体系之上做了进一步的抽象。",
+            "而 Palantir 则在这之上走得更远，把 Data、Logic、Action 和 Security 都关联到了业务对象上，让 Agent 能够基于业务对象分析问题，评估方案，最终通过 Action 改变业务系统的状态。从几年前的湖格式之争到 Catalog 之争，再到今天的 Semantic Layer 和 Ontology，两个数据巨头的战线又一次上移了。企业的业务上下文可能会成为 Agent 时代新的竞争点。"
+          ],
+          "figures": [
+            {
+              "afterParagraph": 1,
+              "src": "/images/events/hangzhou-2026/recap/snowflake-context.webp",
+              "caption": {
+                "zh": "Snowflake Business Ontology：业务含义与计算分工",
+                "en": "Snowflake Business Ontology: business meaning and calculation responsibilities"
+              },
+              "slidePage": 5,
+              "width": 1920,
+              "height": 1080
+            },
+            {
+              "afterParagraph": 1,
+              "src": "/images/events/hangzhou-2026/recap/databricks-genie-ontology.webp",
+              "caption": {
+                "zh": "Databricks Genie Ontology：Agent 构建，人来治理",
+                "en": "Databricks Genie Ontology: agents build knowledge, humans govern it"
+              },
+              "slidePage": 6,
+              "width": 1920,
+              "height": 1080
+            }
+          ]
+        },
+        {
+          "title": "MirrorShip：Semantic View 的实现",
+          "paragraphs": [
+            "镜舟科技的冉攀峰分享了他们在 StarRocks 之上实现 Semantic View 的一些技术细节。Semantic View 相对传统数据库 View 的一个很大的区别，就是它定义了数据集、关联关系、维度和指标，用户可以根据自己的需要动态选择不同的指标和维度来查询。因此从 SV Query 到最终执行的 SQL，中间需要有一个额外的 lowering 过程，处理指标粒度、表关联以及计算逻辑。",
+            "这场分享的主线是如何把 Semantic View 从一套业务定义落实为数据库可以高效执行的查询：建模时统一描述指标、维度和关联关系，查询时按需组合，再通过 lowering 处理粒度、关联和聚合，最后结合数据库优化器减少执行开销。语义建模、查询编译和执行优化如何衔接，是 MirrorShip 这次分享里比较完整的一条技术脉络。",
+            "其中比较有意思的是 Table Pruning 和 Aggregation Elimination 的优化。比如在下面这个例子中，通过语义模型的关联信息和查询涉及的字段来裁剪不必要的表，将原本涉及 8 张表的查询减少到 5 张表（7 次 Join 变成 4 次）。"
+          ],
+          "figures": [
+            {
+              "afterParagraph": 2,
+              "src": "/images/events/hangzhou-2026/recap/semantic-view-pruning.webp",
+              "caption": {
+                "zh": "MirrorShip Semantic View Table Pruning",
+                "en": "MirrorShip Semantic View: table pruning"
+              },
+              "slidePage": 22,
+              "width": 1920,
+              "height": 1080
+            }
+          ]
+        },
+        {
+          "title": "Datus：从指标到业务：Semantic Layer 为什么需要 Ontology？",
+          "paragraphs": [
+            "Datus 的何京珂用了一个比较有意思的例子，如何把一个跑步爱好者的运动手表数据加工成一个 AI 跑步教练。假设我要准备明年春天的半马，把跑量、配速、静息心率、睡眠、训练负荷等数据导入 StarRocks，再通过 Datus Agent 构建 Semantic Model。当我问 Agent 最近恢复得怎么样的时候，显然光有指标定义是不够的，它还需要知道恢复状态这个概念和哪些指标有关，以及如何结合个人的历史基线去判断。",
+            "所以我们在 Semantic Model 之上增加了 Ontology，来表达业务概念、关系和规则。比如定义一个 HighLoadDay（高负荷日）的概念，继承 DailyTrainingLoad，通过 derived_by 定义它的分类条件，Dosi 能够将这个规则编译成 SQL，查询符合条件的日期（当然，高负荷日不等于过度训练）。",
+            "这个例子有一个我比较看重的点：业务概念不一定需要对应数仓中的一张物理表，可以在已有的指标体系上通过规则动态派生。通过 Knowledge、Semantic Model 和 Ontology 这三类上下文，以及 Dosi 的 MCP，同一套业务知识既可以被 Agent 用来做探索性的分析，也可以被用于生成报告和 Dashboard。这里的指标和规则都是可以被复用和验证的。",
+            "Dosi 在这里承担的是面向 Agent 的确定性计算基础设施角色。它原生读取 Apache Ossie 模型，把语义层的指标定义和本体中支持的业务规则，确定性地编译为 20 种数据库方言的 SQL。同一套定义可以跨数据库复用，指标汇总和明细下钻也沿用相同的过滤与关联逻辑。对于可能造成重复计数的关联，或存在歧义的关联路径，Dosi 会拒绝生成不安全的查询，并返回明确的错误与候选项，帮助 Agent 修正请求。",
+            "另一个优势是它从接口到执行都围绕 Agent 的工作方式设计。Dosi 是一个无运行时依赖、可本地运行的 Rust 二进制，通过 MCP 让 Agent 直接查询指标，CLI、REST 和 Python 也共享同一套编译与校验逻辑。轻量、快速的编译适合嵌入 Agent 的多轮分析；派生指标、窗口计算和原生归因，则让 Agent 能从“查一个数”进一步走向“解释为什么变化”。在此之上，本体把业务概念、关系和规则接入同一套计算体系，让分析和判断都有可复用、可验证的业务依据。"
+          ],
+          "figures": [
+            {
+              "afterParagraph": 1,
+              "src": "/images/events/hangzhou-2026/recap/ontology-derived-concept.webp",
+              "caption": {
+                "zh": "Apache Ossie Ontology 派生概念示例",
+                "en": "Apache Ossie Ontology: a derived concept"
+              },
+              "slidePage": 42,
+              "width": 1920,
+              "height": 1080
+            }
+          ]
+        },
+        {
+          "title": "NebulaGraph × Ontology：如何让 AI 帮我们实现图算法",
+          "paragraphs": [
+            "NebulaGraph 的方扬从图数据库的视角讲了本体的建模、理解和行动。除了通过 AI 从已有的数据和业务需求中构建图模型，他们还在图数据库之上探索了一个推理层 OntoReason，通过 OWL 表达本体语义，通过 Datalog 表达规则，并尝试将规则转换成 GQL 下推到图数据库中执行，相对取数以后在外部做推理，可以更好地利用数据库本身的计算能力。这个思路和我们在 Dosi 中做的 Ontology 到 SQL 的编译有些类似。",
+            "我更感兴趣的是后面讲到的图算法的场景。过去图数据库落地的一个难点是业务人员不懂图算法，甚至不知道图算法能解决自己的什么问题，而懂算法的工程师又需要花很多时间理解业务需求。现在有了本体作为业务上下文，AI 可以根据业务目标和约束来选择算法、生成计算方案并验证结果。分享中的一个案例，从需求转译到计算验证的时间由两周缩短到十分钟左右，探索成本约 1 美元。",
+            "另外他们还介绍了 What-if Analysis，在临时内存图中模拟某个供应商停止供货这样的业务变化，再用相同的计算逻辑评估不同方案的影响。过去很多图计算的场景受限于应用的开发成本，AI 可能会让更多这样的场景真正有机会落地。"
+          ],
+          "figures": [
+            {
+              "afterParagraph": 0,
+              "src": "/images/events/hangzhou-2026/recap/ontoreason.webp",
+              "caption": {
+                "zh": "OntoReason 推理层与图数据库的分工",
+                "en": "The division of responsibilities between OntoReason and the graph database"
+              },
+              "slidePage": 74,
+              "width": 1920,
+              "height": 1080
+            },
+            {
+              "afterParagraph": 1,
+              "src": "/images/events/hangzhou-2026/recap/graph-computation.webp",
+              "caption": {
+                "zh": "NebulaGraph 本体计算实践",
+                "en": "NebulaGraph ontology computation in practice"
+              },
+              "slidePage": 81,
+              "width": 1920,
+              "height": 1080
+            }
+          ]
+        },
+        {
+          "title": "Bonjour：谁来保证业务、数据与实现一致性",
+          "paragraphs": [
+            "Bonjour！ 的葛立民老师讲了一个很实际的例子，在他们的社区和招聘产品中，一个人的「职业」在个人名片、简历、求职意向和模型画像中有不同的含义，如果在数据处理或者产品开发的时候把这些概念混用了，就会影响招聘匹配的结果。",
+            "AI Coding 大幅加速了产品迭代，但是业务定义、数据和代码之间的一致性问题也会随之放大。他们正在尝试用 Playbook 和语义世界图来解决这个问题。Coding Agent 和 Data Agent 能否共享同一套业务上下文，也是一个值得探索的方向。"
+          ],
+          "figures": [
+            {
+              "afterParagraph": 0,
+              "src": "/images/events/hangzhou-2026/recap/occupation-definitions.webp",
+              "caption": {
+                "zh": "同一个职业字段的六种业务解释",
+                "en": "Six business interpretations of the same occupation field"
+              },
+              "slidePage": 90,
+              "width": 1920,
+              "height": 1080
+            }
+          ]
+        },
+        {
+          "title": "Zilliz：Agent Memory 框架的演进和实践",
+          "paragraphs": [
+            "Zilliz 的张晨梳理了最近两年 Agent Memory 的演进。按照 CoALA 论文的分类，长期记忆可以分成三类：Semantic Memory（知识和事实）、Episodic Memory（过去的经历）、Procedural Memory（做事的方法，比如 Skills）。而从实现上来看，大家也逐渐形成了在线召回 + 离线整理的架构，在线根据当前任务召回相关的记忆，离线则对过去的任务和对话进行整理、归并和提炼，这也就是 OpenAI 和 Anthropic 最近都在探索的 Dreaming。",
+            "Zilliz 开源的 memsearch 是个比较有意思的实践，把记忆保存在 Markdown 中，用 Milvus 构建检索索引，保留原始会话记录的回查入口。这样周一用 Claude Code 解决的一个问题，周五换到 Codex 还能够召回当时的解决方案，甚至进一步查到原始的执行轨迹。底层的向量数据库还需要提供混合检索、记忆的时效性管理、多租户隔离和离线批量检索等能力。",
+            "另一个值得关注的方向是 RSI（Recursive Self-Improvement），通过分析 Agent 的执行轨迹，比较成功和失败的 case，提炼新的规则或者 Skill，再进行回归评测。这个思路其实跟我们最近在 Datus 中探索的 Loop 有很多相似的地方，只不过我们希望改进的还有业务规则本身。"
+          ],
+          "figures": [
+            {
+              "afterParagraph": 0,
+              "src": "/images/events/hangzhou-2026/recap/agent-memory-paths.webp",
+              "caption": {
+                "zh": "Agent Memory 的在线召回与离线整理",
+                "en": "Agent memory: online recall and offline consolidation"
+              },
+              "slidePage": 111,
+              "width": 1920,
+              "height": 1080
+            },
+            {
+              "afterParagraph": 1,
+              "src": "/images/events/hangzhou-2026/recap/memsearch.webp",
+              "caption": {
+                "zh": "memsearch 跨 Agent 的长期记忆",
+                "en": "memsearch: long-term memory across agents"
+              },
+              "slidePage": 121,
+              "width": 1920,
+              "height": 1080
+            }
+          ]
+        },
+        {
+          "title": "开放的语义层与本体规范",
+          "paragraphs": [
+            "Apache Ossie 是一套开源的语义层和本体规范，Dosi 是第一个原生的 Apache Ossie 实现。我们希望通过开放的规范来表达指标、维度、关联关系，以及更上层的业务概念和规则，让这些业务知识能够独立于具体的数据平台被定义、复用和验证。",
+            "其中一个很核心的设计，是通过 Mapping 将业务概念的定义和数据实现分开，同时允许业务概念跨 Semantic Model 建立关系。用户可以基于已有的数仓和语义模型做本体建模，再由 Dosi 将指标查询和支持的本体规则编译成对应数据库的 SQL 执行。",
+            "比如一个零售企业可以通过最近 30 天的消费金额、消费频次等指标定义出一个 Premier Customer 的 subtype，再基于这个概念去分析这群客户的商品偏好、门店分布以及留存情况。业务概念、指标口径和分类规则都沉淀在开放的模型中，同一套定义可以服务于不同 Agent、报告和 Dashboard。",
+            "这也意味着，在 Databricks 和 Snowflake 的体系之外，企业可以通过 Apache Ossie 和 Dosi，在已有的数据基础设施之上构建一套开源、开放的指标体系，并进一步扩展到本体和业务规则。企业可以根据自己的需求选择数据库和计算引擎，同时保留对业务定义和计算逻辑的掌控。这是我们希望为 Agentic Data Stack 提供的一层基础设施。",
+            "我们现在评价一个 Agent 的价值，除了它能帮用户做多少工作，还应该看它能让用户放心地验收多少工作，最终节省多少人的 Attention。开放的业务上下文、确定性的计算和完善的验证机制都是这个过程中的基础设施。",
+            "最后，Agentic Data Stack 是一个开放、厂商中立、以实践为核心的社区，希望和更多做数据和 AI 的朋友一起探索这些问题。也欢迎大家来分享自己的实践和 Bitter Lessons。"
+          ],
+          "figures": [
+            {
+              "afterParagraph": 1,
+              "src": "/images/events/hangzhou-2026/recap/ossie-ontology.webp",
+              "caption": {
+                "zh": "Apache Ossie Ontology：Mapping、Rules、Relation",
+                "en": "Apache Ossie Ontology: Mapping, Rules and Relation"
+              },
+              "slidePage": 4,
+              "width": 1920,
+              "height": 1080
+            }
+          ]
+        }
+      ],
+      "en": {
+        "quote": "The framework for data infrastructure is shifting from a human-centered approach to an agent-centered one.",
+        "sections": [
+          {
+            "title": "From Modern Data Stack to Agentic Data Stack: the rise of ontology and semantic layers",
+            "paragraphs": [
+              "When the Modern Data Stack was gaining momentum a few years ago, tools ranging from ETL and ELT to dbt and data catalogs were designed around how data engineers and analysts worked. There was an implicit assumption: a person who understood the business would be using those tools. That person knew which tables could be joined, which definitions a metric should use, and which data could not be trusted. As agents become users—and even builders—of data systems, that hidden knowledge needs to be made explicit.",
+              "If you have followed recent developments at Snowflake and Databricks, you will have noticed that both highlighted their ontology products in November. Snowflake’s Business Ontology, in Private Preview, separates business context into three parts: Cortex Sense discovers knowledge from assets such as historical SQL and dashboards; Business Ontology manages approved business concepts and relationships; and Semantic Views handle deterministic metric calculations. Databricks’ Genie Ontology, generally available, emphasizes Learned Knowledge and Modeled Knowledge. OntoRank selects the context an agent needs from automatically discovered and explicitly modeled knowledge, considering factors such as authority, relevance and freshness. Comparing the two architectures, Snowflake emphasizes governance of business definitions and the division of calculation responsibilities, while Databricks emphasizes agents’ ability to build knowledge. Both introduce a further abstraction above their existing metric systems.",
+              "Palantir takes this further by connecting Data, Logic, Action and Security to business objects. This lets agents analyze problems, evaluate options and ultimately change the state of business systems through actions. From competition over lake formats a few years ago to catalogs, and now semantic layers and ontology, the two data giants are moving up the stack again. Enterprise business context may become a new competitive frontier in the agent era."
+            ],
+            "figures": [
+              {
+                "afterParagraph": 1,
+                "src": "/images/events/hangzhou-2026/recap/snowflake-context.webp",
+                "caption": {
+                  "zh": "Snowflake Business Ontology：业务含义与计算分工",
+                  "en": "Snowflake Business Ontology: business meaning and calculation responsibilities"
+                },
+                "slidePage": 5,
+                "width": 1920,
+                "height": 1080
+              },
+              {
+                "afterParagraph": 1,
+                "src": "/images/events/hangzhou-2026/recap/databricks-genie-ontology.webp",
+                "caption": {
+                  "zh": "Databricks Genie Ontology：Agent 构建，人来治理",
+                  "en": "Databricks Genie Ontology: agents build knowledge, humans govern it"
+                },
+                "slidePage": 6,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          },
+          {
+            "title": "MirrorShip: implementing Semantic View",
+            "paragraphs": [
+              "Ran Panfeng from MirrorShip shared technical details of their Semantic View implementation on StarRocks. A major difference from a traditional database view is that a Semantic View defines datasets, relationships, dimensions and metrics, allowing users to dynamically choose the metrics and dimensions they need. An additional lowering step is therefore required between an SV query and the final executable SQL to handle metric granularity, table relationships and calculation logic.",
+              "The central thread was how to turn a set of business definitions into queries a database can execute efficiently: describe metrics, dimensions and relationships consistently during modeling; combine them as needed at query time; use lowering to handle granularity, joins and aggregation; and then work with the database optimizer to reduce execution overhead. The connection between semantic modeling, query compilation and execution optimization formed a particularly complete technical story in this talk.",
+              "Table Pruning and Aggregation Elimination were especially interesting. In one example, relationship information in the semantic model and the fields referenced by the query were used to prune unnecessary tables, reducing a query from eight tables to five—and from seven joins to four."
+            ],
+            "figures": [
+              {
+                "afterParagraph": 2,
+                "src": "/images/events/hangzhou-2026/recap/semantic-view-pruning.webp",
+                "caption": {
+                  "zh": "MirrorShip Semantic View Table Pruning",
+                  "en": "MirrorShip Semantic View: table pruning"
+                },
+                "slidePage": 22,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          },
+          {
+            "title": "Datus: from metrics to business—why does a semantic layer need ontology?",
+            "paragraphs": [
+              "Joanna (Jingke) He from Datus used an interesting example: turning data from a runner’s sports watch into an AI running coach. Suppose I am preparing for a half marathon next spring. I import mileage, pace, resting heart rate, sleep and training load into StarRocks, then use Datus Agent to build a semantic model. When I ask how well I have been recovering, metric definitions alone are clearly insufficient. The agent also needs to understand which metrics relate to recovery and how to assess them against my historical baseline.",
+              "We therefore added ontology above the semantic model to express business concepts, relationships and rules. For example, HighLoadDay extends DailyTrainingLoad and uses derived_by to define its classification conditions. Dosi can compile that rule into SQL to find matching dates. A high-load day, of course, is not the same as overtraining.",
+              "One aspect of this example matters particularly to me: a business concept does not have to correspond to a physical warehouse table. It can be derived dynamically through rules over an existing metric system. With three kinds of context—Knowledge, Semantic Model and Ontology—and Dosi’s MCP interface, the same business knowledge can support exploratory agent analysis as well as reports and dashboards. The metrics and rules are reusable and verifiable.",
+              "Dosi serves here as deterministic computing infrastructure for agents. It reads Apache Ossie models natively and deterministically compiles semantic metric definitions and supported ontology rules into SQL for 20 database dialects. The same definitions can be reused across databases, while metric aggregation and drill-down share the same filtering and relationship logic. For joins that may cause double counting, or ambiguous relationship paths, Dosi refuses to generate unsafe queries and returns explicit errors and alternatives to help the agent correct its request.",
+              "Another advantage is that its interfaces and execution are designed around how agents work. Dosi is a locally runnable Rust binary with no runtime dependencies. Agents query metrics through MCP, while its CLI, REST and Python interfaces share the same compilation and validation logic. Lightweight, fast compilation fits multi-turn agent analysis; derived metrics, window calculations and native attribution help agents move from retrieving a number to explaining why it changed. Ontology then brings business concepts, relationships and rules into the same computing framework, giving analysis and judgment a reusable, verifiable business basis."
+            ],
+            "figures": [
+              {
+                "afterParagraph": 1,
+                "src": "/images/events/hangzhou-2026/recap/ontology-derived-concept.webp",
+                "caption": {
+                  "zh": "Apache Ossie Ontology 派生概念示例",
+                  "en": "Apache Ossie Ontology: a derived concept"
+                },
+                "slidePage": 42,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          },
+          {
+            "title": "NebulaGraph × Ontology: how AI can help implement graph algorithms",
+            "paragraphs": [
+              "Fang Yang from NebulaGraph discussed ontology modeling, understanding and action from a graph database perspective. Beyond using AI to build graph models from existing data and business requirements, the team is exploring OntoReason, a reasoning layer above the graph database. It expresses ontology semantics through OWL and rules through Datalog, and attempts to translate rules into GQL for execution within the graph database. Compared with retrieving data and reasoning externally, this can make better use of the database’s computing capabilities. The approach has similarities to our ontology-to-SQL compilation in Dosi.",
+              "I was even more interested in the graph algorithm scenarios that followed. One obstacle to graph database adoption has been that business users do not understand graph algorithms—or even which problems they can solve—while engineers who understand the algorithms need considerable time to understand the business requirements. With ontology as business context, AI can select algorithms, generate computation plans and verify results against business objectives and constraints. In one case presented in the talk, the process from translating requirements to validating computations fell from two weeks to around ten minutes, at an exploration cost of about one dollar.",
+              "The team also introduced what-if analysis: simulating business changes, such as a supplier stopping deliveries, in a temporary in-memory graph, then using the same computation logic to evaluate the effects of different options. Many graph computation scenarios have historically been constrained by application development costs. AI may give more of them a realistic path to deployment."
+            ],
+            "figures": [
+              {
+                "afterParagraph": 0,
+                "src": "/images/events/hangzhou-2026/recap/ontoreason.webp",
+                "caption": {
+                  "zh": "OntoReason 推理层与图数据库的分工",
+                  "en": "The division of responsibilities between OntoReason and the graph database"
+                },
+                "slidePage": 74,
+                "width": 1920,
+                "height": 1080
+              },
+              {
+                "afterParagraph": 1,
+                "src": "/images/events/hangzhou-2026/recap/graph-computation.webp",
+                "caption": {
+                  "zh": "NebulaGraph 本体计算实践",
+                  "en": "NebulaGraph ontology computation in practice"
+                },
+                "slidePage": 81,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          },
+          {
+            "title": "Bonjour: who keeps business, data and implementation aligned?",
+            "paragraphs": [
+              "Ge Limin from Bonjour! shared a practical example. In their community and recruitment products, a person’s “occupation” has different meanings across a profile card, résumé, job-seeking preferences and model-generated profile. Conflating those concepts during data processing or product development affects recruitment matching results.",
+              "AI coding dramatically accelerates product iteration, but can also amplify inconsistencies between business definitions, data and code. The team is experimenting with playbooks and a semantic world graph to address this. Whether coding agents and data agents can share the same business context is another direction worth exploring."
+            ],
+            "figures": [
+              {
+                "afterParagraph": 0,
+                "src": "/images/events/hangzhou-2026/recap/occupation-definitions.webp",
+                "caption": {
+                  "zh": "同一个职业字段的六种业务解释",
+                  "en": "Six business interpretations of the same occupation field"
+                },
+                "slidePage": 90,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          },
+          {
+            "title": "Zilliz: the evolution and practice of agent memory",
+            "paragraphs": [
+              "Zhang Chen from Zilliz reviewed the evolution of agent memory over the past two years. Following the CoALA paper’s classification, long-term memory can be divided into Semantic Memory—knowledge and facts; Episodic Memory—past experiences; and Procedural Memory—ways of doing things, such as skills. Implementations are also converging on an architecture of online recall and offline consolidation. Online, relevant memories are recalled for the current task. Offline, past tasks and conversations are organized, merged and distilled—the “Dreaming” that OpenAI and Anthropic have recently been exploring.",
+              "Zilliz’s open-source memsearch is an interesting implementation. It stores memories in Markdown, builds a retrieval index with Milvus, and retains a way to look up the original conversation. A problem solved with Claude Code on Monday can therefore be recalled in Codex on Friday, potentially including the original execution trace. The underlying vector database also needs capabilities such as hybrid retrieval, memory freshness management, tenant isolation and offline batch retrieval.",
+              "Another direction to watch is Recursive Self-Improvement, or RSI: analyzing agent execution traces, comparing successful and failed cases, extracting new rules or skills, and running regression evaluations. This resembles the Loop work we have recently been exploring at Datus, except that we also want to improve the business rules themselves."
+            ],
+            "figures": [
+              {
+                "afterParagraph": 0,
+                "src": "/images/events/hangzhou-2026/recap/agent-memory-paths.webp",
+                "caption": {
+                  "zh": "Agent Memory 的在线召回与离线整理",
+                  "en": "Agent memory: online recall and offline consolidation"
+                },
+                "slidePage": 111,
+                "width": 1920,
+                "height": 1080
+              },
+              {
+                "afterParagraph": 1,
+                "src": "/images/events/hangzhou-2026/recap/memsearch.webp",
+                "caption": {
+                  "zh": "memsearch 跨 Agent 的长期记忆",
+                  "en": "memsearch: long-term memory across agents"
+                },
+                "slidePage": 121,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          },
+          {
+            "title": "An open specification for semantic layers and ontology",
+            "paragraphs": [
+              "Apache Ossie is an open-source specification for semantic layers and ontology, and Dosi is its first native implementation. We want an open specification for expressing metrics, dimensions and relationships, along with higher-level business concepts and rules, so that this knowledge can be defined, reused and verified independently of any particular data platform.",
+              "A central design choice is to separate business concept definitions from data implementation through Mapping, while allowing business concepts to establish relationships across semantic models. Users can model ontology over their existing warehouses and semantic models; Dosi then compiles metric queries and supported ontology rules into SQL for the target database.",
+              "For example, a retailer could define a Premier Customer subtype using metrics such as spending and purchase frequency over the past 30 days, then analyze those customers’ product preferences, store distribution and retention. Business concepts, metric definitions and classification rules live in open models, allowing the same definitions to serve different agents, reports and dashboards.",
+              "This means that outside the Databricks and Snowflake ecosystems, enterprises can use Apache Ossie and Dosi to build an open-source, open metric system on their existing data infrastructure, and extend it into ontology and business rules. They can choose databases and computing engines that fit their needs while retaining control over business definitions and calculation logic. This is one layer of infrastructure we hope to contribute to the Agentic Data Stack.",
+              "When evaluating an agent’s value, we should consider not only how much work it can do, but also how much of that work users can confidently accept—and ultimately how much human attention it saves. Open business context, deterministic calculations and robust verification mechanisms are all infrastructure for that process.",
+              "Finally, Agentic Data Stack is an open, vendor-neutral, practice-driven community. We hope to explore these questions with more people working in data and AI, and welcome contributions about real-world practice and bitter lessons."
+            ],
+            "figures": [
+              {
+                "afterParagraph": 1,
+                "src": "/images/events/hangzhou-2026/recap/ossie-ontology.webp",
+                "caption": {
+                  "zh": "Apache Ossie Ontology：Mapping、Rules、Relation",
+                  "en": "Apache Ossie Ontology: Mapping, Rules and Relation"
+                },
+                "slidePage": 4,
+                "width": 1920,
+                "height": 1080
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
   "testimonials": [],
   "previousSlugs": [
     "hangzhou-2026-11-28"

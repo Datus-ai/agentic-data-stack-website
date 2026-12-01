@@ -1,3 +1,4 @@
+import {EventResourceCard} from "@/components/community/EventRecapContent";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -44,6 +45,7 @@ export default function ResourcesPage() {
       <main id="main-content" className="min-h-screen pt-24 pb-16">
         {/* Hero */}
         <section className="mx-auto max-w-6xl px-6 pb-16">
+          <EventResourceCard locale="en" compact/>
           <div className="text-center">
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
               <span className="bg-gradient-to-r from-violet-400 to-blue-400 bg-clip-text text-transparent">

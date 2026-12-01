@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { getCfpConfig, isCfpOpen } from "../../lib/cfp.ts";
@@ -14,7 +16,8 @@ const now = Date.parse("2026-11-09T00:00:00Z");
 test("confirmed event dates and current registration match supplied Luma event", () => {
   assert.equal(event.lumaId, "evt-dwoJFiooN0NPAJE");
   assert.equal(event.startAt, "2026-11-28T05:30:00.000Z");
-  assert.equal(registrationOpen(event, now), true);
+  assert.equal(registrationOpen({...event, registrationStatus:"open"}, now), true);
+  assert.equal(registrationOpen(event, now), false);
   assert.equal(isPast(event, Date.parse(event.endAt)), true);
   assert.equal(registrationOpen(event, Date.parse(event.endAt)), false);
 });
@@ -48,8 +51,15 @@ test("events have valid dates, bilingual content and safe public embed URLs", ()
 
   }
 });
-test("no fabricated recaps or testimonials are present in the launch event", () => {
-  assert.equal(event.recap, null);
+test("completed event uses supplied photos and supported session links without fabricated testimonials", () => {
+  assert.equal(event.recap.sessions.length, 6);
+  for (const photo of [...event.recap.photos, ...event.recap.sessions.filter(s=>s.photo).map(s=>({src:s.photo}))]) {
+    assert.ok(fs.existsSync(path.join("public", photo.src)));
+  }
+  for (const s of event.recap.sessions) {
+    assert.ok(!s.slidesUrl);
+    if(s.blogSlug) assert.ok(fs.existsSync(`content/blog/${s.blogSlug}.md`));
+  }
   assert.deepEqual(event.testimonials, []);
   assert.deepEqual(event.organizerIds, []);
 });

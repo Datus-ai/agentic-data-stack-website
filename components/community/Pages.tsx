@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Speakers from "./Speakers";
+import { EventRecapContent } from "./EventRecapContent";
 import Navbar from "@/components/Navbar";
 import SubscribeForm from "@/components/newsletter/SubscribeForm";
 import Footer from "@/components/Footer";
@@ -127,7 +129,7 @@ export function EventCard({
       <div className="event-card-body">
         <div className="meta-line">
           <span>{text(event.city, locale)}</span>
-          <span>{text(event.language, locale)}</span>
+          <span>{zh?"活动语言：":"Event language: "}{text(event.language, locale)}</span>
           <span className="status-pill">
             {isPast(event)
               ? zh
@@ -205,9 +207,11 @@ export function Voices({ locale }: { locale: Locale }) {
   );
 }
 function Upcoming({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
-  const events = getEvents()
+  const upcomingEvents = getEvents()
     .filter((e) => !isPast(e))
     .slice(0, 3);
+  const fallback = compact && upcomingEvents.length === 0;
+  const events = fallback ? getEvents().filter(e => isPast(e)).slice(-1) : upcomingEvents;
   return (
     <section className={`site-section ${compact ? "home-upcoming" : ""}`} id="upcoming">
       <div className="site-width">
@@ -216,7 +220,7 @@ function Upcoming({ locale, compact = false }: { locale: Locale; compact?: boole
             eyebrow={compact ? undefined : "MEET IN PERSON"}
             title={
               compact
-                ? (locale === "zh" ? "近期活动" : "Upcoming events")
+                ? (fallback ? (locale === "zh" ? "过往活动" : "Past event") : (locale === "zh" ? "近期活动" : "Upcoming events"))
                 : locale === "zh"
                   ? "下一次，一起讨论。"
                   : "The next conversation starts here."
@@ -399,6 +403,7 @@ export function Home({ locale }: { locale: Locale }) {
           </Link>
         </div>
       </section>
+      <Speakers locale={locale} />
       <Founders locale={locale} />
       <CfpBanner locale={locale} />
       <Voices locale={locale} />
@@ -698,15 +703,28 @@ export function EventDetail({
   locale: Locale;
 }) {
   const zh = locale === "zh";
+  if (event.recap && isPast(event)) return (
+    <Shell locale={locale}>
+      <section className="page-hero site-width recap-page-hero">
+        <Link className="text-link" href={localPath('/events',locale)}>{zh?'全部活动':'All events'}</Link>
+        <p className="eyebrow spaced"><span className="status-pill">{zh?'活动已结束':'EVENT ENDED'}</span> · 2026.11.28 · {zh?'杭州':'Hangzhou'}</p>
+        <h1>{text(event.recap.title,locale)}</h1>
+        <p className="hero-copy">{text(event.recap.seoDescription || event.description,locale)}</p>
+        <p className="content-language">{zh?"活动语言：":"Event language: "}{text(event.language,locale)}</p>
+        <nav className="button-row" aria-label={zh?"活动内容":"Event sections"}><a className="button button-outline" href="#recap">{zh?"阅读回顾":"Read recap"}</a><a className="button button-outline" href="#agenda">{zh?"查看议程":"View agenda"}</a><a className="button" href={localPath('/resources/events/hangzhou/2026',locale)}>{zh?'获取完整演讲资料':'Get the complete slides'}</a></nav>
+      </section>
+      <EventRecapContent event={event} locale={locale}/>
+    </Shell>
+  );
   return (
     <Shell locale={locale}>
       <section className="page-hero site-width">
         <Link className="text-link" href={localPath("/events", locale)}>
           ← {zh ? "全部活动" : "All events"}
         </Link>
-        <p className="eyebrow spaced">MEETUP / {text(event.city, locale)}</p>
-        <h1>{text(event.title, locale)}</h1>
-        <p className="hero-copy">{text(event.description, locale)}</p>
+        <p className="eyebrow spaced"><span className="status-pill">{isPast(event) ? (zh ? "活动已结束" : "EVENT ENDED") : "MEETUP"}</span> / {text(event.city, locale)}</p>
+        <h1>{text(event.recap?.title || event.title, locale)}</h1>
+        <p className="hero-copy">{text(event.recap?.seoDescription || event.description, locale)}</p>
         <div className="button-row">
           {registrationOpen(event) && (
             <a className="button" href="#register">
@@ -722,13 +740,14 @@ export function EventDetail({
           {event.recap && (
             <Link
               className="button"
-              href={localPath(`/events/${event.slug}/recap`, locale)}
+              href="#recap"
             >
               {zh ? "阅读活动回顾" : "Read the recap"} →
             </Link>
           )}
         </div>
       </section>
+      {event.recap && <EventRecapContent event={event} locale={locale} />}
       <section className="site-section">
         <div className="site-width event-layout">
           <div>
@@ -900,73 +919,7 @@ export function Cfp({ locale }: { locale: Locale }) {
     </div></section>
   </Shell>;
 }
-export function Recap({
-  event,
-  locale,
-}: {
-  event: CommunityEvent;
-  locale: Locale;
-}) {
-  if (!event.recap) return null;
-  const zh = locale === "zh";
-  const recap = event.recap;
-  return (
-    <Shell locale={locale}>
-      <article className="site-width recap-article">
-        <Link
-          className="text-link"
-          href={localPath(`/events/${event.slug}`, locale)}
-        >
-          ← {zh ? "活动详情" : "Event details"}
-        </Link>
-        <p className="eyebrow spaced">
-          EVENT RECAP / {eventDate(event, locale)}
-        </p>
-        <h1>{text(recap.title, locale)}</h1>
-        <p className="large-copy">{text(recap.summary, locale)}</p>
-        <h2>{zh ? "主要收获" : "Key takeaways"}</h2>
-        <ul className="guidelines">
-          {recap.takeaways.map((t, i) => (
-            <li key={i}>{text(t, locale)}</li>
-          ))}
-        </ul>
-        {recap.photos.map((p, i) => (
-          <img
-            key={i}
-            src={p.src}
-            alt={text(p.alt, locale)}
-            className="recap-photo"
-          />
-        ))}
-        {recap.sessions.map((s, i) => (
-          <section className="recap-session" key={i}>
-            <h2>{text(s.title, locale)}</h2>
-            <p>{s.speaker}</p>
-            <p className="muted-copy">{text(s.summary, locale)}</p>
-            <div className="host-links">
-              {[
-                [s.recordingUrl, zh ? "观看回放" : "Watch recording"],
-                [s.slidesUrl, "Slides"],
-                [s.codeUrl, zh ? "查看代码" : "View code"],
-              ]
-                .filter(([u]) => u)
-                .map(([u, l]) => (
-                  <a key={u} href={u} target="_blank" rel="noopener noreferrer">
-                    {l} ↗
-                  </a>
-                ))}
-            </div>
-          </section>
-        ))}
-        <h2>
-          {zh
-            ? "感谢主办人与参与者"
-            : "Thank you to our hosts and participants"}
-        </h2>
-        <p>{event.hosts.map((h) => h.name).join(" · ")}</p>
-      </article>
-      <Voices locale={locale} />
-      <Upcoming locale={locale} />
-    </Shell>
-  );
+export function Recap({event,locale}:{event:CommunityEvent;locale:Locale}) {
+ if(!event.recap)return null;
+ return <Shell locale={locale}><section className="page-hero site-width"><a className="text-link" href={localPath(`/events/${event.slug}`,locale)}>{locale==='zh'?'活动详情':'Event details'}</a><p className="eyebrow spaced">{locale==='zh'?'活动已结束 · 2026.11.28':'EVENT ENDED · 2026.11.28'}</p><h1>{text(event.title,locale)}</h1><p className="content-language">{locale==='zh'?'活动语言：':'Event language: '}{text(event.language,locale)}</p><a className="text-link" href="#agenda">{locale==='zh'?'查看议程':'View agenda'}</a></section><EventRecapContent event={event} locale={locale}/></Shell>;
 }

@@ -15,3 +15,17 @@ Existing community logo and architecture illustrations are retained from the rep
 The owner requested synthetic activity photos for the homepage community introduction and About meeting section. `public/images/community/meetup-*-illustration.jpg` are AI-generated fictional technical meetup scenes, not photographs of an actual event. The owner requested removing the visible illustration note. Image alt text and the source metadata still identify the assets as AI-generated illustrations. These assets are never used in event recaps. Replace their entries in `components/community/CommunityPhotos.tsx` with approved real photos when available and remove `illustrative: true` only for real photographs.
 
 - Speaker portraits `hejingke.png` and `limin.png`: supplied by the owner on 2026-11-15 and assigned to the named speakers. Original image contents retained; the existing website CSS displays them as circular avatars.
+
+## Hangzhou event recap (2026-12-01)
+
+Seven event photographs supplied by the site owner: bonjour.jpg, starrocks.jpg, 何京珂.jpg, 合照.jpg, 现场答疑.jpg, 赵恒.jpg, 张晨.jpeg. Web copies in public/images/events/hangzhou-2026 are resized/compressed originals, without generated content. Photo-to-speaker mapping follows the owner's filenames.
+
+The Datus business-context article is an editorial summary of the owner-supplied 130-page ADS-hangzhou-ppt(1).pdf (Datus section begins page 32); it is not a verbatim transcript. Other talks have agenda-based highlights until long-form articles are supplied. The combined PDF is not published in the static output.
+
+The Hangzhou event's Chinese long-form recap and title were supplied by Zhao Heng via the site owner on 2026-12-01 (pasted text). The author’s prose is retained with section headings; export-only labels, empty image placeholders and captions without supplied figures are omitted. Author attribution appears on the page. Third-party product claims and reported case results are presented as the author's event recap, not independently verified benchmarks. No diagram images were supplied with that text.
+
+### Recap figures restored from supplied PDFs (2026-12-01)
+
+Placement reference: owner-supplied `Agent需要怎样的 Data Stack？AgenticDataStack 杭州站总结.pdf`, 9 pages. Nine figures were exported from the owner-supplied combined slides `ADS-hangzhou-ppt(1).pdf` as full-page WebP images, with no generated diagrams or substantive edits. Physical PDF page numbers: 5 (Snowflake), 22 (Table Pruning), 42 (derived concept), 74 (OntoReason), 81 (graph computation), 90 (occupation definitions), 111 (online/offline memory), 121 (memsearch), 4 (Ossie Mapping/Rules/Relation). Positions follow the reference article's captions. Same figures are used in English with translated captions; slide text stays in its original language. Public assets: public/images/events/hangzhou-2026/recap/. Full PDF download remains part of the resource request flow.
+
+The owner clarified that the first article figure was a two-slide sequence hidden by the static article export. Added physical slide PDF page 6 (Databricks Genie Ontology) directly after page 5 (Snowflake), with separate, accurate bilingual captions. The recap now contains ten figures.

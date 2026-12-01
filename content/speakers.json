@@ -1,0 +1,129 @@
+[
+  {
+    "slug": "zhao-heng",
+    "name": {
+      "zh": "赵恒",
+      "en": "Zhao Heng"
+    },
+    "organization": "DatusAI",
+    "role": {
+      "zh": "Datus.AI 创始人",
+      "en": "Founder, Datus.AI"
+    },
+    "aliases": [
+      "赵恒",
+      "Zhao Heng"
+    ],
+    "photo": "/images/speakers/zhaoheng.png",
+    "scenePhoto": false,
+    "socialLinks": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/harrison-zhao-ba920621/"
+      }
+    ]
+  },
+  {
+    "slug": "ran-panfeng",
+    "name": {
+      "zh": "冉攀峰",
+      "en": "Ran Panfeng"
+    },
+    "organization": "StarRocks / MirrorShip",
+    "role": {
+      "zh": "StarRocks Committer · 镜舟科技高级工程师",
+      "en": "StarRocks Committer · Senior Engineer, MirrorShip"
+    },
+    "aliases": [
+      "冉攀峰",
+      "Ran Panfeng"
+    ],
+    "photo": "/images/events/hangzhou-2026/starrocks.jpg",
+    "scenePhoto": true,
+    "socialLinks": []
+  },
+  {
+    "slug": "joanna-he",
+    "name": {
+      "zh": "何京珂",
+      "en": "Joanna (Jingke) He"
+    },
+    "organization": "DatusAI",
+    "role": {
+      "zh": "产品市场经理",
+      "en": "Product Marketing Manager"
+    },
+    "aliases": [
+      "何京珂",
+      "Joanna He",
+      "He Jingke",
+      "Joanna (Jingke) He"
+    ],
+    "photo": "/images/speakers/hejingke.png",
+    "scenePhoto": false,
+    "socialLinks": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/joanna-he/"
+      }
+    ]
+  },
+  {
+    "slug": "fang-yang",
+    "name": {
+      "zh": "方扬",
+      "en": "Fang Yang"
+    },
+    "organization": "NebulaGraph",
+    "role": {
+      "zh": "NebulaGraph 产品负责人",
+      "en": "Head of Product, NebulaGraph"
+    },
+    "aliases": [
+      "方扬",
+      "Fang Yang"
+    ],
+    "photo": "/images/speakers/fangyang.png",
+    "scenePhoto": false,
+    "socialLinks": []
+  },
+  {
+    "slug": "limin",
+    "name": {
+      "zh": "Limin",
+      "en": "Limin"
+    },
+    "organization": "Bonjour!",
+    "role": {
+      "zh": "Bonjour! 技术负责人",
+      "en": "Technical Lead, Bonjour!"
+    },
+    "aliases": [
+      "葛立民",
+      "Ge Limin",
+      "Limin"
+    ],
+    "photo": "/images/speakers/limin.png",
+    "scenePhoto": false,
+    "socialLinks": []
+  },
+  {
+    "slug": "zhang-chen",
+    "name": {
+      "zh": "张晨",
+      "en": "Zhang Chen"
+    },
+    "organization": "Zilliz",
+    "role": {
+      "zh": "Zilliz 高级算法工程师",
+      "en": "Senior Algorithm Engineer, Zilliz"
+    },
+    "aliases": [
+      "张晨",
+      "Zhang Chen"
+    ],
+    "photo": "/images/speakers/zhangchen.png",
+    "scenePhoto": false,
+    "socialLinks": []
+  }
+]

@@ -18,7 +18,7 @@ _event = json.loads((Path(__file__).resolve().parents[2] / 'content/events/hangz
 AGENDA = []
 for slot in _event['agenda']:
     entry = dict(slot.get('designer', {}))
-    entry.update(time=slot['time'], title_en=slot['title']['en'], title_zh=slot['title']['zh'])
+    entry.update(speakerId=slot.get('speakerId'), time=slot['time'], title_en=slot['title']['en'], title_zh=slot['title']['zh'])
     if slot.get('speaker'):
         entry.update(speaker_en=slot['speaker']['en'], speaker_zh=slot['speaker']['zh'])
     AGENDA.append(entry)
