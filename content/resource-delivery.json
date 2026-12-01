@@ -1,7 +1,9 @@
 {
-  "enabled": false,
+  "enabled": true,
   "buttondownUsername": "agentic-data-stack",
   "resourceId": "hangzhou-2026-slides",
-  "deliveryMethod": "confirmation-email",
-  "consentVersion": "2026-12-01"
+  "deliveryMethod": "buttondown-automation",
+  "consentVersion": "2026-12-01",
+  "tag": "hangzhou-2026-resources",
+  "downloadPath": "/downloads/hangzhou-2026-slides.pdf"
 }

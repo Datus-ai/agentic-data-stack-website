@@ -1,44 +1,64 @@
-# 资料领取后台接入交接
+# 活动资料领取：Buttondown 配置交接
 
-本分支包含活动回顾、讲者个人页、首页调整，以及资料领取的完整前端展示。尚未接入真实提交、个人信息保存、订阅同步或资料邮件发送。
+## 当前方案（2026-12-01 更新）
 
-## 页面与源码
+按网站负责人的最新决定，资料领取不再建设独立表单数据库或资料邮件后台。网站原生 HTML 表单直接 POST 到 Buttondown，个人信息进入订阅者 metadata；资源邮件由负责人在 Buttondown 配置发送逻辑。完整课件放在网站仓库，网页提供收不到邮件时的公开下载入口。
 
-- 领取页：`/resources/events/hangzhou/2026`，中文加 `/zh` 前缀。
-- 状态页：领取页下的 `/request/success`、`/request/error`、`/request/existing`、`/request/expired`。
-- 表单：`components/community/ResourceRequestForm.tsx`。
-- 状态页：`components/community/ResourceRequestResult.tsx`。
-- 资料展示：`components/community/EventResourcePage.tsx`。
-- 配置：`content/resource-delivery.json`。修改 enabled 不会自动接通后台。
+## 网址和文件
 
-## 当前演示行为
+- 列表：`/resources/events`；杭州领取页：`/resources/events/hangzhou/2026`。中文加 `/zh`。
+- PDF 源文件：`public/downloads/hangzhou-2026-slides.pdf`（原始完整课件，130 页，中文）。
+- 发布后 PDF：`https://agenticdatastack.org/downloads/hangzhou-2026-slides.pdf`。
+- 收不到资料邮件时，领取页与帮助页的折叠面板都提供同一个直接下载链接。该链接公开、可转发、没有有效期，不是鉴权下载。
 
-姓名、邮箱、手机、公司必填，职位选填；订阅同意必填且默认不勾选。通过浏览器校验后仅跳转成功预览页，不发送、保存或缓存填写值。重复领取、失败、过期及重发均为展示状态，不能视为后台返回结果。
+## 已实现
 
-## 需要接入
+- 原生表单提交到 `https://buttondown.com/api/emails/embed-subscribe/agentic-data-stack`，在新标签页处理 Buttondown 的确认、CAPTCHA 或错误，原领取页保留。
+- 必填：姓名、邮箱、手机、公司、默认不勾选的 Newsletter 同意；职位选填。
+- 没有 fetch/no-cors，也不会用前端按钮跳转假装提交或发信成功。
+- 帮助页不判断邮件已发送、订阅已确认或用户是否重复领取。实际结果以 Buttondown 为准。
+- PDF 在 Next 导出和最终设计主题输出中均可访问。
 
-请提供表单承载、提交和信息写入位置的方案，并实现：
+## 表单字段
 
-1. 服务端校验、个人信息与领取记录保存，记录活动、资料及订阅同意。
-2. 用户同意后由 Buttondown 处理 Newsletter 订阅；已有订阅者仍可领取。
-3. 完整课件 PDF 的存储及邮件发送，用户从邮件获得下载链接。
-4. 成功、失败、重复领取、重新发送、链接过期的真实状态。
-5. 管理员查看和导出领取记录。
+| 字段 | 提交字段名 |
+|---|---|
+| 邮箱 | email |
+| 姓名 | metadata__full_name |
+| 手机 | metadata__phone |
+| 公司 | metadata__company |
+| 职位 | metadata__job_title |
+| 订阅同意 | metadata__newsletter_consent=agreed |
+| 同意文案版本 | metadata__consent_version=2026-12-01 |
+| 请求资料 | metadata__requested_resource=hangzhou-2026-slides |
+| 资料地址 | metadata__resource_url=https://agenticdatastack.org/downloads/hangzhou-2026-slides.pdf |
+| 页面语言 | metadata__preferred_language=zh 或 en |
+| 活动标签 | tag=hangzhou-2026-resources |
 
-具体后台服务、数据存储、邮件和文件服务由工程师确定。完整课件是单个 130 页中文 PDF，未放进公开静态目录或本仓库，需要另外提供并上传到选定的文件存储。网站内已公开的十张文章配图不是完整下载文件。
+Buttondown 存储的是订阅者资料；这不等于独立、不可变的逐次领取日志。重复申请和标签已存在时是否触发邮件，需要在 Buttondown 实际测试。
 
-## 构建注意
+## 负责人在 Buttondown 配置
 
-最终上线页面由 Next.js 静态导出后再经设计主题转换生成：`npm run build`。GitHub Pages 当前不提供应用服务端接口，需要另行接入后台。
+1. 核对订阅者 metadata、自定义字段及活动标签。网站已有必填校验，若需服务端强制要求，在 Buttondown 确认可配置范围；不要因此使普通首页和页脚的邮箱订阅被额外必填项阻断。
+2. 开启邮箱确认；发送邮件不代表验证邮箱，用户点击确认链接后才算确认。
+3. 为 `hangzhou-2026-resources` 资料申请配置发信逻辑，发送完整课件地址；如需要验证邮箱后才发资料，选择“已确认订阅”阶段并结合活动标识筛选。不要给普通 Newsletter 用户无差别发送杭州站课件。
+4. 用自己的授权测试地址分别验证新订阅者、已有订阅者、待确认和曾退订用户。确认普通订阅继续可用，重复领取能得到预期处理。
+5. 不要仅依赖“一次性欢迎邮件”覆盖已有订阅者的资料申请；具体活动自动化及账号套餐能力在 Buttondown 核实。
+6. 网站正式发布后先确认 PDF 地址返回 200，再启用资料邮件。当前只推送分支，不会自动部署到官网；Buttondown 设置和邮件规则尚未由本次代码修改。
 
-除了 React 表单，请同时修改 `scripts/designer-theme/assets/site.js` 中的 `Frontend-only resource flow` 处理器；最终设计主题页面不使用 React 的表单事件处理。结果页的演示重发也在该文件中。接通真实服务时移除演示提示，仅在真实请求成功后展示成功状态。
+## 源码与构建
 
-`scripts/designer-theme/build.py` 的 `forms()` 会跳过 `.resource-request-form`，以免被普通 Newsletter 处理覆盖；请保留该区分。普通首页／页脚 Newsletter 已使用原有 Buttondown 原生订阅表单，不要使其依赖资料领取接口。
+- `components/community/ResourceRequestForm.tsx`：原生提交字段。
+- `components/community/ResourceDownloadFallback.tsx`：折叠公开下载。
+- `components/community/ResourceRequestResult.tsx`：收信帮助及备用下载。
+- `content/resource-delivery.json`：账号、标签、资料地址。
+- `scripts/designer-theme/build.py`：保留资源表单，并复制 downloads 到最终静态输出。
 
-详细前期调研见 `docs/RESOURCE-DELIVERY.md`，仅作参考，不限制工程师的具体方案。
+`npm run build` 先 Next 静态导出再转换设计主题。网站仍发布于 GitHub Pages，无需添加应用服务器。普通 Newsletter 表单保持原有 Buttondown 行为。
 
-## 本地查看
+## 官方参考
 
-`npm run dev` 构建后启动 `http://localhost:8001`。仅做静态预览可在构建后运行 `python3 scripts/preview-designer.py --port 8001`。
+- 原生 POST、自定义 metadata、标签：https://docs.buttondown.com/building-your-subscriber-base
+- 确认后的欢迎邮件：https://docs.buttondown.com/transactional-emails-welcome
 
-`/preview/video` 为用户提供的随机 B 站视频嵌入测试页（noindex），不是真实杭州回放。浏览器实际播放未完成验证。
+未修改 Buttondown 账号设置，未使用真实地址提交测试，也未实际发送资料邮件。

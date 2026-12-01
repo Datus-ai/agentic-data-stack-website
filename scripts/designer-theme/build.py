@@ -697,6 +697,8 @@ def build():
         open(dst, 'w', encoding='utf-8').write(out); report[rel] = how
     # static files
     shutil.copytree(os.path.join(SRC, 'images'), os.path.join(OUT, 'images'))
+    if os.path.isdir(os.path.join(SRC, 'downloads')):
+        shutil.copytree(os.path.join(SRC, 'downloads'), os.path.join(OUT, 'downloads'))
     for f in ('CNAME', 'robots.txt', 'sitemap.xml', 'preview.py'):
         if os.path.exists(os.path.join(SRC, f)): shutil.copy(os.path.join(SRC, f), os.path.join(OUT, f))
     shutil.copytree(os.path.join(HERE, 'assets'), os.path.join(OUT, 'assets'))
