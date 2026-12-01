@@ -1,0 +1,6 @@
+import {Shell} from './Pages';
+import {localPath,type Locale} from '@/lib/community';
+export default function EventResourcesIndex({locale}:{locale:Locale}) {
+ const zh=locale==='zh';
+ return <Shell locale={locale}><section className="page-hero site-width"><p className="eyebrow">EVENT RESOURCES</p><h1>{zh?'活动资料':'Event resources'}</h1><p className="hero-copy">{zh?'汇集社区活动的演讲课件与分享资料，按活动查找和领取。':'Explore slide collections and materials from community events.'}</p></section><section className="site-section"><div className="site-width"><a className="event-material-card" href={localPath('/resources/events/hangzhou/2026',locale)}><img src="/images/events/hangzhou-2026/group.jpg" alt={zh?'杭州站活动合照':'Hangzhou meetup group photo'} width="1800" height="1350" loading="lazy"/><div><p className="eyebrow">2026.11.28 · {zh?'杭州':'HANGZHOU'}</p><h2>{zh?'杭州站 · 完整演讲资料':'Hangzhou · Complete slide collection'}</h2><p>{zh?'语义层、本体与图、业务一致性和 Agent 长期记忆，六场技术分享汇集为一份完整课件。':'Six talks on semantic layers, ontology and graphs, business alignment and long-term agent memory, collected in one PDF.'}</p><p className="content-language">{zh?'资料语言：中文':'Resource language: Chinese'}</p><p>PDF · 130 {zh?'页':'pages'}</p><span className="button">{zh?'领取资料':'Get resources'}</span></div></a></div></section></Shell>;
+}

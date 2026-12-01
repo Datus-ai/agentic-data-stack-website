@@ -90,7 +90,7 @@ T = {
 }
 def header(loc, rel):
     t = T[loc]; P = (lambda p: '/zh' + p) if loc == 'zh' else (lambda p: p); home = '/zh' if loc == 'zh' else '/'
-    cur = section_of(rel); c = lambda k: ' aria-current="page"' if cur == k else ''
+    cur = section_of(rel); c = lambda k: ' aria-current="page"' if cur == k and not (k == 'resources' and strip_loc(rel).startswith('resources/events')) else ''
     learn_cur = ' is-current' if cur in ('blog', 'resources') else ''
     return f'''<a class="skip-link" href="#main-content">Skip to content / 跳至内容</a>
 <header class="site-header">
@@ -103,6 +103,7 @@ def header(loc, rel):
         <button class="nav-learn-toggle" type="button" aria-expanded="false" aria-controls="learn-menu">{t['learn']}<span class="chev" aria-hidden="true"></span></button>
         <div id="learn-menu" class="nav-learn-menu" hidden>
           <a href="{P('/blog')}"{c('blog')}><strong>{t['blog']}</strong><small>{t['blog_d']}</small></a>
+          <a href="{P('/resources/events')}"{' aria-current="page"' if strip_loc(rel).startswith('resources/events') else ''}><strong>{'活动资料' if loc == 'zh' else 'Event resources'}</strong><small>{'活动课件与分享资料' if loc == 'zh' else 'Slides and materials from community events'}</small></a>
           <a href="{P('/resources')}"{c('resources')}><strong>{t['res']}</strong><small>{t['res_d']}</small></a>
         </div>
       </div>

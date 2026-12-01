@@ -29,7 +29,8 @@ export default function Navbar() {
         <button className={`nav-learn-toggle ${learningActive ? "is-active" : ""}`} aria-expanded={learnOpen} aria-controls="learn-menu" onClick={() => setLearnOpen(!learnOpen)}>{zh ? "学习资源" : "Learn"}<span aria-hidden="true">⌄</span></button>
         {learnOpen && <div id="learn-menu" className="nav-learn-menu">
           <Link href={localPath("/blog",locale)} aria-current={base.startsWith("/blog") ? "page" : undefined} onClick={close}><strong>{zh ? "博客" : "Blog"}</strong><small>{zh ? "架构、观点与实践文章" : "Architecture, ideas, and practice"}</small></Link>
-          <Link href={localPath("/resources",locale)} aria-current={base.startsWith("/resources") ? "page" : undefined} onClick={close}><strong>{zh ? "资源中心" : "Resources"}</strong><small>{zh ? "数据组件与 Agent 集成" : "Data components and agent integrations"}</small></Link>
+          <Link href={localPath("/resources/events",locale)} aria-current={base.startsWith("/resources/events") ? "page" : undefined} onClick={close}><strong>{zh ? "活动资料" : "Event resources"}</strong><small>{zh ? "活动课件与分享资料" : "Slides and materials from community events"}</small></Link>
+          <Link href={localPath("/resources",locale)} aria-current={base.startsWith("/resources") && !base.startsWith("/resources/events") ? "page" : undefined} onClick={close}><strong>{zh ? "资源中心" : "Resources"}</strong><small>{zh ? "数据组件与 Agent 集成" : "Data components and agent integrations"}</small></Link>
         </div>}
       </div>
       <Link href={localPath("/about",locale)} aria-current={base.startsWith("/about") ? "page" : undefined} onClick={close}>{zh ? "关于社区" : "About"}</Link>

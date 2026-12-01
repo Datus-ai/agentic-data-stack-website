@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog",
     "/newsletter",
     "/resources",
+    "/resources/events",
     ...speakers.map(s=>`/speakers/${s.slug}`),
     "/resources/events/hangzhou/2026",
     ...getEvents().flatMap((e) => [
