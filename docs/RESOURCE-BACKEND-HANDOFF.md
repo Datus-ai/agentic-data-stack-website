@@ -14,7 +14,7 @@
 ## 已实现
 
 - 原生表单提交到 `https://buttondown.com/api/emails/embed-subscribe/agentic-data-stack`，在新标签页处理 Buttondown 的确认、CAPTCHA 或错误，原领取页保留。
-- 必填：姓名、邮箱、手机、公司、默认不勾选的 Newsletter 同意；职位选填。
+- 必填：姓名、邮箱、公司、默认不勾选的 Newsletter 同意；职位选填。
 - 没有 fetch/no-cors，也不会用前端按钮跳转假装提交或发信成功。
 - 帮助页不判断邮件已发送、订阅已确认或用户是否重复领取。实际结果以 Buttondown 为准。
 - PDF 在 Next 导出和最终设计主题输出中均可访问。
@@ -25,7 +25,6 @@
 |---|---|
 | 邮箱 | email |
 | 姓名 | metadata__full_name |
-| 手机 | metadata__phone |
 | 公司 | metadata__company |
 | 职位 | metadata__job_title |
 | 订阅同意 | metadata__newsletter_consent=agreed |

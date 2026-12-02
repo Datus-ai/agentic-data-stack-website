@@ -14,8 +14,9 @@ class ResourceDeliveryTests(unittest.TestCase):
                 self.assertEqual(form.attrs.get('action'),'https://buttondown.com/api/emails/embed-subscribe/agentic-data-stack')
                 self.assertEqual(form.attrs.get('target'),'_blank')
                 inputs={n.attrs.get('name'):n for n in form.find_all('input')}
-                for key in ('metadata__full_name','email','metadata__phone','metadata__company','metadata__newsletter_consent'):
+                for key in ('metadata__full_name','email','metadata__company','metadata__newsletter_consent'):
                     self.assertIn('required',inputs[key].attrs)
+                self.assertNotIn('metadata__phone',inputs)
                 self.assertNotIn('checked',inputs['metadata__newsletter_consent'].attrs)
                 self.assertEqual(inputs['metadata__resource_url'].attrs['value'],'https://agenticdatastack.org/downloads/hangzhou-2026-slides.pdf')
                 self.assertEqual(inputs['tag'].attrs['value'],'hangzhou-2026-resources')
