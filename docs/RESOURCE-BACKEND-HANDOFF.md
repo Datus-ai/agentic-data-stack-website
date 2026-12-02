@@ -13,7 +13,7 @@
 
 ## 已实现
 
-- 原生表单提交到 `https://buttondown.com/api/emails/embed-subscribe/agentic-data-stack`，在新标签页处理 Buttondown 的确认、CAPTCHA 或错误，原领取页保留。
+- 原生表单提交到 `https://buttondown.com/api/emails/embed-subscribe/agentic-data-stack`，在当前标签页处理 Buttondown 的确认、CAPTCHA 或错误；完成后可通过账号的重定向设置回到网站。
 - 必填：姓名、邮箱、公司、默认不勾选的 Newsletter 同意；职位选填。
 - 没有 fetch/no-cors，也不会用前端按钮跳转假装提交或发信成功。
 - 帮助页不判断邮件已发送、订阅已确认或用户是否重复领取。实际结果以 Buttondown 为准。
@@ -61,3 +61,19 @@ Buttondown 存储的是订阅者资料；这不等于独立、不可变的逐次
 - 确认后的欢迎邮件：https://docs.buttondown.com/transactional-emails-welcome
 
 未修改 Buttondown 账号设置，未使用真实地址提交测试，也未实际发送资料邮件。
+
+## Buttondown 回跳设置补充（2026-12-02）
+
+新增加通用 Newsletter 回跳页，同时适用于首页普通订阅和资料领取，避免全局跳转把普通订阅者误判成杭州资料申请者。
+
+- 提交后的地址（subscription_redirect_url）：`https://agenticdatastack.org/newsletter/submitted`
+- 邮箱确认后的地址（subscription_confirmation_redirect_url）：`https://agenticdatastack.org/newsletter/confirmed`
+- 中文页分别是 `/zh/newsletter/submitted`、`/zh/newsletter/confirmed`；Buttondown 的全局设置选一种默认语言。也可本地临时测试 localhost 地址，但不要长期留在生产设置。
+
+官网发布这些页面后，在 Buttondown 配置以上两个重定向。两种配置是 newsletter 级别，不能认为 hidden input 就能替代后台配置。目前表单在当前标签页进行原生 POST，便于 Buttondown 返回网站。未配置重定向前仍然会停留 Buttondown；该账号配置本次未修改。
+
+回跳页不是订阅状态查询接口，也不代表资源邮件实际发送成功。首次订阅提示检查验证邮件，已确认的订阅者不应再次激活；资料发信逻辑依然由 Buttondown 自动化负责。已订阅者重复领取同一活动时标签可能早已存在，务必验证自动化是否支持重复触发。若需网站精确显示分支状态或完整记录每次申请，需要安全的服务端 API；不能把 Buttondown API key 放前端，不能靠邮箱格式或用户选择判断其订阅状态。
+
+姓名等字段按官方 metadata__key 格式提交，前端结构检查通过但未读取账户记录验证入库。后台默认订阅者列表仅看到邮箱不等于 metadata 丢失。按官方文档，打开 Subscribers 里的对应订阅者，在三点菜单中进入 Notes，再找 Metadata；若该界面没有入口，应核对账号套餐与实际界面，或用安全的服务端 API 查询，不能声称已经保存。
+
+官方设置字段：https://docs.buttondown.com/api-newsletters-update

@@ -12,7 +12,7 @@ class ResourceDeliveryTests(unittest.TestCase):
                 form=page.find('form','resource-request-form')
                 self.assertEqual(form.attrs.get('method'),'post')
                 self.assertEqual(form.attrs.get('action'),'https://buttondown.com/api/emails/embed-subscribe/agentic-data-stack')
-                self.assertEqual(form.attrs.get('target'),'_blank')
+                self.assertNotIn('target',form.attrs)
                 inputs={n.attrs.get('name'):n for n in form.find_all('input')}
                 for key in ('metadata__full_name','email','metadata__company','metadata__newsletter_consent'):
                     self.assertIn('required',inputs[key].attrs)
