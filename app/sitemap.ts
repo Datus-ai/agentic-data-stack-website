@@ -13,7 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/events",
     "/cfp",
-    "/blog",
     "/newsletter",
     "/resources",
     "/agentic-data-tools",
