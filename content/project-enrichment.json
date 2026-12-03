@@ -1,0 +1,2365 @@
+{
+  "atlan": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://docs.atlan.com/",
+    "apiDocsUrl": "https://developer.atlan.com/",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://docs.atlan.com/product/capabilities/atlan-ai/how-tos/remote-mcp-overview",
+    "agentSkills": [
+      {
+        "name": "Atlan agent toolkit",
+        "url": "https://github.com/atlanhq/agent-toolkit"
+      }
+    ],
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "The linked skill or plugin comes from the project’s official documentation or organization. Follow its own setup instructions.",
+        "zh": "所列 Skill 或插件来自项目官方文档或组织，使用时按其安装说明配置。"
+      }
+    },
+    "mainFeatures": [
+      "Discover data assets through a searchable metadata catalog",
+      "Trace lineage across connected data systems",
+      "Capture business definitions alongside technical metadata",
+      "Expose governed enterprise context through the hosted MCP service"
+    ],
+    "externalLinks": [
+      {
+        "title": "Atlan documentation",
+        "url": "https://docs.atlan.com/",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://developer.atlan.com/",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://docs.atlan.com/product/capabilities/atlan-ai/how-tos/remote-mcp-overview",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Atlan agent toolkit",
+        "url": "https://github.com/atlanhq/agent-toolkit",
+        "description": "Official agent skill or plugin setup and usage."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://atlan.com/",
+        "description": "Official product positioning and feature overview."
+      },
+      {
+        "title": "a16z: Your Data Agents Need Context",
+        "url": "https://a16z.com/your-data-agents-need-context/",
+        "description": "Industry context from the supplied market map."
+      }
+    ],
+    "overview": {
+      "en": "Metadata and context platform connecting data assets, lineage and business knowledge for people and agents. Discover data assets through a searchable metadata catalog. Capture business definitions alongside technical metadata.",
+      "zh": "通过可搜索的元数据目录发现数据资产，跨已连接的数据系统追踪血缘。将业务定义与技术元数据一起管理。"
+    }
+  },
+  "alation": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://www.alation.com/aios/catalog/",
+    "apiDocsUrl": "https://developer.alation.com/dev/docs/open-api-index",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://github.com/Alation/alation-ai-agent-sdk",
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Catalog enterprise data assets and their business descriptions",
+      "Curate metadata through collaboration and stewardship workflows",
+      "Search catalog objects using documented APIs",
+      "Integrate catalog context into agent workflows through the AI Agent SDK"
+    ],
+    "externalLinks": [
+      {
+        "title": "Alation documentation",
+        "url": "https://www.alation.com/aios/catalog/",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://developer.alation.com/dev/docs/open-api-index",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://github.com/Alation/alation-ai-agent-sdk",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://www.alation.com/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Data catalog and governance platform for discovering, documenting and understanding enterprise data. Catalog enterprise data assets and their business descriptions. Search catalog objects using documented APIs.",
+      "zh": "管理企业数据资产目录及业务说明，通过协作与数据管理工作流维护元数据。通过已公开的 API 搜索目录对象。"
+    }
+  },
+  "dosi": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://dosi.datus.ai/",
+    "apiDocsUrl": "https://dosi.datus.ai/rest-api/",
+    "cliSupport": true,
+    "cliName": "dosi",
+    "cliDocsUrl": "https://dosi.datus.ai/cli/",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://dosi.datus.ai/mcp/",
+    "agentSkills": [
+      {
+        "name": "Dosi plugin",
+        "url": "https://dosi.datus.ai/agents/plugin/"
+      }
+    ],
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "This is a client or development tool. Installation does not start the product service; configure authentication and runtime prerequisites using the linked guide.",
+        "zh": "这是客户端或开发工具；安装不等于启动产品服务。认证与运行前置条件请按所链接的文档配置。"
+      },
+      "skills": {
+        "en": "The linked skill or plugin comes from the project’s official documentation or organization. Follow its own setup instructions.",
+        "zh": "所列 Skill 或插件来自项目官方文档或组织，使用时按其安装说明配置。"
+      }
+    },
+    "mainFeatures": [
+      "Define reusable metrics and relationships in Apache Ossie models",
+      "Compile semantic queries to warehouse-specific SQL",
+      "Share metric semantics across CLI, MCP, REST and Python interfaces",
+      "Inspect metric lineage and drill into contributing records"
+    ],
+    "externalLinks": [
+      {
+        "title": "DOSI documentation",
+        "url": "https://dosi.datus.ai/",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://dosi.datus.ai/rest-api/",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://dosi.datus.ai/mcp/",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Command-line reference",
+        "url": "https://dosi.datus.ai/cli/",
+        "description": "Client setup, authentication and command usage."
+      },
+      {
+        "title": "Dosi plugin",
+        "url": "https://dosi.datus.ai/agents/plugin/",
+        "description": "Official agent skill or plugin setup and usage."
+      }
+    ],
+    "overview": {
+      "en": "Apache Ossie-native semantic layer that compiles governed metrics into SQL and serves agents through CLI, MCP, REST and Python. Define reusable metrics and relationships in Apache Ossie models. Share metric semantics across CLI, MCP, REST and Python interfaces.",
+      "zh": "在 Apache Ossie 模型中定义可复用的指标与关系，将语义查询编译为数据仓库对应方言的 SQL。在 CLI、MCP、REST 与 Python 接口间共享指标语义。"
+    }
+  },
+  "honeydew": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://honeydew.ai/",
+    "apiDocsUrl": "https://honeydew.ai/apis-and-mcp/",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://honeydew.ai/apis-and-mcp/",
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Centralize business definitions in a shared semantic model",
+      "Compile metrics, joins and filters for downstream queries",
+      "Apply governed access rules across AI and BI consumers",
+      "Serve the same semantics through MCP, SQL and GraphQL interfaces"
+    ],
+    "externalLinks": [
+      {
+        "title": "Honeydew documentation",
+        "url": "https://honeydew.ai/",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://honeydew.ai/apis-and-mcp/",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "Official technical guide",
+        "url": "https://honeydew.ai/ai/",
+        "description": "Implementation or technical reference for the documented capabilities."
+      },
+      {
+        "title": "a16z: Your Data Agents Need Context",
+        "url": "https://a16z.com/your-data-agents-need-context/",
+        "description": "Industry context from the supplied market map."
+      }
+    ],
+    "overview": {
+      "en": "Shared semantic layer that centralizes business logic and context for AI and BI consumers. Centralize business definitions in a shared semantic model. Apply governed access rules across AI and BI consumers.",
+      "zh": "在共享语义模型中集中定义业务逻辑，为下游查询编译指标、连接与过滤条件。为 AI 与 BI 使用者统一应用访问规则。"
+    }
+  },
+  "relationalai": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://docs.relational.ai/",
+    "apiDocsUrl": "https://docs.relational.ai/api/",
+    "cliSupport": true,
+    "cliName": "rai",
+    "cliDocsUrl": "https://docs.relational.ai/api/cli/latest/",
+    "agentSkills": [
+      {
+        "name": "RelationalAI modeling skills",
+        "url": "https://docs.relational.ai/build/agents/start-with-a-coding-agent"
+      }
+    ],
+    "mcpSupport": false,
+    "mcpRole": "unverified",
+    "integrationNotes": {
+      "mcp": {
+        "en": "A first-party project MCP service was not verified in the reviewed sources. The documented API or SDK remains the reference integration path.",
+        "zh": "本次查阅资料尚未核实该项目的官方 MCP 服务；可按已收录的 API 或 SDK 文档集成。"
+      },
+      "cli": {
+        "en": "This is a client or development tool. Installation does not start the product service; configure authentication and runtime prerequisites using the linked guide.",
+        "zh": "这是客户端或开发工具；安装不等于启动产品服务。认证与运行前置条件请按所链接的文档配置。"
+      },
+      "skills": {
+        "en": "The linked skill or plugin comes from the project’s official documentation or organization. Follow its own setup instructions.",
+        "zh": "所列 Skill 或插件来自项目官方文档或组织，使用时按其安装说明配置。"
+      }
+    },
+    "mainFeatures": [
+      "Model business concepts and relationships with the PyRel SDK",
+      "Build decision pipelines using Snowflake data",
+      "Combine graph analytics, predictive analysis and optimization",
+      "Manage deployments through documented CLI and SQL interfaces"
+    ],
+    "externalLinks": [
+      {
+        "title": "RelationalAI documentation",
+        "url": "https://docs.relational.ai/",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://docs.relational.ai/api/",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "Command-line reference",
+        "url": "https://docs.relational.ai/api/cli/latest/",
+        "description": "Client setup, authentication and command usage."
+      },
+      {
+        "title": "Official technical guide",
+        "url": "https://docs.relational.ai/build/agents/start-with-a-coding-agent",
+        "description": "Implementation or technical reference for the documented capabilities."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://www.relational.ai/",
+        "description": "Official product positioning and feature overview."
+      },
+      {
+        "title": "a16z: Your Data Agents Need Context",
+        "url": "https://a16z.com/your-data-agents-need-context/",
+        "description": "Industry context from the supplied market map."
+      }
+    ],
+    "overview": {
+      "en": "Decision intelligence platform that grounds reasoning in business models and relationships. Model business concepts and relationships with the PyRel SDK. Combine graph analytics, predictive analysis and optimization.",
+      "zh": "使用 PyRel SDK 建模业务概念与关系，基于 Snowflake 数据构建决策流水线。结合图分析、预测分析与优化能力。"
+    }
+  },
+  "unstructured": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://docs.unstructured.io/transform/first-request",
+    "apiDocsUrl": "https://docs.unstructured.io/",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "Transform documents MCP and API access for document parsing. Consult the product setup guide for the endpoint, account access and current limits.",
+        "zh": "Transform 官方介绍了文档解析的 MCP 与 API 接入；端点、账号访问和当前限制需按产品配置指南确认。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mcpServerUrl": "https://unstructured.io/transform",
+    "mainFeatures": [
+      "Parse documents into structured elements for AI workflows",
+      "Extract fields from document content using schema-driven workflows",
+      "Prepare content from varied document types for downstream retrieval",
+      "Integrate processing through documented APIs and developer tooling"
+    ],
+    "externalLinks": [
+      {
+        "title": "Unstructured documentation",
+        "url": "https://docs.unstructured.io/transform/first-request",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://docs.unstructured.io/",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://unstructured.io/transform",
+        "description": "Transform documents MCP and API access for document parsing. Consult the product setup guide for the endpoint, account access and current limits."
+      },
+      {
+        "title": "Official project repository",
+        "url": "https://github.com/Unstructured-IO/unstructured",
+        "description": "Implementation or technical reference for the documented capabilities."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://unstructured.io/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Document processing tools and pipelines that turn unstructured content into data for AI applications. Parse documents into structured elements for AI workflows. Prepare content from varied document types for downstream retrieval.",
+      "zh": "将文档解析为面向 AI 工作流的结构化元素，使用 Schema 驱动的流程从文档内容抽取字段。为下游检索准备不同文档类型的内容。"
+    }
+  },
+  "fivetran": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://fivetran.com/docs/getting-started",
+    "apiDocsUrl": "https://fivetran.com/docs/rest-api",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://fivetran.com/docs/mcp-server",
+    "agentSkills": [
+      {
+        "name": "Fivetran Skills",
+        "url": "https://fivetran.com/docs/fivetran-skills"
+      }
+    ],
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "The linked skill or plugin comes from the project’s official documentation or organization. Follow its own setup instructions.",
+        "zh": "所列 Skill 或插件来自项目官方文档或组织，使用时按其安装说明配置。"
+      }
+    },
+    "mainFeatures": [
+      "Synchronize operational sources into analytical destinations",
+      "Automate connector operation and incremental data movement",
+      "Build custom sources using the Connector SDK",
+      "Manage data movement with APIs, MCP and documented agent skills"
+    ],
+    "externalLinks": [
+      {
+        "title": "Fivetran documentation",
+        "url": "https://fivetran.com/docs/getting-started",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://fivetran.com/docs/rest-api",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://fivetran.com/docs/mcp-server",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Fivetran Skills",
+        "url": "https://fivetran.com/docs/fivetran-skills",
+        "description": "Official agent skill or plugin setup and usage."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://www.fivetran.com/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Managed data movement platform for syncing operational sources into analytical destinations. Synchronize operational sources into analytical destinations. Build custom sources using the Connector SDK.",
+      "zh": "将业务数据源同步到分析系统，自动运行连接器并增量同步数据。使用 Connector SDK 构建自定义数据源。"
+    }
+  },
+  "apache-kafka": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://kafka.apache.org/documentation/",
+    "apiDocsUrl": "https://kafka.apache.org/documentation/#api",
+    "mcpSupport": false,
+    "mcpRole": "unverified",
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "Kafka’s core interfaces are producer, consumer, admin and Streams APIs. Vendor or community MCP bridges are separate integrations, not the core broker protocol.",
+        "zh": "Kafka 核心提供生产者、消费者、管理与 Streams API。厂商或社区 MCP 桥接属于独立集成，不是 Broker 核心协议。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Publish and consume durable event streams",
+      "Partition and replicate logs across brokers",
+      "Connect external systems through Kafka Connect",
+      "Process event streams using the Kafka Streams library"
+    ],
+    "externalLinks": [
+      {
+        "title": "Apache Kafka documentation",
+        "url": "https://kafka.apache.org/documentation/",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://kafka.apache.org/documentation/#api",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "Official technical guide",
+        "url": "https://kafka.apache.org/quickstart",
+        "description": "Implementation or technical reference for the documented capabilities."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://kafka.apache.org/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Distributed event streaming platform for publishing, storing and processing streams of records. Publish and consume durable event streams. Connect external systems through Kafka Connect.",
+      "zh": "发布与消费可持久化的事件流，在 Broker 间分区和复制日志。通过 Kafka Connect 连接外部系统。"
+    }
+  },
+  "llamaparse": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://developers.llamaindex.ai/llamaparse/parse/",
+    "apiDocsUrl": "https://developers.llamaindex.ai/llamaparse/parse/guides/api-reference/",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://developers.llamaindex.ai/llamaparse/for-agents/mcp/",
+    "agentSkills": [
+      {
+        "name": "LlamaParse Skills",
+        "url": "https://developers.llamaindex.ai/llamaparse/for-agents/skills/"
+      }
+    ],
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "The linked skill or plugin comes from the project’s official documentation or organization. Follow its own setup instructions.",
+        "zh": "所列 Skill 或插件来自项目官方文档或组织，使用时按其安装说明配置。"
+      }
+    },
+    "mainFeatures": [
+      "Parse documents containing text, tables and visual layouts",
+      "Extract structured fields for downstream AI applications",
+      "Configure parsing behavior and retrieve processing results",
+      "Connect agents through the official MCP and skills integrations"
+    ],
+    "externalLinks": [
+      {
+        "title": "LlamaParse documentation",
+        "url": "https://developers.llamaindex.ai/llamaparse/parse/",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://developers.llamaindex.ai/llamaparse/parse/guides/api-reference/",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://developers.llamaindex.ai/llamaparse/for-agents/mcp/",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "LlamaParse Skills",
+        "url": "https://developers.llamaindex.ai/llamaparse/for-agents/skills/",
+        "description": "Official agent skill or plugin setup and usage."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://www.llamaindex.ai/llamaparse",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Document parsing and extraction platform for preparing files for AI workflows. Parse documents containing text, tables and visual layouts. Configure parsing behavior and retrieve processing results.",
+      "zh": "解析包含文本、表格与视觉布局的文档，为下游 AI 应用抽取结构化字段。配置解析行为并获取处理结果。"
+    }
+  },
+  "sqlmesh": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://sqlmesh.readthedocs.io/en/stable/",
+    "apiDocsUrl": "https://sqlmesh.readthedocs.io/en/stable/reference/overview/",
+    "cliSupport": true,
+    "cliName": "sqlmesh",
+    "cliDocsUrl": "https://sqlmesh.readthedocs.io/en/stable/quickstart/cli/",
+    "cliInstall": "pip install sqlmesh",
+    "mcpSupport": false,
+    "mcpRole": "unverified",
+    "integrationNotes": {
+      "mcp": {
+        "en": "A first-party project MCP service was not verified in the reviewed sources. The documented API or SDK remains the reference integration path.",
+        "zh": "本次查阅资料尚未核实该项目的官方 MCP 服务；可按已收录的 API 或 SDK 文档集成。"
+      },
+      "cli": {
+        "en": "This is a client or development tool. Installation does not start the product service; configure authentication and runtime prerequisites using the linked guide.",
+        "zh": "这是客户端或开发工具；安装不等于启动产品服务。认证与运行前置条件请按所链接的文档配置。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Develop data models in SQL and Python",
+      "Preview model changes with execution plans",
+      "Isolate development environments through virtual environments",
+      "Test models and manage incremental backfills with the CLI"
+    ],
+    "externalLinks": [
+      {
+        "title": "SQLMesh documentation",
+        "url": "https://sqlmesh.readthedocs.io/en/stable/",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://sqlmesh.readthedocs.io/en/stable/reference/overview/",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "Command-line reference",
+        "url": "https://sqlmesh.readthedocs.io/en/stable/quickstart/cli/",
+        "description": "Client setup, authentication and command usage."
+      }
+    ],
+    "overview": {
+      "en": "Data transformation framework for developing, testing and deploying SQL and Python models. Develop data models in SQL and Python. Isolate development environments through virtual environments.",
+      "zh": "使用 SQL 与 Python 开发数据模型，通过执行计划预览模型变更。通过虚拟环境隔离开发变更。"
+    }
+  },
+  "hex": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://learn.hex.tech/docs",
+    "apiDocsUrl": "https://learn.hex.tech/docs/api-integrations/api/overview",
+    "cliSupport": true,
+    "cliName": "hex",
+    "cliDocsUrl": "https://learn.hex.tech/docs/api-integrations/cli",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://learn.hex.tech/docs/api-integrations/mcp-server",
+    "agentSkills": [
+      {
+        "name": "Hex CLI skill",
+        "url": "https://learn.hex.tech/docs/api-integrations/cli"
+      }
+    ],
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "This is a client or development tool. Installation does not start the product service; configure authentication and runtime prerequisites using the linked guide.",
+        "zh": "这是客户端或开发工具；安装不等于启动产品服务。认证与运行前置条件请按所链接的文档配置。"
+      },
+      "skills": {
+        "en": "The linked skill or plugin comes from the project’s official documentation or organization. Follow its own setup instructions.",
+        "zh": "所列 Skill 或插件来自项目官方文档或组织，使用时按其安装说明配置。"
+      }
+    },
+    "mainFeatures": [
+      "Combine SQL, Python and visual analysis in shared projects",
+      "Publish interactive data applications for business users",
+      "Explore data through conversational analytics and shared context",
+      "Automate project work through the official API, MCP and CLI"
+    ],
+    "externalLinks": [
+      {
+        "title": "Hex documentation",
+        "url": "https://learn.hex.tech/docs",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://learn.hex.tech/docs/api-integrations/api/overview",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://learn.hex.tech/docs/api-integrations/mcp-server",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Command-line reference",
+        "url": "https://learn.hex.tech/docs/api-integrations/cli",
+        "description": "Client setup, authentication and command usage."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://hex.tech/",
+        "description": "Official product positioning and feature overview."
+      },
+      {
+        "title": "a16z: Your Data Agents Need Context",
+        "url": "https://a16z.com/your-data-agents-need-context/",
+        "description": "Industry context from the supplied market map."
+      }
+    ],
+    "overview": {
+      "en": "Collaborative analytics platform with notebooks, conversational analysis and context management. Combine SQL, Python and visual analysis in shared projects. Explore data through conversational analytics and shared context.",
+      "zh": "在共享项目中结合 SQL、Python 与可视化分析，为业务用户发布交互式数据应用。通过对话分析与共享上下文探索数据。"
+    }
+  },
+  "deepnote": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://deepnote.com/docs/getting-started",
+    "apiDocsUrl": "https://deepnote.com/docs/deepnote-api",
+    "cliSupport": true,
+    "cliName": "deepnote",
+    "cliDocsUrl": "https://deepnote.com/docs/deepnote-cli",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://deepnote.com/docs/deepnote-mcp",
+    "agentSkills": [
+      {
+        "name": "Deepnote agent plugin",
+        "url": "https://deepnote.com/docs/deepnote-mcp"
+      }
+    ],
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "This is a client or development tool. Installation does not start the product service; configure authentication and runtime prerequisites using the linked guide.",
+        "zh": "这是客户端或开发工具；安装不等于启动产品服务。认证与运行前置条件请按所链接的文档配置。"
+      },
+      "skills": {
+        "en": "The linked skill or plugin comes from the project’s official documentation or organization. Follow its own setup instructions.",
+        "zh": "所列 Skill 或插件来自项目官方文档或组织，使用时按其安装说明配置。"
+      }
+    },
+    "mainFeatures": [
+      "Collaborate on notebooks containing SQL, Python and Markdown",
+      "Connect notebooks to warehouse and database integrations",
+      "Publish data applications and schedule notebook runs",
+      "Manage notebooks programmatically through API, CLI and MCP"
+    ],
+    "externalLinks": [
+      {
+        "title": "Deepnote documentation",
+        "url": "https://deepnote.com/docs/getting-started",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://deepnote.com/docs/deepnote-api",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://deepnote.com/docs/deepnote-mcp",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Command-line reference",
+        "url": "https://deepnote.com/docs/deepnote-cli",
+        "description": "Client setup, authentication and command usage."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://deepnote.com/",
+        "description": "Official product positioning and feature overview."
+      },
+      {
+        "title": "a16z: Your Data Agents Need Context",
+        "url": "https://a16z.com/your-data-agents-need-context/",
+        "description": "Industry context from the supplied market map."
+      }
+    ],
+    "overview": {
+      "en": "Collaborative SQL and Python notebooks with AI-assisted analysis, data apps and dashboards. Collaborate on notebooks containing SQL, Python and Markdown. Publish data applications and schedule notebook runs.",
+      "zh": "协作编辑包含 SQL、Python 与 Markdown 的 Notebook，将 Notebook 连接到数仓与数据库。发布数据应用并调度 Notebook 执行。"
+    }
+  },
+  "basedash": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://www.basedash.com/docs/getting-started/welcome",
+    "apiDocsUrl": "https://www.basedash.com/docs/features/mcp-server",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://www.basedash.com/docs/features/mcp-server",
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Ask data questions through a conversational analytics interface",
+      "Create dashboards and charts over connected sources",
+      "Provide models and AI context to guide analysis",
+      "Connect external assistants through the official MCP service"
+    ],
+    "externalLinks": [
+      {
+        "title": "Basedash documentation",
+        "url": "https://www.basedash.com/docs/getting-started/welcome",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://www.basedash.com/docs/features/mcp-server",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "Official technical guide",
+        "url": "https://www.basedash.com/",
+        "description": "Implementation or technical reference for the documented capabilities."
+      },
+      {
+        "title": "a16z: Your Data Agents Need Context",
+        "url": "https://a16z.com/your-data-agents-need-context/",
+        "description": "Industry context from the supplied market map."
+      }
+    ],
+    "overview": {
+      "en": "AI analytics platform combining conversational analysis, dashboards and a shared semantic context. Ask data questions through a conversational analytics interface. Provide models and AI context to guide analysis.",
+      "zh": "通过对话分析界面提出数据问题，基于已连接的数据源构建仪表盘与图表。使用模型与 AI 上下文指导分析。"
+    }
+  },
+  "julius-ai": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://julius.ai/docs/get-started/welcome",
+    "mcpSupport": true,
+    "mcpRole": "client",
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "Julius documents connecting external tools through MCP. This is a client integration; the reviewed sources do not establish a public Julius MCP server.",
+        "zh": "Julius 官方介绍了通过 MCP 连接外部工具；这是客户端集成，本次资料不据此宣称存在公开的 Julius MCP 服务。"
+      },
+      "cli": {
+        "en": "The reviewed public guide documents the conversational workspace, file uploads and connected data. No public CLI or developer API setup is claimed here.",
+        "zh": "本次查阅的公开指南介绍对话工作区、文件上传与数据连接；这里不宣称已核实公开 CLI 或开发者 API 接入。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mcpServerUrl": "https://julius.ai/articles/launch-week-2025",
+    "mainFeatures": [
+      "Analyze uploaded files and connected data in conversation",
+      "Explore datasets and spreadsheet questions in natural language",
+      "Create charts and reports from analysis results",
+      "Turn research and analysis into shareable presentation artifacts"
+    ],
+    "externalLinks": [
+      {
+        "title": "Julius AI documentation",
+        "url": "https://julius.ai/docs/get-started/welcome",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://julius.ai/articles/launch-week-2025",
+        "description": "Julius documents connecting external tools through MCP. This is a client integration; the reviewed sources do not establish a public Julius MCP server."
+      },
+      {
+        "title": "Official technical guide",
+        "url": "https://julius.ai/",
+        "description": "Implementation or technical reference for the documented capabilities."
+      },
+      {
+        "title": "a16z: Your Data Agents Need Context",
+        "url": "https://a16z.com/your-data-agents-need-context/",
+        "description": "Industry context from the supplied market map."
+      }
+    ],
+    "overview": {
+      "en": "AI assistant for exploring datasets, analyzing spreadsheets and producing visual reports. Analyze uploaded files and connected data in conversation. Create charts and reports from analysis results.",
+      "zh": "在对话中分析上传文件及已连接的数据，使用自然语言探索数据集与电子表格问题。根据分析结果生成图表与报告。"
+    }
+  },
+  "textql": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://docs.textql.com/core/get-started/quickstart",
+    "apiDocsUrl": "https://docs.textql.com/",
+    "cliSupport": true,
+    "cliName": "refinery",
+    "cliDocsUrl": "https://docs.textql.com/core/admin/cli",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://docs.textql.com/core/how-it-works/mcp/ana-as-mcp-server",
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "This is a client or development tool. Installation does not start the product service; configure authentication and runtime prerequisites using the linked guide.",
+        "zh": "这是客户端或开发工具；安装不等于启动产品服务。认证与运行前置条件请按所链接的文档配置。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Ground data analysis in documented business context",
+      "Connect structured data sources to the Ana analysis agent",
+      "Organize analysis in threads, dashboards and reusable artifacts",
+      "Access Ana through official MCP and CLI interfaces"
+    ],
+    "externalLinks": [
+      {
+        "title": "TextQL documentation",
+        "url": "https://docs.textql.com/core/get-started/quickstart",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://docs.textql.com/",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://docs.textql.com/core/how-it-works/mcp/ana-as-mcp-server",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Command-line reference",
+        "url": "https://docs.textql.com/core/admin/cli",
+        "description": "Client setup, authentication and command usage."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://www.textql.com/",
+        "description": "Official product positioning and feature overview."
+      },
+      {
+        "title": "a16z: Your Data Agents Need Context",
+        "url": "https://a16z.com/your-data-agents-need-context/",
+        "description": "Industry context from the supplied market map."
+      }
+    ],
+    "overview": {
+      "en": "Enterprise data analysis agents grounded in business definitions and connected data sources. Ground data analysis in documented business context. Organize analysis in threads, dashboards and reusable artifacts.",
+      "zh": "使用明确的业务上下文支撑数据分析，将结构化数据源连接到 Ana 分析 Agent。通过会话、仪表盘与可复用产物组织分析。"
+    }
+  },
+  "prefect": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://www.prefect.io/docs/v3/get-started",
+    "apiDocsUrl": "https://docs.prefect.io/v3/api-ref",
+    "cliSupport": true,
+    "cliName": "prefect",
+    "cliDocsUrl": "https://docs.prefect.io/v3/api-ref/cli",
+    "cliInstall": "pip install prefect",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "integrationNotes": {
+      "mcp": {
+        "en": "The official Prefect MCP server exposes workspace runs, logs and deployments. It can target Prefect Cloud or a configured self-hosted server.",
+        "zh": "官方 Prefect MCP 服务提供运行记录、日志与部署访问，可连接 Prefect Cloud 或已配置的自托管服务。"
+      },
+      "cli": {
+        "en": "This is a client or development tool. Installation does not start the product service; configure authentication and runtime prerequisites using the linked guide.",
+        "zh": "这是客户端或开发工具；安装不等于启动产品服务。认证与运行前置条件请按所链接的文档配置。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mcpServerUrl": "https://www.prefect.io/docs/v3/how-to-guides/ai/use-prefect-mcp-server",
+    "mainFeatures": [
+      "Define workflows as Python functions and tasks",
+      "Schedule deployments and track workflow execution state",
+      "Apply retries and failure handling to workflow tasks",
+      "Run locally or manage workflows through a server or cloud control plane"
+    ],
+    "externalLinks": [
+      {
+        "title": "Prefect documentation",
+        "url": "https://www.prefect.io/docs/v3/get-started",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://docs.prefect.io/v3/api-ref",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://www.prefect.io/docs/v3/how-to-guides/ai/use-prefect-mcp-server",
+        "description": "The official Prefect MCP server exposes workspace runs, logs and deployments. It can target Prefect Cloud or a configured self-hosted server."
+      },
+      {
+        "title": "Command-line reference",
+        "url": "https://docs.prefect.io/v3/api-ref/cli",
+        "description": "Client setup, authentication and command usage."
+      },
+      {
+        "title": "Official project repository",
+        "url": "https://github.com/PrefectHQ/prefect",
+        "description": "Implementation or technical reference for the documented capabilities."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://www.prefect.io/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Workflow orchestration platform for scheduling pipelines and coordinating tasks and agent workflows. Define workflows as Python functions and tasks. Apply retries and failure handling to workflow tasks.",
+      "zh": "使用 Python 函数与任务定义工作流，调度部署并追踪工作流执行状态。为工作流任务配置重试与失败处理。"
+    }
+  },
+  "evermind": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://evermind.ai/ai-info-page",
+    "apiDocsUrl": "https://github.com/EverMind-AI/EverOS",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://github.com/EverMind-AI/EverOS-MCP",
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "EverMind publishes an EverOS MCP integration for its cloud and self-hosted memory service. Check the linked repository for the current package and setup.",
+        "zh": "EverMind 提供面向云端与自托管记忆服务的 EverOS MCP 集成；当前软件包与配置方式请查阅官方仓库。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Provide persistent agent memory through the EverOS product",
+      "Maintain memory across tools, applications and agent sessions",
+      "Support local-first, user-owned memory workflows",
+      "Connect coding assistants using the official EverOS MCP integration"
+    ],
+    "externalLinks": [
+      {
+        "title": "EverMind documentation",
+        "url": "https://evermind.ai/ai-info-page",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://github.com/EverMind-AI/EverOS",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://github.com/EverMind-AI/EverOS-MCP",
+        "description": "EverMind publishes an EverOS MCP integration for its cloud and self-hosted memory service. Check the linked repository for the current package and setup."
+      },
+      {
+        "title": "Official technical guide",
+        "url": "https://evermind.ai/",
+        "description": "Implementation or technical reference for the documented capabilities."
+      }
+    ],
+    "overview": {
+      "en": "Memory infrastructure for AI agents, with EverOS providing persistent memory across sessions, models and platforms. Provide persistent agent memory through the EverOS product. Support local-first, user-owned memory workflows.",
+      "zh": "通过 EverOS 产品为 Agent 提供持久记忆，跨工具、应用与 Agent 会话维护记忆。支持本地优先、用户拥有数据的记忆工作流。"
+    }
+  },
+  "mem0": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://docs.mem0.ai/introduction",
+    "apiDocsUrl": "https://docs.mem0.ai/openapi.json",
+    "cliSupport": true,
+    "cliName": "mem0",
+    "cliDocsUrl": "https://docs.mem0.ai/llms.txt",
+    "cliInstall": "pip install mem0-cli",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://docs.mem0.ai/platform/mem0-mcp",
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "This is a client or development tool. Installation does not start the product service; configure authentication and runtime prerequisites using the linked guide.",
+        "zh": "这是客户端或开发工具；安装不等于启动产品服务。认证与运行前置条件请按所链接的文档配置。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Extract and retain useful memories from agent interactions",
+      "Search memories to retrieve relevant user context",
+      "Scope memories by users and application metadata",
+      "Choose managed Platform APIs or self-hosted open-source components"
+    ],
+    "externalLinks": [
+      {
+        "title": "Mem0 documentation",
+        "url": "https://docs.mem0.ai/introduction",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://docs.mem0.ai/openapi.json",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://docs.mem0.ai/platform/mem0-mcp",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Command-line reference",
+        "url": "https://docs.mem0.ai/llms.txt",
+        "description": "Client setup, authentication and command usage."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://mem0.ai/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Memory layer that retains user context across agent sessions. Extract and retain useful memories from agent interactions. Scope memories by users and application metadata.",
+      "zh": "从 Agent 交互中提取并保存有用记忆，搜索记忆以提取相关用户上下文。按用户与应用元数据限定记忆范围。"
+    }
+  },
+  "letta": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://docs.letta.com/",
+    "apiDocsUrl": "https://docs.letta.com/quickstart",
+    "cliSupport": true,
+    "cliName": "letta",
+    "cliDocsUrl": "https://docs.letta.com/platform/cli",
+    "cliInstall": "npm install -g @letta-ai/letta-code",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://docs.letta.com/platform/hosted-mcp",
+    "agentSkills": [
+      {
+        "name": "Letta skills",
+        "url": "https://docs.letta.com/configuration/skills"
+      }
+    ],
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "This is a client or development tool. Installation does not start the product service; configure authentication and runtime prerequisites using the linked guide.",
+        "zh": "这是客户端或开发工具；安装不等于启动产品服务。认证与运行前置条件请按所链接的文档配置。"
+      },
+      "skills": {
+        "en": "Letta supports skills loaded by its agents. This guide describes runtime skill support, rather than a standalone Letta development skill pack.",
+        "zh": "Letta 支持由 Agent 加载的 Skills。此文档介绍运行时技能支持，并非独立的 Letta 开发技能包。"
+      }
+    },
+    "mainFeatures": [
+      "Maintain stateful agents with persistent memory across conversations",
+      "Manage agent context and shared memory explicitly",
+      "Run agents through the web application or Letta Code CLI",
+      "Delegate to stateful agents through the hosted MCP server"
+    ],
+    "externalLinks": [
+      {
+        "title": "Letta documentation",
+        "url": "https://docs.letta.com/",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://docs.letta.com/quickstart",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://docs.letta.com/platform/hosted-mcp",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Command-line reference",
+        "url": "https://docs.letta.com/platform/cli",
+        "description": "Client setup, authentication and command usage."
+      },
+      {
+        "title": "Letta skills",
+        "url": "https://docs.letta.com/configuration/skills",
+        "description": "Letta supports skills loaded by its agents. This guide describes runtime skill support, rather than a standalone Letta development skill pack."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://www.letta.com/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Stateful agents with persistent memory and programmable context management. Maintain stateful agents with persistent memory across conversations. Run agents through the web application or Letta Code CLI.",
+      "zh": "让有状态 Agent 在不同会话间保留持久记忆，显式管理 Agent 上下文与共享记忆。通过 Web 应用或 Letta Code CLI 运行 Agent。"
+    }
+  },
+  "zep": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://help.getzep.com/v4/overview",
+    "apiDocsUrl": "https://help.getzep.com/",
+    "mcpSupport": false,
+    "mcpRole": "unverified",
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "Graphiti has an MCP implementation; it is the separate open-source framework behind Zep. The Zep docs MCP is for documentation, not a claim of access to your managed Zep data.",
+        "zh": "Graphiti 提供 MCP 实现，但它是 Zep 背后的独立开源框架。Zep 文档 MCP 用于文档访问，不代表可读取你的托管 Zep 数据。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Combine business data, documents and conversations into agent context",
+      "Track changing facts and relationships in temporal context graphs",
+      "Retrieve relevant context for user memory and business questions",
+      "Use managed Zep APIs or the separate open-source Graphiti framework"
+    ],
+    "externalLinks": [
+      {
+        "title": "Zep documentation",
+        "url": "https://help.getzep.com/v4/overview",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://help.getzep.com/",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "Official technical guide",
+        "url": "https://help.getzep.com/graphiti/getting-started/welcome",
+        "description": "Implementation or technical reference for the documented capabilities."
+      },
+      {
+        "title": "Additional developer reference",
+        "url": "https://help.getzep.com/zep-vs-graphiti",
+        "description": "Related official developer documentation and integration guidance."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://www.getzep.com/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Context and memory platform giving agents governed access to business knowledge and user history. Combine business data, documents and conversations into agent context. Retrieve relevant context for user memory and business questions.",
+      "zh": "将业务数据、文档与对话整合为 Agent 上下文，在时序上下文图中追踪事实与关系变化。为用户记忆与业务问题检索相关上下文。"
+    }
+  },
+  "e2b": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://docs.e2b.dev/",
+    "apiDocsUrl": "https://docs.e2b.dev/client",
+    "cliSupport": true,
+    "cliName": "e2b",
+    "cliDocsUrl": "https://docs.e2b.dev/cli",
+    "mcpSupport": true,
+    "mcpRole": "gateway",
+    "integrationNotes": {
+      "mcp": {
+        "en": "E2B provides an MCP gateway inside sandboxes for external tools. This is a gateway integration, not a claim that every sandbox is a public MCP endpoint.",
+        "zh": "E2B 在沙箱中提供连接外部工具的 MCP 网关；这是网关集成，不代表每个沙箱都公开为 MCP 端点。"
+      },
+      "cli": {
+        "en": "This is a client or development tool. Installation does not start the product service; configure authentication and runtime prerequisites using the linked guide.",
+        "zh": "这是客户端或开发工具；安装不等于启动产品服务。认证与运行前置条件请按所链接的文档配置。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mcpServerUrl": "https://docs.e2b.dev/mcp-gateway",
+    "mainFeatures": [
+      "Run agent code and tools in isolated cloud sandboxes",
+      "Access sandbox files, processes and command execution through SDKs",
+      "Build custom sandbox templates for reproducible environments",
+      "Manage sandbox lifecycle and access through SDK and CLI interfaces"
+    ],
+    "externalLinks": [
+      {
+        "title": "E2B documentation",
+        "url": "https://docs.e2b.dev/",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://docs.e2b.dev/client",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://docs.e2b.dev/mcp-gateway",
+        "description": "E2B provides an MCP gateway inside sandboxes for external tools. This is a gateway integration, not a claim that every sandbox is a public MCP endpoint."
+      },
+      {
+        "title": "Command-line reference",
+        "url": "https://docs.e2b.dev/cli",
+        "description": "Client setup, authentication and command usage."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://e2b.dev/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Isolated cloud environments where agents can execute code and use tools. Run agent code and tools in isolated cloud sandboxes. Build custom sandbox templates for reproducible environments.",
+      "zh": "在隔离的云沙箱中运行 Agent 代码与工具，通过 SDK 管理沙箱文件、进程与命令执行。构建自定义沙箱模板以复现执行环境。"
+    }
+  },
+  "modal": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://modal.com/docs/guide/sandboxes",
+    "apiDocsUrl": "https://modal.com/docs/reference",
+    "cliSupport": true,
+    "cliName": "modal",
+    "cliDocsUrl": "https://modal.com/docs/cli/latest",
+    "cliInstall": "pip install modal",
+    "mcpSupport": false,
+    "mcpRole": "unverified",
+    "integrationNotes": {
+      "mcp": {
+        "en": "A first-party project MCP service was not verified in the reviewed sources. The documented API or SDK remains the reference integration path.",
+        "zh": "本次查阅资料尚未核实该项目的官方 MCP 服务；可按已收录的 API 或 SDK 文档集成。"
+      },
+      "cli": {
+        "en": "This is a client or development tool. Installation does not start the product service; configure authentication and runtime prerequisites using the linked guide.",
+        "zh": "这是客户端或开发工具；安装不等于启动产品服务。认证与运行前置条件请按所链接的文档配置。"
+      },
+      "skills": {
+        "en": "Modal documents a skills command for installing its agent guidance. See the linked command reference for supported targets.",
+        "zh": "Modal 官方提供用于安装 Agent 指导内容的 skills 命令；支持的目标环境请查阅命令参考。"
+      }
+    },
+    "agentSkills": [
+      {
+        "name": "Modal agent skills",
+        "url": "https://modal.com/docs/cli/latest/skills"
+      }
+    ],
+    "mainFeatures": [
+      "Create isolated sandboxes with configurable container images",
+      "Execute commands and exchange files with sandbox environments",
+      "Configure networking and access policies for untrusted workloads",
+      "Manage cloud functions and resources through Python and the Modal CLI"
+    ],
+    "externalLinks": [
+      {
+        "title": "Modal documentation",
+        "url": "https://modal.com/docs/guide/sandboxes",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://modal.com/docs/reference",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "Command-line reference",
+        "url": "https://modal.com/docs/cli/latest",
+        "description": "Client setup, authentication and command usage."
+      },
+      {
+        "title": "Modal agent skills",
+        "url": "https://modal.com/docs/cli/latest/skills",
+        "description": "Official agent skill or plugin setup and usage."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://modal.com/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Cloud compute with sandboxes for running agent-generated and untrusted code. Create isolated sandboxes with configurable container images. Configure networking and access policies for untrusted workloads.",
+      "zh": "使用可配置的容器镜像创建隔离沙箱，在沙箱中执行命令并交换文件。为不受信任的工作负载配置网络与访问策略。"
+    }
+  },
+  "langfuse": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://langfuse.com/docs",
+    "apiDocsUrl": "https://langfuse.com/docs/api-and-data-platform/features/public-api",
+    "cliSupport": true,
+    "cliName": "langfuse",
+    "cliDocsUrl": "https://langfuse.com/docs/api-and-data-platform/features/cli",
+    "cliInstall": "npm install -g @langfuse/cli",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://langfuse.com/docs/api-and-data-platform/features/mcp-server",
+    "agentSkills": [
+      {
+        "name": "Langfuse Agent Skill",
+        "url": "https://github.com/langfuse/skills/tree/main/skills/langfuse"
+      }
+    ],
+    "integrationNotes": {
+      "mcp": {
+        "en": "Use the authenticated project MCP for prompts, traces and evaluations. The public docs MCP only searches documentation and is a separate server.",
+        "zh": "提示词、追踪和评估数据应通过认证的项目 MCP 访问；公开文档 MCP 仅检索文档，是另一套服务。"
+      },
+      "cli": {
+        "en": "This is a client or development tool. Installation does not start the product service; configure authentication and runtime prerequisites using the linked guide.",
+        "zh": "这是客户端或开发工具；安装不等于启动产品服务。认证与运行前置条件请按所链接的文档配置。"
+      },
+      "skills": {
+        "en": "The linked skill or plugin comes from the project’s official documentation or organization. Follow its own setup instructions.",
+        "zh": "所列 Skill 或插件来自项目官方文档或组织，使用时按其安装说明配置。"
+      }
+    },
+    "mainFeatures": [
+      "Trace nested model calls, tool calls and retrieval steps",
+      "Evaluate experiments and production traces with automated and human scoring",
+      "Version prompts and link them to execution traces",
+      "Manage project data using SDKs, the CLI and an authenticated MCP service"
+    ],
+    "externalLinks": [
+      {
+        "title": "Langfuse documentation",
+        "url": "https://langfuse.com/docs",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://langfuse.com/docs/api-and-data-platform/features/public-api",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://langfuse.com/docs/api-and-data-platform/features/mcp-server",
+        "description": "Use the authenticated project MCP for prompts, traces and evaluations. The public docs MCP only searches documentation and is a separate server."
+      },
+      {
+        "title": "Command-line reference",
+        "url": "https://langfuse.com/docs/api-and-data-platform/features/cli",
+        "description": "Client setup, authentication and command usage."
+      },
+      {
+        "title": "Langfuse Agent Skill",
+        "url": "https://github.com/langfuse/skills/tree/main/skills/langfuse",
+        "description": "Official agent skill or plugin setup and usage."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://langfuse.com/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Open-source tracing, evaluation and prompt management for LLM and agent applications. Trace nested model calls, tool calls and retrieval steps. Version prompts and link them to execution traces.",
+      "zh": "追踪嵌套模型调用、工具调用与检索步骤，使用自动评分与人工评分评估实验及生产追踪。对提示词进行版本管理，并关联执行追踪。"
+    }
+  },
+  "arize-phoenix": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://arize.com/docs/phoenix",
+    "apiDocsUrl": "https://arize.com/docs/phoenix/sdk-api-reference",
+    "cliSupport": true,
+    "cliName": "px",
+    "cliDocsUrl": "https://arize.com/docs/phoenix/integrations/developer-tools/cli",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://arize.com/docs/phoenix/integrations/mcp",
+    "agentSkills": [
+      {
+        "name": "Phoenix Skills",
+        "url": "https://arize.com/docs/phoenix/integrations/developer-tools/skills"
+      }
+    ],
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "This is a client or development tool. Installation does not start the product service; configure authentication and runtime prerequisites using the linked guide.",
+        "zh": "这是客户端或开发工具；安装不等于启动产品服务。认证与运行前置条件请按所链接的文档配置。"
+      },
+      "skills": {
+        "en": "The linked skill or plugin comes from the project’s official documentation or organization. Follow its own setup instructions.",
+        "zh": "所列 Skill 或插件来自项目官方文档或组织，使用时按其安装说明配置。"
+      }
+    },
+    "mainFeatures": [
+      "Collect LLM and agent traces with OpenTelemetry-compatible instrumentation",
+      "Evaluate responses and retrieval with evaluators and annotations",
+      "Compare prompt and model experiments on datasets",
+      "Inspect traces through the UI, SDK, CLI and project MCP interface"
+    ],
+    "externalLinks": [
+      {
+        "title": "Arize Phoenix documentation",
+        "url": "https://arize.com/docs/phoenix",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://arize.com/docs/phoenix/sdk-api-reference",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://arize.com/docs/phoenix/integrations/mcp",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Command-line reference",
+        "url": "https://arize.com/docs/phoenix/integrations/developer-tools/cli",
+        "description": "Client setup, authentication and command usage."
+      },
+      {
+        "title": "Phoenix Skills",
+        "url": "https://arize.com/docs/phoenix/integrations/developer-tools/skills",
+        "description": "Official agent skill or plugin setup and usage."
+      },
+      {
+        "title": "Additional developer reference",
+        "url": "https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli",
+        "description": "Related official developer documentation and integration guidance."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://arize.com/phoenix/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Open-source observability and evaluation for LLM applications and agent workflows. Collect LLM and agent traces with OpenTelemetry-compatible instrumentation. Compare prompt and model experiments on datasets.",
+      "zh": "通过兼容 OpenTelemetry 的埋点采集大模型与 Agent 追踪，使用评估器与标注评估回答及检索结果。基于数据集比较提示词与模型实验。"
+    }
+  },
+  "braintrust": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://docs.braintrust.dev/",
+    "apiDocsUrl": "https://docs.braintrust.dev/reference",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://docs.braintrust.dev/integrations/developer-tools/mcp",
+    "cliSupport": true,
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "The bt CLI supports authentication, evals and log queries. Installing it does not deploy Braintrust; authenticate against your own workspace before use.",
+        "zh": "bt CLI 提供认证、评估与日志查询；安装不会部署 Braintrust 服务，使用前需连接自己的工作区。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "cliName": "bt",
+    "cliDocsUrl": "https://docs.braintrust.dev/reference/cli/quickstart",
+    "cliInstall": "npm install -g @braintrust/bt",
+    "mainFeatures": [
+      "Capture agent traces and application logs for investigation",
+      "Manage datasets and compare evaluation experiments",
+      "Apply evaluators to experiments and production observations",
+      "Connect development agents through the official MCP integration"
+    ],
+    "externalLinks": [
+      {
+        "title": "Braintrust documentation",
+        "url": "https://docs.braintrust.dev/",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://docs.braintrust.dev/reference",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://docs.braintrust.dev/integrations/developer-tools/mcp",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Command-line reference",
+        "url": "https://docs.braintrust.dev/reference/cli/quickstart",
+        "description": "Client setup, authentication and command usage."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://www.braintrust.dev/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Tracing and evaluation platform for understanding agent behavior and testing AI application changes. Capture agent traces and application logs for investigation. Apply evaluators to experiments and production observations.",
+      "zh": "采集 Agent 追踪与应用日志以定位问题，管理数据集并比较评估实验。将评估器应用于实验与生产观测。"
+    }
+  },
+  "ragas": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://docs.ragas.io/en/stable/",
+    "apiDocsUrl": "https://docs.ragas.io/en/stable/references/",
+    "mcpSupport": false,
+    "mcpRole": "unverified",
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "A first-party project MCP service was not verified in the reviewed sources. The documented API or SDK remains the reference integration path.",
+        "zh": "本次查阅资料尚未核实该项目的官方 MCP 服务；可按已收录的 API 或 SDK 文档集成。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Measure retrieval and generation quality using evaluation metrics",
+      "Run repeatable experiments over datasets",
+      "Evaluate prompts, RAG systems and agent workflows in Python",
+      "Customize evaluators and integrate experiments into application development"
+    ],
+    "externalLinks": [
+      {
+        "title": "Ragas documentation",
+        "url": "https://docs.ragas.io/en/stable/",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://docs.ragas.io/en/stable/references/",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "Official technical guide",
+        "url": "https://docs.ragas.io/en/stable/getstarted/install/",
+        "description": "Implementation or technical reference for the documented capabilities."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://www.ragas.io/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Evaluation framework for measuring retrieval, generation and agent workflow quality. Measure retrieval and generation quality using evaluation metrics. Evaluate prompts, RAG systems and agent workflows in Python.",
+      "zh": "使用评估指标衡量检索与生成质量，基于数据集执行可重复的实验。在 Python 中评估提示词、RAG 系统与 Agent 工作流。"
+    }
+  },
+  "langsmith": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://docs.langchain.com/langsmith/observability",
+    "apiDocsUrl": "https://reference.langchain.com/python/langsmith/",
+    "agentSkills": [
+      {
+        "name": "LangSmith Skills",
+        "url": "https://docs.langchain.com/langsmith/skills"
+      }
+    ],
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "The official LangSmith MCP repository exposes traces, prompts, datasets and experiments. It was archived on August 14, 2026; check current LangSmith guidance before adopting this integration.",
+        "zh": "官方 LangSmith MCP 仓库提供追踪、提示词、数据集和实验访问。该仓库已于 2026 年 8 月 14 日归档；采用前请核对 LangSmith 当前接入建议。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "The linked skill or plugin comes from the project’s official documentation or organization. Follow its own setup instructions.",
+        "zh": "所列 Skill 或插件来自项目官方文档或组织，使用时按其安装说明配置。"
+      }
+    },
+    "mainFeatures": [
+      "Trace agent execution across model calls and tool operations",
+      "Inspect runs to diagnose failures and production behavior",
+      "Build evaluation datasets from observed application behavior",
+      "Integrate tracing across multiple frameworks and model providers"
+    ],
+    "externalLinks": [
+      {
+        "title": "LangSmith documentation",
+        "url": "https://docs.langchain.com/langsmith/observability",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://reference.langchain.com/python/langsmith/",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "Official technical guide",
+        "url": "https://docs.langchain.com/langsmith/skills",
+        "description": "Implementation or technical reference for the documented capabilities."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://www.langchain.com/langsmith/observability",
+        "description": "Official product positioning and feature overview."
+      },
+      {
+        "title": "LangSmith MCP repository (archived)",
+        "url": "https://github.com/langchain-ai/langsmith-mcp-server",
+        "description": "The official LangSmith MCP repository exposes traces, prompts, datasets and experiments. It was archived on August 14, 2026; check current LangSmith guidance before adopting this integration."
+      }
+    ],
+    "overview": {
+      "en": "Observability platform for tracing and debugging LLM applications and agent runs. Trace agent execution across model calls and tool operations. Build evaluation datasets from observed application behavior.",
+      "zh": "跨模型调用与工具操作追踪 Agent 执行，检查运行记录以定位失败与生产行为问题。根据应用实际行为构建评估数据集。"
+    },
+    "mcpServerUrl": "https://github.com/langchain-ai/langsmith-mcp-server"
+  },
+  "snowflake": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://docs.snowflake.com/en/",
+    "apiDocsUrl": "https://docs.snowflake.com/en/developer-guide/sql-api/index",
+    "cliSupport": true,
+    "cliName": "snow",
+    "cliDocsUrl": "https://docs.snowflake.com/en/developer-guide/snowflake-cli/index",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "This is a client or development tool. Installation does not start the product service; configure authentication and runtime prerequisites using the linked guide.",
+        "zh": "这是客户端或开发工具；安装不等于启动产品服务。认证与运行前置条件请按所链接的文档配置。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Store and query governed data through managed SQL warehouses",
+      "Apply roles and permissions to data access",
+      "Provide data engineering and AI services on the shared data platform",
+      "Expose selected data and AI tools through Snowflake-managed MCP services"
+    ],
+    "externalLinks": [
+      {
+        "title": "Snowflake documentation",
+        "url": "https://docs.snowflake.com/en/",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://docs.snowflake.com/en/developer-guide/sql-api/index",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Command-line reference",
+        "url": "https://docs.snowflake.com/en/developer-guide/snowflake-cli/index",
+        "description": "Client setup, authentication and command usage."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://www.snowflake.com/en/",
+        "description": "Official product positioning and feature overview."
+      },
+      {
+        "title": "a16z: Your Data Agents Need Context",
+        "url": "https://a16z.com/your-data-agents-need-context/",
+        "description": "Industry context from the supplied market map."
+      }
+    ],
+    "overview": {
+      "en": "Managed data platform combining governed storage, SQL analytics and AI services. Store and query governed data through managed SQL warehouses. Provide data engineering and AI services on the shared data platform.",
+      "zh": "通过托管 SQL 数仓存储并查询受治理数据，通过角色与权限控制数据访问。在共享数据平台上提供数据工程与 AI 服务。"
+    }
+  },
+  "databricks": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://docs.databricks.com/aws/en",
+    "apiDocsUrl": "https://docs.databricks.com/api/workspace/introduction",
+    "cliSupport": true,
+    "cliName": "databricks",
+    "cliDocsUrl": "https://docs.databricks.com/aws/en/dev-tools/cli/",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://docs.databricks.com/aws/en/agents/mcp-tools",
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "This is a client or development tool. Installation does not start the product service; configure authentication and runtime prerequisites using the linked guide.",
+        "zh": "这是客户端或开发工具；安装不等于启动产品服务。认证与运行前置条件请按所链接的文档配置。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Combine data engineering, SQL analytics and AI on a lakehouse platform",
+      "Govern data assets and access through Unity Catalog",
+      "Build notebooks, workflows and data applications",
+      "Connect agents through Databricks-provided or custom MCP servers"
+    ],
+    "externalLinks": [
+      {
+        "title": "Databricks documentation",
+        "url": "https://docs.databricks.com/aws/en",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://docs.databricks.com/api/workspace/introduction",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://docs.databricks.com/aws/en/agents/mcp-tools",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Command-line reference",
+        "url": "https://docs.databricks.com/aws/en/dev-tools/cli/",
+        "description": "Client setup, authentication and command usage."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://www.databricks.com/",
+        "description": "Official product positioning and feature overview."
+      },
+      {
+        "title": "a16z: Your Data Agents Need Context",
+        "url": "https://a16z.com/your-data-agents-need-context/",
+        "description": "Industry context from the supplied market map."
+      }
+    ],
+    "overview": {
+      "en": "Lakehouse platform bringing data engineering, analytics, governance and AI workloads together. Combine data engineering, SQL analytics and AI on a lakehouse platform. Build notebooks, workflows and data applications.",
+      "zh": "在湖仓平台上整合数据工程、SQL 分析与 AI，通过 Unity Catalog 治理数据资产与访问。构建 Notebook、工作流与数据应用。"
+    }
+  },
+  "motherduck": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://motherduck.com/docs/getting-started/",
+    "apiDocsUrl": "https://motherduck.com/docs/",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://github.com/motherduckdb/mcp-server-motherduck",
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Extend DuckDB analytics from local development to managed cloud compute",
+      "Query local and cloud data through DuckDB-based interfaces",
+      "Share analytical data and results with collaborators",
+      "Connect AI assistants through the MotherDuck MCP server"
+    ],
+    "externalLinks": [
+      {
+        "title": "MotherDuck documentation",
+        "url": "https://motherduck.com/docs/getting-started/",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://motherduck.com/docs/",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://github.com/motherduckdb/mcp-server-motherduck",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://motherduck.com/",
+        "description": "Official product positioning and feature overview."
+      },
+      {
+        "title": "a16z: Your Data Agents Need Context",
+        "url": "https://a16z.com/your-data-agents-need-context/",
+        "description": "Industry context from the supplied market map."
+      }
+    ],
+    "overview": {
+      "en": "Managed analytics platform built on DuckDB, connecting local exploration with cloud SQL workloads. Extend DuckDB analytics from local development to managed cloud compute. Share analytical data and results with collaborators.",
+      "zh": "将 DuckDB 分析从本地开发扩展到托管云计算，通过基于 DuckDB 的接口查询本地与云端数据。与协作者共享分析数据与结果。"
+    }
+  },
+  "qdrant": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://qdrant.tech/documentation/",
+    "apiDocsUrl": "https://api.qdrant.tech/",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://github.com/qdrant/mcp-server-qdrant",
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Store vectors and associated payload metadata in collections",
+      "Combine similarity search with structured metadata filtering",
+      "Support dense, sparse and hybrid retrieval workflows",
+      "Serve applications through REST, gRPC and official SDKs"
+    ],
+    "externalLinks": [
+      {
+        "title": "Qdrant documentation",
+        "url": "https://qdrant.tech/documentation/",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://api.qdrant.tech/",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://github.com/qdrant/mcp-server-qdrant",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://qdrant.tech/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Vector search engine for similarity retrieval, filtering and AI application workloads. Store vectors and associated payload metadata in collections. Support dense, sparse and hybrid retrieval workflows.",
+      "zh": "在集合中存储向量及关联 Payload 元数据，将相似性搜索与结构化元数据过滤结合。支持稠密、稀疏与混合检索工作流。"
+    }
+  },
+  "pgvector": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://github.com/pgvector/pgvector",
+    "apiDocsUrl": "https://github.com/pgvector/pgvector#querying",
+    "mcpSupport": false,
+    "mcpRole": "unverified",
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "pgvector is a PostgreSQL extension accessed through SQL. A PostgreSQL MCP bridge is a separate component and is not a pgvector-native MCP service.",
+        "zh": "pgvector 是通过 SQL 访问的 PostgreSQL 扩展。PostgreSQL MCP 桥接属于独立组件，不是 pgvector 原生 MCP 服务。"
+      },
+      "cli": {
+        "en": "Use PostgreSQL clients such as psql after installing the extension on the server. pgvector does not require a separate vector-database client.",
+        "zh": "先在服务端安装扩展，再使用 psql 等 PostgreSQL 客户端；pgvector 不需要独立的向量数据库客户端。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Store embedding vectors directly in PostgreSQL columns",
+      "Run exact or approximate nearest-neighbor searches using SQL",
+      "Create HNSW and IVFFlat indexes for vector retrieval",
+      "Combine vector similarity with ordinary relational filters and joins"
+    ],
+    "externalLinks": [
+      {
+        "title": "pgvector documentation",
+        "url": "https://github.com/pgvector/pgvector",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://github.com/pgvector/pgvector#querying",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "Official technical guide",
+        "url": "https://www.postgresql.org/docs/current/app-psql.html",
+        "description": "Implementation or technical reference for the documented capabilities."
+      }
+    ],
+    "overview": {
+      "en": "PostgreSQL extension that adds vector storage and similarity search to existing relational data. Store embedding vectors directly in PostgreSQL columns. Create HNSW and IVFFlat indexes for vector retrieval.",
+      "zh": "在 PostgreSQL 列中直接存储嵌入向量，使用 SQL 执行精确或近似最近邻搜索。创建 HNSW 与 IVFFlat 索引用于向量检索。"
+    }
+  },
+  "pinecone": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://docs.pinecone.io/home",
+    "apiDocsUrl": "https://docs.pinecone.io/reference/api/introduction",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://github.com/pinecone-io/pinecone-mcp",
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Store and query vectors through a managed retrieval service",
+      "Combine semantic and keyword retrieval for application search",
+      "Filter results using associated record metadata",
+      "Connect agent development through the official MCP server and SDKs"
+    ],
+    "externalLinks": [
+      {
+        "title": "Pinecone documentation",
+        "url": "https://docs.pinecone.io/home",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://docs.pinecone.io/reference/api/introduction",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://github.com/pinecone-io/pinecone-mcp",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://www.pinecone.io/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Managed vector retrieval platform for semantic search, RAG and agent knowledge access. Store and query vectors through a managed retrieval service. Filter results using associated record metadata.",
+      "zh": "通过托管检索服务存储并查询向量，结合语义与关键词检索构建应用搜索。使用记录关联元数据过滤搜索结果。"
+    }
+  },
+  "weaviate": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://docs.weaviate.io/weaviate",
+    "apiDocsUrl": "https://docs.weaviate.io/weaviate/config-refs",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://github.com/weaviate/mcp-server-weaviate",
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Store data objects and vectors together in collections",
+      "Combine vector similarity, keyword search and structured filters",
+      "Integrate embedding and generative model providers",
+      "Choose self-managed deployment or a managed cloud service"
+    ],
+    "externalLinks": [
+      {
+        "title": "Weaviate documentation",
+        "url": "https://docs.weaviate.io/weaviate",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://docs.weaviate.io/weaviate/config-refs",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://github.com/weaviate/mcp-server-weaviate",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://weaviate.io/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Vector database combining data storage and vector retrieval for search, RAG and agents. Store data objects and vectors together in collections. Integrate embedding and generative model providers.",
+      "zh": "在集合中共同存储数据对象与向量，结合向量相似性、关键词搜索与结构化过滤。集成嵌入模型与生成模型提供商。"
+    }
+  },
+  "langgraph": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://docs.langchain.com/oss/python/langgraph/overview",
+    "apiDocsUrl": "https://reference.langchain.com/python/langgraph/",
+    "mcpSupport": true,
+    "mcpRole": "client",
+    "mcpServerUrl": "https://docs.langchain.com/oss/python/langchain/mcp",
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "LangGraph agents consume external MCP tools through the LangChain MCP integration. This is client-side tool access, not a hosted LangGraph data server.",
+        "zh": "LangGraph Agent 通过 LangChain MCP 集成消费外部工具；这是客户端工具访问，不是托管的 LangGraph 数据服务。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Model stateful workflows with nodes, edges and shared state",
+      "Persist execution through checkpoints and durable state",
+      "Pause workflows for human intervention and resume execution",
+      "Stream workflow events and compose graph-based agent applications"
+    ],
+    "externalLinks": [
+      {
+        "title": "LangGraph documentation",
+        "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://reference.langchain.com/python/langgraph/",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://docs.langchain.com/oss/python/langchain/mcp",
+        "description": "LangGraph agents consume external MCP tools through the LangChain MCP integration. This is client-side tool access, not a hosted LangGraph data server."
+      }
+    ],
+    "overview": {
+      "en": "Framework for stateful agent workflows with persistence, streaming and human intervention. Model stateful workflows with nodes, edges and shared state. Pause workflows for human intervention and resume execution.",
+      "zh": "使用节点、边与共享状态建模有状态工作流，通过检查点与持久状态保存执行进度。暂停工作流以等待人工介入，并恢复执行。"
+    }
+  },
+  "pydanticai": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://ai.pydantic.dev/",
+    "apiDocsUrl": "https://ai.pydantic.dev/api/agent/",
+    "mcpSupport": true,
+    "mcpRole": "client",
+    "mcpServerUrl": "https://ai.pydantic.dev/mcp/client/",
+    "agentSkills": [
+      {
+        "name": "Pydantic AI coding skill",
+        "url": "https://pydantic.dev/docs/ai/overview/coding-agent-skills/"
+      }
+    ],
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "Pydantic AI can consume MCP toolsets; the linked guide documents client configuration. Do not confuse framework integration with a managed data service.",
+        "zh": "Pydantic AI 可消费 MCP 工具集；链接介绍客户端配置。框架集成不等同于托管数据服务。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "The linked skill or plugin comes from the project’s official documentation or organization. Follow its own setup instructions.",
+        "zh": "所列 Skill 或插件来自项目官方文档或组织，使用时按其安装说明配置。"
+      }
+    },
+    "mainFeatures": [
+      "Build typed agents with structured inputs and outputs",
+      "Integrate model providers through a shared Python interface",
+      "Compose function tools, dependencies and toolsets",
+      "Connect MCP tools and instrument execution with observability integrations"
+    ],
+    "externalLinks": [
+      {
+        "title": "PydanticAI documentation",
+        "url": "https://ai.pydantic.dev/",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://ai.pydantic.dev/api/agent/",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://ai.pydantic.dev/mcp/client/",
+        "description": "Pydantic AI can consume MCP toolsets; the linked guide documents client configuration. Do not confuse framework integration with a managed data service."
+      },
+      {
+        "title": "Pydantic AI coding skill",
+        "url": "https://pydantic.dev/docs/ai/overview/coding-agent-skills/",
+        "description": "Official agent skill or plugin setup and usage."
+      }
+    ],
+    "overview": {
+      "en": "Python framework for building typed agent applications with structured outputs and tool integrations. Build typed agents with structured inputs and outputs. Compose function tools, dependencies and toolsets.",
+      "zh": "使用类型约束与结构化输入输出构建 Agent，通过统一 Python 接口集成模型提供商。组合函数工具、依赖与工具集。"
+    }
+  },
+  "composio": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://docs.composio.dev/docs",
+    "apiDocsUrl": "https://docs.composio.dev/reference",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://docs.composio.dev/docs/sessions-via-mcp",
+    "agentSkills": [
+      {
+        "name": "Composio skill",
+        "url": "https://docs.composio.dev/docs"
+      }
+    ],
+    "cliSupport": false,
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
+        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+      },
+      "skills": {
+        "en": "The linked skill or plugin comes from the project’s official documentation or organization. Follow its own setup instructions.",
+        "zh": "所列 Skill 或插件来自项目官方文档或组织，使用时按其安装说明配置。"
+      }
+    },
+    "mainFeatures": [
+      "Connect agents to application tools through reusable toolkits",
+      "Manage user authentication and connected accounts",
+      "Expose session tools through managed MCP access",
+      "Apply governance and event triggers to application integrations"
+    ],
+    "externalLinks": [
+      {
+        "title": "Composio documentation",
+        "url": "https://docs.composio.dev/docs",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://docs.composio.dev/reference",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "MCP integration guide",
+        "url": "https://docs.composio.dev/docs/sessions-via-mcp",
+        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://composio.dev/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Tool integration and authentication platform connecting agents to external applications and MCP endpoints. Connect agents to application tools through reusable toolkits. Expose session tools through managed MCP access.",
+      "zh": "通过可复用 Toolkit 将 Agent 连接到应用工具，管理用户认证与已连接账号。通过托管 MCP 开放会话工具。"
+    }
+  },
+  "arcade": {
+    "reviewedAt": "2026-12-03",
+    "docsUrl": "https://docs.arcade.dev/en/home",
+    "apiDocsUrl": "https://docs.arcade.dev/en/references/api",
+    "cliSupport": true,
+    "cliName": "arcade",
+    "cliDocsUrl": "https://docs.arcade.dev/en/references/arcade-cli",
+    "cliInstall": "pip install arcade-mcp",
+    "mcpSupport": true,
+    "mcpRole": "server",
+    "mcpServerUrl": "https://docs.arcade.dev/en/home",
+    "integrationNotes": {
+      "mcp": {
+        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
+        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      "cli": {
+        "en": "This is a client or development tool. Installation does not start the product service; configure authentication and runtime prerequisites using the linked guide.",
+        "zh": "这是客户端或开发工具；安装不等于启动产品服务。认证与运行前置条件请按所链接的文档配置。"
+      },
+      "skills": {
+        "en": "No official distributable Agent Skills package was verified in this review. API, SDK and MCP access are separate capabilities.",
+        "zh": "本次尚未核实官方可分发的 Agent Skills 包；API、SDK 与 MCP 接入属于独立能力。"
+      }
+    },
+    "mainFeatures": [
+      "Build and expose tools through the MCP runtime",
+      "Authorize tool calls with user-scoped application access",
+      "Manage OAuth credentials without exposing them to agent prompts",
+      "Develop, test and manage MCP deployments through the Arcade CLI"
+    ],
+    "externalLinks": [
+      {
+        "title": "Arcade documentation",
+        "url": "https://docs.arcade.dev/en/home",
+        "description": "Product concepts, setup and supported workflows."
+      },
+      {
+        "title": "API and SDK reference",
+        "url": "https://docs.arcade.dev/en/references/api",
+        "description": "Programmatic access, integration interfaces and configuration."
+      },
+      {
+        "title": "Command-line reference",
+        "url": "https://docs.arcade.dev/en/references/arcade-cli",
+        "description": "Client setup, authentication and command usage."
+      },
+      {
+        "title": "Product overview",
+        "url": "https://www.arcade.dev/",
+        "description": "Official product positioning and feature overview."
+      }
+    ],
+    "overview": {
+      "en": "Tool execution and MCP gateway platform for authorized agent access to business systems. Build and expose tools through the MCP runtime. Manage OAuth credentials without exposing them to agent prompts.",
+      "zh": "通过 MCP 运行时构建并开放工具，通过用户范围的应用授权控制工具调用。管理 OAuth 凭证，避免向 Agent 提示词暴露凭证。"
+    }
+  }
+}

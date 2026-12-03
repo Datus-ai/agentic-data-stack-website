@@ -328,9 +328,9 @@ button,input{font:inherit;color:inherit}
 .article-card .meta-line{margin-bottom:auto;padding-bottom:36px}
 .article-card h3{font-size:var(--fs-28);line-height:1.25;letter-spacing:-.02em}
 .article-card .tags{margin-top:20px}
-a.topic-card:focus-visible,a.article-card:focus-visible,a.link-card:focus-visible{outline-offset:-2px}
-@media (hover:hover){a.topic-card:hover,a.article-card:hover,a.link-card:hover,.tool-card:hover{background-color:var(--surface)}}
-a.topic-card:active,a.article-card:active{background:var(--surface)}
+.topic-card:focus-visible,a.article-card:focus-visible,a.link-card:focus-visible{outline-offset:-2px}
+@media (hover:hover){.topic-card:hover,a.article-card:hover,a.link-card:hover,.tool-card:hover{background-color:var(--surface)}}
+.topic-card:active,a.article-card:active{background:var(--surface)}
 
 /* ---------- founders */
 .founder-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-strong);border-left:1px solid var(--line)}
@@ -652,8 +652,8 @@ ul.guidelines li::before{content:"";top:29px;width:10px;height:2px;background:va
 /* ---------- hover: quiet feedback on the things that can be acted on */
 @media (hover:hover){
   /* cards: a signal rail runs along the top edge */
-  a.topic-card,a.article-card,a.link-card,.tool-card{background-image:linear-gradient(var(--signal),var(--signal));background-repeat:no-repeat;background-position:0 0;background-size:0 2px;transition:background-size .3s var(--ease-out),background-color .16s}
-  a.topic-card:hover,a.article-card:hover,a.link-card:hover,.tool-card:hover{background-size:100% 2px}
+  .topic-card,a.article-card,a.link-card,.tool-card{background-image:linear-gradient(var(--signal),var(--signal));background-repeat:no-repeat;background-position:0 0;background-size:0 2px;transition:background-size .3s var(--ease-out),background-color .16s}
+  .topic-card:hover,a.article-card:hover,a.link-card:hover,.tool-card:hover{background-size:100% 2px}
   /* home diagram: point at a stream to single it out */
   .hd-row{transition:opacity .2s}
   .hero-diagram:has(.hd-row:hover) .hd-row:not(:hover){opacity:.3}
@@ -827,3 +827,62 @@ ul.guidelines li::before{content:"";top:29px;width:10px;height:2px;background:va
 .receipt-confirmed .receipt-lead{font-size:16px;line-height:1.7}
 
 .receipt-verification,.receipt-consent{margin-top:20px}
+
+/* Shared stack discovery hubs */
+.discovery-filters{display:grid;grid-template-columns:1fr 1.2fr 1fr 1.2fr auto;gap:16px;align-items:end;padding:24px;background:var(--surface);border-radius:8px}.discovery-filters label{display:grid;gap:8px;font-size:14px;font-weight:600;min-width:0}.discovery-filters select,.discovery-filters input{width:100%;min-width:0;height:46px;padding:10px;border:1px solid var(--line-strong);border-radius:6px;background:var(--paper);color:var(--ink);font:inherit}.discovery-count{margin:24px 0;color:var(--muted)}.discovery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.discovery-card{padding:26px;border:1px solid var(--line);border-radius:8px;background:white;min-width:0}.discovery-card h2{font-size:24px;line-height:1.35;margin-bottom:14px}.discovery-card h2 a{text-decoration:none}.discovery-card h2 a:hover{text-decoration:underline}.discovery-card>p{font-size:16px;line-height:1.75}.discovery-card .discovery-note{font-size:13px;color:var(--muted);margin-top:16px}.discovery-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}.discovery-tags a{border:1px solid var(--line);border-radius:4px;padding:3px 8px;font-size:12px;text-decoration:none;background:var(--paper)}.discovery-tags a:hover{border-color:var(--ink)}.discovery-empty{padding:48px 0;color:var(--muted)}.arch-box a{text-decoration:none}.arch-box a:focus-visible{outline:2px solid var(--signal)}
+@media(max-width:960px){.discovery-filters{grid-template-columns:1fr 1fr}.discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.discovery-filters,.discovery-grid{grid-template-columns:1fr}.discovery-card{padding:22px}}
+
+/* Discovery: open browsing tabs and a lighter search toolbar. */
+.discovery-hero{padding-top:56px;padding-bottom:48px}.discovery-hub{padding-top:36px}.discovery-layer-nav{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:24px}.discovery-layer-nav a{padding:9px 16px;border:1px solid transparent;border-radius:6px;color:var(--muted);font-size:14px;font-weight:600;text-decoration:none}.discovery-layer-nav a[aria-current="page"]{background:var(--ink);color:var(--paper)}.discovery-layer-nav a:hover{border-color:var(--line-strong)}.discovery-filters{background:transparent;padding:0;grid-template-columns:1fr 1fr 1.4fr auto;gap:16px}.discovery-filters .filter-layer{display:none}.hub-ecosystem .discovery-filters{grid-template-columns:minmax(180px,1fr) minmax(200px,2fr) auto}.hub-ecosystem .filter-type{display:none}.discovery-filters label{font-size:12px;color:var(--muted);font-weight:500}.discovery-filters select,.discovery-filters input{background:#fff;border-color:var(--line);height:44px;font-size:14px}.discovery-filters .button{min-height:44px;font-size:13px}.discovery-count{font-size:13px;margin:24px 0 18px}.discovery-card{padding:28px;display:flex;flex-direction:column;border-color:#d5dedd;border-radius:6px;transition:border-color .15s,box-shadow .15s}.discovery-card:hover{border-color:var(--line-strong);box-shadow:0 5px 18px rgba(19,43,56,.05)}.discovery-card h2{font-size:23px;letter-spacing:-.025em}.discovery-card>p{font-size:15px;line-height:1.75;color:var(--muted)}.discovery-tags{margin-top:auto;padding-top:24px}.discovery-tags a{font-size:11px;border:none;background:var(--surface);padding:4px 9px}.discovery-card .discovery-note{font-size:12px}.discovery-card .eyebrow{font-size:11px;margin-bottom:18px}.discovery-card .discovery-note+.discovery-tags{padding-top:16px}
+@media(max-width:960px){.discovery-filters,.hub-ecosystem .discovery-filters{grid-template-columns:1fr 1fr}.discovery-filters .button{justify-self:start}.discovery-layer-nav a{padding:8px 12px}}@media(max-width:640px){.discovery-hero{padding-top:36px;padding-bottom:36px}.discovery-grid{grid-template-columns:1fr}.discovery-filters,.hub-ecosystem .discovery-filters{grid-template-columns:1fr}.discovery-layer-nav{gap:4px}.discovery-layer-nav a{font-size:12px;padding:8px 10px}.discovery-card{padding:24px}}
+
+/* Project categories are the primary ecosystem navigation; Stack tags remain shared. */
+.discovery-category-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.discovery-category-nav a{padding:7px 12px;border:1px solid var(--line);border-radius:6px;font-size:13px;color:var(--muted);text-decoration:none;background:var(--paper)}
+.discovery-category-nav a:hover{border-color:var(--ink);color:var(--ink)}
+.discovery-category-nav a[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.hub-ecosystem .filter-layer{display:flex}.hub-ecosystem .filter-block{display:none}
+.discovery-project-heading{display:flex;align-items:center;gap:14px;margin-bottom:16px;min-height:44px}.discovery-project-heading h2{margin:0}
+.project-logo{width:44px;height:44px;object-fit:contain;flex-shrink:0;border-radius:8px;background:white;padding:4px;box-sizing:border-box}
+.discovery-note a{color:var(--muted);text-underline-offset:3px}
+@media(max-width:640px){.discovery-category-nav{gap:6px}.discovery-category-nav a{font-size:12px;padding:6px 9px}}
+
+/* Both stack views use the designer's shared, contiguous card system. */
+.stack-view-switch{display:flex;gap:24px;margin-top:28px}.stack-view-switch a{color:var(--muted);font-size:14px;text-decoration:none;padding-bottom:8px;border-bottom:2px solid transparent}.stack-view-switch a[aria-current="page"]{color:var(--ink);border-color:var(--signal)}
+/* Tools use the same topic-card layout as category cards. */
+.hub-ecosystem .ecosystem-tool-grid{gap:0;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-strong);border-left:1px solid var(--line)}
+.hub-ecosystem .topic-card{padding:28px 28px 32px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background-color:transparent;min-height:240px;color:inherit;transition:background-color .15s,background-size .3s var(--ease-out)}
+.hub-ecosystem .topic-card:hover{box-shadow:none;border-color:var(--line);background-color:var(--surface)}
+.hub-ecosystem .discovery-project-heading{display:contents}
+.hub-ecosystem .topic-card .project-logo{width:28px;height:28px;min-height:28px;object-fit:contain;flex:none;margin:0 0 auto;background:transparent;border-radius:0;padding:0}
+.hub-ecosystem .topic-card .discovery-project-heading h3{font-size:var(--fs-22);font-weight:600;line-height:1.3;letter-spacing:-.015em;margin:0;padding:48px 0 0}
+.hub-ecosystem .topic-card h3 a{text-decoration:none}
+.hub-ecosystem .topic-card>p:not(.eyebrow){font-size:15px;line-height:1.65;margin-top:10px;color:var(--muted)}
+.hub-ecosystem .topic-card>p.eyebrow{display:none}
+.hub-ecosystem .topic-card .discovery-note{font-size:12px;margin-top:16px}
+.hub-ecosystem .topic-card .discovery-tags{margin-top:16px;padding-top:0}
+.hub-ecosystem .topic-card .discovery-tags a{font-family:var(--font-mono);font-size:var(--fs-12);border:1px solid var(--line);border-radius:999px;background:transparent;padding:3px 10px;line-height:1.5}
+.hub-ecosystem .topic-card .discovery-detail-link{margin-top:24px;font-size:var(--fs-14)}
+.hub-ecosystem .topic-card .discovery-project-heading h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.hub-ecosystem .topic-card .discovery-project-heading h3 a:focus-visible{outline:none}
+.hub-ecosystem .topic-card .discovery-project-heading h3 a:focus-visible::after{outline:2px solid var(--signal);outline-offset:-3px}
+.hub-ecosystem .topic-card .discovery-tags a,.hub-ecosystem .topic-card .discovery-note a{position:relative;z-index:2}
+@media(max-width:950px){.hub-ecosystem .ecosystem-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hub-ecosystem .ecosystem-tool-grid{grid-template-columns:minmax(0,1fr)}.hub-ecosystem .topic-card{min-height:0;padding:24px 20px 28px}.hub-ecosystem .topic-card .project-logo{margin-bottom:24px}.hub-ecosystem .topic-card .discovery-project-heading h3{padding-top:0}}
+.project-detail-heading{display:flex;align-items:center;gap:20px;margin-top:20px}.project-detail-heading img{width:56px;height:56px;object-fit:contain;flex-shrink:0}.project-detail-heading h1{margin:0}
+.project-detail-body>section+section{margin-top:48px}.project-command{margin-top:28px}.project-command h3{font-size:18px;margin-bottom:12px}.project-command .code-wrap{margin:16px 0}.project-command .text-link{font-size:13px}
+.project-detail-body .link-cards{width:100%}.project-detail-body .link-card strong{display:flex;align-items:start;justify-content:space-between;gap:12px}.project-detail-body .link-card>span{margin-top:12px;color:var(--muted);font-size:14px;line-height:1.7}
+.tool-card header h3 a::after{content:"";position:absolute;inset:0;z-index:1}.tool-card footer a{position:relative;z-index:2}.tool-card header h3 a:focus-visible::after{outline:2px solid var(--signal);outline-offset:-3px}
+/* Project details retain the designer's main content and sticky information rail. */
+.tool-main>section+section{margin-top:48px}.tool-main .project-about h2{margin-bottom:20px}.tool-main .project-features>.subheading,.tool-main .project-references>.subheading,.tool-main .project-commands>.subheading{margin-top:0}
+.tool-aside .aside-meta{overflow-wrap:anywhere}.tool-aside .code-block{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Topic filters use only tags present on the current content hub. */
+.discovery-filters label[hidden]{display:none}
+
+/* Source figures retain their original aspect ratio and expose full-size assets. */
+.prose figure{margin:32px 0 40px}
+.prose figure>a{display:block;cursor:zoom-in;border-radius:var(--r-card);outline-offset:4px}
+.prose figure img{display:block;width:100%;height:auto;margin:0;background:#fff}
+.prose figure figcaption{margin-top:10px;font-size:13px;line-height:1.65;color:var(--muted);text-align:left}
+.prose figure figcaption a{text-underline-offset:3px}

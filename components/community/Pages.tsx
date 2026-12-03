@@ -398,7 +398,7 @@ export function Home({ locale }: { locale: Locale }) {
               ? "从 Agent 的规划与执行，到元数据、语义和业务上下文，再到数据存储、查询与流水线；治理、验证和人的协作贯穿全栈。"
               : "From agent planning and execution, through metadata, semantics, and business context, to data storage, queries, and pipelines. Governance, verification, and human collaboration span the stack."}
           </p>
-          <Link className="text-link" href={localPath("/resources", locale)}>
+          <Link className="text-link" href={localPath("/agentic-data-tools", locale)}>
             {zh ? "探索架构中的组件" : "Explore the components"} →
           </Link>
         </div>
@@ -412,14 +412,14 @@ export function Home({ locale }: { locale: Locale }) {
         <div className="site-width">
           <div className="section-heading-row">
             <SectionTitle
-              eyebrow="FIELD NOTES"
+              eyebrow="INSIGHTS"
               title={
                 zh
-                  ? "来自实践的思考"
-                  : "Thinking out loud, building in the open."
+                  ? "动态与洞察"
+                  : "Insights from across the stack."
               }
             />
-            <Link className="text-link" href={localPath("/blog", locale)}>
+            <Link className="text-link" href={localPath("/insights", locale)}>
               {zh ? "全部文章" : "All articles"} →
             </Link>
           </div>
@@ -430,10 +430,10 @@ export function Home({ locale }: { locale: Locale }) {
               .map((p) => (
                 <Link
                   key={p.slug}
-                  href={localPath(`/blog/${p.slug}`, locale)}
+                  href={localPath(`/blog/${p.slug}`, zh && getTranslation("blog", p.slug) ? "zh" : "en")}
                   className="article-card"
                 >
-                  <span className="eyebrow">BLOG / {p.frontmatter.date}</span>
+                  <span className="eyebrow">INSIGHTS / {p.frontmatter.date}</span>
                   <h3>
                     {zh
                       ? getTranslation("blog", p.slug)?.title ||

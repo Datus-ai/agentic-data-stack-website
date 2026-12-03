@@ -1,4 +1,6 @@
 ---
+contentType: practice
+stackBlocks: ["quality-testing", "agent-observability"]
 title: "Agentic Data Stack 评估 FAQ：数据平台团队的实践问答"
 description: "从量化 Agent-readiness，到改进现有工具的接口、恢复能力与版本机制，回答平台团队的常见问题。"
 ---

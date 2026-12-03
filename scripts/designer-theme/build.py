@@ -4,6 +4,7 @@
    - older-layout English pages (resources, blog, newsletter): content is extracted and re-rendered with the same components.
    Usage: python3 build.py   ->  ../site/"""
 import os, re, shutil, json, html, sys
+from hashlib import sha256
 import dom
 from dom import Raw, Node
 import graphics as G
@@ -14,6 +15,7 @@ SRC = os.path.join(HERE, '..', '..', '.designer-source')
 OUT = os.path.join(HERE, '..', '..', 'out')
 NEWSLETTER = json.load(open(os.path.join(HERE, '..', '..', 'content', 'newsletter-settings.json'), encoding='utf-8'))
 BUTTONDOWN_USERNAME = NEWSLETTER['buttondownUsername']
+ASSET_VERSION = sha256(b''.join(open(os.path.join(HERE, 'assets', f), 'rb').read() for f in ('site.css', 'site.js')) + open(os.path.join(HERE, '..', '..', 'app', 'globals.css'), 'rb').read()).hexdigest()[:12]
 E = lambda s: html.escape(str(s), quote=True)
 ARROW = {'→': 'arrow', '↗': 'external'}
 
@@ -23,7 +25,7 @@ def strip_loc(rel): return rel[3:] if rel.startswith('zh/') else ('index.html' i
 def kind_of(rel):
     r = strip_loc(rel)[:-5]
     if r == 'index': return 'home'
-    if r in ('events', 'cfp', 'about', 'resources', 'blog', 'newsletter'): return r
+    if r in ('events', 'cfp', 'about', 'resources', 'blog', 'newsletter', 'stack'): return r
     if r == 'events/hangzhou/2026': return 'event'
     if r.startswith('resources/'): return 'tool' if r.count('/') == 2 else 'category'
     if r.startswith('blog/'): return 'post'
@@ -31,7 +33,8 @@ def kind_of(rel):
     return 'stub'
 def section_of(rel):
     r = strip_loc(rel)
-    for k in ('events', 'blog', 'resources', 'about', 'cfp', 'newsletter'):
+    if r == 'agentic-data-tools.html': return 'ecosystem'
+    for k in ('stack', 'events', 'blog', 'insights', 'ecosystem', 'resources', 'about', 'cfp', 'newsletter'):
         if r == k + '.html' or r.startswith(k + '/'): return k
     return 'home'
 def counterpart(rel):
@@ -54,9 +57,9 @@ def head_meta(raw):
     keep = []
     for m in re.finditer(r'<(meta|link)\b[^>]*>', head):
         t = m.group(0)
-        if re.search(r'name="(description|robots|keywords|author|twitter:[^"]+)"|property="og:[^"]+"|rel="(canonical|alternate)"', t):
+        if re.search(r'name="(description|robots|keywords|author|twitter:[^"]+)"|property="(?:og|article):[^"]+"|rel="(canonical|alternate)"', t):
             keep.append(t if t.endswith('/>') else t[:-1] + '/>')
-    keep.extend(re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>.*?</script>', head, re.S))
+    keep.extend(re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>.*?</script>', raw, re.S))
     return (html.unescape(title.group(1)) if title else 'Agentic Data Stack'), keep
 def arrowize(node):
     """Trailing arrow glyphs inside buttons / links become spans so CSS can animate them."""
@@ -83,15 +86,15 @@ def clean(node):
 
 # ------------------------------------------------------------------ shell
 T = {
- 'zh': dict(skip='跳至内容', menu='菜单', close='关闭', nav='主导航', events='活动', learn='学习资源', blog='博客', blog_d='架构、观点与实践文章', res='资源中心', res_d='数据组件与 Agent 集成', about='关于社区', lang='EN', lang_label='English', cfp='征集分享',
+ 'zh': dict(skip='跳至内容', menu='菜单', close='关闭', nav='主导航', events='活动', learn='学习资源', blog='动态与洞察', blog_d='行业动态、观点与技术实践', res='资源中心', res_d='演讲资料、回放与指南', about='关于社区', lang='EN', lang_label='English', cfp='征集分享',
             email='邮箱地址', sub_off='订阅暂未开放，请先关注社区 Luma 日历。', sub_ok='请查看邮箱确认订阅。', sub_err='暂时无法订阅，请稍后重试。', sub_unk='暂时无法确认订阅结果，请稍后重试或查看邮箱。', sub_busy='订阅中…', copy='复制', copied='已复制', abstract='议题摘要', details='查看'),
- 'en': dict(skip='Skip to content', menu='Menu', close='Close', nav='Main navigation', events='Events', learn='Learn', blog='Blog', blog_d='Architecture, ideas, and practice', res='Resources', res_d='Data components and agent integrations', about='About', lang='中文', lang_label='中文', cfp='Call for Proposals',
+ 'en': dict(skip='Skip to content', menu='Menu', close='Close', nav='Main navigation', events='Events', learn='Learn', blog='Insights', blog_d='Industry updates, perspectives and practice', res='Resources', res_d='Slides, recordings and guides', about='About', lang='中文', lang_label='中文', cfp='Call for Proposals',
             email='Email address', sub_off='Subscription is not configured yet. Follow our Luma calendar for updates.', sub_ok='Check your inbox to confirm your subscription.', sub_err='Something went wrong. Please try again.', sub_unk='We could not confirm your subscription. Please check your inbox or try again later.', sub_busy='Subscribing…', copy='Copy', copied='Copied', abstract='Abstract', details='View'),
 }
 def header(loc, rel):
     t = T[loc]; P = (lambda p: '/zh' + p) if loc == 'zh' else (lambda p: p); home = '/zh' if loc == 'zh' else '/'
-    cur = section_of(rel); c = lambda k: ' aria-current="page"' if cur == k and not (k == 'resources' and strip_loc(rel).startswith('resources/events')) else ''
-    learn_cur = ' is-current' if cur in ('blog', 'resources') else ''
+    cur = section_of(rel); c = lambda k: ' aria-current="page"' if cur == k and (k != 'resources' or strip_loc(rel) == 'resources.html' or strip_loc(rel).startswith('resources/events')) else ''
+    learn_cur = ' is-current' if cur in ('blog', 'insights') or strip_loc(rel) == 'resources.html' or strip_loc(rel).startswith('resources/events') else ''
     return f'''<a class="skip-link" href="#main-content">Skip to content / 跳至内容</a>
 <header class="site-header">
   <nav class="site-nav" aria-label="{t['nav']}">
@@ -99,11 +102,17 @@ def header(loc, rel):
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu" data-open="{t['menu']}" data-close="{t['close']}">{t['menu']}</button>
     <div id="main-menu" class="nav-items">
       <a href="{P('/events')}"{c('events')}>{t['events']}</a>
+      <div class="nav-learn{' is-current' if cur in ('stack', 'ecosystem') or (cur == 'resources' and strip_loc(rel) not in ('resources.html',) and not strip_loc(rel).startswith('resources/events')) else ''}">
+        <button class="nav-learn-toggle" type="button" aria-expanded="false" aria-controls="stack-menu">The Stack<span class="chev" aria-hidden="true"></span></button>
+        <div id="stack-menu" class="nav-learn-menu" hidden>
+          <a href="{P('/stack')}"{c('stack')}><strong>{'按分类' if loc == 'zh' else 'By category'}</strong><small>{'按技术分类浏览数据栈' if loc == 'zh' else 'Explore the stack by category'}</small></a>
+          <a href="{P('/agentic-data-tools')}"{c('ecosystem')}><strong>{'按工具' if loc == 'zh' else 'By tool'}</strong><small>{'浏览厂商、开源项目与工具' if loc == 'zh' else 'Browse vendors and open-source tools'}</small></a>
+        </div>
+      </div>
       <div class="nav-learn{learn_cur}">
         <button class="nav-learn-toggle" type="button" aria-expanded="false" aria-controls="learn-menu">{t['learn']}<span class="chev" aria-hidden="true"></span></button>
         <div id="learn-menu" class="nav-learn-menu" hidden>
-          <a href="{P('/blog')}"{c('blog')}><strong>{t['blog']}</strong><small>{t['blog_d']}</small></a>
-          <a href="{P('/resources/events')}"{' aria-current="page"' if strip_loc(rel).startswith('resources/events') else ''}><strong>{'活动资料' if loc == 'zh' else 'Event resources'}</strong><small>{'活动课件与分享资料' if loc == 'zh' else 'Slides and materials from community events'}</small></a>
+          <a href="{P('/insights')}"{c('insights')}><strong>{t['blog']}</strong><small>{t['blog_d']}</small></a>
           <a href="{P('/resources')}"{c('resources')}><strong>{t['res']}</strong><small>{t['res_d']}</small></a>
         </div>
       </div>
@@ -129,6 +138,7 @@ def footer(loc):
 def forms(node, loc):
     t = T[loc]
     for fm in node.find_all('form'):
+        if fm.has('discovery-filters'): continue
         if fm.has('resource-request-form'):
             fm.attrs['data-resource-request'] = ''
             continue
@@ -148,7 +158,15 @@ def forms(node, loc):
             fm.children.append(Raw(f'<p class="subscribe-credit"><a href="https://buttondown.com/refer/{E(BUTTONDOWN_USERNAME)}" target="_blank" rel="noopener noreferrer">Powered by Buttondown.</a></p>'))
 def page(rel, title, meta, body, body_cls=''):
     loc = loc_of(rel); t = T[loc]
-    form_tree = dom._P(); form_tree.feed(body); forms(form_tree.root, loc); body = form_tree.root.inner_html()
+    form_tree = dom._P(); form_tree.feed(body); forms(form_tree.root, loc)
+    legacy_category = strip_loc(rel).split('/')[1] if strip_loc(rel).startswith('resources/') else ''
+    if legacy_category in CAT_ICONS:
+        for anchor in form_tree.root.find_all('a'):
+            if anchor.attrs.get('href') == ('/zh/resources' if loc == 'zh' else '/resources'):
+                anchor.attrs['href'] = '/zh/agentic-data-tools' if loc == 'zh' else '/agentic-data-tools'
+                if anchor.t() in ('Resources', '资源中心', 'Resource Hub'):
+                    anchor.children = ['工具目录' if loc == 'zh' else 'Tools directory']
+    body = form_tree.root.inner_html()
     i18n = E(json.dumps({k: t[k] for k in ('sub_off', 'sub_ok', 'sub_err', 'sub_unk', 'copy', 'copied', 'menu', 'close')}, ensure_ascii=False))
     body = re.sub(r'<span class="arr"(?: aria-hidden="true")?>([→↗↓←])</span>', lambda m: G.arrow(m.group(1)), body)
     head_html = re.sub(r'<span class="arr"(?: aria-hidden="true")?>([→↗↓←])</span>', lambda m: G.arrow(m.group(1)), header(loc, rel))
@@ -171,8 +189,8 @@ def page(rel, title, meta, body, body_cls=''):
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="/assets/site.css"/>
-<link rel="stylesheet" href="/assets/local-overrides.css"/>
+<link rel="stylesheet" href="/assets/site.css?v={ASSET_VERSION}"/>
+<link rel="stylesheet" href="/assets/local-overrides.css?v={ASSET_VERSION}"/>
 <script>document.documentElement.className='js'</script>
 <!-- Native Buttondown embed: account configured in content/newsletter-settings.json. -->
 <meta name="buttondown-username" content="{E(BUTTONDOWN_USERNAME)}"/>
@@ -181,8 +199,8 @@ def page(rel, title, meta, body, body_cls=''):
 {head_html}
 {body}
 {foot_html}
-<script src="/assets/site.js" defer></script>
-<script src="/assets/local-overrides.js" defer></script>
+<script src="/assets/site.js?v={ASSET_VERSION}" defer></script>
+<script src="/assets/local-overrides.js?v={ASSET_VERSION}" defer></script>
 </body>
 </html>
 '''
@@ -202,6 +220,7 @@ ARCH = {
     'Metadata': ('tag', 'context gov'), 'Quality & Testing': ('check', 'gov'), 'Data Security': ('shield', 'gov'), 'Data Observability': ('eye', 'gov'),
     'Agent Memory': ('stack', 'agents'), 'Inference Infra': ('chip', 'agents'), '(Post-)Training Infra': ('loop', 'agents'), 'Agent Sandbox': ('box', 'agents'), 'Agent Observability': ('eye', 'gov'),
 }
+STACK_TAXONOMY = json.load(open(os.path.join(HERE, '..', '..', 'content', 'stack-taxonomy.json'), encoding='utf-8'))
 ARCH_STORY = {
     'zh': [('从 Agent 的规划与执行，', 'agents'), ('到元数据、语义和业务上下文，', 'context'), ('再到数据存储、查询与流水线；', 'data'), ('治理、验证和人的协作贯穿全栈。', 'gov')],
     'en': [('From agent planning and execution,', 'agents'), (' through metadata, semantics, and business context,', 'context'), (' to data storage, queries, and pipelines.', 'data'), (' Governance, verification, and human collaboration span the stack.', 'gov')],
@@ -216,7 +235,9 @@ def arch_diagram(loc, png_href, caption, story=''):
        from the nodes, and the caption sentence as the legend. Without JS (and in Figma snapshots) the two arrow glyphs stand in for the wires."""
     def box(t):
         ic, fam = ARCH[t]
-        return f'<li class="arch-box" data-g="{fam}">{G.icon(ic, 16, "arch-ic")}<span>{E(t)}</span></li>'
+        block = next(b for b in STACK_TAXONOMY['blocks'] if b['label']['en'] == t)
+        href = ('/zh' if loc == 'zh' else '') + '/agentic-data-tools?block=' + block['id']
+        return f'<li class="arch-box" data-g="{fam}">{G.icon(ic, 16, "arch-ic")}<a href="{href}">{E(t)}</a></li>'
     col = lambda items: '<ul class="arch-col">' + ''.join(box(t) for t in items) + '</ul>'
     cols = [['Data Source'], ['ETL Tools', 'Streaming Engine', 'Batch Engine'], ['Data Warehouse', 'Data Lake'], ['Data Science & ML Platform', 'Query Engine', 'Realtime Analytics'], ['BI', 'Data App', 'Semantic Layer']]
     return f'''<figure class="arch">
@@ -354,7 +375,7 @@ def transform(main, rel):
     return main
 
 TOPIC_ICONS = ['agent', 'book', 'graph', 'lakehouse', 'shield', 'users']
-CAT_ICONS = {'catalog-service': 'book', 'lake-format': 'lakehouse', 'sql-engine': 'database', 'semantic-layer': 'brackets', 'etl-elt-tools': 'bolt', 'bi-tools': 'slides', 'data-agents': 'agent', 'scheduler': 'clock', 'graph-database': 'graph'}
+CAT_ICONS = {'data-platforms':'database', 'vector-databases':'database', 'agent-frameworks':'agent', 'tool-integrations':'brackets', 'agent-memory':'agent', 'agent-sandbox':'brackets', 'agent-observability':'graph', 'catalog-service': 'book', 'lake-format': 'lakehouse', 'sql-engine': 'database', 'semantic-layer': 'brackets', 'etl-elt-tools': 'bolt', 'bi-tools': 'slides', 'data-agents': 'agent', 'scheduler': 'clock', 'graph-database': 'graph'}
 PHRASES = {'当 Agent 成为数据系统的使用者与建设者。': ['当 Agent 成为', '数据系统的', '使用者与建设者。'],
            'Agentic Data Stack 杭州 Meetup': ['Agentic Data Stack ', '杭州 Meetup']}
 # ---- label governance (2026-11-12): let the layout speak. A secondary label stays only when it carries information
@@ -407,7 +428,7 @@ def decorate(main, rel):
         cards = [c for c in grid.kids() if c.has('topic-card')]
         for i, c in enumerate(cards):
             name = None; href = c.attrs.get('href') or ''
-            if kind == 'resources':
+            if kind in ('resources', 'stack'):
                 name = CAT_ICONS.get(href.rstrip('/').split('/')[-1])
             elif kind in ('home', 'about', 'cfp') and len(cards) in (3, 6):
                 name = TOPIC_ICONS[i]
@@ -679,6 +700,11 @@ def build():
     for rel in sorted(pages):
         raw = open(os.path.join(SRC, rel), encoding='utf-8').read(); root = dom.parse(os.path.join(SRC, rel)); main = root.find('main')
         title, meta = head_meta(raw); loc = loc_of(rel); kind = kind_of(rel)
+        if strip_loc(rel) == 'ecosystem.html':
+            dest = ('/zh' if loc == 'zh' else '') + '/agentic-data-tools'
+            out = page(rel, title, meta, wrap_main(f'<p><a href="{dest}">{"前往工具目录 →" if loc == "zh" else "Explore the tools directory →"}</a></p><script>location.replace({json.dumps(dest)}+location.search+location.hash)</script>'))
+            dst = os.path.join(OUT, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
+            open(dst, 'w', encoding='utf-8').write(out); report[rel] = 'redirect'; continue
         if 'hangzhou-2026-11-28' in rel or rel.startswith(('cfp/hangzhou/', 'zh/cfp/hangzhou/')):
             prefix = '/zh' if loc == 'zh' else ''
             dest = prefix + ('/cfp' if strip_loc(rel).startswith('cfp/') else '/events/hangzhou/2026')

@@ -57,7 +57,7 @@ export default function Footer() {
             {[
               ["/events", zh ? "活动" : "Events"],
               ["/cfp", zh ? "征集分享" : "CFP"],
-              ["/blog", zh ? "博客" : "Blog"],
+              ["/insights", zh ? "动态与洞察" : "Insights"],
               ["/resources", zh ? "资源" : "Resources"],
               ["/about", zh ? "关于" : "About"],
               ["/newsletter", zh ? "订阅与往期" : "Newsletter"],

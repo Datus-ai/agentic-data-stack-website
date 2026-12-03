@@ -1,0 +1,159 @@
+{
+  "article": {
+    "url": "https://a16z.com/your-data-agents-need-context/",
+    "title": "Your Data Agents Need Context",
+    "publishedAt": "2026-03-10"
+  },
+  "projects": {
+    "basedash": {
+      "official": "https://www.basedash.com/",
+      "discoveredVia": "a16z",
+      "reviewedAt": "2026-12-03"
+    },
+    "hex": {
+      "official": "https://hex.tech/",
+      "discoveredVia": "both",
+      "reviewedAt": "2026-12-03"
+    },
+    "julius-ai": {
+      "official": "https://julius.ai/",
+      "discoveredVia": "a16z",
+      "reviewedAt": "2026-12-03"
+    },
+    "textql": {
+      "official": "https://www.textql.com/",
+      "discoveredVia": "a16z",
+      "reviewedAt": "2026-12-03"
+    },
+    "deepnote": {
+      "official": "https://deepnote.com/",
+      "discoveredVia": "a16z",
+      "reviewedAt": "2026-12-03"
+    },
+    "atlan": {
+      "official": "https://atlan.com/",
+      "discoveredVia": "both",
+      "reviewedAt": "2026-12-03"
+    },
+    "honeydew": {
+      "official": "https://honeydew.ai/",
+      "discoveredVia": "a16z",
+      "reviewedAt": "2026-12-03"
+    },
+    "relationalai": {
+      "official": "https://www.relational.ai/",
+      "discoveredVia": "a16z",
+      "reviewedAt": "2026-12-03"
+    },
+    "snowflake": {
+      "official": "https://www.snowflake.com/en/",
+      "discoveredVia": "both",
+      "reviewedAt": "2026-12-03"
+    },
+    "databricks": {
+      "official": "https://www.databricks.com/",
+      "discoveredVia": "both",
+      "reviewedAt": "2026-12-03"
+    },
+    "motherduck": {
+      "official": "https://motherduck.com/",
+      "discoveredVia": "both",
+      "reviewedAt": "2026-12-03"
+    },
+    "alation": {
+      "official": "https://www.alation.com/",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "unstructured": {
+      "official": "https://unstructured.io/",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "fivetran": {
+      "official": "https://www.fivetran.com/",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "apache-kafka": {
+      "official": "https://kafka.apache.org/",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "llamaparse": {
+      "official": "https://www.llamaindex.ai/llamaparse",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "qdrant": {
+      "official": "https://qdrant.tech/",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "pgvector": {
+      "official": "https://github.com/pgvector/pgvector",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "pinecone": {
+      "official": "https://www.pinecone.io/",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "weaviate": {
+      "official": "https://weaviate.io/",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "zep": {
+      "official": "https://www.getzep.com/",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "sqlmesh": {
+      "official": "https://sqlmesh.readthedocs.io/en/stable/",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "prefect": {
+      "official": "https://www.prefect.io/",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "langgraph": {
+      "official": "https://docs.langchain.com/oss/python/langgraph/overview",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "pydanticai": {
+      "official": "https://ai.pydantic.dev/",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "braintrust": {
+      "official": "https://www.braintrust.dev/",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "ragas": {
+      "official": "https://www.ragas.io/",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "langsmith": {
+      "official": "https://www.langchain.com/langsmith/observability",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "composio": {
+      "official": "https://composio.dev/",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    },
+    "arcade": {
+      "official": "https://www.arcade.dev/",
+      "discoveredVia": "table",
+      "reviewedAt": "2026-12-03"
+    }
+  }
+}

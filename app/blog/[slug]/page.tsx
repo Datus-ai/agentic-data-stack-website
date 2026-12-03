@@ -5,7 +5,8 @@ import Footer from "@/components/Footer";
 import TableOfContents from "@/components/blog/TableOfContents";
 import TagBadge from "@/components/TagBadge";
 import { getBlogPostBySlug, getBlogPostSlugs } from "@/lib/blog";
-import { compileMdx } from "@/lib/mdx";
+import SubscribeForm from "@/components/newsletter/SubscribeForm";
+import { getTranslation } from "@/lib/translated-content";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
 
   return {
-    alternates: { canonical: `/blog/${slug}`, languages: { en: `/blog/${slug}`, "zh-CN": `/zh${`/blog/${slug}`}` } },
+    alternates: { canonical: `/blog/${slug}`, languages: { en: `/blog/${slug}`, ...(getTranslation("blog", slug) ? { "zh-CN": `/zh/blog/${slug}` } : {}) } },
     title: `${post.frontmatter.title} — Agentic Data Stack Blog`,
     description: post.frontmatter.description,
     keywords: post.frontmatter.keywords,
@@ -39,6 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.frontmatter.title,
       description: post.frontmatter.description,
       type: "article",
+      url: `/blog/${slug}`,
+      locale: "en_US",
       publishedTime: post.frontmatter.date,
       authors: [post.frontmatter.author],
       images: post.frontmatter.image
@@ -79,6 +82,12 @@ export default async function BlogPostPage({ params }: Props) {
       url: "https://agenticdatastack.org",
     },
     image: post.frontmatter.image,
+    inLanguage: "en",
+    mainEntityOfPage: `https://agenticdatastack.org/blog/${slug}`,
+    ...(post.frontmatter.series === "biweekly-digest" ? {
+      isPartOf: { "@type": "CreativeWorkSeries", name: "Agentic Data Stack Biweekly Digest", url: "https://agenticdatastack.org/newsletter" },
+      temporalCoverage: `${post.frontmatter.coverageStart}/${post.frontmatter.coverageEnd}`,
+    } : {}),
   };
 
   return (
@@ -105,10 +114,10 @@ export default async function BlogPostPage({ params }: Props) {
               <header className="pb-8 border-b border-card-border">
                 <div className="mb-4 flex items-center gap-3 text-sm text-muted">
                   <a
-                    href="/blog"
+                    href="/insights"
                     className="text-violet-400 hover:text-violet-300 transition-colors"
                   >
-                    Blog
+                    Insights
                   </a>
                   <span className="text-card-border">/</span>
                   <time dateTime={post.frontmatter.date}>{formattedDate}</time>
@@ -157,6 +166,12 @@ export default async function BlogPostPage({ params }: Props) {
                 />
               </div>
 
+              {post.frontmatter.series === "biweekly-digest" && (
+                <section className="digest-subscribe" aria-label="Subscribe to the biweekly digest">
+                  <SubscribeForm locale="en" />
+                </section>
+              )}
+
               {/* Tags */}
               {post.frontmatter.tags && post.frontmatter.tags.length > 0 && (
                 <div className="mt-12 flex flex-wrap gap-2 border-t border-card-border pt-8">
@@ -169,7 +184,7 @@ export default async function BlogPostPage({ params }: Props) {
               {/* Back link */}
               <div className="mt-8">
                 <a
-                  href="/blog"
+                  href="/insights"
                   className="text-sm text-violet-400 hover:text-violet-300 transition-colors"
                 >
                   &larr; All articles

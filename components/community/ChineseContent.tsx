@@ -1,3 +1,5 @@
+import ProjectDetail from '@/components/resources/ProjectDetail';
+import StackHub from '@/components/discovery/StackHub';
 import {EventResourceCard} from "./EventRecapContent";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,7 +16,6 @@ import SubscribeForm from "@/components/newsletter/SubscribeForm";
 export function chinesePaths(): string[][] {
   return [
     ["blog"],
-    ["resources"],
     ["newsletter"],
     ...getAllBlogPosts()
       .filter((p) => getTranslation("blog", p.slug))
@@ -87,41 +88,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
       </Shell>
     );
   }
-  if (section === "blog")
-    return (
-      <Shell locale="zh">
-        <section className="page-hero site-width">
-          <p className="eyebrow">FIELD NOTES / BLOG</p>
-          <h1>来自实践的思考。</h1>
-          <p className="hero-copy">
-            关于 Agentic 数据架构、评估框架与实际系统建设的深入讨论。
-          </p>
-        </section>
-        <section className="site-section">
-          <div className="site-width topic-grid">
-            {getAllBlogPosts()
-              .filter((p) => !p.isDraft)
-              .map((p) => {
-                const tr = getTranslation("blog", p.slug);
-                return (
-                  <Link
-                    key={p.slug}
-                    className="article-card"
-                    href={tr ? `/zh/blog/${p.slug}` : `/blog/${p.slug}`}
-                  >
-                    <p className="eyebrow">{p.frontmatter.date}</p>
-                    <h3>{tr?.title || p.frontmatter.title}</h3>
-                    <p>{tr?.description || p.frontmatter.description}</p>
-                    <span className="text-link">
-                      {tr ? "阅读文章" : "阅读英文原文"} →
-                    </span>
-                  </Link>
-                );
-              })}
-          </div>
-        </section>
-      </Shell>
-    );
+  if (section === "blog") return <StackHub kind="insights" locale="zh"/>;
   if (section === "newsletter")
     return (
       <Shell locale="zh">
@@ -160,100 +127,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
   if (key && !category) notFound();
   const component = category?.components.find((c) => c.slug === tool);
   if (tool && !component) notFound();
-  if (component && category) {
-    const links = [
-      ["官网", component.website],
-      ["文档", component.docsUrl],
-      ["GitHub", component.github],
-      ["API 文档", component.apiDocsUrl],
-      ["MCP 服务", component.mcpServerUrl],
-      ["CLI 文档", component.cliDocsUrl],
-    ].filter((pair): pair is [string, string] => !!pair[1]);
-    return (
-      <Shell locale="zh">
-        <section className="page-hero site-width">
-          <Link className="text-link" href={`/zh/resources/${category.slug}`}>
-            ← {categoryZh[category.slug].title}
-          </Link>
-          <p className="eyebrow spaced">COMPONENT / {category.title}</p>
-          <h1>{component.name}</h1>
-          <p className="hero-copy">{componentZh[component.slug]}</p>
-          <div className="host-links">
-            {links.map(([label, url]) => (
-              <a
-                key={label}
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {label} ↗
-              </a>
-            ))}
-          </div>
-        </section>
-        <section className="site-section">
-          <div className="site-width reading-width">
-            <h2>Agent 集成能力</h2>
-            <dl className="event-facts">
-              <div>
-                <dt>MCP</dt>
-                <dd>{component.mcpSupport ? "支持" : "未收录支持信息"}</dd>
-              </div>
-              <div>
-                <dt>CLI</dt>
-                <dd>
-                  {component.cliSupport
-                    ? `支持${component.cliName ? ` · ${component.cliName}` : ""}`
-                    : "未收录支持信息"}
-                </dd>
-              </div>
-              <div>
-                <dt>许可证</dt>
-                <dd>{component.license || "请查阅官方说明"}</dd>
-              </div>
-            </dl>
-            {component.cliInstall && (
-              <>
-                <h2 className="subheading">CLI 安装命令</h2>
-                <pre className="code-block">
-                  <code>{component.cliInstall}</code>
-                </pre>
-              </>
-            )}
-            {!!component.agentSkills?.length && (
-              <>
-                <h2 className="subheading">Agent Skills</h2>
-                <p className="muted-copy">
-                  Skills 与 MCP 是独立能力，以下为已收录的真实项目链接。
-                </p>
-                <div className="host-links">
-                  {component.agentSkills.map((s) => (
-                    <a
-                      key={s.url}
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {s.name} ↗
-                    </a>
-                  ))}
-                </div>
-              </>
-            )}
-            <p className="muted-copy">
-              完整技术特性和第三方资料保留在英文资源页；最新能力请查阅官方文档。
-            </p>
-            <Link
-              className="button button-outline"
-              href={`/resources/${category.slug}/${component.slug}`}
-            >
-              查看完整英文技术资料 ↗
-            </Link>
-          </div>
-        </section>
-      </Shell>
-    );
-  }
+  if (component && category) return <ProjectDetail component={component} category={category} locale="zh"/>;
   return (
     <Shell locale="zh">
       <section className="page-hero site-width">
