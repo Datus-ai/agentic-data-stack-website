@@ -5,6 +5,7 @@ import MotionEffects from "@/components/community/MotionEffects";
 import Language from "@/components/community/Language";
 import Analytics from "@/components/Analytics";
 import StructuredData from "@/components/StructuredData";
+import { FeedDiscovery } from "@/components/FeedLinks";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -81,6 +82,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="light" suppressHydrationWarning>
       <head>
+        <FeedDiscovery />
         <StructuredData />
       </head>
       <body
