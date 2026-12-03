@@ -825,3 +825,5 @@ ul.guidelines li::before{content:"";top:29px;width:10px;height:2px;background:va
 .recap-intro .event-recording .bilibili-player{margin-top:0}.recap-company-link{text-decoration:underline;text-underline-offset:3px}.recap-company-link:hover{color:var(--muted)}
 
 .receipt-confirmed .receipt-lead{font-size:16px;line-height:1.7}
+
+.receipt-verification,.receipt-consent{margin-top:20px}
