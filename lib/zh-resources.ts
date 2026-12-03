@@ -1,7 +1,13 @@
+import {additionalCategoryZh, additionalComponentZh} from './ecosystem-additions';
+
 export const categoryZh: Record<
   string,
   { title: string; description: string }
 > = {
+  ...additionalCategoryZh,
+  "agent-memory": {title: "Agent Memory", description: "为 Agent 保存长期记忆、管理上下文和跨会话信息。"},
+  "agent-sandbox": {title: "Agent Sandbox", description: "为 Agent 运行代码和使用工具提供隔离的执行环境。"},
+  "agent-observability": {title: "Agent Observability", description: "追踪、评估和调试 Agent 应用的运行过程。"},
   "catalog-service": {
     title: "目录服务",
     description:
@@ -47,6 +53,15 @@ export const categoryZh: Record<
   },
 };
 export const componentZh: Record<string, string> = {
+  ...additionalComponentZh,
+  dosi: "原生支持 Apache Ossie 的语义层，将统一指标编译为 SQL，并通过 CLI、MCP、REST 和 Python 服务 Agent。",
+  evermind: "面向 AI Agent 的记忆基础设施，旗下 EverOS 提供跨会话、模型与平台的持久记忆。",
+  mem0: "为 Agent 保存跨会话的用户记忆与上下文。",
+  letta: "支持持久记忆和可编程上下文管理的有状态 Agent 平台。",
+  e2b: "为 Agent 执行代码与使用工具提供隔离的云端环境。",
+  modal: "提供云端计算与沙箱，运行 Agent 生成的代码和不受信任的程序。",
+  langfuse: "面向大模型与 Agent 应用的开源追踪、评估和提示词管理平台。",
+  "arize-phoenix": "面向大模型应用与 Agent 工作流的开源可观测性与评估工具。",
   "apache-polaris":
     "Apache Iceberg 的开源目录，提供基于 REST 的跨引擎互操作能力。",
   "unity-catalog": "面向数据与 AI 的开源统一目录，支持多格式、多引擎治理。",

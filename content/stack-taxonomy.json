@@ -1,0 +1,235 @@
+{
+  "layers": [
+    {
+      "id": "data-agents",
+      "label": {
+        "en": "Data Agents",
+        "zh": "Data Agents"
+      }
+    },
+    {
+      "id": "modern-data-stack",
+      "label": {
+        "en": "Modern Data Stack",
+        "zh": "Modern Data Stack"
+      }
+    },
+    {
+      "id": "agent-infra",
+      "label": {
+        "en": "Agent Infra",
+        "zh": "Agent 基础设施"
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "id": "data-analytic-agents",
+      "layer": "data-agents",
+      "label": {
+        "en": "Data Analytic Agents",
+        "zh": "数据分析 Agent"
+      }
+    },
+    {
+      "id": "data-engineering-agent",
+      "layer": "data-agents",
+      "label": {
+        "en": "Data Engineering Agent",
+        "zh": "数据工程 Agent"
+      }
+    },
+    {
+      "id": "data-ops-agent",
+      "layer": "data-agents",
+      "label": {
+        "en": "Data Ops Agent",
+        "zh": "数据运维 Agent"
+      }
+    },
+    {
+      "id": "data-context-store",
+      "layer": "data-agents",
+      "label": {
+        "en": "Data Context Store",
+        "zh": "数据上下文存储"
+      }
+    },
+    {
+      "id": "context-building-tools",
+      "layer": "data-agents",
+      "label": {
+        "en": "Context Building Tools",
+        "zh": "上下文构建工具"
+      }
+    },
+    {
+      "id": "data-source",
+      "layer": "modern-data-stack",
+      "label": {
+        "en": "Data Source",
+        "zh": "数据源"
+      }
+    },
+    {
+      "id": "etl-tools",
+      "layer": "modern-data-stack",
+      "label": {
+        "en": "ETL Tools",
+        "zh": "ETL 工具"
+      }
+    },
+    {
+      "id": "streaming-engine",
+      "layer": "modern-data-stack",
+      "label": {
+        "en": "Streaming Engine",
+        "zh": "流式引擎"
+      }
+    },
+    {
+      "id": "batch-engine",
+      "layer": "modern-data-stack",
+      "label": {
+        "en": "Batch Engine",
+        "zh": "批处理引擎"
+      }
+    },
+    {
+      "id": "data-warehouse",
+      "layer": "modern-data-stack",
+      "label": {
+        "en": "Data Warehouse",
+        "zh": "数据仓库"
+      }
+    },
+    {
+      "id": "data-lake",
+      "layer": "modern-data-stack",
+      "label": {
+        "en": "Data Lake",
+        "zh": "数据湖"
+      }
+    },
+    {
+      "id": "data-science-ml-platform",
+      "layer": "modern-data-stack",
+      "label": {
+        "en": "Data Science & ML Platform",
+        "zh": "数据科学与机器学习平台"
+      }
+    },
+    {
+      "id": "query-engine",
+      "layer": "modern-data-stack",
+      "label": {
+        "en": "Query Engine",
+        "zh": "查询引擎"
+      }
+    },
+    {
+      "id": "realtime-analytics",
+      "layer": "modern-data-stack",
+      "label": {
+        "en": "Realtime Analytics",
+        "zh": "实时分析"
+      }
+    },
+    {
+      "id": "bi",
+      "layer": "modern-data-stack",
+      "label": {
+        "en": "BI",
+        "zh": "商业智能"
+      }
+    },
+    {
+      "id": "data-app",
+      "layer": "modern-data-stack",
+      "label": {
+        "en": "Data App",
+        "zh": "数据应用"
+      }
+    },
+    {
+      "id": "semantic-layer",
+      "layer": "modern-data-stack",
+      "label": {
+        "en": "Semantic Layer",
+        "zh": "语义层"
+      }
+    },
+    {
+      "id": "metadata",
+      "layer": "modern-data-stack",
+      "label": {
+        "en": "Metadata",
+        "zh": "元数据"
+      }
+    },
+    {
+      "id": "quality-testing",
+      "layer": "modern-data-stack",
+      "label": {
+        "en": "Quality & Testing",
+        "zh": "数据质量与测试"
+      }
+    },
+    {
+      "id": "data-security",
+      "layer": "modern-data-stack",
+      "label": {
+        "en": "Data Security",
+        "zh": "数据安全"
+      }
+    },
+    {
+      "id": "data-observability",
+      "layer": "modern-data-stack",
+      "label": {
+        "en": "Data Observability",
+        "zh": "数据可观测性"
+      }
+    },
+    {
+      "id": "agent-memory",
+      "layer": "agent-infra",
+      "label": {
+        "en": "Agent Memory",
+        "zh": "Agent 记忆"
+      }
+    },
+    {
+      "id": "inference-infra",
+      "layer": "agent-infra",
+      "label": {
+        "en": "Inference Infra",
+        "zh": "推理基础设施"
+      }
+    },
+    {
+      "id": "post-training-infra",
+      "layer": "agent-infra",
+      "label": {
+        "en": "(Post-)Training Infra",
+        "zh": "训练与后训练基础设施"
+      }
+    },
+    {
+      "id": "agent-sandbox",
+      "layer": "agent-infra",
+      "label": {
+        "en": "Agent Sandbox",
+        "zh": "Agent 沙箱"
+      }
+    },
+    {
+      "id": "agent-observability",
+      "layer": "agent-infra",
+      "label": {
+        "en": "Agent Observability",
+        "zh": "Agent 可观测性"
+      }
+    }
+  ]
+}

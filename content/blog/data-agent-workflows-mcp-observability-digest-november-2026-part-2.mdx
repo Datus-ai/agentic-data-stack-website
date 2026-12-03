@@ -1,0 +1,114 @@
+---
+contentType: industry
+series: biweekly-digest
+coverageStart: "2026-11-16"
+coverageEnd: "2026-11-30"
+title: "Data Agent Trends: MCP Skills, Data Workflows & Observability | November 16–30, 2026"
+description: "A biweekly digest of data agent market trends covering OpenAI Data Agent, Collate ontology, Claude MCP Skills, Docling document parsing, and LangSmith observability."
+date: "2026-12-03"
+author: "Agentic Data Stack Community"
+keywords: ["data agent trends", "agentic data stack", "MCP skills", "data workflows", "ontology", "document parsing", "agent observability", "biweekly AI digest"]
+tags: ["Biweekly Digest", "Data Agents", "Ontology", "MCP", "Document Processing", "Agent Observability"]
+stackBlocks: ["data-analytic-agents", "semantic-layer", "metadata", "data-context-store", "etl-tools", "agent-observability"]
+image: "/images/og-image.png"
+---
+
+**Agentic Data Stack Biweekly Digest · Issue 02 · Coverage: November 16–30, 2026**
+
+Every two weeks, we curate market developments and practical insights across the Agentic Data Stack: data agents, business context, data infrastructure, and the systems that make agent workflows reliable. We select relevant product releases, open-source updates, and engineering advances rather than catalog every vendor announcement. [Subscribe to the newsletter](/newsletter) to receive the biweekly digest by email.
+
+The second half of November offered several concrete examples of how agents interact with data: through analytical interfaces, governed context graphs, document-conversion pipelines, and tools that carry workflow guidance.
+
+Our focus in this edition is the path from a user’s question to a result that someone can inspect and reuse. The selection includes product demonstrations, releases, an open-source update, and an architectural perspective.
+
+## Data agents and analytical interfaces
+
+### OpenAI demonstrates the Data Agent in ChatGPT
+
+*November 20 · Official product demonstration*
+
+OpenAI’s “Meet the Data Agent in ChatGPT” video presents the [Data plugin](https://chatgpt.com/plugins/Plugin_fc9843a6fb34819195d6c7802398a8a7) for asking questions about data, creating visualizations and dashboards, and sharing reports. The accompanying description covers files, connected tools, and skills for data quality, KPI definition, and business analysis. Availability depends on workspace settings. [Watch OpenAI’s demonstration](https://www.youtube.com/watch?v=KrlfehIapEA).
+
+For builders, the interface illustrates how several analytical tasks can sit within one workflow. The evaluation still needs to follow the evidence: which files and systems were used, how a KPI was defined, and whether another person can reproduce the result. A polished chart is only one part of a dependable analytical output.
+
+## Metadata, ontology, and business context
+
+### Collate 2.1 connects ontology modeling with agent access and approval workflows
+
+*November 17 · Product release announcement*
+
+Collate announced [Ontology Studio](https://www.getcollate.io/ontology-studio) for creating concepts, typed relationships, and mappings to data, with graph access through MCP. The release also describes memories derived from uploaded files and conversations, and governance workflows that stage changes until approval. Its availability table distinguishes Collate capabilities from those included in open-source [OpenMetadata](https://github.com/open-metadata/OpenMetadata); Ontology Studio and Memory Agent are listed as Collate features. [Read Collate’s release announcement](https://www.getcollate.io/blog/announcing-collate-21).
+
+
+
+<figure>
+  <a href="/images/blog/biweekly-digest/collate-ontology-studio.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Collate Ontology Studio screenshot showing loan and account concepts, typed relationships and a business loan details panel.">
+    <img src="/images/blog/biweekly-digest/collate-ontology-studio.png" alt="Collate Ontology Studio screenshot showing loan and account concepts, typed relationships and a business loan details panel." width="2048" height="1199" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Ontology Studio displays business concepts and their relationships. Source: <a href="https://www.getcollate.io/blog/announcing-collate-21" target="_blank" rel="noopener noreferrer">Collate</a>. Open the image for full size.</figcaption>
+</figure>
+
+The workflow worth examining is how a statement becomes authoritative. A definition extracted from a document may be useful immediately as evidence, but promoting it into shared business meaning requires review. Teams should check whether that transition preserves provenance and makes approval status clear to consuming agents.
+
+## Tool access and agent execution
+
+### Anthropic adds Skills over MCP and support for longer, interactive work
+
+*November 24 · Product update*
+
+Anthropic announced [Skills over MCP](https://code.claude.com/docs/en/mcp) in public beta, allowing servers to distribute workflow guidance alongside tools. It also announced general availability of Tasks and Elicitation in Claude and Claude Code, with organizational rollout qualifications. File Uploads was described as coming soon. Tasks support background operations; Elicitation lets a server request input during an operation. [Read Anthropic’s announcement](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more).
+
+
+
+<figure>
+  <a href="/images/blog/biweekly-digest/claude-skills-over-mcp.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Anthropic diagram showing Skills, tools and resources delivered together through an MCP server.">
+    <img src="/images/blog/biweekly-digest/claude-skills-over-mcp.png" alt="Anthropic diagram showing Skills, tools and resources delivered together through an MCP server." width="3840" height="2160" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Skills over MCP combines workflow guidance with tools and resources. Source: <a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more" target="_blank" rel="noopener noreferrer">Anthropic</a>. Open the image for full size.</figcaption>
+</figure>
+
+This matters when a data tool needs to explain how it should be used. A workflow can include selecting an approved metric, checking prerequisites, and requesting confirmation before a consequential action. Builders should evaluate guidance, authentication, and enforced permissions separately: instructions can help an agent follow a process, while access controls determine what it can actually do.
+
+## Ingestion and document processing
+
+### Docling adds Granite Docling V2 presets
+
+*November 30 · Open-source update*
+
+[Docling](https://github.com/docling-project/docling) 2.155.0 added presets for Granite Docling V2’s 500M and 2B models, including MLX support. IBM’s model documentation describes conversion from page images into DocLang, which represents content together with layout, reading order, and structured elements such as tables and formulas. The 2B model card lists an Apache 2.0 license. [Read the Docling release](https://github.com/docling-project/docling/releases/tag/v2.155.0) and [IBM’s model documentation](https://huggingface.co/ibm-granite/granite-docling-v2-2b).
+
+
+
+<figure>
+  <a href="/images/blog/biweekly-digest/ibm-doclang-document-structure.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size IBM DocLang example mapping document layout, reading order, tables, captions and formulas into structured markup.">
+    <img src="/images/blog/biweekly-digest/ibm-doclang-document-structure.png" alt="IBM DocLang example mapping document layout, reading order, tables, captions and formulas into structured markup." width="2400" height="1524" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>A source page and its structured DocLang representation, shown side by side. Source: <a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b" target="_blank" rel="noopener noreferrer">IBM Granite</a>. Open the image for full size.</figcaption>
+</figure>
+
+For document-grounded data agents, structure is part of the evidence. A table header determines what a value means; a caption or footnote may qualify a conclusion. Evaluations should therefore test whether those relationships survive conversion, alongside text recognition accuracy.
+
+## Agent observability and evaluation
+
+### LangChain describes an “Agent Lake” for traces and outcomes
+
+*November 24 · Architecture perspective*
+
+LangChain outlined an Agent Lake architecture combining storage optimized for agent traces with computation for searching, analyzing, and learning from them. The article emphasizes outcomes alongside execution traces and describes how [LangSmith](/resources/agent-observability/langsmith) uses evaluation signals and analysis tools to support improvement. This is an architectural account of the platform, rather than a claim that every underlying capability launched that day. [Read LangChain’s architecture article](https://www.langchain.com/blog/the-agent-lake).
+
+
+
+<figure>
+  <a href="/images/blog/biweekly-digest/langsmith-agent-lake.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size LangSmith Agent Lake diagram connecting production traces to evaluators, AI Search and agent improvement workflows.">
+    <img src="/images/blog/biweekly-digest/langsmith-agent-lake.png" alt="LangSmith Agent Lake diagram connecting production traces to evaluators, AI Search and agent improvement workflows." width="3200" height="1485" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>LangChain’s Agent Lake architecture links production traces to evaluation and improvement. Source: <a href="https://www.langchain.com/blog/the-agent-lake" target="_blank" rel="noopener noreferrer">LangChain</a>. Open the image for full size.</figcaption>
+</figure>
+
+For data agents, this suggests connecting operational records to analytical outcomes. A successful SQL execution says little about whether the business question was answered correctly. Useful [agent evaluation](/blog/agentic-data-stack-evaluation-framework) records should connect the question, chosen definitions, queries, evidence, user feedback, and eventual acceptance or correction.
+
+## A question for builders
+
+Can a reviewer follow a result back through the workflow, identify the business definition it used, inspect the source evidence, and understand where a human decision changed the outcome? That traceability should inform how we evaluate the tools at every layer.
+
+[Read the November 1–15 digest](/blog/data-agent-ontology-memory-digest-november-2026-part-1) · [Explore data agent and infrastructure tools](/agentic-data-tools)

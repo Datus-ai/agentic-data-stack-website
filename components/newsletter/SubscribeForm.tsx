@@ -16,8 +16,8 @@ export default function SubscribeForm({ compact, locale = "en" }: { compact?: bo
   if (compact) return form;
   return <div className="subscribe-card rounded-2xl">
     <div className="subscribe-card-head"><div>
-      <h3>{zh ? "Agentic Data Stack 周刊" : "Agentic Data Stack Weekly"}</h3>
-      <p>{zh ? "为数据工程师与团队负责人整理数据基础设施、Agent 工具与社区动态。" : "Curated news on data infrastructure, agent tooling, and the evolving data stack. For data engineers and team leaders."}</p>
+      <h3>{zh ? "Agentic Data Stack 双周简报" : "Agentic Data Stack Biweekly Digest"}</h3>
+      <p>{zh ? "每两周精选 Data Agent、业务上下文、数据基础设施的行业趋势与实践洞察，订阅后通过邮件接收。" : "Get our biweekly digest of market trends, product releases, open-source developments, and practical insights across the Agentic Data Stack."}</p>
     </div></div>
     {form}
   </div>;

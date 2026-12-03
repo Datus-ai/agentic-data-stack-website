@@ -1,4 +1,6 @@
 ---
+contentType: practice
+stackBlocks: ["semantic-layer", "data-context-store"]
 title: "让 Agent 懂业务：Datus 语义层构建实践"
 description: "杭州站演讲整理：从知识文档、语义模型与本体出发，把业务上下文变成 Agent 可复用的分析基础。"
 ---

@@ -14,6 +14,12 @@ export interface BlogFrontmatter {
   image?: string;
   tags?: string[];
   draft?: boolean;
+  contentType?: "industry" | "practice" | "perspective" | "recap";
+  stackBlocks?: string[];
+  sourceUrl?: string;
+  series?: "biweekly-digest";
+  coverageStart?: string;
+  coverageEnd?: string;
 }
 
 export interface BlogPost {

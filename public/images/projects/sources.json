@@ -1,0 +1,556 @@
+{
+  "apache-polaris": {
+    "source": "https://polaris.apache.org/favicons/apple-touch-icon.png",
+    "website": "https://polaris.apache.org",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "unity-catalog": {
+    "source": "https://unitycatalog.io/apple-touch-icon.png",
+    "website": "https://www.unitycatalog.io",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "gravitino": {
+    "source": "https://gravitino.apache.org/img/apache-gravitino.svg",
+    "website": "https://gravitino.apache.org",
+    "note": "Official Apache Gravitino project mark, cropped from the website wordmark."
+  },
+  "hive-metastore": {
+    "source": "https://hive.apache.org//images/apple-touch-icon.png",
+    "website": "https://hive.apache.org",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "apache-iceberg": {
+    "source": "https://iceberg.apache.org/assets/images/favicon-96x96.png",
+    "website": "https://iceberg.apache.org",
+    "size": [
+      96,
+      96
+    ]
+  },
+  "delta-lake": {
+    "source": "https://delta.io/apple-touch-icon.png",
+    "website": "https://delta.io",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "apache-hudi": {
+    "source": "https://hudi.apache.org/assets/images/favicon.ico",
+    "website": "https://hudi.apache.org",
+    "size": [
+      32,
+      32
+    ]
+  },
+  "apache-paimon": {
+    "source": "https://www.google.com/s2/favicons?sz=128&domain_url=https%3A%2F%2Fpaimon.apache.org",
+    "website": "https://paimon.apache.org",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "trino": {
+    "source": "https://trino.io/favicon.ico",
+    "website": "https://trino.io",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "duckdb": {
+    "source": "https://duckdb.org/images/favicon/apple-touch-icon.png",
+    "website": "https://duckdb.org",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "apache-spark": {
+    "source": "https://spark.apache.org/favicon.ico",
+    "website": "https://spark.apache.org",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "starrocks": {
+    "source": "https://www.starrocks.io/21782839.fs1.hubspotusercontent-na1.net/hubfs/21782839/favicon-starrocks-1.ico.png",
+    "website": "https://www.starrocks.io",
+    "size": [
+      32,
+      32
+    ]
+  },
+  "clickhouse": {
+    "source": "https://clickhouse.com/apple-icon.png?apple-icon.18ftzencg_4sl.png",
+    "website": "https://clickhouse.com",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "dosi": {
+    "source": "/images/organizations/datus.svg",
+    "website": "https://dosi.datus.ai/",
+    "size": [
+      128,
+      128
+    ],
+    "note": "Existing Datus publisher brand mark. DOSI documentation uses a generic documentation favicon."
+  },
+  "cube": {
+    "source": "https://cube.dev/apple-touch-icon.png",
+    "website": "https://cube.dev",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "dbt-semantic-layer": {
+    "source": "https://www.getdbt.com/img/site-meta/apple-touch-icon.png",
+    "website": "https://www.getdbt.com/product/semantic-layer",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "airbyte": {
+    "source": "https://airbyte.com/apple-touch-icon.png?v=20260618",
+    "website": "https://airbyte.com",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "dbt": {
+    "source": "https://www.getdbt.com/img/site-meta/apple-touch-icon.png",
+    "website": "https://www.getdbt.com",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "apache-flink": {
+    "source": "https://flink.apache.org/favicon.png",
+    "website": "https://flink.apache.org",
+    "size": [
+      16,
+      16
+    ]
+  },
+  "apache-superset": {
+    "source": "https://superset.apache.org/img/favicon.ico",
+    "website": "https://superset.apache.org",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "metabase": {
+    "source": "https://cdn.metabase.com/images/apple-touch-icon.png",
+    "website": "https://www.metabase.com",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "redash": {
+    "source": "https://redash.io/assets/images/favicon.ico",
+    "website": "https://redash.io",
+    "size": [
+      16,
+      16
+    ]
+  },
+  "lightdash": {
+    "source": "https://www.lightdash.com/apple-icon.png?fdf3e87af7d2771e",
+    "website": "https://www.lightdash.com",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "datusai": {
+    "source": "/images/organizations/datus.svg",
+    "website": "https://datus.ai",
+    "size": [
+      128,
+      128
+    ],
+    "note": "Existing Datus publisher brand mark. DOSI documentation uses a generic documentation favicon."
+  },
+  "wrenai": {
+    "source": "https://www.getwren.ai/favicon_io/apple-touch-icon.png?v=3",
+    "website": "https://www.getwren.ai",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "langchain": {
+    "source": "https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69a17e4f0c916c644f4de1cd_webclip%20lg.png",
+    "website": "https://www.langchain.com",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "crewai": {
+    "source": "https://crewai.com/favicon.ico?favicon.9df2505d.ico",
+    "website": "https://www.crewai.com",
+    "size": [
+      32,
+      32
+    ]
+  },
+  "apache-airflow": {
+    "source": "https://airflow.apache.org/favicons/apple-touch-icon-180x180.png",
+    "website": "https://airflow.apache.org",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "dagster": {
+    "source": "https://dagster.io/site-icons/apple-touch-icon.png",
+    "website": "https://dagster.io",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "neo4j": {
+    "source": "https://neo4j.com/apple-touch-icon.png?v=bOXynyJWa61",
+    "website": "https://neo4j.com",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "tigergraph": {
+    "source": "https://www.tigergraph.com/wp-content/uploads/2020/05/cropped-icon-512-1-270x270-1.png",
+    "website": "https://www.tigergraph.com",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "puppygraph": {
+    "source": "https://www.puppygraph.com/apple-icon.png?apple-icon.02o3nfrgt0l3h.png",
+    "website": "https://www.puppygraph.com",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "nebulagraph": {
+    "source": "https://www.google.com/s2/favicons?sz=128&domain_url=https%3A%2F%2Fwww.nebula-graph.io",
+    "website": "https://www.nebula-graph.io",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "mem0": {
+    "source": "https://www.google.com/s2/favicons?sz=128&domain_url=https%3A%2F%2Fmem0.ai%2F",
+    "website": "https://mem0.ai/",
+    "size": [
+      100,
+      100
+    ]
+  },
+  "letta": {
+    "source": "https://www.letta.com/assets/images/webclip.png",
+    "website": "https://www.letta.com/",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "e2b": {
+    "source": "https://e2b.dev/apple-icon.png?apple-icon.2h_70q4cu8mj-.png",
+    "website": "https://e2b.dev/",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "modal": {
+    "source": "https://modal.com/assets/apple-touch-icon.png",
+    "website": "https://modal.com/",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "langfuse": {
+    "source": "https://langfuse.com/apple-touch-icon.png",
+    "website": "https://langfuse.com/",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "arize-phoenix": {
+    "source": "https://arize.com/wp-content/themes/arize-2022/images/favicon.png",
+    "website": "https://arize.com/phoenix/",
+    "size": [
+      32,
+      32
+    ]
+  },
+  "evermind": {
+    "source": "https://framerusercontent.com/images/gyZjg3KTW1aU7rDyZ8DLrTiXhk.png",
+    "website": "https://evermind.ai/",
+    "note": "Official website apple-touch-icon."
+  },
+  "basedash": {
+    "source": "https://www.basedash.com/apple-touch-icon.png",
+    "website": "https://www.basedash.com/",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "julius-ai": {
+    "source": "https://julius.ai/favicon.ico",
+    "website": "https://julius.ai/",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "textql": {
+    "source": "https://www.textql.com/favicon.ico",
+    "website": "https://www.textql.com/",
+    "size": [
+      32,
+      32
+    ]
+  },
+  "hex": {
+    "source": "https://hex.tech/favicon.ico",
+    "website": "https://hex.tech/",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "deepnote": {
+    "source": "https://deepnote.com/favicon.ico",
+    "website": "https://deepnote.com/",
+    "size": [
+      32,
+      32
+    ]
+  },
+  "atlan": {
+    "source": "https://atlan.com/favicon-96x96.png",
+    "website": "https://atlan.com/",
+    "size": [
+      96,
+      96
+    ]
+  },
+  "alation": {
+    "source": "https://www.alation.com/favicon.ico",
+    "website": "https://www.alation.com/",
+    "size": [
+      64,
+      64
+    ]
+  },
+  "honeydew": {
+    "source": "https://honeydew.ai/apple-touch-icon.png",
+    "website": "https://honeydew.ai/",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "relationalai": {
+    "source": "https://cdn.prod.website-files.com/68c66131e7dc76329c719913/690477f94df90de2ed733246_rel-webclip.jpg",
+    "website": "https://www.relational.ai/",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "snowflake": {
+    "source": "https://www.google.com/s2/favicons?sz=128&domain_url=https%3A%2F%2Fwww.snowflake.com%2Fen%2F",
+    "website": "https://www.snowflake.com/en/",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "databricks": {
+    "source": "https://www.databricks.com/en-website-assets/icons/icon-48x48.png?v=c9b9916c3b27dc51866c46b79a6e9b88",
+    "website": "https://www.databricks.com/",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "motherduck": {
+    "source": "https://motherduck.com/apple-touch-icon.png",
+    "website": "https://motherduck.com/",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "unstructured": {
+    "source": "https://unstructured.io/apple-touch-icon.png?v=20260223",
+    "website": "https://unstructured.io/",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "fivetran": {
+    "source": "https://cdn.prod.website-files.com/6130fa1501794ed4d11867ba/6a10657efae8d58934eddd4b_Webclip%20%5BLight%5D.png",
+    "website": "https://www.fivetran.com/",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "apache-kafka": {
+    "source": "https://apache.org/logos/res/kafka/kafka_highres.png",
+    "website": "https://kafka.apache.org/",
+    "note": "Official Kafka project symbol cropped from the published logo, replacing the ASF favicon."
+  },
+  "llamaparse": {
+    "source": "https://www.llamaindex.ai/apple-touch-icon.png",
+    "website": "https://www.llamaindex.ai/llamaparse",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "sqlmesh": {
+    "source": "https://sqlmesh.readthedocs.io/en/stable/_readthedocs/html/favicon.svg",
+    "website": "https://sqlmesh.readthedocs.io/en/stable/",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "qdrant": {
+    "source": "https://qdrant.tech/favicon/apple-touch-icon.png",
+    "website": "https://qdrant.tech/",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "pgvector": {
+    "source": "https://www.postgresql.org/media/img/about/press/elephant.png",
+    "website": "https://github.com/pgvector/pgvector",
+    "size": [
+      124,
+      128
+    ],
+    "note": "PostgreSQL parent-project mark used for the pgvector extension."
+  },
+  "pinecone": {
+    "source": "https://www.pinecone.io/favicon.ico?favicon.3h22rnse5hgll.ico",
+    "website": "https://www.pinecone.io/",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "weaviate": {
+    "source": "https://weaviate.io/img/favicon.ico",
+    "website": "https://weaviate.io/",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "zep": {
+    "source": "https://www.getzep.com/apple-touch-icon.png",
+    "website": "https://www.getzep.com/",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "prefect": {
+    "source": "https://www.prefect.io/favicon.ico?favicon.2_tzich_gaey5.ico",
+    "website": "https://www.prefect.io/",
+    "size": [
+      32,
+      32
+    ]
+  },
+  "langgraph": {
+    "source": "https://docs.langchain.com/mintlify-assets/_mintlify/favicons/langchain-5e9cc07a/YSQua9Gt91yRswvJ/_generated/favicon/apple-touch-icon.png",
+    "website": "https://docs.langchain.com/oss/python/langgraph/overview",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "pydanticai": {
+    "source": "https://pydantic.dev/docs/favicon.png",
+    "website": "https://ai.pydantic.dev/",
+    "size": [
+      32,
+      32
+    ]
+  },
+  "braintrust": {
+    "source": "https://www.braintrust.dev/icon180.png?v=2",
+    "website": "https://www.braintrust.dev/",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "ragas": {
+    "source": "https://www.ragas.io/favicon.ico",
+    "website": "https://www.ragas.io/",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "langsmith": {
+    "source": "https://cdn.prod.website-files.com/65b8cd72835ceeacd4449a53/69a17e4f0c916c644f4de1cd_webclip%20lg.png",
+    "website": "https://www.langchain.com/langsmith/observability",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "composio": {
+    "source": "https://composio.dev/apple-touch-icon.png",
+    "website": "https://composio.dev/",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "arcade": {
+    "source": "https://www.arcade.dev/_astro/webclip.BtBvSIiE.png",
+    "website": "https://www.arcade.dev/",
+    "size": [
+      128,
+      128
+    ]
+  }
+}

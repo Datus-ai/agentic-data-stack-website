@@ -7,13 +7,13 @@ import { getAllNewsletterIssues } from "@/lib/newsletter";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/newsletter", languages: { en: "/newsletter", "zh-CN": `/zh${"/newsletter"}` } },
-  title: "Free Newsletter: Agentic Data Stack Weekly Updates",
+  title: "Free Newsletter: Agentic Data Stack Biweekly Digest",
   description:
-    "Get curated weekly insights on agentic data infrastructure, AI tooling, and modern data stacks. Built for data engineers and team leaders. Subscribe free—no spam.",
+    "Get curated biweekly insights on agentic data infrastructure, AI tooling, and modern data stacks. Built for data engineers and team leaders. Subscribe free—no spam.",
   openGraph: {
-    title: "Free Newsletter: Agentic Data Stack Weekly Updates",
+    title: "Free Newsletter: Agentic Data Stack Biweekly Digest",
     description:
-      "Get curated weekly insights on agentic data infrastructure, AI tooling, and modern data stacks. Built for data engineers. Subscribe free.",
+      "Get curated biweekly insights on agentic data infrastructure, AI tooling, and modern data stacks. Built for data engineers. Subscribe free.",
     type: "website",
   },
 };
@@ -42,11 +42,11 @@ export default function NewsletterPage() {
                   d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75"
                 />
               </svg>
-              Weekly Digest
+              Biweekly Digest
             </div>
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
               <span className="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">
-                Agentic Data Stack Weekly
+                Agentic Data Stack Biweekly Digest
               </span>
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-muted">

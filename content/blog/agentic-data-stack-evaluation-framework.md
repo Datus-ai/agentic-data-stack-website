@@ -1,4 +1,6 @@
 ---
+contentType: perspective
+stackBlocks: ["quality-testing", "agent-observability"]
 title: "Agentic Data Stack Evaluation Framework: 6 Principles That Define Agent-Ready Systems"
 description: "Evaluate agent-ready data platforms with 6 principles: CLI/MCP interfaces, progressive skills, versioning & rollback, serverless scalability, dual-mode execution, and stability-first design."
 date: "2026-03-18"

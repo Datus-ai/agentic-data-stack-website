@@ -1,4 +1,6 @@
 ---
+contentType: perspective
+stackBlocks: ["quality-testing", "agent-observability"]
 title: "Agentic Data Stack 评估框架：定义 Agent-ready 系统的六项原则"
 description: "从 CLI/MCP 接口、渐进式知识获取、版本与回滚、轻量与弹性、双模式执行，以及稳定性六个方面评估数据平台。"
 ---

@@ -1,4 +1,6 @@
 ---
+contentType: practice
+stackBlocks: ["quality-testing", "agent-observability"]
 title: "Agentic Data Stack Evaluation FAQ: Practical Answers for Platform Teams"
 description: "Common questions about evaluating agent-ready data stacks — from measuring readiness quantitatively to making existing tools agent-friendly."
 date: "2026-03-22"

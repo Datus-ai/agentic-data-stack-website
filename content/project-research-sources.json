@@ -1,0 +1,527 @@
+{
+  "atlan": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://a16z.com/your-data-agents-need-context/",
+      "https://atlan.com/",
+      "https://developer.atlan.com/",
+      "https://docs.atlan.com/",
+      "https://docs.atlan.com/product/capabilities/atlan-ai/how-tos/remote-mcp-overview",
+      "https://github.com/atlanhq/agent-toolkit"
+    ],
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": true,
+    "runtimeTested": false
+  },
+  "alation": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://developer.alation.com/dev/docs/open-api-index",
+      "https://github.com/Alation/alation-ai-agent-sdk",
+      "https://www.alation.com/",
+      "https://www.alation.com/aios/catalog/"
+    ],
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "dosi": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://dosi.datus.ai/",
+      "https://dosi.datus.ai/agents/plugin/",
+      "https://dosi.datus.ai/cli/",
+      "https://dosi.datus.ai/mcp/",
+      "https://dosi.datus.ai/rest-api/"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": true,
+    "runtimeTested": false
+  },
+  "honeydew": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://a16z.com/your-data-agents-need-context/",
+      "https://honeydew.ai/",
+      "https://honeydew.ai/ai/",
+      "https://honeydew.ai/apis-and-mcp/"
+    ],
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "relationalai": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://a16z.com/your-data-agents-need-context/",
+      "https://docs.relational.ai/",
+      "https://docs.relational.ai/api/",
+      "https://docs.relational.ai/api/cli/latest/",
+      "https://docs.relational.ai/build/agents/start-with-a-coding-agent",
+      "https://www.relational.ai/"
+    ],
+    "mcpRole": "unverified",
+    "cliVerified": true,
+    "skillsVerified": true,
+    "runtimeTested": false
+  },
+  "unstructured": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://docs.unstructured.io/",
+      "https://docs.unstructured.io/transform/first-request",
+      "https://github.com/Unstructured-IO/unstructured",
+      "https://unstructured.io/",
+      "https://unstructured.io/transform"
+    ],
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "fivetran": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://fivetran.com/docs/fivetran-skills",
+      "https://fivetran.com/docs/getting-started",
+      "https://fivetran.com/docs/mcp-server",
+      "https://fivetran.com/docs/rest-api",
+      "https://www.fivetran.com/"
+    ],
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": true,
+    "runtimeTested": false
+  },
+  "apache-kafka": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://kafka.apache.org/",
+      "https://kafka.apache.org/documentation/",
+      "https://kafka.apache.org/documentation/#api",
+      "https://kafka.apache.org/quickstart"
+    ],
+    "mcpRole": "unverified",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "llamaparse": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://developers.llamaindex.ai/llamaparse/for-agents/mcp/",
+      "https://developers.llamaindex.ai/llamaparse/for-agents/skills/",
+      "https://developers.llamaindex.ai/llamaparse/parse/",
+      "https://developers.llamaindex.ai/llamaparse/parse/guides/api-reference/",
+      "https://www.llamaindex.ai/llamaparse"
+    ],
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": true,
+    "runtimeTested": false
+  },
+  "sqlmesh": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://sqlmesh.readthedocs.io/en/stable/",
+      "https://sqlmesh.readthedocs.io/en/stable/quickstart/cli/",
+      "https://sqlmesh.readthedocs.io/en/stable/reference/overview/"
+    ],
+    "mcpRole": "unverified",
+    "cliVerified": true,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "hex": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://a16z.com/your-data-agents-need-context/",
+      "https://hex.tech/",
+      "https://learn.hex.tech/docs",
+      "https://learn.hex.tech/docs/api-integrations/api/overview",
+      "https://learn.hex.tech/docs/api-integrations/cli",
+      "https://learn.hex.tech/docs/api-integrations/mcp-server"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": true,
+    "runtimeTested": false
+  },
+  "deepnote": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://a16z.com/your-data-agents-need-context/",
+      "https://deepnote.com/",
+      "https://deepnote.com/docs/deepnote-api",
+      "https://deepnote.com/docs/deepnote-cli",
+      "https://deepnote.com/docs/deepnote-mcp",
+      "https://deepnote.com/docs/getting-started"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": true,
+    "runtimeTested": false
+  },
+  "basedash": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://a16z.com/your-data-agents-need-context/",
+      "https://www.basedash.com/",
+      "https://www.basedash.com/docs/features/mcp-server",
+      "https://www.basedash.com/docs/getting-started/welcome"
+    ],
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "julius-ai": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://a16z.com/your-data-agents-need-context/",
+      "https://julius.ai/",
+      "https://julius.ai/articles/launch-week-2025",
+      "https://julius.ai/docs/get-started/welcome"
+    ],
+    "mcpRole": "client",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "textql": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://a16z.com/your-data-agents-need-context/",
+      "https://docs.textql.com/",
+      "https://docs.textql.com/core/admin/cli",
+      "https://docs.textql.com/core/get-started/quickstart",
+      "https://docs.textql.com/core/how-it-works/mcp/ana-as-mcp-server",
+      "https://www.textql.com/"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "prefect": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://docs.prefect.io/v3/api-ref",
+      "https://docs.prefect.io/v3/api-ref/cli",
+      "https://github.com/PrefectHQ/prefect",
+      "https://www.prefect.io/",
+      "https://www.prefect.io/docs/v3/get-started",
+      "https://www.prefect.io/docs/v3/how-to-guides/ai/use-prefect-mcp-server"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "evermind": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://evermind.ai/",
+      "https://evermind.ai/ai-info-page",
+      "https://github.com/EverMind-AI/EverOS",
+      "https://github.com/EverMind-AI/EverOS-MCP"
+    ],
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "mem0": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://docs.mem0.ai/introduction",
+      "https://docs.mem0.ai/llms.txt",
+      "https://docs.mem0.ai/openapi.json",
+      "https://docs.mem0.ai/platform/mem0-mcp",
+      "https://mem0.ai/"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "letta": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://docs.letta.com/",
+      "https://docs.letta.com/configuration/skills",
+      "https://docs.letta.com/platform/cli",
+      "https://docs.letta.com/platform/hosted-mcp",
+      "https://docs.letta.com/quickstart",
+      "https://www.letta.com/"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": true,
+    "runtimeTested": false
+  },
+  "zep": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://help.getzep.com/",
+      "https://help.getzep.com/graphiti/getting-started/welcome",
+      "https://help.getzep.com/v4/overview",
+      "https://help.getzep.com/zep-vs-graphiti",
+      "https://www.getzep.com/"
+    ],
+    "mcpRole": "unverified",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "e2b": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://docs.e2b.dev/",
+      "https://docs.e2b.dev/cli",
+      "https://docs.e2b.dev/client",
+      "https://docs.e2b.dev/mcp-gateway",
+      "https://e2b.dev/"
+    ],
+    "mcpRole": "gateway",
+    "cliVerified": true,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "modal": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://modal.com/",
+      "https://modal.com/docs/cli/latest",
+      "https://modal.com/docs/cli/latest/skills",
+      "https://modal.com/docs/guide/sandboxes",
+      "https://modal.com/docs/reference"
+    ],
+    "mcpRole": "unverified",
+    "cliVerified": true,
+    "skillsVerified": true,
+    "runtimeTested": false
+  },
+  "langfuse": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://github.com/langfuse/skills/tree/main/skills/langfuse",
+      "https://langfuse.com/",
+      "https://langfuse.com/docs",
+      "https://langfuse.com/docs/api-and-data-platform/features/cli",
+      "https://langfuse.com/docs/api-and-data-platform/features/mcp-server",
+      "https://langfuse.com/docs/api-and-data-platform/features/public-api"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": true,
+    "runtimeTested": false
+  },
+  "arize-phoenix": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://arize.com/docs/phoenix",
+      "https://arize.com/docs/phoenix/integrations/developer-tools/cli",
+      "https://arize.com/docs/phoenix/integrations/developer-tools/skills",
+      "https://arize.com/docs/phoenix/integrations/mcp",
+      "https://arize.com/docs/phoenix/sdk-api-reference",
+      "https://arize.com/docs/phoenix/sdk-api-reference/typescript/arizeai-phoenix-cli",
+      "https://arize.com/phoenix/"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": true,
+    "runtimeTested": false
+  },
+  "braintrust": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://docs.braintrust.dev/",
+      "https://docs.braintrust.dev/integrations/developer-tools/mcp",
+      "https://docs.braintrust.dev/reference",
+      "https://docs.braintrust.dev/reference/cli/quickstart",
+      "https://www.braintrust.dev/"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "ragas": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://docs.ragas.io/en/stable/",
+      "https://docs.ragas.io/en/stable/getstarted/install/",
+      "https://docs.ragas.io/en/stable/references/",
+      "https://www.ragas.io/"
+    ],
+    "mcpRole": "unverified",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "langsmith": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://docs.langchain.com/langsmith/observability",
+      "https://docs.langchain.com/langsmith/skills",
+      "https://reference.langchain.com/python/langsmith/",
+      "https://www.langchain.com/langsmith/observability",
+      "https://github.com/langchain-ai/langsmith-mcp-server"
+    ],
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": true,
+    "runtimeTested": false
+  },
+  "snowflake": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://a16z.com/your-data-agents-need-context/",
+      "https://docs.snowflake.com/en/",
+      "https://docs.snowflake.com/en/developer-guide/snowflake-cli/index",
+      "https://docs.snowflake.com/en/developer-guide/sql-api/index",
+      "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp",
+      "https://www.snowflake.com/en/"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "databricks": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://a16z.com/your-data-agents-need-context/",
+      "https://docs.databricks.com/api/workspace/introduction",
+      "https://docs.databricks.com/aws/en",
+      "https://docs.databricks.com/aws/en/agents/mcp-tools",
+      "https://docs.databricks.com/aws/en/dev-tools/cli/",
+      "https://www.databricks.com/"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "motherduck": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://a16z.com/your-data-agents-need-context/",
+      "https://github.com/motherduckdb/mcp-server-motherduck",
+      "https://motherduck.com/",
+      "https://motherduck.com/docs/",
+      "https://motherduck.com/docs/getting-started/"
+    ],
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "qdrant": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://api.qdrant.tech/",
+      "https://github.com/qdrant/mcp-server-qdrant",
+      "https://qdrant.tech/",
+      "https://qdrant.tech/documentation/"
+    ],
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "pgvector": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://github.com/pgvector/pgvector",
+      "https://github.com/pgvector/pgvector#querying",
+      "https://www.postgresql.org/docs/current/app-psql.html"
+    ],
+    "mcpRole": "unverified",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "pinecone": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://docs.pinecone.io/home",
+      "https://docs.pinecone.io/reference/api/introduction",
+      "https://github.com/pinecone-io/pinecone-mcp",
+      "https://www.pinecone.io/"
+    ],
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "weaviate": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://docs.weaviate.io/weaviate",
+      "https://docs.weaviate.io/weaviate/config-refs",
+      "https://github.com/weaviate/mcp-server-weaviate",
+      "https://weaviate.io/"
+    ],
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "langgraph": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://docs.langchain.com/oss/python/langchain/mcp",
+      "https://docs.langchain.com/oss/python/langgraph/overview",
+      "https://reference.langchain.com/python/langgraph/"
+    ],
+    "mcpRole": "client",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "pydanticai": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://ai.pydantic.dev/",
+      "https://ai.pydantic.dev/api/agent/",
+      "https://ai.pydantic.dev/mcp/client/",
+      "https://pydantic.dev/docs/ai/overview/coding-agent-skills/"
+    ],
+    "mcpRole": "client",
+    "cliVerified": false,
+    "skillsVerified": true,
+    "runtimeTested": false
+  },
+  "composio": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://composio.dev/",
+      "https://docs.composio.dev/docs",
+      "https://docs.composio.dev/docs/sessions-via-mcp",
+      "https://docs.composio.dev/reference"
+    ],
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": true,
+    "runtimeTested": false
+  },
+  "arcade": {
+    "reviewedAt": "2026-12-03",
+    "sourceUrls": [
+      "https://docs.arcade.dev/en/home",
+      "https://docs.arcade.dev/en/references/api",
+      "https://docs.arcade.dev/en/references/arcade-cli",
+      "https://www.arcade.dev/"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": false,
+    "runtimeTested": false
+  }
+}

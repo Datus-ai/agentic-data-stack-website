@@ -1,4 +1,6 @@
 ---
+contentType: practice
+stackBlocks: ["semantic-layer", "data-context-store"]
 title: "Helping Agents Understand Business: Datus Semantic Layer Practice"
 description: "A Hangzhou talk write-up on business knowledge, semantic models and ontology as reusable context for data agents."
 date: "2026-12-01"

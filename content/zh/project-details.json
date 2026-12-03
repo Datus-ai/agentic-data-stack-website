@@ -1,0 +1,2181 @@
+{
+  "apache-polaris": {
+    "mainFeatures": [
+      "实现 Iceberg REST API 的目录，支持多种计算引擎互操作",
+      "支持 AWS S3、Azure Storage、Google Cloud Storage 和 MinIO 等云存储",
+      "基于角色的访问控制（RBAC）与分层权限管理",
+      "与外部 Iceberg REST 目录及 Hive Metastore 进行目录联邦",
+      "集成 Open Policy Agent（OPA），提供外部授权",
+      "临时凭证分发与自动凭证轮换",
+      "通过 Generic Tables 管理非 Iceberg 表格式",
+      "通过 Kubernetes Helm 部署，并集成 Prometheus 和 Jaeger 遥测"
+    ],
+    "externalLinks": [
+      {
+        "title": "Polaris MCP 服务文档",
+        "description": "通过 Python MCP 服务封装 Polaris REST API，供 Agent 和 IDE 集成。"
+      },
+      {
+        "title": "REST API 规范",
+        "description": "目录、命名空间、表、主体和策略管理的 OpenAPI 规范。"
+      },
+      {
+        "title": "CLI 参考",
+        "description": "通过命令行管理目录、主体、角色与权限。"
+      },
+      {
+        "title": "Apache Polaris 源码",
+        "description": "Iceberg REST 目录实现的主要代码仓库。"
+      },
+      {
+        "title": "Polaris 工具仓库",
+        "description": "包含 MCP 服务、基准测试和 Iceberg 目录迁移工具。"
+      }
+    ]
+  },
+  "unity-catalog": {
+    "mainFeatures": [
+      "面向数据与 AI 治理的通用开源目录，属于 LF AI & Data 生态",
+      "统一管理表、卷、函数和机器学习／AI 模型等多模态资产",
+      "支持 Delta Lake、Apache Iceberg（UniForm）、Parquet、CSV 和 JSON 等格式",
+      "兼容 Iceberg REST Catalog 和 Hive Metastore 接口",
+      "支持 Spark、Trino、DuckDB、Daft、PuppyGraph 和 StarRocks 等引擎",
+      "内置用户管理、访问控制与令牌认证",
+      "为各类资产提供统一的三级命名空间 catalog.schema.object",
+      "开放 API 规范与 Apache 2.0 许可证，便于厂商中立的扩展"
+    ],
+    "externalLinks": [
+      {
+        "title": "Unity Catalog AI 集成",
+        "description": "LangChain、Anthropic、OpenAI、LlamaIndex 与 CrewAI 的集成文档。"
+      },
+      {
+        "title": "Databricks Labs MCP 服务",
+        "description": "提供 Unity Catalog 函数、向量搜索与 Genie Space 访问的 MCP 服务。"
+      },
+      {
+        "title": "CLI 文档",
+        "description": "通过命令行管理目录、Schema、表、卷与函数。"
+      },
+      {
+        "title": "Databricks 目录 REST API",
+        "description": "Unity Catalog 工作区操作的 REST API 参考。"
+      },
+      {
+        "title": "Unity Catalog 源码",
+        "description": "面向数据与 AI 的多模态开源目录仓库。"
+      }
+    ]
+  },
+  "gravitino": {
+    "mainFeatures": [
+      "以“目录的目录”组织联邦元数据湖，统一管理元数据",
+      "支持 Hive、Iceberg、MySQL、PostgreSQL、Kafka、Doris、Paimon 和 Hudi 等目录",
+      "统一的基于角色访问控制（RBAC）与细粒度权限管理",
+      "通过标签实现元数据分类、发现与治理",
+      "通过模型目录管理机器学习模型的版本与别名",
+      "集成 MCP 服务，向 AI Agent 提供数据上下文",
+      "通过元数据驱动的动作框架执行策略与自动化任务",
+      "通过跨地域分布式架构管理不同云平台的元数据"
+    ],
+    "externalLinks": [
+      {
+        "title": "Gravitino MCP 服务",
+        "description": "提供目录、Schema、表、标签、角色与模型的元数据管理工具。"
+      },
+      {
+        "title": "CLI 文档",
+        "description": "使用 gcli.sh 管理 Metalake、目录、Schema、表、标签与角色。"
+      },
+      {
+        "title": "Apache Gravitino 源码",
+        "description": "联邦元数据湖的主要代码仓库。"
+      },
+      {
+        "title": "使用 LlamaIndex 与 Gravitino 构建通用数据 Agent",
+        "description": "以 Gravitino 作为元数据层构建 AI 数据 Agent 的实践指南。"
+      },
+      {
+        "title": "MCP 服务介绍",
+        "description": "介绍 MCP 服务的架构、能力与 AI Agent 应用场景。"
+      }
+    ]
+  },
+  "hive-metastore": {
+    "mainFeatures": [
+      "通过 Thrift 接口集中管理表、分区、数据库和函数的元数据",
+      "提供 Spark、Trino、Presto 和 Impala 等引擎支持的 Metastore 协议",
+      "支持独立 Metastore 模式，无需运行完整的 Hive 执行引擎",
+      "通过 DataNucleus ORM 将元数据持久化到 Derby、MySQL、PostgreSQL 或 Oracle",
+      "以无状态服务与多个 Metastore 实例实现高可用",
+      "通过 schematool 初始化和升级元数据存储结构",
+      "通过 metatool 批量处理元数据、迁移 NameNode 和执行 JDOQL 查询",
+      "通过多目录支持实现元数据逻辑隔离（Hive 3.0 及以上）"
+    ],
+    "externalLinks": [
+      {
+        "title": "Metastore 管理指南",
+        "description": "Hive Metastore 服务的部署、配置与运维文档。"
+      },
+      {
+        "title": "Apache Hive 源码",
+        "description": "包含独立 Metastore 服务与 Thrift API 定义。"
+      },
+      {
+        "title": "Thrift API 定义",
+        "description": "描述 Metastore 全部 API 操作的 Thrift IDL 文件。"
+      },
+      {
+        "title": "PyHive Python 接口",
+        "description": "Dropbox 提供的 Hive Python DB-API 与 SQLAlchemy 接口。"
+      },
+      {
+        "title": "用于 HMS 的 AWS Glue 客户端",
+        "description": "将 Glue Data Catalog 作为 Hive Metastore 替代后端的 AWS 开源客户端。"
+      }
+    ]
+  },
+  "apache-iceberg": {
+    "mainFeatures": [
+      "在云对象存储上提供 ACID 事务，保证数据完整性",
+      "无需重写表即可增加、重命名和调整列顺序",
+      "通过隐藏分区将物理布局与查询过滤条件解耦",
+      "通过时间旅行和版本回滚支持可复现查询与数据恢复",
+      "兼容 Spark、Trino、Flink、Presto、Hive 和 Impala 等引擎",
+      "无需重写数据即可调整分区方案",
+      "支持超大规模数据表的可扩展元数据管理",
+      "利用文件级统计信息跳过与查询无关的数据文件"
+    ],
+    "externalLinks": [
+      {
+        "title": "Cloudera Iceberg MCP 服务",
+        "description": "通过 Impala 只读访问 Iceberg 表，并集成 LangChain／OpenAI SDK。"
+      },
+      {
+        "title": "REST 目录规范",
+        "description": "Iceberg 目录的标准 REST API 规范，供程序与 Agent 访问。"
+      },
+      {
+        "title": "PyIceberg Python SDK",
+        "description": "无需 Spark 或 JVM，直接通过 Python 访问 Iceberg 表的元数据与数据。"
+      },
+      {
+        "title": "Apache Iceberg 资源合集",
+        "description": "汇总 Iceberg 的工具、资料与生态项目。"
+      },
+      {
+        "title": "分支与标签文档",
+        "description": "介绍表的分支、标签与类似 Git 的快进合并。"
+      }
+    ]
+  },
+  "delta-lake": {
+    "mainFeatures": [
+      "在对象存储上提供 ACID 事务和乐观并发控制",
+      "支持写入时的 Schema 校验与 Schema 演进",
+      "通过时间旅行和数据版本管理支持审计、回滚与复现",
+      "在同一数据表上统一处理批任务与流任务",
+      "支持 MERGE、UPDATE 和 DELETE，便于增量更新与数据管理",
+      "支持 Spark、Flink、Trino、Presto、Hive、Athena、Snowflake 和 BigQuery 等引擎",
+      "通过小文件合并与 Z-Order 索引优化查询性能",
+      "通过 Change Data Feed 获取不同表版本之间的行级变更"
+    ],
+    "externalLinks": [
+      {
+        "title": "Databricks Labs MCP 服务",
+        "description": "通过 Unity Catalog 访问 Delta 表、向量搜索与 Genie。"
+      },
+      {
+        "title": "delta-rs Rust／Python SDK",
+        "description": "无需 Spark 的 Delta Lake Rust 实现及 Python 绑定，适合轻量 Agent 访问。"
+      },
+      {
+        "title": "Python API 参考",
+        "description": "deltalake 包的读写、优化、清理与时间旅行接口。"
+      },
+      {
+        "title": "Databricks MCP 文档",
+        "description": "在 Unity Catalog 权限控制下托管与使用 MCP 服务。"
+      },
+      {
+        "title": "湖仓资源指南",
+        "description": "汇总开放表格式与湖仓架构的资源仓库。"
+      }
+    ]
+  },
+  "apache-hudi": {
+    "mainFeatures": [
+      "在数据湖上提供 ACID 事务与记录级更新、插入和删除",
+      "支持面向读取的 Copy-on-Write 和面向写入的 Merge-on-Read 两种表类型",
+      "支持增量查询、快照查询和变更数据捕获（CDC）查询",
+      "内置 DeltaStreamer，从 Kafka、分布式文件系统和数据库 CDC 数据源摄入数据",
+      "通过 Bloom Filter、HFile 和桶索引加速记录查找",
+      "自动调整文件大小、聚簇与合并，优化读写性能",
+      "兼容 Spark、Flink、Presto、Trino 和 Hive 等引擎",
+      "提供包含 40 多个命令的管理 CLI，用于表管理与诊断"
+    ],
+    "externalLinks": [
+      {
+        "title": "Apache Hudi 源码",
+        "description": "提供更新插入、删除与增量处理能力的主要代码仓库。"
+      },
+      {
+        "title": "hudi-rs Rust／Python SDK",
+        "description": "无需 Spark 或 JVM 即可读取 Hudi 表的 Rust 实现与 Python 绑定。"
+      },
+      {
+        "title": "CLI 文档",
+        "description": "用于表管理、检查与维护的 Hudi 命令行工具文档。"
+      },
+      {
+        "title": "Python／Rust 快速入门",
+        "description": "基于 hudi-rs 的原生 Python 绑定入门指南。"
+      },
+      {
+        "title": "湖仓资源指南",
+        "description": "汇总 Hudi 等开放表格式与架构资料。"
+      }
+    ]
+  },
+  "apache-paimon": {
+    "mainFeatures": [
+      "基于 LSM-tree 支持实时流式更新与低延迟查询",
+      "提供去重、部分更新、聚合与 first-row 等合并引擎",
+      "统一批流读写，并自动生成变更日志",
+      "支持可更新的主键表，以及适合有序流读取的仅追加表",
+      "支持增加、重命名和调整列顺序等 Schema 演进",
+      "原生集成 Flink CDC，捕获 MySQL、PostgreSQL 和 MongoDB 的数据变更",
+      "支持 Spark、Flink、StarRocks、Doris、Hive 和 Trino 等引擎读取",
+      "通过分支与标签管理表版本，支持数据实验"
+    ],
+    "externalLinks": [
+      {
+        "title": "Apache Paimon 源码",
+        "description": "面向 Flink 与 Spark 实时湖仓架构的表格式项目仓库。"
+      },
+      {
+        "title": "REST 目录概览",
+        "description": "Paimon 目录服务的 REST API 文档与程序化入口。"
+      },
+      {
+        "title": "PyPaimon Python SDK",
+        "description": "无需 JDK，使用纯 Python 访问目录并读写数据表。"
+      },
+      {
+        "title": "变更日志生成文档",
+        "description": "介绍 input、lookup 和 full-compaction 等变更日志模式。"
+      },
+      {
+        "title": "Python API 文档",
+        "description": "目录访问、读取和写入接口的官方 Python 文档。"
+      }
+    ]
+  },
+  "trino": {
+    "mainFeatures": [
+      "采用分布式大规模并行处理（MPP），面向交互式 SQL 分析",
+      "在单条查询中对异构数据源进行联邦查询",
+      "支持复杂查询、连接、窗口函数和子查询等 ANSI SQL 能力",
+      "提供可扩展连接器架构，连接 Hive、Iceberg、Delta、PostgreSQL、MongoDB 和 Kafka 等数据源",
+      "计算与存储分离，无需 ETL 即可原位查询数据",
+      "基于成本的查询优化器支持谓词下推与连接重排",
+      "通过 Coordinator／Worker 架构动态扩展",
+      "通过 ai_gen、ai_classify 和 ai_analyze_sentiment 等内置 AI 函数从 SQL 调用大模型"
+    ],
+    "externalLinks": [
+      {
+        "title": "Trino Go MCP 服务",
+        "description": "社区服务，提供查询执行以及目录、Schema、表与表结构查询工具。"
+      },
+      {
+        "title": "AI 函数文档",
+        "description": "在 SQL 查询中直接调用外部大模型的内置函数。"
+      },
+      {
+        "title": "CLI 文档",
+        "description": "用于交互式 SQL 查询的官方命令行参考。"
+      },
+      {
+        "title": "客户端 REST API",
+        "description": "通过 REST API 提交 SQL 并获取查询结果。"
+      },
+      {
+        "title": "Trino Python 客户端",
+        "description": "提供 DBAPI 2.0 与 SQLAlchemy 适配器的官方客户端。"
+      }
+    ]
+  },
+  "duckdb": {
+    "mainFeatures": [
+      "无外部依赖的进程内嵌入式分析数据库（OLAP）",
+      "采用面向现代 CPU 优化的列式向量化执行引擎",
+      "原生读写 Parquet、CSV、JSON、Excel 和 Apache Arrow 等格式",
+      "支持窗口函数、CTE 及数组、结构体、映射等嵌套类型",
+      "通过扩展支持 S3／HTTP(S) 远程文件、空间数据和全文检索",
+      "在 Python 中直接查询 pandas／Polars DataFrame，避免数据复制",
+      "通过单文件二进制程序支持 Linux、macOS、Windows 及 x86／ARM 平台",
+      "利用流式执行与多核并行，在单机上处理大规模数据"
+    ],
+    "externalLinks": [
+      {
+        "title": "MotherDuck MCP 服务",
+        "description": "连接 DuckDB 和 MotherDuck，支持本地文件、S3 与云端连接。"
+      },
+      {
+        "title": "DuckDB MCP 社区扩展",
+        "description": "在数据库引擎内提供 MCP 客户端与服务端能力的扩展。"
+      },
+      {
+        "title": "CLI 文档",
+        "description": "介绍点命令、自动补全与输出模式的命令行参考。"
+      },
+      {
+        "title": "Python API 参考",
+        "description": "使用官方 Python 客户端程序化访问 DuckDB。"
+      },
+      {
+        "title": "DuckDB 资源合集",
+        "description": "汇总 DuckDB 资料、工具与 AI 集成。"
+      }
+    ]
+  },
+  "apache-spark": {
+    "mainFeatures": [
+      "统一支持批处理、流处理、机器学习和图计算的分析引擎",
+      "通过内存计算加速数据处理，减少对磁盘式 MapReduce 的依赖",
+      "提供 Python、Scala、Java、R API 以及兼容 pandas 的 API",
+      "通过 Spark SQL 和 DataFrame API 处理结构化数据",
+      "通过 Structured Streaming 实现增量计算与容错流处理",
+      "内置 MLlib，支持分类、回归和聚类等机器学习任务",
+      "可部署在独立集群、Hadoop YARN、Kubernetes 或本地环境",
+      "通过 Spark Connect 客户端／服务端架构支持远程连接"
+    ],
+    "externalLinks": [
+      {
+        "title": "Spark History Server MCP（Kubeflow）",
+        "description": "让 Agent 分析 Spark 作业性能与定位瓶颈的 Kubeflow MCP 服务。"
+      },
+      {
+        "title": "PySpark AI 自然语言 SDK",
+        "description": "将自然语言指令转换为 PySpark DataFrame 操作。"
+      },
+      {
+        "title": "PySpark MCP 服务",
+        "description": "借助 AI 系统进行 PySpark 查询优化的 MCP 服务。"
+      },
+      {
+        "title": "MLlib 指南",
+        "description": "分类、回归、聚类与特征工程的 ML Pipeline 文档。"
+      },
+      {
+        "title": "Spark Submit 文档",
+        "description": "通过 spark-submit 提交 Spark 应用的命令行参考。"
+      }
+    ]
+  },
+  "starrocks": {
+    "mainFeatures": [
+      "面向实时多维分析的低延迟 OLAP 查询引擎",
+      "通过 SIMD 优化的向量化执行引擎提高查询性能",
+      "基于 Cascades 框架的成本优化器（CBO），支持复杂分析查询",
+      "支持 ACID 事务、主键更新插入与部分更新的实时摄入",
+      "通过自动刷新与透明查询改写使用智能物化视图",
+      "通过原生连接器分析 Hive、Iceberg、Delta Lake 和 Hudi 数据湖",
+      "支持 shared-nothing 与存储计算分离等部署架构",
+      "兼容 MySQL 协议，可通过 MySQL 客户端和 BI 工具连接"
+    ],
+    "externalLinks": [
+      {
+        "title": "StarRocks 官方 MCP 服务",
+        "description": "提供 SQL 执行、数据库探索、Plotly 可视化与缓存。"
+      },
+      {
+        "title": "LangChain 向量存储集成",
+        "description": "将 StarRocks 用作语义搜索和 RAG 向量存储的集成。"
+      },
+      {
+        "title": "API 参考",
+        "description": "官方 SQL、函数和系统配置文档。"
+      },
+      {
+        "title": "StarRocks Python 客户端",
+        "description": "提供 SQLAlchemy 方言与 Alembic 支持的 Python 客户端。"
+      },
+      {
+        "title": "生态集成",
+        "description": "涵盖 BI 工具、数据加载与编排连接器的官方集成资料。"
+      }
+    ]
+  },
+  "clickhouse": {
+    "mainFeatures": [
+      "通过列式存储与向量化执行支持低延迟分析查询",
+      "支持高吞吐、低延迟的实时数据摄入",
+      "通过 HyperLogLog、分位数与采样执行近似查询",
+      "提供兼容 SQL 的接口，并扩展数组、映射、元组和嵌套数据类型",
+      "通过物化视图实现增量预聚合与实时数据转换",
+      "在本地 SSD、S3 和其他对象存储之间进行冷热分层存储",
+      "通过分片、副本与分布式查询实现水平扩展",
+      "原生集成 Kafka、S3、PostgreSQL、MySQL 等数据源"
+    ],
+    "externalLinks": [
+      {
+        "title": "ClickHouse 官方 MCP 服务",
+        "description": "连接 AI 助手，提供 SQL 执行、Schema 探索与 chDB 支持。"
+      },
+      {
+        "title": "ClickHouse 官方 Agent Skills",
+        "description": "涵盖 Schema 设计、查询优化与摄入最佳实践的技能集合。"
+      },
+      {
+        "title": "MCP 集成指南",
+        "description": "配置 ClickHouse MCP，与 Claude Desktop、Cursor 等 AI 工具连接。"
+      },
+      {
+        "title": "ClickHouse Python 客户端",
+        "description": "提供 SQLAlchemy、Superset 与 pandas 集成的官方驱动。"
+      },
+      {
+        "title": "chDB 嵌入式引擎",
+        "description": "在进程内运行 ClickHouse，用于无服务器本地分析。"
+      }
+    ]
+  },
+  "dosi": {
+    "mainFeatures": [
+      "在 Apache Ossie 模型中定义可复用的指标与关系",
+      "将语义查询编译为数据仓库对应方言的 SQL",
+      "在 CLI、MCP、REST 与 Python 接口间共享指标语义",
+      "查看指标血缘，并下钻到相关明细记录"
+    ],
+    "externalLinks": [
+      {
+        "title": "DOSI 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "命令行参考",
+        "description": "客户端配置、认证与命令使用说明。"
+      },
+      {
+        "title": "Dosi plugin",
+        "description": "官方 Agent Skill 或插件的配置与使用说明。"
+      }
+    ]
+  },
+  "cube": {
+    "mainFeatures": [
+      "通过 YAML 或 JavaScript 定义数据模型，并纳入版本控制",
+      "通过 Cube Store 预聚合与智能缓存加速查询",
+      "提供 REST、GraphQL、SQL、MDX 和 DAX 等接口以连接不同工具",
+      "通过 AI API 为大模型应用提供文本到语义查询接口",
+      "通过 Python／JavaScript 定义安全策略，实现访问控制",
+      "通过兼容 Postgres、带 MEASURE 函数的 Semantic SQL 服务 AI Agent",
+      "以 Cube 和 View 为核心组织数据集，构建可查询的知识图谱"
+    ],
+    "externalLinks": [
+      {
+        "title": "Cube MCP 服务文档",
+        "description": "介绍 OAuth、Chat API 与 MCP 集成配置。"
+      },
+      {
+        "title": "REST API 参考",
+        "description": "使用 OpenAPI 规范程序化查询 Cube 语义层。"
+      },
+      {
+        "title": "AI API 实践指南",
+        "description": "在 Cube 之上构建 Agent、聊天助手与 Copilot。"
+      },
+      {
+        "title": "JavaScript SDK",
+        "description": "查询 Cube 语义层的应用开发客户端。"
+      },
+      {
+        "title": "社区 Cube MCP 服务",
+        "description": "与 Cube 语义层交互的社区 MCP 实现。"
+      }
+    ]
+  },
+  "dbt-semantic-layer": {
+    "mainFeatures": [
+      "在已有 dbt 模型之上通过 YAML 集中定义指标",
+      "通过 MetricFlow 按数据平台生成优化的 SQL",
+      "支持比率、表达式、累计与派生等复杂指标",
+      "根据实体键和语义模型关系动态解析多跳连接",
+      "通过结果缓存与声明式缓存优化查询性能",
+      "为组织内下游工具提供一致的指标访问",
+      "支持按计划将查询结果导出到数据平台",
+      "通过访问控制与权限管理安全地分发指标"
+    ],
+    "externalLinks": [
+      {
+        "title": "dbt MCP 服务文档",
+        "description": "介绍 dbt MCP 的工具集、配置与使用方式。"
+      },
+      {
+        "title": "语义层 GraphQL API",
+        "description": "查询 dbt 语义层指标与维度的 GraphQL 接口。"
+      },
+      {
+        "title": "语义层 JDBC API",
+        "description": "通过 ArrowFlight SQL／JDBC 程序化查询语义层指标。"
+      },
+      {
+        "title": "dbt MCP 服务介绍",
+        "description": "介绍如何通过 MCP 将结构化数据接入 AI 工作流。"
+      },
+      {
+        "title": "合作伙伴集成指南",
+        "description": "与 dbt 语义层集成的最佳实践。"
+      }
+    ]
+  },
+  "airbyte": {
+    "mainFeatures": [
+      "通过预构建连接器连接 API、数据库、数据仓库和数据湖",
+      "提供自托管与云托管部署方式的开源 ELT 平台",
+      "通过 AI 辅助的 Connector Builder 用自然语言构建连接器",
+      "通过 Python CDK（连接器开发工具包）开发自定义连接器",
+      "通过变更数据捕获（CDC）实现实时数据库复制",
+      "通过 OpenTelemetry 指标观察数据同步健康状态",
+      "通过连接标签与资源管理组织同步任务并设置优先级",
+      "支持 OAuth 2.0 和 GraphQL，安全地移动 API 数据"
+    ],
+    "externalLinks": [
+      {
+        "title": "PyAirbyte MCP 服务文档",
+        "description": "包含安装配置说明与工具参考。"
+      },
+      {
+        "title": "REST API 参考",
+        "description": "程序化管理连接、同步任务与数据源的接口。"
+      },
+      {
+        "title": "Airbyte Agent Engine",
+        "description": "提供 Agent 原生连接器与 MCP 接口的 AI Agent 集成平台。"
+      },
+      {
+        "title": "Connector Builder MCP 服务",
+        "description": "让 Agent 构建与管理 Airbyte 连接器的 MCP 服务。"
+      },
+      {
+        "title": "abctl CLI 参考",
+        "description": "通过 Docker 管理本地 Airbyte 安装的命令行工具。"
+      }
+    ]
+  },
+  "dbt": {
+    "mainFeatures": [
+      "以 SQL 为核心编写 SELECT 语句，由 dbt 管理 DDL／DML",
+      "通过 Git 工作流对数据转换进行版本控制与测试",
+      "内置 Schema 测试、自定义测试和数据新鲜度检查",
+      "通过 DAG 管理依赖关系与模型执行顺序",
+      "通过 Jinja 模板生成动态 SQL 并复用宏",
+      "自动生成文档与数据血缘可视化",
+      "通过增量模型高效处理大规模数据",
+      "通过 dbt Hub 包生态复用数据转换组件"
+    ],
+    "externalLinks": [
+      {
+        "title": "dbt 官方 MCP 服务",
+        "description": "为 Agent 集成提供覆盖多类 dbt 工作流的工具集。"
+      },
+      {
+        "title": "dbt MCP 文档",
+        "description": "配置并使用 dbt MCP 服务连接 AI Agent。"
+      },
+      {
+        "title": "CLI 命令参考",
+        "description": "build、run、test、compile 与 docs 等命令的完整参考。"
+      },
+      {
+        "title": "语义层 API 概览",
+        "description": "通过 JDBC、GraphQL 与 Python SDK 查询语义层指标。"
+      },
+      {
+        "title": "dbt Cloud API",
+        "description": "管理、发现与语义层等 dbt Cloud REST／GraphQL 接口。"
+      }
+    ]
+  },
+  "apache-flink": {
+    "mainFeatures": [
+      "通过统一运行时处理流数据与批数据",
+      "通过分布式检查点提供容错与精确一次处理语义",
+      "支持有状态流处理与可查询的内存状态管理",
+      "通过事件时间与 Watermark 处理乱序数据",
+      "通过大规模并行任务实现高吞吐与低延迟",
+      "提供 DataStream、Table API 与 Flink SQL 等接口",
+      "通过 Savepoint 支持应用升级、迁移和 A/B 测试",
+      "原生支持 Kubernetes、YARN，并通过 PyFlink 服务 Python 用户"
+    ],
+    "externalLinks": [
+      {
+        "title": "Flink SQL Gateway MCP 服务",
+        "description": "将 AI Agent 接入 Flink SQL Gateway，进行对话式查询管理的社区实现。"
+      },
+      {
+        "title": "REST API",
+        "description": "监控和管理 Flink 作业、集群与 TaskManager 的官方接口。"
+      },
+      {
+        "title": "CLI 参考",
+        "description": "提交作业、管理 Savepoint 和操作集群的命令行文档。"
+      },
+      {
+        "title": "Apache Flink Agents",
+        "description": "在 Flink 流式运行时上构建事件驱动 AI Agent 的官方子项目。"
+      },
+      {
+        "title": "Confluent Kafka／Flink MCP 服务",
+        "description": "管理 Confluent Cloud Kafka Topic、连接器和 Flink SQL 的官方服务。"
+      }
+    ]
+  },
+  "apache-superset": {
+    "mainFeatures": [
+      "内置柱状图、地理空间地图和透视表等丰富可视化类型",
+      "为业务用户提供无代码拖拽式图表构建器",
+      "通过 Web SQL 编辑器 SQL Lab 执行高级查询",
+      "通过轻量语义层定义自定义维度和指标",
+      "提供基于角色的访问控制和行级安全",
+      "通过可配置缓存降低数据库负载",
+      "通过 OpenAPI 规范的 REST API 实现程序化自动化",
+      "连接 Snowflake、BigQuery、Redshift 和 Databricks 等 SQL 数据库"
+    ],
+    "externalLinks": [
+      {
+        "title": "Superset MCP 服务",
+        "description": "通过 Superset 将 Agent 连接到多种数据存储的社区服务。"
+      },
+      {
+        "title": "REST API 参考",
+        "description": "仪表盘、图表与 SQL Lab 等端点的 OpenAPI／Swagger 文档。"
+      },
+      {
+        "title": "sup CLI 与 Agent 工具",
+        "description": "Preset 提供的命令行，支持 --porcelain 输出、SQL 执行及图表／仪表盘管理。"
+      },
+      {
+        "title": "SIP-187：MCP 服务提案",
+        "description": "Apache Superset 原生 MCP 集成的项目提案。"
+      },
+      {
+        "title": "Superset MCP 服务（Winding2020）",
+        "description": "提供数据集、指标与 SQL 查询管理的另一社区实现。"
+      }
+    ]
+  },
+  "metabase": {
+    "mainFeatures": [
+      "通过可视化查询构建器执行连接、表达式、过滤和分组，无需编写 SQL",
+      "通过完整 SQL 编辑器编写高级查询",
+      "通过标签页、过滤器、Markdown 卡片和 iframe 卡片构建交互仪表盘",
+      "通过模型组织经过整理的数据集，组合和清洗多张表的数据",
+      "通过邮件、Slack 或 Webhook 发送告警和定时通知",
+      "通过 SDK 模块化嵌入或整应用 iframe 提供嵌入式分析",
+      "提供细粒度权限与 SAML、LDAP、JWT、Google 等单点登录集成",
+      "提供 /api/v1 REST API 与 /api/docs 交互文档"
+    ],
+    "externalLinks": [
+      {
+        "title": "Metabase MCP 服务（CognitionAI）",
+        "description": "Cognition 提供的 MCP 实现，涵盖仪表盘、卡片和数据库管理。"
+      },
+      {
+        "title": "REST API 文档",
+        "description": "Metabase 官方端点参考与会话令牌认证说明。"
+      },
+      {
+        "title": "Metabot AI 原生助手",
+        "description": "提供自然语言查询、SQL 生成与结果摘要的内置 AI 助手。"
+      },
+      {
+        "title": "Metabase MCP 服务（EaseCloud）",
+        "description": "涵盖权限、监控与企业工作流的 MCP 实现。"
+      },
+      {
+        "title": "Metabase API 实践 Wiki",
+        "description": "社区整理的认证、MBQL 查询与 API 使用示例。"
+      }
+    ]
+  },
+  "redash": {
+    "mainFeatures": [
+      "提供支持 Schema 浏览和自动补全的 SQL／NoSQL 查询编辑器",
+      "连接 SQL 数据库、云数仓、API 和 CSV／Excel 等数据源",
+      "通过拖拽构建图表、透视表、地图和群组分析表",
+      "在交互仪表盘中组合多个可视化",
+      "定时执行查询并自动刷新仪表盘",
+      "按查询结果阈值触发邮件、Slack 或 Webhook 告警",
+      "通过 REST API 访问查询、结果、仪表盘与元数据",
+      "通过公开链接、嵌入组件或组织权限共享内容"
+    ],
+    "externalLinks": [
+      {
+        "title": "Redash MCP 服务",
+        "description": "Node.js MCP 实现，提供查询执行、仪表盘与查询生命周期管理。"
+      },
+      {
+        "title": "REST API 文档",
+        "description": "查询执行、仪表盘、告警与 API Key 认证的官方参考。"
+      },
+      {
+        "title": "Redash Python API 客户端",
+        "description": "用于创建数据源、查询、可视化与仪表盘的 Python SDK。"
+      },
+      {
+        "title": "Redash CLI（koooge）",
+        "description": "从命令行操作 Redash API 的非官方工具。"
+      },
+      {
+        "title": "Redash 源码",
+        "description": "包含 REST API 处理逻辑的官方代码仓库。"
+      }
+    ]
+  },
+  "lightdash": {
+    "mainFeatures": [
+      "原生读取 dbt YAML 定义和编译后的 Manifest，生成可探索的数据集",
+      "基于 dbt 指标建立语义层，实现指标一次定义、多处使用",
+      "为非技术用户提供可下钻的自助数据探索",
+      "通过 AI 自然语言查询自动生成可视化",
+      "通过 CLI 执行编译、校验、预览和部署等开发工作流",
+      "通过带过期时间的 URL 和令牌嵌入图表与仪表盘",
+      "提供基于角色的访问控制、用户组和个人令牌",
+      "通过 SQL Runner 进行临时数据清洗和准备"
+    ],
+    "externalLinks": [
+      {
+        "title": "Lightdash MCP 服务",
+        "description": "提供项目、空间、图表、仪表盘和指标目录工具。"
+      },
+      {
+        "title": "REST API 参考",
+        "description": "使用个人访问令牌认证的官方 OpenAPI 文档。"
+      },
+      {
+        "title": "Lightdash AI Agent",
+        "description": "介绍建立在 dbt 语义层之上的 AI Agent 能力。"
+      },
+      {
+        "title": "CLI 参考",
+        "description": "compile、generate、deploy、preview 和 validate 等命令的官方文档。"
+      },
+      {
+        "title": "API 示例",
+        "description": "使用 Lightdash API 的官方 Python 与 JavaScript 示例仓库。"
+      }
+    ]
+  },
+  "datusai": {
+    "mainFeatures": [
+      "面向数据工程师的 AI 原生 SQL 客户端，支持自然语言生成 SQL",
+      "通过可演进的上下文引擎管理元数据、语义模型、指标和参考 SQL",
+      "提供面向探索的 Agentic 模式与面向生产稳定性的 Workflow 模式",
+      "通过子 Agent 将数据领域转为具有限定上下文的领域聊天助手",
+      "从用户反馈与成功案例中持续学习，改善准确性",
+      "通过 MCP 扩展连接外部工具与服务",
+      "通过适配器连接 PostgreSQL、MySQL、Snowflake、DuckDB、StarRocks 和 ClickZetta",
+      "提供 Datus-CLI、Datus-Chat Web UI 和 Datus-API 三种入口"
+    ],
+    "externalLinks": [
+      {
+        "title": "Datus-agent 源码",
+        "description": "面向数据上下文工程的 AI 原生 SQL 命令行客户端。"
+      },
+      {
+        "title": "Datus 官方文档",
+        "description": "CLI、Chat、API 组件与 Agent 工作流配置的完整文档。"
+      },
+      {
+        "title": "Datus-ai 项目组织",
+        "description": "查看 DatusAI 的代码仓库与发布版本。"
+      },
+      {
+        "title": "Datus 技术博客",
+        "description": "AI 原生数据工程模式与实践案例。"
+      },
+      {
+        "title": "Datus-agent 版本发布",
+        "description": "查看 MCP 集成与功能演进的发布记录。"
+      }
+    ]
+  },
+  "wrenai": {
+    "mainFeatures": [
+      "通过自然语言生成 SQL 与图表的 GenBI 平台",
+      "通过 MDL 语义建模描述 Schema、指标、连接与业务逻辑",
+      "支持 BigQuery、DuckDB、PostgreSQL、MySQL、Snowflake、Databricks 和 Trino 等数据库",
+      "通过 AI 生成摘要、图表和报告，辅助业务决策",
+      "通过可嵌入 API 在应用中生成查询和图表",
+      "支持 OpenAI、Anthropic、Google Vertex AI 以及通过 Ollama 运行的本地模型",
+      "通过 MCP 连接外部工具",
+      "通过 Docker 与启动器简化自托管部署"
+    ],
+    "externalLinks": [
+      {
+        "title": "WrenAI 源码",
+        "description": "包含自然语言生成 SQL、图表与语义建模的 GenBI 核心平台。"
+      },
+      {
+        "title": "Wren Engine MCP 服务",
+        "description": "向 Agent 和 MCP 客户端提供语义层的专用服务。"
+      },
+      {
+        "title": "API 参考",
+        "description": "自然语言生成 SQL 与图表的官方 REST 接口。"
+      },
+      {
+        "title": "开源部署文档",
+        "description": "自托管 WrenAI 快速入门与 MCP 集成指南。"
+      },
+      {
+        "title": "Wren Engine API 文档",
+        "description": "直接集成语义引擎的接口参考。"
+      }
+    ]
+  },
+  "langchain": {
+    "mainFeatures": [
+      "提供预构建 Agent 架构和丰富集成的开源 Agent 开发平台",
+      "通过 Chain、Agent、记忆、工具和索引等模块构建复杂 AI 工作流",
+      "集成向量数据库，以检索增强生成（RAG）为大模型回答提供依据",
+      "支持分析上下文、决策、调用工具和迭代的 Agent 推理流程",
+      "通过 LangServe 将 Chain 与 Agent 暴露为 REST API",
+      "集成 LangSmith，实现可观测性、评估、追踪与部署",
+      "通过 LangGraph 构建具有循环和分支的有状态多参与方应用",
+      "可替换模型、工具和数据库，减少对特定厂商的依赖"
+    ],
+    "externalLinks": [
+      {
+        "title": "LangChain MCP 适配器",
+        "description": "将 MCP 工具转换为 LangChain／LangGraph 工具，支持 stdio 和 HTTP。"
+      },
+      {
+        "title": "MCP 文档",
+        "description": "LangChain 官方 MCP 集成指南。"
+      },
+      {
+        "title": "LangGraph Agent 框架",
+        "description": "通过图结构编排有状态 Agent，并集成 MCP 工具。"
+      },
+      {
+        "title": "Python API 参考",
+        "description": "langchain-* 各 Python 包的完整接口参考。"
+      },
+      {
+        "title": "LangChain Deep Agents",
+        "description": "提供规划、文件系统后端与子 Agent 的复杂任务执行框架。"
+      }
+    ]
+  },
+  "crewai": {
+    "mainFeatures": [
+      "通过角色、目标与背景设定设计多 Agent 协作系统",
+      "支持自主任务委派与 Agent 之间的协作",
+      "支持顺序、并行与条件式任务执行",
+      "管理共享的短期、长期、实体和上下文记忆",
+      "内置网页搜索、网站交互和向量数据库查询等工具",
+      "通过 Flow 精确控制工作流，通过 Crew 组织自主协作",
+      "企业版本提供追踪、可观测性、实时监控与统一控制平面",
+      "不依赖 LangChain 的独立框架"
+    ],
+    "externalLinks": [
+      {
+        "title": "CrewAI 企业 MCP 服务",
+        "description": "启动和监控已部署 Crew 工作流的官方 MCP 服务。"
+      },
+      {
+        "title": "MCP 集成文档",
+        "description": "在 CrewAI Agent 中将 MCP 服务用作工具的官方指南。"
+      },
+      {
+        "title": "CrewAI 工具仓库",
+        "description": "预构建工具集合，并通过 ToolCollection 加载 MCP 工具。"
+      },
+      {
+        "title": "CrewAI Python 包",
+        "description": "包含安装说明与版本记录的 PyPI 发布页面。"
+      },
+      {
+        "title": "社区 MCP-CrewAI 服务",
+        "description": "从 Claude Desktop 或 Cursor 运行与管理 CrewAI 工作流。"
+      }
+    ]
+  },
+  "apache-airflow": {
+    "mainFeatures": [
+      "通过 Python 编写 DAG，支持动态流水线与 Jinja 模板",
+      "提供 Bash、Python、Kubernetes Pod 等 Operator 与丰富 Provider 集成",
+      "通过 Web UI 查看 DAG 运行、任务日志、甘特图与依赖关系",
+      "支持 Cron、时间表、数据感知调度与事件触发",
+      "内置重试、SLA 监控、告警与失败回调",
+      "通过 Provider 包连接 AWS、GCP、Azure、Databricks、Snowflake 和 dbt 等平台",
+      "通过 TaskFlow API 将 Python 函数装饰为任务并自动传递 XCom",
+      "通过 Celery、Kubernetes 或本地 Executor 扩展任务执行"
+    ],
+    "externalLinks": [
+      {
+        "title": "Astronomer Airflow MCP 服务",
+        "description": "通过 AI 助手管理 DAG、监控任务并访问日志。"
+      },
+      {
+        "title": "Astronomer Agent Skills",
+        "description": "用于 DAG 编写、调试、测试与部署等 Airflow 工作流的技能集合。"
+      },
+      {
+        "title": "Airflow Provider 包",
+        "description": "连接云服务、数据库与数据工具的官方扩展包。"
+      },
+      {
+        "title": "Astro CLI",
+        "description": "Astronomer 提供的本地 Airflow 开发、测试与云端部署工具。"
+      },
+      {
+        "title": "Airflow REST API",
+        "description": "程序化触发 DAG、监控和管理运行的稳定接口。"
+      }
+    ]
+  },
+  "dagster": {
+    "mainFeatures": [
+      "以数据资产图组织流水线，强调资产而非单个任务",
+      "集成数据目录，自动生成文档与血缘",
+      "通过定时调度、传感器和事件触发自动执行流水线",
+      "原生集成 dbt、Spark 和 Databricks 等转换工具",
+      "支持类型检查、本地开发与单元测试",
+      "提供监控、Slack 告警和 AI 辅助调试",
+      "通过分区资产与回填处理增量和历史数据",
+      "Dagster+ 提供 SSO、RBAC、SOC 2 Type II 与无服务器部署等云端能力"
+    ],
+    "externalLinks": [
+      {
+        "title": "Dagster MCP 服务介绍",
+        "description": "官方发布文章，说明 MCP 服务的能力与配置方式。"
+      },
+      {
+        "title": "API 参考",
+        "description": "CLI、核心 SDK、REST 与 GraphQL 接口参考。"
+      },
+      {
+        "title": "GraphQL API",
+        "description": "程序化触发运行、查询资产与管理调度。"
+      },
+      {
+        "title": "dg CLI 参考",
+        "description": "包含 MCP 服务配置的 dg 命令官方文档。"
+      },
+      {
+        "title": "AI 与机器学习方案",
+        "description": "面向 AI／ML 流水线的编排模式与自动化实践。"
+      }
+    ]
+  },
+  "neo4j": {
+    "mainFeatures": [
+      "通过原生图存储和无索引邻接结构加速多跳遍历",
+      "提供 Cypher 声明式图查询语言，并推进与 GQL（ISO/IEC 39075）对齐",
+      "原生向量索引结合语义相似性检索与图遍历",
+      "通过 Graph Data Science 库提供中心性、社区发现、路径与嵌入等算法",
+      "通过 neo4j-graphrag Python 包构建基于知识图谱的检索",
+      "通过官方 MCP 服务向 Agent 提供 Schema 检查与 Cypher 读写工具",
+      "提供通过 Bolt 协议连接的 Python、Java、JavaScript、Go 和 .NET 官方驱动",
+      "通过 AuraDB 托管云服务与 Aura CLI 管理实例"
+    ],
+    "externalLinks": [
+      {
+        "title": "Neo4j MCP 服务文档",
+        "description": "为 Agent 和 IDE 安装、配置 Neo4j MCP 的官方指南。"
+      },
+      {
+        "title": "Neo4j Labs MCP 服务",
+        "description": "用于 Cypher、数据建模、Aura 管理与 Agent 记忆的实验室项目。"
+      },
+      {
+        "title": "Neo4j Agent Skills",
+        "description": "涵盖 Cypher、建模、GraphRAG、GDS、导入和驱动的技能集合。"
+      },
+      {
+        "title": "Python GraphRAG",
+        "description": "在 Neo4j 上构建知识图谱检索流水线的官方 Python 包。"
+      },
+      {
+        "title": "Aura CLI",
+        "description": "管理 Neo4j AuraDB 实例与租户的命令行工具。"
+      }
+    ]
+  },
+  "tigergraph": {
+    "mainFeatures": [
+      "采用原生并行图（MPP）架构进行分布式存储与计算",
+      "支持在大规模顶点与边上进行实时深层多跳关联分析",
+      "通过带累加器的 GSQL 图查询语言进行查询内分析",
+      "通过 TigerVector 集成图与向量混合检索（4.2 及以上）",
+      "通过图数据科学库执行中心性、社区发现、相似度与路径算法",
+      "通过 REST++ 将已安装查询暴露为 API",
+      "通过 pyTigerGraph Python SDK 管理 Schema、加载数据、执行查询和机器学习工作流",
+      "通过 TigerGraph Savanna 托管云服务为 Agent 提供 MCP 连接"
+    ],
+    "externalLinks": [
+      {
+        "title": "TigerGraph MCP 服务",
+        "description": "通过 Python 包提供 Schema、数据、GSQL、加载与向量检索工具。"
+      },
+      {
+        "title": "通过 MCP 连接 Agent（Savanna）",
+        "description": "将 AI Agent 连接到 TigerGraph Savanna 的指南。"
+      },
+      {
+        "title": "pyTigerGraph",
+        "description": "MCP 服务和程序化图访问使用的 Python SDK。"
+      },
+      {
+        "title": "GSQL 语言参考",
+        "description": "Schema 定义、加载任务与图查询的语言文档。"
+      }
+    ]
+  },
+  "puppygraph": {
+    "mainFeatures": [
+      "无需复制数据到图存储，即可将关系表与湖仓表作为图查询",
+      "支持 openCypher（Bolt 协议）与 Gremlin 查询语言",
+      "连接 Apache Iceberg（含 REST 目录）、Delta Lake、Hudi、Hive 与 Unity Catalog",
+      "连接 Snowflake、Databricks、BigQuery、ClickHouse、PostgreSQL 和 MySQL 等平台",
+      "通过现有表的映射定义图 Schema，让同一数据集服务 SQL 和图查询",
+      "通过计算存储分离的分布式向量化执行处理多跳查询",
+      "提供 Schema 构建、查询控制台与图可视化 Web UI",
+      "通过 Docker 部署，提供开发者版与企业版"
+    ],
+    "externalLinks": [
+      {
+        "title": "PuppyGraph MCP 服务",
+        "description": "为 Agent 提供 Cypher／Gremlin 查询与图 Schema 检查的官方服务。"
+      },
+      {
+        "title": "AI 集成",
+        "description": "涵盖 MCP 服务、文本生成 Cypher 聊天演示和自定义 Agent 查询工具。"
+      }
+    ]
+  },
+  "nebulagraph": {
+    "mainFeatures": [
+      "采用 shared-nothing 分布式架构，分离 graphd、metad 和 storaged 服务",
+      "水平扩展以处理大规模顶点与边",
+      "提供兼容 openCypher 的 nGQL 查询语言",
+      "通过基于 Raft 的复制实现强一致性与高可用",
+      "通过低延迟多跳遍历服务实时工作负载",
+      "提供 Studio、Explorer、基于 Spark 的 Exchange 导入工具与 Algorithm 算法工具",
+      "提供 Python、Java、Go 和 C++ 客户端",
+      "通过社区 MCP 服务向 Agent 提供 Schema、查询与图算法工具"
+    ],
+    "externalLinks": [
+      {
+        "title": "NebulaGraph MCP 服务",
+        "description": "通过 Python 包发现 NebulaGraph 3.x 的 Schema 并执行查询。"
+      },
+      {
+        "title": "NebulaGraph Console",
+        "description": "执行 nGQL 的原生命令行客户端。"
+      },
+      {
+        "title": "NebulaGraph Agent Skill",
+        "description": "通过 MCP 进行 nGQL 生成与 Schema 设计的社区技能。"
+      },
+      {
+        "title": "NebulaGraph 源码",
+        "description": "分布式图数据库的主要代码仓库。"
+      }
+    ]
+  },
+  "atlan": {
+    "mainFeatures": [
+      "通过可搜索的元数据目录发现数据资产",
+      "跨已连接的数据系统追踪血缘",
+      "将业务定义与技术元数据一起管理",
+      "通过托管 MCP 服务提供受治理的企业上下文"
+    ],
+    "externalLinks": [
+      {
+        "title": "Atlan 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "Atlan agent toolkit",
+        "description": "官方 Agent Skill 或插件的配置与使用说明。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      },
+      {
+        "title": "a16z：数据 Agent 需要上下文",
+        "description": "用户提供的市场图与行业背景资料。"
+      }
+    ]
+  },
+  "alation": {
+    "mainFeatures": [
+      "管理企业数据资产目录及业务说明",
+      "通过协作与数据管理工作流维护元数据",
+      "通过已公开的 API 搜索目录对象",
+      "通过 AI Agent SDK 将目录上下文接入 Agent 工作流"
+    ],
+    "externalLinks": [
+      {
+        "title": "Alation 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "honeydew": {
+    "mainFeatures": [
+      "在共享语义模型中集中定义业务逻辑",
+      "为下游查询编译指标、连接与过滤条件",
+      "为 AI 与 BI 使用者统一应用访问规则",
+      "通过 MCP、SQL 和 GraphQL 提供同一套语义"
+    ],
+    "externalLinks": [
+      {
+        "title": "Honeydew 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "官方技术指南",
+        "description": "已收录技术能力的实现或技术参考。"
+      },
+      {
+        "title": "a16z：数据 Agent 需要上下文",
+        "description": "用户提供的市场图与行业背景资料。"
+      }
+    ]
+  },
+  "relationalai": {
+    "mainFeatures": [
+      "使用 PyRel SDK 建模业务概念与关系",
+      "基于 Snowflake 数据构建决策流水线",
+      "结合图分析、预测分析与优化能力",
+      "通过文档化的 CLI 与 SQL 接口管理部署"
+    ],
+    "externalLinks": [
+      {
+        "title": "RelationalAI 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "命令行参考",
+        "description": "客户端配置、认证与命令使用说明。"
+      },
+      {
+        "title": "官方技术指南",
+        "description": "已收录技术能力的实现或技术参考。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      },
+      {
+        "title": "a16z：数据 Agent 需要上下文",
+        "description": "用户提供的市场图与行业背景资料。"
+      }
+    ]
+  },
+  "unstructured": {
+    "mainFeatures": [
+      "将文档解析为面向 AI 工作流的结构化元素",
+      "使用 Schema 驱动的流程从文档内容抽取字段",
+      "为下游检索准备不同文档类型的内容",
+      "通过官方 API 与开发工具集成文档处理流程"
+    ],
+    "externalLinks": [
+      {
+        "title": "Unstructured 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "Transform 官方介绍了文档解析的 MCP 与 API 接入；端点、账号访问和当前限制需按产品配置指南确认。"
+      },
+      {
+        "title": "官方项目仓库",
+        "description": "已收录技术能力的实现或技术参考。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "fivetran": {
+    "mainFeatures": [
+      "将业务数据源同步到分析系统",
+      "自动运行连接器并增量同步数据",
+      "使用 Connector SDK 构建自定义数据源",
+      "通过 API、MCP 与官方 Agent Skills 管理数据集成"
+    ],
+    "externalLinks": [
+      {
+        "title": "Fivetran 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "Fivetran Skills",
+        "description": "官方 Agent Skill 或插件的配置与使用说明。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "apache-kafka": {
+    "mainFeatures": [
+      "发布与消费可持久化的事件流",
+      "在 Broker 间分区和复制日志",
+      "通过 Kafka Connect 连接外部系统",
+      "使用 Kafka Streams 库处理事件流"
+    ],
+    "externalLinks": [
+      {
+        "title": "Apache Kafka 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "官方技术指南",
+        "description": "已收录技术能力的实现或技术参考。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "llamaparse": {
+    "mainFeatures": [
+      "解析包含文本、表格与视觉布局的文档",
+      "为下游 AI 应用抽取结构化字段",
+      "配置解析行为并获取处理结果",
+      "通过官方 MCP 与 Skills 集成连接 Agent"
+    ],
+    "externalLinks": [
+      {
+        "title": "LlamaParse 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "LlamaParse Skills",
+        "description": "官方 Agent Skill 或插件的配置与使用说明。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "sqlmesh": {
+    "mainFeatures": [
+      "使用 SQL 与 Python 开发数据模型",
+      "通过执行计划预览模型变更",
+      "通过虚拟环境隔离开发变更",
+      "通过 CLI 测试模型并管理增量回填"
+    ],
+    "externalLinks": [
+      {
+        "title": "SQLMesh 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "命令行参考",
+        "description": "客户端配置、认证与命令使用说明。"
+      }
+    ]
+  },
+  "hex": {
+    "mainFeatures": [
+      "在共享项目中结合 SQL、Python 与可视化分析",
+      "为业务用户发布交互式数据应用",
+      "通过对话分析与共享上下文探索数据",
+      "通过官方 API、MCP 与 CLI 自动化项目工作"
+    ],
+    "externalLinks": [
+      {
+        "title": "Hex 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "命令行参考",
+        "description": "客户端配置、认证与命令使用说明。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      },
+      {
+        "title": "a16z：数据 Agent 需要上下文",
+        "description": "用户提供的市场图与行业背景资料。"
+      }
+    ]
+  },
+  "deepnote": {
+    "mainFeatures": [
+      "协作编辑包含 SQL、Python 与 Markdown 的 Notebook",
+      "将 Notebook 连接到数仓与数据库",
+      "发布数据应用并调度 Notebook 执行",
+      "通过 API、CLI 与 MCP 程序化管理 Notebook"
+    ],
+    "externalLinks": [
+      {
+        "title": "Deepnote 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "命令行参考",
+        "description": "客户端配置、认证与命令使用说明。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      },
+      {
+        "title": "a16z：数据 Agent 需要上下文",
+        "description": "用户提供的市场图与行业背景资料。"
+      }
+    ]
+  },
+  "basedash": {
+    "mainFeatures": [
+      "通过对话分析界面提出数据问题",
+      "基于已连接的数据源构建仪表盘与图表",
+      "使用模型与 AI 上下文指导分析",
+      "通过官方 MCP 服务连接外部 AI 助手"
+    ],
+    "externalLinks": [
+      {
+        "title": "Basedash 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "官方技术指南",
+        "description": "已收录技术能力的实现或技术参考。"
+      },
+      {
+        "title": "a16z：数据 Agent 需要上下文",
+        "description": "用户提供的市场图与行业背景资料。"
+      }
+    ]
+  },
+  "julius-ai": {
+    "mainFeatures": [
+      "在对话中分析上传文件及已连接的数据",
+      "使用自然语言探索数据集与电子表格问题",
+      "根据分析结果生成图表与报告",
+      "将研究与分析结果转换为可分享的演示材料"
+    ],
+    "externalLinks": [
+      {
+        "title": "Julius AI 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "Julius 官方介绍了通过 MCP 连接外部工具；这是客户端集成，本次资料不据此宣称存在公开的 Julius MCP 服务。"
+      },
+      {
+        "title": "官方技术指南",
+        "description": "已收录技术能力的实现或技术参考。"
+      },
+      {
+        "title": "a16z：数据 Agent 需要上下文",
+        "description": "用户提供的市场图与行业背景资料。"
+      }
+    ]
+  },
+  "textql": {
+    "mainFeatures": [
+      "使用明确的业务上下文支撑数据分析",
+      "将结构化数据源连接到 Ana 分析 Agent",
+      "通过会话、仪表盘与可复用产物组织分析",
+      "通过官方 MCP 与 CLI 接口访问 Ana"
+    ],
+    "externalLinks": [
+      {
+        "title": "TextQL 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "命令行参考",
+        "description": "客户端配置、认证与命令使用说明。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      },
+      {
+        "title": "a16z：数据 Agent 需要上下文",
+        "description": "用户提供的市场图与行业背景资料。"
+      }
+    ]
+  },
+  "prefect": {
+    "mainFeatures": [
+      "使用 Python 函数与任务定义工作流",
+      "调度部署并追踪工作流执行状态",
+      "为工作流任务配置重试与失败处理",
+      "在本地执行，或通过服务端与云控制平面管理工作流"
+    ],
+    "externalLinks": [
+      {
+        "title": "Prefect 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "官方 Prefect MCP 服务提供运行记录、日志与部署访问，可连接 Prefect Cloud 或已配置的自托管服务。"
+      },
+      {
+        "title": "命令行参考",
+        "description": "客户端配置、认证与命令使用说明。"
+      },
+      {
+        "title": "官方项目仓库",
+        "description": "已收录技术能力的实现或技术参考。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "evermind": {
+    "mainFeatures": [
+      "通过 EverOS 产品为 Agent 提供持久记忆",
+      "跨工具、应用与 Agent 会话维护记忆",
+      "支持本地优先、用户拥有数据的记忆工作流",
+      "使用官方 EverOS MCP 集成连接编码助手"
+    ],
+    "externalLinks": [
+      {
+        "title": "EverMind 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "EverMind 提供面向云端与自托管记忆服务的 EverOS MCP 集成；当前软件包与配置方式请查阅官方仓库。"
+      },
+      {
+        "title": "官方技术指南",
+        "description": "已收录技术能力的实现或技术参考。"
+      }
+    ]
+  },
+  "mem0": {
+    "mainFeatures": [
+      "从 Agent 交互中提取并保存有用记忆",
+      "搜索记忆以提取相关用户上下文",
+      "按用户与应用元数据限定记忆范围",
+      "选择托管 Platform API 或自托管开源组件"
+    ],
+    "externalLinks": [
+      {
+        "title": "Mem0 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "命令行参考",
+        "description": "客户端配置、认证与命令使用说明。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "letta": {
+    "mainFeatures": [
+      "让有状态 Agent 在不同会话间保留持久记忆",
+      "显式管理 Agent 上下文与共享记忆",
+      "通过 Web 应用或 Letta Code CLI 运行 Agent",
+      "通过托管 MCP 服务将任务委派给有状态 Agent"
+    ],
+    "externalLinks": [
+      {
+        "title": "Letta 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "命令行参考",
+        "description": "客户端配置、认证与命令使用说明。"
+      },
+      {
+        "title": "Letta skills",
+        "description": "Letta 支持由 Agent 加载的 Skills。此文档介绍运行时技能支持，并非独立的 Letta 开发技能包。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "zep": {
+    "mainFeatures": [
+      "将业务数据、文档与对话整合为 Agent 上下文",
+      "在时序上下文图中追踪事实与关系变化",
+      "为用户记忆与业务问题检索相关上下文",
+      "使用托管 Zep API，或独立的开源 Graphiti 框架"
+    ],
+    "externalLinks": [
+      {
+        "title": "Zep 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "官方技术指南",
+        "description": "已收录技术能力的实现或技术参考。"
+      },
+      {
+        "title": "补充开发参考",
+        "description": "相关的官方开发文档与集成指导。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "e2b": {
+    "mainFeatures": [
+      "在隔离的云沙箱中运行 Agent 代码与工具",
+      "通过 SDK 管理沙箱文件、进程与命令执行",
+      "构建自定义沙箱模板以复现执行环境",
+      "通过 SDK 与 CLI 管理沙箱生命周期及访问"
+    ],
+    "externalLinks": [
+      {
+        "title": "E2B 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "E2B 在沙箱中提供连接外部工具的 MCP 网关；这是网关集成，不代表每个沙箱都公开为 MCP 端点。"
+      },
+      {
+        "title": "命令行参考",
+        "description": "客户端配置、认证与命令使用说明。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "modal": {
+    "mainFeatures": [
+      "使用可配置的容器镜像创建隔离沙箱",
+      "在沙箱中执行命令并交换文件",
+      "为不受信任的工作负载配置网络与访问策略",
+      "通过 Python 与 Modal CLI 管理云函数及资源"
+    ],
+    "externalLinks": [
+      {
+        "title": "Modal 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "命令行参考",
+        "description": "客户端配置、认证与命令使用说明。"
+      },
+      {
+        "title": "Modal agent skills",
+        "description": "官方 Agent Skill 或插件的配置与使用说明。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "langfuse": {
+    "mainFeatures": [
+      "追踪嵌套模型调用、工具调用与检索步骤",
+      "使用自动评分与人工评分评估实验及生产追踪",
+      "对提示词进行版本管理，并关联执行追踪",
+      "通过 SDK、CLI 与认证 MCP 服务管理项目数据"
+    ],
+    "externalLinks": [
+      {
+        "title": "Langfuse 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "提示词、追踪和评估数据应通过认证的项目 MCP 访问；公开文档 MCP 仅检索文档，是另一套服务。"
+      },
+      {
+        "title": "命令行参考",
+        "description": "客户端配置、认证与命令使用说明。"
+      },
+      {
+        "title": "Langfuse Agent Skill",
+        "description": "官方 Agent Skill 或插件的配置与使用说明。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "arize-phoenix": {
+    "mainFeatures": [
+      "通过兼容 OpenTelemetry 的埋点采集大模型与 Agent 追踪",
+      "使用评估器与标注评估回答及检索结果",
+      "基于数据集比较提示词与模型实验",
+      "通过 UI、SDK、CLI 与项目 MCP 接口检查追踪"
+    ],
+    "externalLinks": [
+      {
+        "title": "Arize Phoenix 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "命令行参考",
+        "description": "客户端配置、认证与命令使用说明。"
+      },
+      {
+        "title": "Phoenix Skills",
+        "description": "官方 Agent Skill 或插件的配置与使用说明。"
+      },
+      {
+        "title": "补充开发参考",
+        "description": "相关的官方开发文档与集成指导。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "braintrust": {
+    "mainFeatures": [
+      "采集 Agent 追踪与应用日志以定位问题",
+      "管理数据集并比较评估实验",
+      "将评估器应用于实验与生产观测",
+      "通过官方 MCP 集成连接开发 Agent"
+    ],
+    "externalLinks": [
+      {
+        "title": "Braintrust 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "命令行参考",
+        "description": "客户端配置、认证与命令使用说明。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "ragas": {
+    "mainFeatures": [
+      "使用评估指标衡量检索与生成质量",
+      "基于数据集执行可重复的实验",
+      "在 Python 中评估提示词、RAG 系统与 Agent 工作流",
+      "自定义评估器，并将实验集成到应用开发中"
+    ],
+    "externalLinks": [
+      {
+        "title": "Ragas 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "官方技术指南",
+        "description": "已收录技术能力的实现或技术参考。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "langsmith": {
+    "mainFeatures": [
+      "跨模型调用与工具操作追踪 Agent 执行",
+      "检查运行记录以定位失败与生产行为问题",
+      "根据应用实际行为构建评估数据集",
+      "跨不同框架与模型提供商集成追踪"
+    ],
+    "externalLinks": [
+      {
+        "title": "LangSmith 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "官方技术指南",
+        "description": "已收录技术能力的实现或技术参考。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      },
+      {
+        "title": "LangSmith MCP 仓库（已归档）",
+        "description": "官方 LangSmith MCP 仓库提供追踪、提示词、数据集和实验访问。该仓库已于 2026 年 8 月 14 日归档；采用前请核对 LangSmith 当前接入建议。"
+      }
+    ]
+  },
+  "snowflake": {
+    "mainFeatures": [
+      "通过托管 SQL 数仓存储并查询受治理数据",
+      "通过角色与权限控制数据访问",
+      "在共享数据平台上提供数据工程与 AI 服务",
+      "通过 Snowflake 托管 MCP 服务开放选定的数据与 AI 工具"
+    ],
+    "externalLinks": [
+      {
+        "title": "Snowflake 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "命令行参考",
+        "description": "客户端配置、认证与命令使用说明。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      },
+      {
+        "title": "a16z：数据 Agent 需要上下文",
+        "description": "用户提供的市场图与行业背景资料。"
+      }
+    ]
+  },
+  "databricks": {
+    "mainFeatures": [
+      "在湖仓平台上整合数据工程、SQL 分析与 AI",
+      "通过 Unity Catalog 治理数据资产与访问",
+      "构建 Notebook、工作流与数据应用",
+      "通过 Databricks 提供的或自定义 MCP 服务连接 Agent"
+    ],
+    "externalLinks": [
+      {
+        "title": "Databricks 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "命令行参考",
+        "description": "客户端配置、认证与命令使用说明。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      },
+      {
+        "title": "a16z：数据 Agent 需要上下文",
+        "description": "用户提供的市场图与行业背景资料。"
+      }
+    ]
+  },
+  "motherduck": {
+    "mainFeatures": [
+      "将 DuckDB 分析从本地开发扩展到托管云计算",
+      "通过基于 DuckDB 的接口查询本地与云端数据",
+      "与协作者共享分析数据与结果",
+      "通过 MotherDuck MCP 服务连接 AI 助手"
+    ],
+    "externalLinks": [
+      {
+        "title": "MotherDuck 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      },
+      {
+        "title": "a16z：数据 Agent 需要上下文",
+        "description": "用户提供的市场图与行业背景资料。"
+      }
+    ]
+  },
+  "qdrant": {
+    "mainFeatures": [
+      "在集合中存储向量及关联 Payload 元数据",
+      "将相似性搜索与结构化元数据过滤结合",
+      "支持稠密、稀疏与混合检索工作流",
+      "通过 REST、gRPC 与官方 SDK 服务应用"
+    ],
+    "externalLinks": [
+      {
+        "title": "Qdrant 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "pgvector": {
+    "mainFeatures": [
+      "在 PostgreSQL 列中直接存储嵌入向量",
+      "使用 SQL 执行精确或近似最近邻搜索",
+      "创建 HNSW 与 IVFFlat 索引用于向量检索",
+      "将向量相似性与常规关系过滤、连接结合"
+    ],
+    "externalLinks": [
+      {
+        "title": "pgvector 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "官方技术指南",
+        "description": "已收录技术能力的实现或技术参考。"
+      }
+    ]
+  },
+  "pinecone": {
+    "mainFeatures": [
+      "通过托管检索服务存储并查询向量",
+      "结合语义与关键词检索构建应用搜索",
+      "使用记录关联元数据过滤搜索结果",
+      "通过官方 MCP 服务与 SDK 接入 Agent 开发"
+    ],
+    "externalLinks": [
+      {
+        "title": "Pinecone 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "weaviate": {
+    "mainFeatures": [
+      "在集合中共同存储数据对象与向量",
+      "结合向量相似性、关键词搜索与结构化过滤",
+      "集成嵌入模型与生成模型提供商",
+      "选择自管理部署或托管云服务"
+    ],
+    "externalLinks": [
+      {
+        "title": "Weaviate 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "langgraph": {
+    "mainFeatures": [
+      "使用节点、边与共享状态建模有状态工作流",
+      "通过检查点与持久状态保存执行进度",
+      "暂停工作流以等待人工介入，并恢复执行",
+      "流式输出工作流事件，并组合基于图的 Agent 应用"
+    ],
+    "externalLinks": [
+      {
+        "title": "LangGraph 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "LangGraph Agent 通过 LangChain MCP 集成消费外部工具；这是客户端工具访问，不是托管的 LangGraph 数据服务。"
+      }
+    ]
+  },
+  "pydanticai": {
+    "mainFeatures": [
+      "使用类型约束与结构化输入输出构建 Agent",
+      "通过统一 Python 接口集成模型提供商",
+      "组合函数工具、依赖与工具集",
+      "连接 MCP 工具，并通过可观测性集成记录执行"
+    ],
+    "externalLinks": [
+      {
+        "title": "PydanticAI 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "Pydantic AI 可消费 MCP 工具集；链接介绍客户端配置。框架集成不等同于托管数据服务。"
+      },
+      {
+        "title": "Pydantic AI coding skill",
+        "description": "官方 Agent Skill 或插件的配置与使用说明。"
+      }
+    ]
+  },
+  "composio": {
+    "mainFeatures": [
+      "通过可复用 Toolkit 将 Agent 连接到应用工具",
+      "管理用户认证与已连接账号",
+      "通过托管 MCP 开放会话工具",
+      "为应用集成应用治理规则与事件触发"
+    ],
+    "externalLinks": [
+      {
+        "title": "Composio 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "MCP 接入指南",
+        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "arcade": {
+    "mainFeatures": [
+      "通过 MCP 运行时构建并开放工具",
+      "通过用户范围的应用授权控制工具调用",
+      "管理 OAuth 凭证，避免向 Agent 提示词暴露凭证",
+      "通过 Arcade CLI 开发、测试和管理 MCP 部署"
+    ],
+    "externalLinks": [
+      {
+        "title": "Arcade 官方文档",
+        "description": "产品概念、开始使用与支持工作流的官方说明。"
+      },
+      {
+        "title": "API 与 SDK 参考",
+        "description": "程序化访问、集成接口与配置说明。"
+      },
+      {
+        "title": "命令行参考",
+        "description": "客户端配置、认证与命令使用说明。"
+      },
+      {
+        "title": "产品概览",
+        "description": "官方产品定位与功能概览。"
+      }
+    ]
+  }
+}

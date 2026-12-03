@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
 const vm=require('node:vm');
-const script=readFileSync('scripts/designer-theme/assets/site.js','utf8').split('// Keep only submission intent,')[1];
+const script=readFileSync('scripts/designer-theme/assets/site.js','utf8').split('// Keep only submission intent,')[1].split('// Shared Stack filters:')[0];
 function run({kind='resources',newsletter=false,confirmed=false,locale='zh',pageLocale=locale,missing=false,expired=false,blocked=false,browserLocale='en'}={}) {
  const nodes=Object.fromEntries(['title','lead','verification','consent'].map(k=>['.receipt-'+k,{textContent:'generic',hidden:k==='consent'}]));
  let saved=missing?null:JSON.stringify({kind,newsletter,locale,at:Date.now()-(expired?86400001:0)}),submit,redirect;

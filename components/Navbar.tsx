@@ -1,41 +1,16 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
-import Link from "next/link";
-import { localPath, type Locale } from "@/lib/community";
-export default function Navbar() {
-  const pathname = usePathname();
-  const locale: Locale = pathname === "/zh" || pathname.startsWith("/zh/") ? "zh" : "en";
-  const zh = locale === "zh";
-  const base = pathname.replace(/^\/zh(?=\/|$)/, "") || "/";
-  const [open, setOpen] = useState(false);
-  const [learnOpen, setLearnOpen] = useState(false);
-  const learnRef = useRef<HTMLDivElement>(null);
-  const learningActive = base.startsWith("/blog") || base.startsWith("/resources");
-  const close = () => { setOpen(false); setLearnOpen(false); };
-  useEffect(() => {
-    const dismiss = (event: PointerEvent) => {
-      if (learnRef.current && !learnRef.current.contains(event.target as Node)) setLearnOpen(false);
-    };
-    document.addEventListener("pointerdown", dismiss);
-    return () => document.removeEventListener("pointerdown", dismiss);
-  }, []);
-  return <header className="site-header"><nav className="site-nav" aria-label={zh ? "主导航" : "Main navigation"}>
-    <Link href={localPath("/",locale)} className="brand" onClick={close}><img src="/images/logo.png" alt="" width="32" height="32"/><span>Agentic Data Stack</span></Link>
-    <button className="menu-toggle" aria-expanded={open} aria-controls="main-menu" onClick={() => { setOpen(!open); setLearnOpen(false); }}>{open ? (zh ? "关闭" : "Close") : (zh ? "菜单" : "Menu")}</button>
-    <div id="main-menu" className={`nav-items ${open ? "is-open" : ""}`}>
-      <Link href={localPath("/events",locale)} aria-current={base.startsWith("/events") ? "page" : undefined} onClick={close}>{zh ? "活动" : "Events"}</Link>
-      <div className="nav-learn" ref={learnRef} onKeyDown={event => { if(event.key === "Escape") {setLearnOpen(false); learnRef.current?.querySelector("button")?.focus();} }} onBlur={event => { if(!event.currentTarget.contains(event.relatedTarget))setLearnOpen(false); }}>
-        <button className={`nav-learn-toggle ${learningActive ? "is-active" : ""}`} aria-expanded={learnOpen} aria-controls="learn-menu" onClick={() => setLearnOpen(!learnOpen)}>{zh ? "学习资源" : "Learn"}<span aria-hidden="true">⌄</span></button>
-        {learnOpen && <div id="learn-menu" className="nav-learn-menu">
-          <Link href={localPath("/blog",locale)} aria-current={base.startsWith("/blog") ? "page" : undefined} onClick={close}><strong>{zh ? "博客" : "Blog"}</strong><small>{zh ? "架构、观点与实践文章" : "Architecture, ideas, and practice"}</small></Link>
-          <Link href={localPath("/resources/events",locale)} aria-current={base.startsWith("/resources/events") ? "page" : undefined} onClick={close}><strong>{zh ? "活动资料" : "Event resources"}</strong><small>{zh ? "活动课件与分享资料" : "Slides and materials from community events"}</small></Link>
-          <Link href={localPath("/resources",locale)} aria-current={base.startsWith("/resources") && !base.startsWith("/resources/events") ? "page" : undefined} onClick={close}><strong>{zh ? "资源中心" : "Resources"}</strong><small>{zh ? "数据组件与 Agent 集成" : "Data components and agent integrations"}</small></Link>
-        </div>}
-      </div>
-      <Link href={localPath("/about",locale)} aria-current={base.startsWith("/about") ? "page" : undefined} onClick={close}>{zh ? "关于社区" : "About"}</Link>
-      <Link href={localPath(base,zh ? "en" : "zh")} hrefLang={zh ? "en" : "zh-CN"} lang={zh ? "en" : "zh-CN"} onClick={close} className="language-link">{zh ? "EN" : "中文"}</Link>
-      <Link href={localPath("/cfp",locale)} onClick={close} className="button button-small">{zh ? "征集分享" : "Call for Proposals"}<span aria-hidden="true">↗</span></Link>
-    </div>
-  </nav></header>;
+import {useEffect,useRef,useState} from 'react';
+import {usePathname} from 'next/navigation';
+import Link from 'next/link';
+import {localPath,type Locale} from '@/lib/community';
+export default function Navbar(){
+ const pathname=usePathname();const locale:Locale=pathname==='/zh'||pathname.startsWith('/zh/')?'zh':'en';const zh=locale==='zh';const base=pathname.replace(/^\/zh(?=\/|$)/,'')||'/';
+ const [open,setOpen]=useState(false);const [dropdown,setDropdown]=useState<string|null>(null);const navRef=useRef<HTMLElement>(null);
+ const close=()=>{setOpen(false);setDropdown(null)};
+ useEffect(()=>{const dismiss=(event:PointerEvent)=>{if(!(event.target as Element).closest('.nav-learn'))setDropdown(null)};document.addEventListener('pointerdown',dismiss);return()=>document.removeEventListener('pointerdown',dismiss)},[]);
+ const group=(id:string,title:string,active:boolean,items:{href:string;title:string;description:string;current:boolean}[])=><div className={`nav-learn ${active?'is-current':''}`} onKeyDown={event=>{if(event.key==='Escape'){setDropdown(null);event.currentTarget.querySelector('button')?.focus()}}} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setDropdown(null)}}><button className="nav-learn-toggle" aria-expanded={dropdown===id} aria-controls={id+'-menu'} onClick={()=>setDropdown(dropdown===id?null:id)}>{title}<span aria-hidden="true">⌄</span></button>{dropdown===id&&<div id={id+'-menu'} className="nav-learn-menu">{items.map(item=><Link key={item.href} href={localPath(item.href,locale)} aria-current={item.current?'page':undefined} onClick={close}><strong>{item.title}</strong><small>{item.description}</small></Link>)}</div>}</div>;
+ return <header className="site-header"><nav className="site-nav" ref={navRef} aria-label={zh?'主导航':'Main navigation'}><Link href={localPath('/',locale)} className="brand" onClick={close}><img src="/images/logo.png" alt="" width="32" height="32"/><span>Agentic Data Stack</span></Link><button className="menu-toggle" aria-expanded={open} aria-controls="main-menu" onClick={()=>{setOpen(!open);setDropdown(null)}}>{open?(zh?'关闭':'Close'):(zh?'菜单':'Menu')}</button><div id="main-menu" className={`nav-items ${open?'is-open':''}`}><Link href={localPath('/events',locale)} aria-current={base.startsWith('/events')?'page':undefined} onClick={close}>{zh?'活动':'Events'}</Link>
+ {group('stack','The Stack',base==='/stack'||base.startsWith('/agentic-data-tools')||(base.startsWith('/resources/')&&!base.startsWith('/resources/events')),[{href:'/stack',title:zh?'按分类':'By category',description:zh?'按技术分类浏览数据栈':'Explore the stack by category',current:base==='/stack'},{href:'/agentic-data-tools',title:zh?'按工具':'By tool',description:zh?'浏览厂商、开源项目与工具':'Browse vendors and open-source tools',current:base.startsWith('/agentic-data-tools')}])}
+ {group('learn',zh?'学习资源':'Learn',base.startsWith('/blog')||base.startsWith('/insights')||base==='/resources'||base.startsWith('/resources/events'),[{href:'/insights',title:zh?'动态与洞察':'Insights',description:zh?'行业动态、观点与技术实践':'Industry updates, perspectives and practice',current:base.startsWith('/blog')||base.startsWith('/insights')},{href:'/resources',title:zh?'资源':'Resources',description:zh?'演讲资料、回放与指南':'Slides, recordings and guides',current:base==='/resources'||base.startsWith('/resources/events')}])}
+ <Link href={localPath('/about',locale)} aria-current={base.startsWith('/about')?'page':undefined} onClick={close}>{zh?'关于社区':'About'}</Link><Link href={localPath(base,zh?'en':'zh')} hrefLang={zh?'en':'zh-CN'} lang={zh?'en':'zh-CN'} className="language-link" onClick={close}>{zh?'EN':'中文'}</Link><Link href={localPath('/cfp',locale)} onClick={close} className="button button-small">{zh?'征集分享':'Call for Proposals'}<span aria-hidden="true">↗</span></Link></div></nav></header>;
 }

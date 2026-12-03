@@ -1,0 +1,101 @@
+---
+contentType: industry
+series: biweekly-digest
+coverageStart: "2026-11-01"
+coverageEnd: "2026-11-15"
+title: "Data Agent Trends: Ontology, Memory & Long-Running Agents | November 1–15, 2026"
+description: "A biweekly digest of data agent market trends: Snowflake and Databricks ontology, Anthropic agent memory, and execution updates from LangChain and Mistral."
+date: "2026-12-03"
+author: "Agentic Data Stack Community"
+keywords: ["data agent trends", "agentic data stack", "business ontology", "semantic layer", "agent memory", "asynchronous agents", "biweekly AI digest"]
+tags: ["Biweekly Digest", "Ontology", "Semantic Layer", "Agent Memory", "Agent Orchestration"]
+stackBlocks: ["data-analytic-agents", "semantic-layer", "data-context-store", "agent-memory", "agent-sandbox", "agent-observability"]
+image: "/images/og-image.png"
+---
+
+**Agentic Data Stack Biweekly Digest · Issue 01 · Coverage: November 1–15, 2026**
+
+Every two weeks, we curate market developments and practical insights across the Agentic Data Stack: data agents, business context, data infrastructure, and the systems that make agent workflows reliable. We select relevant product releases, open-source updates, and engineering advances rather than catalog every vendor announcement. [Subscribe to the newsletter](/newsletter) to receive the biweekly digest by email.
+
+Building a useful data agent requires decisions across several layers: how business meaning is represented, how work continues in the background, and what knowledge survives between sessions.
+
+Our reading of early November’s developments is that these responsibilities are becoming more explicit. Data platforms are investing in shared business context, while agent frameworks and model providers are addressing execution and memory as systems problems.
+
+## Business context and semantic layers
+
+### Snowflake introduces Business Ontology
+
+*November 3 · Product announcement*
+
+[Snowflake](/resources/data-platforms/snowflake) announced Business Ontology as a governed place to define business terms, entities, relationships, and metrics, and connect them to their implementations. Its architecture distinguishes three responsibilities: Cortex Sense infers context, Business Ontology governs meaning, and [Semantic Views](https://docs.snowflake.com/en/user-guide/views-semantic/overview) calculate metrics. The announcement described public preview as forthcoming. [Read Snowflake’s announcement](https://www.snowflake.com/en/blog/business-ontology-context/).
+
+For data-agent builders, this separation provides a useful design question: does the agent need help discovering a definition, identifying the approved definition, or calculating the result? Those failures require different remedies. Recording that “revenue excludes refunds” does not, by itself, ensure that the query implements that rule.
+
+### Databricks announces general availability of Genie Ontology
+
+*November 11 · Product release announcement*
+
+[Databricks](/resources/data-platforms/databricks) announced [Genie Ontology](https://docs.databricks.com/aws/en/genie/genie-ontology)’s general availability, combining knowledge learned from analytical assets with explicitly modeled business definitions. Learned context includes calculations and relationships extracted from dashboards, queries, notebooks, and semantic models. Governed knowledge includes certified metrics and authoritative definitions maintained through Unity Catalog. [Read Databricks’ announcement](https://www.databricks.com/blog/announcing-ga-genie-ontology).
+
+
+
+<figure>
+  <a href="/images/blog/biweekly-digest/databricks-genie-ontology.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Genie Ontology architecture connecting learned and modeled business knowledge to Genie, Agent Bricks and external agents.">
+    <img src="/images/blog/biweekly-digest/databricks-genie-ontology.png" alt="Genie Ontology architecture connecting learned and modeled business knowledge to Genie, Agent Bricks and external agents." width="1424" height="1052" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Genie Ontology connects learned and modeled knowledge to agent applications. Source: <a href="https://www.databricks.com/blog/announcing-ga-genie-ontology" target="_blank" rel="noopener noreferrer">Databricks</a>. Open the image for full size.</figcaption>
+</figure>
+
+Our interest is in how these sources interact. Automatically extracting context can expand coverage, but a frequently used query is not necessarily an approved business rule. Teams evaluating an [ontology and semantic layer](/resources/semantic-layer) should test how it handles competing definitions, records authority, and updates dependent context when the business changes.
+
+## Agent execution and orchestration
+
+### LangChain brings asynchronous subagents to Deep Agents
+
+*November 5 · Framework update*
+
+LangChain introduced [asynchronous subagents](https://docs.langchain.com/oss/python/deepagents/async-subagents) that run background tasks while an orchestrator remains available to the user. The pattern is available in Deep Agents for Python and JavaScript and in Managed Deep Agents; task notifications were described as beta. [Read LangChain’s technical announcement](https://www.langchain.com/blog/agents-are-going-async).
+
+
+
+<figure>
+  <a href="/images/blog/biweekly-digest/langchain-async-subagents.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Sequence diagram comparing blocking synchronous subagents with asynchronous workers that let an agent respond to users.">
+    <img src="/images/blog/biweekly-digest/langchain-async-subagents.png" alt="Sequence diagram comparing blocking synchronous subagents with asynchronous workers that let an agent respond to users." width="3864" height="2424" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Synchronous and asynchronous subagent execution compared. Source: <a href="https://www.langchain.com/blog/agents-are-going-async" target="_blank" rel="noopener noreferrer">LangChain</a>. Open the image for full size.</figcaption>
+</figure>
+
+This is relevant to analytical work that involves several investigations: checking a pipeline, exploring a dataset, and retrieving a business definition may take different amounts of time. Background execution creates room for parallel work and user corrections. It also makes cancellation, intermediate results, and shared state part of the architecture that builders need to evaluate.
+
+### Mistral expands Studio around agents, workflows, and applications
+
+*November 5 · Platform announcement*
+
+[Mistral](https://mistral.ai/) expanded Studio with managed agents and applications, alongside workflow, enterprise-context, observability, and evaluation capabilities. Its described architecture includes skills, code-execution sandboxes, subagents, resumable workflows, and human approval steps. OpenTelemetry traces expose model calls, tool use, and approvals. [Read Mistral’s announcement](https://mistral.ai/news/build-with-studio/).
+
+For data teams, the practical evaluation is how these pieces work together. An investigation may tolerate exploratory reasoning, while updating a production dataset requires controlled execution. A platform should make those boundaries visible and let teams inspect what happened when an operation paused, failed, or required approval.
+
+## Agent memory
+
+### Anthropic examines how agent memory is constructed and maintained
+
+*November 6 · Engineering research*
+
+Anthropic published an engineering account of [agent memory](/resources/agent-memory) organized around transcripts, memory notes, representations such as wikis, and context injected into subsequent sessions. It describes [“dreaming”](https://platform.claude.com/docs/en/managed-agents/dreams) as background processing that revisits earlier work to correct mistakes and reorganize knowledge. The article also discusses failure cases, including agents overwriting shared information. [Read Anthropic’s engineering article](https://www.anthropic.com/research/components-of-agent-memory).
+
+
+
+<figure>
+  <a href="/images/blog/biweekly-digest/anthropic-agent-memory.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Anthropic agent memory hierarchy showing transcripts, memory notes, representations and context maintained through dreaming.">
+    <img src="/images/blog/biweekly-digest/anthropic-agent-memory.webp" alt="Anthropic agent memory hierarchy showing transcripts, memory notes, representations and context maintained through dreaming." width="2560" height="1169" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Anthropic’s memory hierarchy and background consolidation process. Source: <a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener noreferrer">Anthropic</a>. Open the image for full size.</figcaption>
+</figure>
+
+Our takeaway for data agents is to evaluate memory as maintained knowledge. A remembered metric definition needs provenance, a way to resolve conflicts, and a way to become obsolete. Useful tests include whether an agent can replace an outdated business rule, preserve the original evidence, and explain which version informed its answer.
+
+## A question for builders
+
+Which knowledge may an agent infer, which definitions require an accountable owner, and which operations must remain subject to explicit approval? Answering that question helps connect business context, memory, and execution into a coherent system.
+
+[Read the November 16–30 digest](/blog/data-agent-workflows-mcp-observability-digest-november-2026-part-2) · [Explore data agent and infrastructure tools](/agentic-data-tools)

@@ -25,30 +25,26 @@
   if (menu) menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
   desktop.addEventListener ? desktop.addEventListener('change', function () { setMenu(false); }) : desktop.addListener(function () { setMenu(false); });
 
-  /* "Learn" dropdown: click, hover intent on desktop, Esc / outside / focus-out to close, arrow keys to move */
-  var learn = $('.nav-learn'), learnBtn = $('.nav-learn-toggle'), learnMenu = $('#learn-menu'), hoverTimer;
-  function setLearn(open) {
-    if (!learnBtn || !learnMenu) return;
-    learnBtn.setAttribute('aria-expanded', String(open));
-    if (open) learnMenu.removeAttribute('hidden'); else learnMenu.setAttribute('hidden', '');
+  /* Shared dropdown behavior for The Stack and Learn, including keyboard access. */
+  var dropdowns=$$('.nav-learn').map(function(group){return {group:group,button:$('.nav-learn-toggle',group),menu:$('.nav-learn-menu',group),timer:null};});
+  function setDropdown(item,open){
+    if(!item.button||!item.menu)return;
+    if(open)dropdowns.forEach(function(other){if(other!==item)setDropdown(other,false);});
+    item.button.setAttribute('aria-expanded',String(open));item.menu.hidden=!open;
   }
-  if (learn && learnBtn && learnMenu) {
-    learnBtn.addEventListener('click', function () { setLearn(learnBtn.getAttribute('aria-expanded') !== 'true'); });
-    learn.addEventListener('mouseenter', function () { if (!desktop.matches) return; clearTimeout(hoverTimer); hoverTimer = setTimeout(function () { setLearn(true); }, 120); });
-    learn.addEventListener('mouseleave', function () { if (!desktop.matches) return; clearTimeout(hoverTimer); hoverTimer = setTimeout(function () { setLearn(false); }, 160); });
-    learn.addEventListener('focusout', function (e) { if (!learn.contains(e.relatedTarget)) setLearn(false); });
-    learn.addEventListener('keydown', function (e) {
-      var items = $$('a', learnMenu), i = items.indexOf(doc.activeElement);
-      if (e.key === 'ArrowDown') { e.preventDefault(); setLearn(true); (items[i + 1] || items[0]).focus(); }
-      if (e.key === 'ArrowUp') { e.preventDefault(); setLearn(true); (items[i - 1] || items[items.length - 1]).focus(); }
+  dropdowns.forEach(function(item){
+    if(!item.button||!item.menu)return;
+    item.button.addEventListener('click',function(){setDropdown(item,item.button.getAttribute('aria-expanded')!=='true');});
+    item.group.addEventListener('mouseenter',function(){if(!desktop.matches)return;clearTimeout(item.timer);item.timer=setTimeout(function(){setDropdown(item,true);},120);});
+    item.group.addEventListener('mouseleave',function(){if(!desktop.matches)return;clearTimeout(item.timer);item.timer=setTimeout(function(){setDropdown(item,false);},160);});
+    item.group.addEventListener('focusout',function(event){if(!item.group.contains(event.relatedTarget))setDropdown(item,false);});
+    item.group.addEventListener('keydown',function(event){
+      if(event.key==='Escape'){setDropdown(item,false);item.button.focus();event.stopPropagation();}
+      if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();setDropdown(item,true);var links=$$('a',item.menu),index=links.indexOf(doc.activeElement);if(links.length){var next=index<0?(event.key==='ArrowDown'?0:links.length-1):(index+(event.key==='ArrowDown'?1:links.length-1))%links.length;links[next].focus();}}
     });
-    doc.addEventListener('click', function (e) { if (!learn.contains(e.target)) setLearn(false); });
-  }
-  doc.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    if (learnBtn && learnBtn.getAttribute('aria-expanded') === 'true') { setLearn(false); learnBtn.focus(); }
-    if (toggle && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
   });
+  doc.addEventListener('click',function(event){dropdowns.forEach(function(item){if(!item.group.contains(event.target))setDropdown(item,false);});});
+  doc.addEventListener('keydown',function(event){if(event.key!=='Escape')return;dropdowns.forEach(function(item){setDropdown(item,false);});if(toggle&&toggle.getAttribute('aria-expanded')==='true'){setMenu(false);toggle.focus();}});
 
   /* Newsletter uses Buttondown's native POST embed. Browser validation and the
      provider's response handle subscription; do not infer success from opaque CORS responses. */
@@ -267,4 +263,32 @@ document.querySelectorAll('.home-speakers').forEach(section => {
   consent.textContent = intent.newsletter
     ? (zh ? '你同时选择了订阅 Newsletter；如收到订阅确认邮件，请按提示完成确认。' : 'You also opted into the newsletter. Complete subscription confirmation if requested.')
     : (zh ? '本次申请未选择订阅 Newsletter；不会撤销你之前已有的订阅。' : 'You did not opt into the newsletter with this request. Any existing subscription is unchanged.');
+})();
+
+// Shared Stack filters: combinable, addressable and scoped to each hub.
+(function () {
+  document.querySelectorAll('.discovery-hub').forEach(function (hub) {
+    var form=hub.querySelector('.discovery-filters'),cards=Array.from(hub.querySelectorAll('.discovery-card'));
+    var names=['category','layer','block','type','tag','q'],params=new URLSearchParams(location.search);
+    names.forEach(function(name){var field=form.elements.namedItem(name);if(params.has(name))field.value=params.get(name);});
+    function apply(updateURL) {
+      var category=form.elements.category.value,layer=form.elements.layer.value,block=form.elements.block.value,type=form.elements.type.value,tag=form.elements.tag.value,q=form.elements.q.value.trim().toLowerCase(),count=0;
+      cards.forEach(function(card){var match=(!category||card.classList.contains('category-'+category))&&(!layer||card.classList.contains('layer-'+layer))&&(!block||card.classList.contains('block-'+block))&&(!type||card.classList.contains('kind-'+type))&&(!tag||card.classList.contains('tag-'+tag))&&(!q||card.textContent.toLowerCase().includes(q));card.hidden=!match;if(match)count++;});
+      hub.querySelector('.discovery-count').textContent=count+(document.documentElement.lang.startsWith('zh')?' 条内容':' entries');
+      hub.querySelector('.discovery-empty').hidden=count!==0;
+      if(hub.querySelector('.discovery-layer-nav')) hub.querySelectorAll('.discovery-layer-nav a').forEach(function(link){
+        var isTopic=!!hub.querySelector('.discovery-topic-nav');
+        var selected=(new URL(link.href,location.href).searchParams.get(isTopic?'tag':'layer')||'')===(isTopic?tag:layer);
+        if(selected)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+      });
+      if(hub.querySelector('.discovery-category-nav')) hub.querySelectorAll('.discovery-category-nav a').forEach(function(link){
+        var selected=(new URL(link.href,location.href).searchParams.get('category')||'')===category;
+        if(selected)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');
+      });
+      if(updateURL){var next=new URL(location.href);names.forEach(function(name){var value=form.elements.namedItem(name).value.trim();if(value)next.searchParams.set(name,value);else next.searchParams.delete(name);});history.replaceState(null,'',next.pathname+next.search+next.hash);}
+    }
+    form.addEventListener('submit',function(event){event.preventDefault();apply(true);});
+    form.addEventListener('input',function(){apply(true);});form.addEventListener('change',function(){apply(true);});
+    form.addEventListener('reset',function(){setTimeout(function(){apply(true);},0);});apply(false);
+  });
 })();

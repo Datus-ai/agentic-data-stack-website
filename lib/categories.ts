@@ -1,3 +1,6 @@
+import projectEnrichment from '../content/project-enrichment.json';
+import {additionalCategories, additionalProjects} from './ecosystem-additions';
+
 export interface ExternalLink {
   title: string;
   url: string;
@@ -10,6 +13,14 @@ export interface AgentSkill {
 }
 
 export interface ComponentInfo {
+  logo?: string;
+  overview?: {en:string;zh:string};
+  reviewedAt?: string;
+  mcpRole?: 'server'|'client'|'gateway'|'unverified';
+  integrationNotes?: {mcp:{en:string;zh:string};cli:{en:string;zh:string};skills:{en:string;zh:string}};
+  commandExamples?: {title:{en:string;zh:string};description:{en:string;zh:string};code:string;sourceUrl:string}[];
+  stackBlocks?: string[];
+  stackLayers?: string[];
   name: string;
   slug: string;
   description: string;
@@ -37,7 +48,7 @@ export interface Category {
   components: ComponentInfo[];
 }
 
-export const categories: Category[] = [
+const originalCategories: Category[] = [
   {
     title: "Catalog Service",
     slug: "catalog-service",
@@ -169,7 +180,7 @@ export const categories: Category[] = [
         ],
       },
       {
-        name: "Gravitino",
+        name: "Apache Gravitino",
         slug: "gravitino",
         description:
           "High-performance metadata lake that unifies metadata from diverse sources for data and AI.",
@@ -182,9 +193,12 @@ export const categories: Category[] = [
         mcpServerUrl: "https://github.com/datastrato/mcp-server-gravitino",
         cliSupport: true,
         cliName: "gcli.sh",
-        cliDocsUrl: "https://gravitino.apache.org/docs/next/cli/",
-        cliInstall:
-          "Download binary tarball from GitHub releases and extract",
+        cliDocsUrl: "https://gravitino.apache.org/docs/1.1.0/cli/",
+        commandExamples: [
+          {title:{en:"Start the Gravitino server",zh:"启动 Gravitino 服务"},description:{en:"Based on the 1.1.0 installation guide. Download and extract the matching binary release, configure Java 17 and JAVA_HOME, review conf/gravitino.conf, and run this from the extracted distribution root.",zh:"示例依据 1.1.0 安装文档。先下载并解压对应版本的二进制包，配置 Java 17 与 JAVA_HOME，检查 conf/gravitino.conf；在解压后的发行包根目录执行。"},code:"./bin/gravitino.sh start",sourceUrl:"https://gravitino.apache.org/docs/1.1.0/how-to-install/"},
+          {title:{en:"Inspect CLI help",zh:"查看 CLI 帮助"},description:{en:"gcli.sh is a metadata management client. It does not start the server. Run it from the extracted distribution root.",zh:"gcli.sh 是元数据管理客户端，不负责启动服务。在解压后的发行包根目录运行。"},code:"./bin/gcli.sh --help",sourceUrl:"https://gravitino.apache.org/docs/1.1.0/cli/"},
+          {title:{en:"List metalakes on a running server",zh:"连接已运行的服务并列出 Metalake"},description:{en:"This read-only example assumes a server is already running locally on port 8090. Configure authentication as required by your deployment.",zh:"这个只读示例要求本地 8090 端口已有运行中的服务；认证方式需按实际部署配置。"},code:"./bin/gcli.sh metalake list --url http://localhost:8090",sourceUrl:"https://gravitino.apache.org/docs/1.1.0/cli/"},
+        ],
         agentSkills: [],
         mainFeatures: [
           "Federated metadata lake acting as a 'Catalog of Catalogs' for unified metadata",
@@ -205,7 +219,7 @@ export const categories: Category[] = [
           },
           {
             title: "CLI Documentation",
-            url: "https://gravitino.apache.org/docs/next/cli/",
+            url: "https://gravitino.apache.org/docs/1.1.0/cli/",
             description:
               "CLI reference (gcli.sh) for managing metalakes, catalogs, schemas, tables, tags, and roles",
           },
@@ -869,6 +883,14 @@ export const categories: Category[] = [
       "Metric and semantic layers that provide consistent business definitions for agents and humans alike.",
     icon: "semantic",
     components: [
+      {
+        name: "DOSI", slug: "dosi",
+        description: "Apache Ossie-native semantic layer that compiles governed metrics into SQL and serves agents through CLI, MCP, REST and Python.",
+        website: "https://dosi.datus.ai/", docsUrl: "https://dosi.datus.ai/", license: "Elastic-2.0",
+        mcpSupport: true, cliSupport: true, cliName: "dosi",
+        stackBlocks: ["semantic-layer"],
+        mainFeatures: ["Reusable metric definitions in Apache Ossie models", "SQL compilation across warehouse dialects", "Shared semantic interfaces for agents and applications"],
+      },
       {
         name: "Cube",
         slug: "cube",
@@ -2076,7 +2098,102 @@ export const categories: Category[] = [
       },
     ],
   },
+{
+  "title": "Agent Memory",
+  "slug": "agent-memory",
+  "description": "Persistent memory and context management for agents.",
+  "icon": "memory",
+  "components": [
+    {
+      name: "EverMind", slug: "evermind",
+      description: "Memory infrastructure for AI agents, with EverOS providing persistent memory across sessions, models and platforms.",
+      website: "https://evermind.ai/", github: "https://github.com/EverMind-AI/EverOS",
+      stackBlocks: ["agent-memory"],
+    },
+    {
+      "name": "Mem0",
+      "slug": "mem0",
+      "description": "Memory layer that retains user context across agent sessions.",
+      "website": "https://mem0.ai/",
+      "github": "https://github.com/mem0ai/mem0",
+      "stackBlocks": [
+        "agent-memory"
+      ]
+    },
+    {
+      "name": "Letta",
+      "slug": "letta",
+      "description": "Stateful agents with persistent memory and programmable context management.",
+      "website": "https://www.letta.com/",
+      "github": "https://github.com/letta-ai/letta",
+      "stackBlocks": [
+        "agent-memory"
+      ]
+    }
+  ]
+},
+{
+  "title": "Agent Sandbox",
+  "slug": "agent-sandbox",
+  "description": "Isolated environments for agent code execution and tools.",
+  "icon": "sandbox",
+  "components": [
+    {
+      "name": "E2B",
+      "slug": "e2b",
+      "description": "Isolated cloud environments where agents can execute code and use tools.",
+      "website": "https://e2b.dev/",
+      "github": "https://github.com/e2b-dev/E2B",
+      "stackBlocks": [
+        "agent-sandbox"
+      ]
+    },
+    {
+      "name": "Modal",
+      "slug": "modal",
+      "description": "Cloud compute with sandboxes for running agent-generated and untrusted code.",
+      "website": "https://modal.com/",
+      "stackBlocks": [
+        "agent-sandbox"
+      ]
+    }
+  ]
+},
+{
+  "title": "Agent Observability",
+  "slug": "agent-observability",
+  "description": "Tracing, evaluation and debugging for agent applications.",
+  "icon": "observability",
+  "components": [
+    {
+      "name": "Langfuse",
+      "slug": "langfuse",
+      "description": "Open-source tracing, evaluation and prompt management for LLM and agent applications.",
+      "website": "https://langfuse.com/",
+      "github": "https://github.com/langfuse/langfuse",
+      "stackBlocks": [
+        "agent-observability"
+      ]
+    },
+    {
+      "name": "Arize Phoenix",
+      "slug": "arize-phoenix",
+      "description": "Open-source observability and evaluation for LLM applications and agent workflows.",
+      "website": "https://arize.com/phoenix/",
+      "github": "https://github.com/Arize-ai/phoenix",
+      "stackBlocks": [
+        "agent-observability"
+      ]
+    }
+  ]
+}
 ];
+
+const combinedCategories: Category[] = [
+  ...originalCategories.map(category => ({...category, components: [...category.components, ...(additionalProjects[category.slug] || [])]})),
+  ...additionalCategories,
+];
+export const categories: Category[] = combinedCategories.map(category => ({...category,components:category.components.map(component => ({...component,...(projectEnrichment as Record<string,Partial<ComponentInfo>>)[component.slug]}))}));
 
 export function getCategoryBySlug(slug: string): Category | undefined {
   return categories.find((c) => c.slug === slug);
