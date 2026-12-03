@@ -22,6 +22,32 @@
   try { referrer = new URL(document.referrer).origin + '/'; } catch (_) {}
   window.gtag('js', new Date());
   window.gtag('config', id, {page_location: page.href, page_referrer: referrer});
+  // Public, predeclared distribution links only. Never forward arbitrary query
+  // values, including free-form UTM values, tokens or email addresses.
+  var distributionLinks = {
+    'linkedin-metabase-guide': ['linkedin', 'metabase_guide', '/resources/bi-tools/metabase'],
+    'linkedin-semantic-example': ['linkedin', 'semantic_layer_example', '/semantic-layer-example'],
+    'dbt-semantic-example': ['dbt_community', 'semantic_layer_example', '/semantic-layer-example'],
+    'locally-optimistic-semantic-example': ['locally_optimistic', 'semantic_layer_example', '/semantic-layer-example'],
+    'datatalks-semantic-example': ['datatalks_club', 'semantic_layer_example', '/semantic-layer-example'],
+    'data-engineering-weekly-semantic-example': ['data_engineering_weekly', 'semantic_layer_example', '/semantic-layer-example']
+  };
+  try {
+    var arrival = new URL(location.href);
+    var codes = arrival.searchParams.getAll('via');
+    var code = codes.length === 1 ? codes[0] : '';
+    var distribution = Object.prototype.hasOwnProperty.call(distributionLinks, code) ? distributionLinks[code] : null;
+    var arrivalPath = arrival.pathname.replace(/^\/zh(?=\/)/, '').replace(/\/$/, '');
+    if (distribution && arrivalPath === distribution[2]) {
+      // This records a tagged page load, not proof that the named community
+      // endorsed the resource, nor a confirmed newsletter subscription.
+      window.gtag('event', 'distribution_landing', {
+        distribution_channel: distribution[0],
+        content_campaign: distribution[1],
+        site_language: document.documentElement.lang.startsWith('zh') ? 'zh' : 'en'
+      });
+    }
+  } catch (_) {}
   var loader = document.createElement('script');
   loader.async = true;
   loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);

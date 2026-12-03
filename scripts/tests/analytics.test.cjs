@@ -6,7 +6,7 @@ const path = require('node:path');
 const settings = require('../../content/analytics-settings.json');
 const source = fs.readFileSync('public/analytics.js', 'utf8');
 
-function browser({host = 'agenticdatastack.org', locale = 'en', canonical = 'https://agenticdatastack.org/newsletter/confirmed?token=private#email', id = settings.measurementId} = {}) {
+function browser({host = 'agenticdatastack.org', locale = 'en', canonical = 'https://agenticdatastack.org/newsletter/confirmed?token=private#email', href = canonical, id = settings.measurementId} = {}) {
   const events = {}, scripts = [];
   const document = {
     currentScript: { getAttribute: () => id },
@@ -19,7 +19,7 @@ function browser({host = 'agenticdatastack.org', locale = 'en', canonical = 'htt
   };
   const window = {};
   const context = vm.createContext({ window, document, URL, Date,
-    location: { hostname: host, protocol: 'https:', origin: 'https://' + host } });
+    location: { hostname: host, protocol: 'https:', origin: 'https://' + host, href } });
   vm.runInContext(source, context);
   return {window, events, scripts, context, calls: () => (window.dataLayer || []).map(args => Array.from(args))};
 }
@@ -58,6 +58,57 @@ test('preview hosts and invalid measurement IDs generate no Analytics traffic', 
     assert.equal(b.calls().length, 0);
     assert.equal(b.events.submit, undefined);
   }
+});
+
+test('predeclared distribution links queue static channel labels without forwarding private input', () => {
+  for (const [code, channel] of [
+    ['linkedin-semantic-example','linkedin'], ['dbt-semantic-example','dbt_community'],
+    ['locally-optimistic-semantic-example','locally_optimistic'], ['datatalks-semantic-example','datatalks_club'],
+    ['data-engineering-weekly-semantic-example','data_engineering_weekly'],
+  ]) {
+    const b = browser({locale:'zh-CN',canonical:'https://agenticdatastack.org/zh/semantic-layer-example',
+      href:'https://agenticdatastack.org/zh/semantic-layer-example?via='+code+'&email=private@example.org&token=private&utm_source=private#private'});
+    const events=b.calls().filter(c=>c[0]==='event');
+    assert.equal(events.length,1);
+    assert.deepEqual(JSON.parse(JSON.stringify(events[0])),['event','distribution_landing',{
+      distribution_channel:channel,content_campaign:'semantic_layer_example',site_language:'zh'
+    }]);
+    assert(!JSON.stringify(b.calls()).includes('private'));
+    vm.runInContext(source,b.context);
+    assert.equal(b.calls().filter(c=>c[1]==='distribution_landing').length,1);
+  }
+  const metabase=browser({canonical:'https://agenticdatastack.org/resources/bi-tools/metabase',
+    href:'https://agenticdatastack.org/resources/bi-tools/metabase/?via=linkedin-metabase-guide'});
+  assert.equal(metabase.calls().find(c=>c[1]==='distribution_landing')[2].content_campaign,'metabase_guide');
+});
+
+test('unknown, duplicate, prototype and wrong-destination distribution codes are ignored', () => {
+  for(const [path,query] of [
+    ['/semantic-layer-example','via=private@example.org'],
+    ['/semantic-layer-example','via=__proto__'],
+    ['/semantic-layer-example','via=constructor'],
+    ['/semantic-layer-example','via=linkedin-semantic-example&via=dbt-semantic-example'],
+    ['/semantic-layer-example','via=linkedin-semantic-example&via=linkedin-semantic-example'],
+    ['/semantic-layer-example','via=LINKEDIN-SEMANTIC-EXAMPLE'],
+    ['/semantic-layer-example','utm_source=linkedin'],
+    ['/newsletter/confirmed','via=linkedin-semantic-example'],
+    ['/resources/bi-tools/metabase','via=linkedin-semantic-example'],
+  ]) {
+    const b=browser({canonical:'https://agenticdatastack.org'+path,href:'https://agenticdatastack.org'+path+'?'+query});
+    assert.equal(b.calls().filter(c=>c[0]==='event').length,0,path+'?'+query);
+    assert.equal(b.calls().filter(c=>c[0]==='config').length,1);
+  }
+});
+
+test('a tagged preview remains silent and a tagged page does not create a signup', () => {
+  const href='https://agenticdatastack.org/semantic-layer-example?via=linkedin-semantic-example';
+  const local=browser({host:'localhost',canonical:href,href});
+  assert.equal(local.scripts.length,0);
+  assert.equal(local.calls().length,0);
+  const b=browser({canonical:href,href});
+  assert.equal(b.calls().filter(c=>c[1]==='newsletter_signup_submit').length,0);
+  b.events.submit({target:form({placement:'page'}),defaultPrevented:false});
+  assert.equal(b.calls().filter(c=>c[1]==='newsletter_signup_submit').length,1);
 });
 
 test('newsletter attempts record placement and locale without interfering with native submission', () => {
