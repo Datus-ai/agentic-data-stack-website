@@ -676,35 +676,62 @@
   },
   "metabase": {
     "mainFeatures": [
-      "通过可视化查询构建器执行连接、表达式、过滤和分组，无需编写 SQL",
-      "通过完整 SQL 编辑器编写高级查询",
-      "通过标签页、过滤器、Markdown 卡片和 iframe 卡片构建交互仪表盘",
-      "通过模型组织经过整理的数据集，组合和清洗多张表的数据",
-      "通过邮件、Slack 或 Webhook 发送告警和定时通知",
-      "通过 SDK 模块化嵌入或整应用 iframe 提供嵌入式分析",
-      "提供细粒度权限与 SAML、LDAP、JWT、Google 等单点登录集成",
-      "提供 /api/v1 REST API 与 /api/docs 交互文档"
+      "可视化查询构建器支持连接、过滤和聚合；SQL 编辑器用于复杂查询与人工检查。",
+      "通过交互仪表盘、过滤器、告警与定时订阅，分享并持续查看分析。",
+      "模型提供可复用数据集与字段元数据。当前文档建议使用 transforms 作为后继方案，并提供已有模型的转换路径。",
+      "模块化嵌入支持图表、仪表盘、查询构建器与 AI 对话。整应用嵌入使用 iframe，需要 Pro 或 Enterprise。",
+      "Metabot 辅助自然语言问答、SQL 和图表分析。生成结果仍需检查；官方文档建议使用英文提示词以获得更可靠的表现。",
+      "原生 MCP 服务让外部 AI 客户端在当前用户权限范围内使用 Metabase 语义层。",
+      "版本化 Agent API 支持发现表与指标、检查字段及构建查询；查询结果可通过 continuation token 分页。",
+      "通用 Metabase REST API 不提供版本保证，与 /api/agent/v1 下的版本化端点不同；API Key 认证使用 X-API-Key。",
+      "mb CLI 让用户或编程 Agent 在已有实例中管理问题、仪表盘、集合等内容。",
+      "官方 metabase-cli Skill 从已安装的 CLI 加载操作说明，帮助 Agent 使用匹配版本的命令。",
+      "官方 Agent 开发工作流使用开发实例与版本化 YAML 内容；Remote Sync 需要 Pro 或 Enterprise。"
     ],
     "externalLinks": [
       {
-        "title": "Metabase MCP 服务（CognitionAI）",
-        "description": "Cognition 提供的 MCP 实现，涵盖仪表盘、卡片和数据库管理。"
+        "title": "AI 接口：Metabot、MCP 与 CLI",
+        "description": "官方说明各接口的适用场景、模型提供方与权限边界。"
       },
       {
-        "title": "REST API 文档",
-        "description": "Metabase 官方端点参考与会话令牌认证说明。"
+        "title": "原生 MCP 服务",
+        "description": "内置端点、客户端认证，以及受套餐限制的工具控制能力。"
       },
       {
         "title": "Metabot AI 原生助手",
-        "description": "提供自然语言查询、SQL 生成与结果摘要的内置 AI 助手。"
+        "description": "内置助手的自然语言查询、SQL 生成、图表分析及当前限制。"
       },
       {
-        "title": "Metabase MCP 服务（EaseCloud）",
-        "description": "涵盖权限、监控与企业工作流的 MCP 实现。"
+        "title": "版本化 Agent API",
+        "description": "面向 Agent 的查询端点、分页与认证方式。"
       },
       {
-        "title": "Metabase API 实践 Wiki",
-        "description": "社区整理的认证、MBQL 查询与 API 使用示例。"
+        "title": "Metabase CLI 与 Agent Skill",
+        "description": "客户端运行要求、安装、认证与随版本提供的 Agent 操作说明。"
+      },
+      {
+        "title": "API Key 与 REST API 兼容性",
+        "description": "按用户组授权的凭据，以及不带版本保证的通用 API 使用边界。"
+      },
+      {
+        "title": "Agent 驱动的内容开发",
+        "description": "开发实例、人工检查与付费 Remote Sync 工作流。"
+      },
+      {
+        "title": "Metabase JAR 命令",
+        "description": "用于服务维护的命令，与 mb 客户端用途不同。"
+      },
+      {
+        "title": "模型与 transforms 的演进",
+        "description": "可复用数据集、字段元数据，以及从模型转换为 transforms 的官方路径。"
+      },
+      {
+        "title": "嵌入式分析接口",
+        "description": "模块化组件、React SDK、整应用嵌入与认证方式。"
+      },
+      {
+        "title": "仪表盘订阅",
+        "description": "定时发送仪表盘结果，以及受套餐限制的定制能力。"
       }
     ]
   },

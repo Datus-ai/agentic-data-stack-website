@@ -523,5 +523,28 @@
     "cliVerified": true,
     "skillsVerified": false,
     "runtimeTested": false
+  },
+  "metabase": {
+    "reviewedAt": "2026-12-03",
+    "docsVersion": "v65",
+    "sourceUrls": [
+      "https://www.metabase.com/docs/latest/",
+      "https://www.metabase.com/docs/latest/ai/overview",
+      "https://www.metabase.com/docs/latest/ai/metabot",
+      "https://www.metabase.com/docs/latest/ai/mcp",
+      "https://www.metabase.com/docs/latest/ai/agent-api",
+      "https://www.metabase.com/docs/latest/installation-and-operation/metabase-cli",
+      "https://www.metabase.com/docs/latest/people-and-groups/api-keys",
+      "https://www.metabase.com/docs/latest/ai/agent-driven-development",
+      "https://www.metabase.com/docs/latest/installation-and-operation/commands",
+      "https://www.metabase.com/docs/latest/data-modeling/models/models",
+      "https://www.metabase.com/docs/latest/embedding/introduction",
+      "https://www.metabase.com/docs/latest/dashboards/subscriptions"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": true,
+    "runtimeTested": false,
+    "verificationNote": "Documentation review only. CLI examples were not installed or executed against a Metabase instance."
   }
 }

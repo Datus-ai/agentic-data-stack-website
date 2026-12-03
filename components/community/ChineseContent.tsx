@@ -37,7 +37,7 @@ export function chineseTitle(slug: string[]) {
     const c = categories.find((c) => c.slug === slug[1]);
     const t = c?.components.find((t) => t.slug === slug[2]);
     return t
-      ? { title: t.name, description: componentZh[t.slug] }
+      ? { title: t.seoTitle?.zh || t.name, description: componentZh[t.slug] }
       : categoryZh[slug[1]];
   }
   return {
