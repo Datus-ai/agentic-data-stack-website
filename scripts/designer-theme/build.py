@@ -15,6 +15,8 @@ SRC = os.path.join(HERE, '..', '..', '.designer-source')
 OUT = os.path.join(HERE, '..', '..', 'out')
 NEWSLETTER = json.load(open(os.path.join(HERE, '..', '..', 'content', 'newsletter-settings.json'), encoding='utf-8'))
 BUTTONDOWN_USERNAME = NEWSLETTER['buttondownUsername']
+ANALYTICS = json.load(open(os.path.join(HERE, '..', '..', 'content', 'analytics-settings.json'), encoding='utf-8'))
+ANALYTICS_VERSION = sha256(open(os.path.join(HERE, '..', '..', 'public', 'analytics.js'), 'rb').read()).hexdigest()[:12]
 ASSET_VERSION = sha256(b''.join(open(os.path.join(HERE, 'assets', f), 'rb').read() for f in ('site.css', 'site.js')) + open(os.path.join(HERE, '..', '..', 'app', 'globals.css'), 'rb').read()).hexdigest()[:12]
 E = lambda s: html.escape(str(s), quote=True)
 ARROW = {'→': 'arrow', '↗': 'external'}
@@ -194,6 +196,7 @@ def page(rel, title, meta, body, body_cls=''):
 <script>document.documentElement.className='js'</script>
 <!-- Native Buttondown embed: account configured in content/newsletter-settings.json. -->
 <meta name="buttondown-username" content="{E(BUTTONDOWN_USERNAME)}"/>
+<script src="/analytics.js?v={ANALYTICS_VERSION}" data-measurement-id="{E(ANALYTICS['measurementId'])}" defer></script>
 </head>
 <body class="page-{kind_of(rel)} {body_cls}" data-i18n="{i18n}">
 {head_html}
@@ -731,7 +734,7 @@ def build():
     shutil.copytree(os.path.join(SRC, 'images'), os.path.join(OUT, 'images'))
     if os.path.isdir(os.path.join(SRC, 'downloads')):
         shutil.copytree(os.path.join(SRC, 'downloads'), os.path.join(OUT, 'downloads'))
-    for f in ('CNAME', 'robots.txt', 'sitemap.xml', 'preview.py'):
+    for f in ('CNAME', 'robots.txt', 'sitemap.xml', 'preview.py', 'analytics.js'):
         if os.path.exists(os.path.join(SRC, f)): shutil.copy(os.path.join(SRC, f), os.path.join(OUT, f))
     shutil.copytree(os.path.join(HERE, 'assets'), os.path.join(OUT, 'assets'))
     fd = os.path.join(OUT, 'assets', 'fonts'); os.makedirs(fd, exist_ok=True)
