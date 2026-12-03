@@ -86,3 +86,32 @@ test('all 38 additions contain researched bilingual content and explicit integra
   }
  }
 });
+
+test('Metabase separates its native MCP, versioned Agent API and client CLI in both languages',()=>{
+ for(const prefix of ['','zh/']){
+  const html=fs.readFileSync(`out/${prefix}resources/bi-tools/metabase.html`,'utf8');
+  const title=html.match(/<title>([\s\S]*?)<\/title>/)[1];
+  assert(title.includes(prefix?'Metabase 是什么？':'What Is Metabase?'));
+  assert(html.includes('rel="canonical" href="https://agenticdatastack.org/'+prefix+'resources/bi-tools/metabase"'));
+  for(const text of ['/api/metabase-mcp','/api/agent/v1','X-API-Key','Node.js 20.6+','Metabase 58+','Metabase 63+','npm install -g @metabase/cli','mb auth status'])assert(html.includes(text),text);
+  assert(!html.includes('REST API at /api/v1')&&!html.includes('/api/v1 REST API'));
+  const aside=html.slice(html.indexOf('<aside class="tool-aside"'));
+  assert(aside.includes('>mb</p>'));
+  assert(!aside.includes('java -jar metabase.jar'));
+  assert(html.includes('https://www.metabase.com/docs/latest/ai/mcp'));
+  assert(!html.includes('CognitionAI/metabase-mcp-server'));
+ }
+});
+
+test('Metabase provides localized follow-up guides and email signup while retaining the designer layout',()=>{
+ for(const prefix of ['','zh/']){
+  const html=fs.readFileSync(`out/${prefix}resources/bi-tools/metabase.html`,'utf8');
+  const related=html.match(/<section class="project-related">[\s\S]*?<\/section>/)?.[0];
+  assert(related);
+  for(const route of ['resources/semantic-layer','blog/agentic-data-stack-evaluation-framework','newsletter']){
+   assert(related.includes('href="/'+prefix+route+'"'));
+   assert(fs.existsSync('out/'+prefix+route+'.html'));
+  }
+  assert(html.includes('class="tool-main"')&&html.includes('class="tool-aside"'));
+ }
+});

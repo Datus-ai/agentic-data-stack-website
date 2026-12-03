@@ -38,10 +38,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     alternates: { canonical: `/resources/${catSlug}/${slug}`, languages: { en: `/resources/${catSlug}/${slug}`, "zh-CN": `/zh${`/resources/${catSlug}/${slug}`}` } },
-    title: `${title} — ${category.title} — Agentic Data Stack`,
+    title: component?.seoTitle?.en ? `${component.seoTitle.en} | Agentic Data Stack` : `${title} — ${category.title} — Agentic Data Stack`,
     description,
     openGraph: {
-      title: `${title} — Agentic Data Stack`,
+      title: `${component?.seoTitle?.en || title} — Agentic Data Stack`,
       description,
       type: "article",
     },
