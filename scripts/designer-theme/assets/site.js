@@ -219,10 +219,17 @@
   var receipt = document.querySelector('.receipt-page');
   if (!receipt) return;
   var intent;
-  try { intent = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (_) { return; }
+  try { intent = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (_) {}
   if (!intent || !['resources', 'newsletter'].includes(intent.kind) ||
       !['zh', 'en'].includes(intent.locale) || typeof intent.newsletter !== 'boolean' ||
-      typeof intent.at !== 'number' || Date.now() - intent.at > 86400000 || intent.at > Date.now()) return;
+      typeof intent.at !== 'number' || Date.now() - intent.at > 86400000 || intent.at > Date.now()) {
+    // Unprefixed URLs are also the language-neutral entry points from Buttondown.
+    var browserLanguage = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+    if (!document.documentElement.lang.startsWith('zh') && /^zh(?:-|$)/i.test(browserLanguage)) {
+      location.replace('/zh/newsletter/' + (receipt.classList.contains('receipt-confirmed') ? 'confirmed' : 'submitted'));
+    }
+    return;
+  }
   var confirmed = receipt.classList.contains('receipt-confirmed');
   var zh = intent.locale === 'zh';
   if (zh !== document.documentElement.lang.startsWith('zh')) {

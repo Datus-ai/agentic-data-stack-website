@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
 const vm=require('node:vm');
 const script=readFileSync('scripts/designer-theme/assets/site.js','utf8').split('// Keep only submission intent,')[1];
-function run({kind='resources',newsletter=false,confirmed=false,locale='zh',pageLocale=locale,missing=false,expired=false,blocked=false}={}) {
+function run({kind='resources',newsletter=false,confirmed=false,locale='zh',pageLocale=locale,missing=false,expired=false,blocked=false,browserLocale='en'}={}) {
  const nodes=Object.fromEntries(['title','lead','verification','consent'].map(k=>['.receipt-'+k,{textContent:'generic',hidden:k==='consent'}]));
  let saved=missing?null:JSON.stringify({kind,newsletter,locale,at:Date.now()-(expired?86400001:0)}),submit,redirect;
  const form={classList:{contains:()=>kind==='resources'},querySelector:()=>({checked:newsletter}),addEventListener:(_,handler)=>submit=handler};
@@ -11,7 +11,7 @@ function run({kind='resources',newsletter=false,confirmed=false,locale='zh',page
  vm.runInNewContext('// Keep only submission intent,'+script,{
   document:{documentElement:{lang:pageLocale},querySelectorAll:()=>[form],querySelector:()=>receipt},
   sessionStorage:{getItem:()=>{if(blocked)throw Error();return saved},setItem:(_,v)=>{if(blocked)throw Error();saved=v}},
-  location:{replace:v=>redirect=v},Date,JSON
+  navigator:{language:browserLocale,languages:[browserLocale]},location:{replace:v=>redirect=v},Date,JSON
  });
  return {nodes,submit,saved:()=>JSON.parse(saved),redirect};
 }
@@ -30,4 +30,12 @@ test('matches language and stores no personal form fields',()=>{
  assert.equal(run({pageLocale:'en'}).redirect,'/zh/newsletter/submitted');
  const a=run();a.submit();assert.deepEqual(Object.keys(a.saved()).sort(),['at','kind','locale','newsletter']);
  assert.doesNotThrow(()=>run({blocked:true}).submit());
+});
+
+test('neutral receipt falls back to browser language without looping',()=>{
+ assert.equal(run({missing:true,pageLocale:'en',browserLocale:'zh-CN'}).redirect,'/zh/newsletter/submitted');
+ assert.equal(run({missing:true,confirmed:true,pageLocale:'en',browserLocale:'zh-TW'}).redirect,'/zh/newsletter/confirmed');
+ assert.equal(run({blocked:true,pageLocale:'en',browserLocale:'zh-CN'}).redirect,'/zh/newsletter/submitted');
+ assert.equal(run({missing:true,pageLocale:'zh',browserLocale:'zh-CN'}).redirect,undefined);
+ assert.equal(run({locale:'en',browserLocale:'zh-CN'}).redirect,undefined);
 });
