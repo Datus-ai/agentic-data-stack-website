@@ -20,7 +20,7 @@ test('resource receipt distinguishes optional newsletter consent',()=>{
  assert.match(run({newsletter:true}).nodes['.receipt-consent'].textContent,/同时选择/);
 });
 test('newsletter confirmation and resource email verification are separate',()=>{
- const a=run({kind:'newsletter',confirmed:true});assert.match(a.nodes['.receipt-title'].textContent,/谢谢/);assert.equal(a.nodes['.receipt-consent'].hidden,true);
+ const a=run({kind:'newsletter',confirmed:true});assert.match(a.nodes['.receipt-title'].textContent,/邮箱已确认/);assert.equal(a.nodes['.receipt-consent'].hidden,true);
  assert.equal(run({confirmed:true}).nodes['.receipt-verification'].hidden,true);
 });
 test('missing, expired and blocked context keeps generic copy',()=>{

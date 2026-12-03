@@ -245,6 +245,10 @@
     ? (zh ? '杭州站 PPT 合集将通过邮件发送，请通过邮件中的链接下载。' : 'The Hangzhou slide collection will be sent by email. Follow the download link in that email.')
     : (confirmed ? (zh ? '欢迎加入 Agentic Data Stack 社区。你可以继续阅读技术文章、了解后续活动。' : 'Welcome to Agentic Data Stack. Explore technical articles and future events.')
       : (zh ? '如果这是你第一次订阅，请点击 Buttondown 确认邮件中的链接完成订阅。已经确认过的用户通常无需重复确认。' : 'If this is your first subscription, follow the link in Buttondown’s confirmation email. Previously confirmed subscribers generally do not need to confirm again.'));
+  if (confirmed) {
+    receipt.querySelector('.receipt-title').textContent = zh ? '邮箱已确认，请查收后续邮件' : 'Email confirmed. Please check your inbox.';
+    receipt.querySelector('.receipt-lead').textContent = zh ? '如果你申请了活动资料，可在邮件中查收。' : 'If you requested event resources, please look for them in your email.';
+  }
   receipt.querySelector('.receipt-verification').hidden = confirmed || !resources;
   var consent = receipt.querySelector('.receipt-consent');
   consent.hidden = !resources;
