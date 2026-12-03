@@ -210,3 +210,61 @@ document.querySelectorAll('.home-speakers').forEach(section => {
     button.textContent=document.documentElement.lang.startsWith('zh')?(paused?'继续滚动':'暂停滚动'):(paused?'Resume scrolling':'Pause scrolling');
   });
 });
+
+// Keep only submission intent, never email/name/company, across the native provider redirect.
+(function () {
+  var key = 'ads-submission-intent-v1';
+  document.querySelectorAll('form[action*="buttondown.com/api/emails/embed-subscribe/"]').forEach(function (form) {
+    form.addEventListener('submit', function () {
+      var resource = form.classList.contains('resource-request-form');
+      var checkbox = form.querySelector('input[type="checkbox"][name="metadata__newsletter_consent"]');
+      try {
+        sessionStorage.setItem(key, JSON.stringify({
+          kind: resource ? 'resources' : 'newsletter',
+          newsletter: resource ? !!(checkbox && checkbox.checked) : true,
+          locale: document.documentElement.lang.startsWith('zh') ? 'zh' : 'en',
+          at: Date.now()
+        }));
+      } catch (_) {} // Storage restrictions must not prevent the real form submission.
+    });
+  });
+  var receipt = document.querySelector('.receipt-page');
+  if (!receipt) return;
+  var intent;
+  try { intent = JSON.parse(sessionStorage.getItem(key) || 'null'); } catch (_) {}
+  if (!intent || !['resources', 'newsletter'].includes(intent.kind) ||
+      !['zh', 'en'].includes(intent.locale) || typeof intent.newsletter !== 'boolean' ||
+      typeof intent.at !== 'number' || Date.now() - intent.at > 86400000 || intent.at > Date.now()) {
+    // Unprefixed URLs are also the language-neutral entry points from Buttondown.
+    var browserLanguage = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+    if (!document.documentElement.lang.startsWith('zh') && /^zh(?:-|$)/i.test(browserLanguage)) {
+      location.replace('/zh/newsletter/' + (receipt.classList.contains('receipt-confirmed') ? 'confirmed' : 'submitted'));
+    }
+    return;
+  }
+  var confirmed = receipt.classList.contains('receipt-confirmed');
+  var zh = intent.locale === 'zh';
+  if (zh !== document.documentElement.lang.startsWith('zh')) {
+    location.replace((zh ? '/zh' : '') + '/newsletter/' + (confirmed ? 'confirmed' : 'submitted'));
+    return;
+  }
+  var resources = intent.kind === 'resources';
+  receipt.querySelector('.receipt-title').textContent = resources
+    ? (zh ? '请查收活动资料邮件。' : 'Check your inbox for the event resources.')
+    : (confirmed ? (zh ? '谢谢你确认订阅。' : 'Thank you for confirming your subscription.')
+      : (zh ? '请查收订阅确认邮件。' : 'Check your inbox to confirm your subscription.'));
+  receipt.querySelector('.receipt-lead').textContent = resources
+    ? (zh ? '杭州站 PPT 合集将通过邮件发送，请通过邮件中的链接下载。' : 'The Hangzhou slide collection will be sent by email. Follow the download link in that email.')
+    : (confirmed ? (zh ? '欢迎加入 Agentic Data Stack 社区。你可以继续阅读技术文章、了解后续活动。' : 'Welcome to Agentic Data Stack. Explore technical articles and future events.')
+      : (zh ? '如果这是你第一次订阅，请点击 Buttondown 确认邮件中的链接完成订阅。已经确认过的用户通常无需重复确认。' : 'If this is your first subscription, follow the link in Buttondown’s confirmation email. Previously confirmed subscribers generally do not need to confirm again.'));
+  if (confirmed) {
+    receipt.querySelector('.receipt-title').textContent = zh ? '邮箱已确认，请查收后续邮件' : 'Email confirmed. Please check your inbox.';
+    receipt.querySelector('.receipt-lead').textContent = zh ? '如果你申请了活动资料，可在邮件中查收。' : 'If you requested event resources, please look for them in your email.';
+  }
+  receipt.querySelector('.receipt-verification').hidden = confirmed || !resources;
+  var consent = receipt.querySelector('.receipt-consent');
+  consent.hidden = !resources;
+  consent.textContent = intent.newsletter
+    ? (zh ? '你同时选择了订阅 Newsletter；如收到订阅确认邮件，请按提示完成确认。' : 'You also opted into the newsletter. Complete subscription confirmation if requested.')
+    : (zh ? '本次申请未选择订阅 Newsletter；不会撤销你之前已有的订阅。' : 'You did not opt into the newsletter with this request. Any existing subscription is unchanged.');
+})();

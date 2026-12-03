@@ -134,8 +134,14 @@ def forms(node, loc):
             continue
         fm.attrs.update({'data-subscribe': '', 'method': 'post', 'action': 'https://buttondown.com/api/emails/embed-subscribe/' + BUTTONDOWN_USERNAME}); fm.attrs.pop('novalidate', None)
         dom.add_class(fm, 'compact-subscribe')
-        inp = fm.find('input')
+        inp = next((n for n in fm.find_all('input') if n.attrs.get('type') == 'email'), None)
         if inp: inp.attrs.update({'name': 'email', 'autocomplete': 'email', 'required': None, 'aria-label': t['email']}); inp.attrs['class'] = 'subscribe-input'
+        for key, value in (('newsletter_consent', 'agreed'), ('lang', 'chinese' if loc == 'zh' else 'english')):
+            existing = next((n for n in fm.find_all('input') if n.attrs.get('name') == 'metadata__' + key), None)
+            if existing:
+                existing.attrs.update({'type': 'hidden', 'value': value})
+            else:
+                fm.children.append(Raw(f'<input type="hidden" name="metadata__{key}" value="{value}"/>'))
         btn = fm.find('button')
         if btn: btn.attrs['class'] = 'button'; btn.attrs['data-busy'] = t['sub_busy']
         if not fm.find('p', 'subscribe-credit'):

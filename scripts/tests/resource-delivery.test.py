@@ -14,16 +14,39 @@ class ResourceDeliveryTests(unittest.TestCase):
                 self.assertEqual(form.attrs.get('action'),'https://buttondown.com/api/emails/embed-subscribe/agentic-data-stack')
                 self.assertNotIn('target',form.attrs)
                 inputs={n.attrs.get('name'):n for n in form.find_all('input')}
-                for key in ('metadata__full_name','email','metadata__company','metadata__newsletter_consent'):
+                for key in ('metadata__name','email','metadata__company'):
                     self.assertIn('required',inputs[key].attrs)
-                self.assertNotIn('metadata__phone',inputs)
+                self.assertIn('metadata__role',inputs)
+                for obsolete in ('metadata__phone','metadata__full_name','metadata__job_title','metadata__preferred_language'):
+                    self.assertNotIn(obsolete,inputs)
+                self.assertIsNone(form.find('select'))
+                language=inputs['metadata__lang']
+                self.assertEqual(language.attrs['type'],'hidden')
+                self.assertEqual(language.attrs['value'],'chinese' if prefix else 'english')
                 self.assertNotIn('checked',inputs['metadata__newsletter_consent'].attrs)
+                self.assertNotIn('required',inputs['metadata__newsletter_consent'].attrs)
                 self.assertEqual(inputs['metadata__resource_url'].attrs['value'],'https://agenticdatastack.org/downloads/hangzhou-2026-slides.pdf')
                 self.assertEqual(inputs['tag'].attrs['value'],'hangzhou-2026-resources')
                 self.assertEqual(form.find('button').attrs['type'],'submit')
                 fallback=page.find('details','resource-download-fallback')
                 self.assertEqual(fallback.find('a').attrs['href'],'/downloads/hangzhou-2026-slides.pdf')
                 self.assertNotIn('open',fallback.attrs)
+    def test_newsletter_consent_on_all_exported_pages(self):
+        count=0
+        for path in (ROOT/'out').rglob('*.html'):
+            page=dom.parse(str(path))
+            for form in page.find_all('form'):
+                if form.has('resource-request-form') or 'embed-subscribe/' not in form.attrs.get('action',''):
+                    continue
+                count+=1
+                fields={n.attrs.get('name'):n for n in form.find_all('input')}
+                consent=fields['metadata__newsletter_consent']
+                self.assertEqual(consent.attrs['type'],'hidden',str(path))
+                self.assertEqual(consent.attrs['value'],'agreed',str(path))
+                self.assertEqual(fields['email'].attrs['type'],'email',str(path))
+                zh=path.relative_to(ROOT/'out').parts[0] in ('zh','zh.html')
+                self.assertEqual(fields['metadata__lang'].attrs['value'],'chinese' if zh else 'english',str(path))
+        self.assertGreater(count,100)
     def test_exported_pdf_and_no_demo_interception(self):
         self.assertEqual((ROOT/'public/downloads/hangzhou-2026-slides.pdf').read_bytes(),(ROOT/'out/downloads/hangzhou-2026-slides.pdf').read_bytes())
         self.assertTrue((ROOT/'out/downloads/hangzhou-2026-slides.pdf').read_bytes().startswith(b'%PDF'))
