@@ -335,6 +335,10 @@ a, button, input, summary { -webkit-tap-highlight-color: transparent; }
 .live-dot { background:#8d70cf; box-shadow:0 0 10px #8d70cf30; }
 
 /* Community introduction and configurable photo layouts. */
+.newsletter-signup-grid { align-items: start; margin-bottom: 0; }
+.newsletter-signup-card h2 { font-size: var(--fs-22, 22px); line-height: 1.3; }
+.newsletter-signup-card .fine-print { margin-top: 16px; }
+.newsletter-landing .page-hero-art { display: none; }
 .community-section { background:#f6f5f1; }
 .community-photos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin:32px 0 40px; }
 .community-photos figure { margin:0; }
