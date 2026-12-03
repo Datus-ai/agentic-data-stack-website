@@ -1,0 +1,49 @@
+// Shared by the Next.js prototype and the designer static export.
+(function () {
+  'use strict';
+  var script = document.currentScript;
+  var id = script && script.getAttribute('data-measurement-id');
+  // Preview builds and repeat execution must not generate production traffic.
+  if (location.hostname !== 'agenticdatastack.org' || location.protocol !== 'https:' ||
+      !/^G-[A-Z0-9]+$/.test(id || '') || window.adsAnalyticsLoaded) return;
+  window.adsAnalyticsLoaded = true;
+
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  // Use the published canonical without query strings or fragments. In particular,
+  // provider confirmation URLs must not send their query values to Analytics.
+  var page = new URL(location.origin);
+  var canonical = document.querySelector('link[rel="canonical"]');
+  try {
+    var candidate = new URL(canonical && canonical.href);
+    if (candidate.origin === location.origin) page.pathname = candidate.pathname;
+  } catch (_) {}
+  var referrer = '';
+  try { referrer = new URL(document.referrer).origin + '/'; } catch (_) {}
+  window.gtag('js', new Date());
+  window.gtag('config', id, {page_location: page.href, page_referrer: referrer});
+  var loader = document.createElement('script');
+  loader.async = true;
+  loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+  document.head.appendChild(loader);
+
+  document.addEventListener('submit', function (event) {
+    var form = event.target;
+    if (!form || form.tagName !== 'FORM' || event.defaultPrevented || !form.checkValidity()) return;
+    var action;
+    try { action = new URL(form.action); } catch (_) { return; }
+    if (action.origin !== 'https://buttondown.com' || !action.pathname.startsWith('/api/emails/embed-subscribe/')) return;
+    var resource = form.classList.contains('resource-request-form');
+    var consent = form.querySelector('input[type="checkbox"][name="metadata__newsletter_consent"]');
+    var placement = form.closest('footer') ? 'footer' :
+      form.closest('.home-hero') ? 'hero' : form.closest('article') ? 'article' : 'page';
+    // These are attempts, not confirmed subscriptions or successful deliveries.
+    // Never serialize FormData, input values, query strings or email addresses.
+    window.gtag('event', resource ? 'resource_request_submit' : 'newsletter_signup_submit', {
+      form_location: placement,
+      site_language: document.documentElement.lang.startsWith('zh') ? 'zh' : 'en',
+      newsletter_opt_in: resource ? !!(consent && consent.checked) : true,
+      transport_type: 'beacon'
+    });
+  });
+})();
