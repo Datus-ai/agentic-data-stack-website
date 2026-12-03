@@ -19,17 +19,22 @@ export interface CommunityEvent {
   registrationNote: Localized;
   hosts: { name: string; url: string }[];
   organizerIds: string[];
-  agenda: { time: string; title: Localized; speaker: Localized }[];
+  agenda: { time: string; title: Localized; speaker: Localized; speakerId?: string }[];
   agendaConfirmed: boolean;
   recap: {
     title: Localized;
     summary: Localized;
+    seoDescription?: Localized;
+    article?: {author: string; role: string; en?: {quote: string; sections: {title: string; paragraphs: string[]; figures?: {afterParagraph: number; src: string; caption: Localized; slidePage: number; width: number; height: number}[]}[]}; quote: string; sections: {title: string; paragraphs: string[]; figures?: {afterParagraph: number; src: string; caption: Localized; slidePage: number; width: number; height: number}[]}[]};
     takeaways: Localized[];
     photos: { src: string; alt: Localized }[];
     sessions: {
       title: Localized;
       speaker: string;
+      speakerId?: string;
       summary: Localized;
+      photo?: string | null;
+      blogSlug?: string;
       recordingUrl?: string;
       slidesUrl?: string;
       codeUrl?: string;

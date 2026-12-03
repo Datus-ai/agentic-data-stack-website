@@ -1,0 +1,138 @@
+Buttondown 中英文邮件模板
+
+语言规则：lang=chinese 使用中文，english 或空值使用英文。
+
+全局 Footer
+================================================
+<!-- buttondown-editor-mode: plaintext -->
+{% if subscriber.metadata.lang == "chinese" %}
+---
+
+**Agentic Data Stack**
+
+一个开放、厂商中立的社区，共同探索当 AI Agent 成为数据系统的使用者与建设者时，数据基础设施如何演进。
+
+我们连接开发者、技术建设者与企业实践者，分享架构、交流经验，一起探索下一代 Data Stack。
+
+[关于社区](https://agenticdatastack.org/zh/about) · [活动与 Meetup](https://agenticdatastack.org/zh/events) · [LinkedIn](https://www.linkedin.com/company/agentic-data-stack/)
+
+[agenticdatastack.org](https://agenticdatastack.org)
+
+[邮件偏好]({{ manage_subscription_url }}) · [退订]({{ unsubscribe_url }})
+{% else %}
+---
+
+**Agentic Data Stack**
+
+An open, vendor-neutral community exploring how data systems evolve when AI agents become their users—and builders.
+
+We bring together developers, technology builders, and enterprise practitioners to share architectures, exchange lessons, and explore what comes next.
+
+[About the community](https://agenticdatastack.org/about) · [Events & meetups](https://agenticdatastack.org/events) · [LinkedIn](https://www.linkedin.com/company/agentic-data-stack/)
+
+[agenticdatastack.org](https://agenticdatastack.org)
+
+[Email preferences]({{ manage_subscription_url }}) · [Unsubscribe]({{ unsubscribe_url }})
+{% endif %}
+
+订阅确认邮件：标题
+================================================
+{% if subscriber.metadata.lang == "chinese" %}请确认邮箱 | Agentic Data Stack{% else %}Please confirm your email | Agentic Data Stack{% endif %}
+
+订阅确认邮件：正文
+================================================
+<!-- buttondown-editor-mode: plaintext -->
+{% if subscriber.metadata.lang == "chinese" %}
+你好，
+
+我们收到了你向 Agentic Data Stack 提交的申请。请点击下方链接确认邮箱，继续完成申请。
+
+**[确认邮箱]({{ confirmation_url }})**
+
+如果你申请了活动资料，确认后请查收资料邮件。如果你同时选择了订阅 Newsletter，确认后将完成订阅。
+
+如果这不是你本人的操作，可以忽略此邮件。
+
+Agentic Data Stack 社区
+{% else %}
+Hi,
+
+We received your request to Agentic Data Stack. Please confirm your email address to continue.
+
+**[Confirm my email]({{ confirmation_url }})**
+
+If you requested event resources, look for the resource email after confirming. If you also opted into the newsletter, confirmation completes your subscription.
+
+If you did not make this request, you can ignore this email.
+
+The Agentic Data Stack community
+{% endif %}
+
+确认提醒邮件：标题
+================================================
+{% if subscriber.metadata.lang == "chinese" %}提醒：请确认邮箱 | Agentic Data Stack{% else %}A reminder to confirm your email | Agentic Data Stack{% endif %}
+
+确认提醒邮件：正文
+================================================
+<!-- buttondown-editor-mode: plaintext -->
+{% if subscriber.metadata.lang == "chinese" %}
+你好，
+
+提醒你：你最近向 Agentic Data Stack 提交的申请还需要确认邮箱。
+
+**[确认邮箱]({{ confirmation_url }})**
+
+如果你申请了活动资料，确认后请查收资料邮件。如果你选择了订阅 Newsletter，确认后将完成订阅。
+
+如果这不是你本人的操作，可以忽略此邮件。
+
+Agentic Data Stack 社区
+{% else %}
+Hi,
+
+A quick reminder: please confirm your email address to complete your recent request to Agentic Data Stack.
+
+**[Confirm my email]({{ confirmation_url }})**
+
+If you requested event resources, look for the resource email after confirming. If you opted into the newsletter, confirmation completes your subscription.
+
+If you did not make this request, you can ignore this email.
+
+The Agentic Data Stack community
+{% endif %}
+
+欢迎邮件：标题
+================================================
+{% if subscriber.metadata.lang == "chinese" %}邮箱已确认 | Agentic Data Stack{% else %}Your email is confirmed | Agentic Data Stack{% endif %}
+
+欢迎邮件：正文
+================================================
+<!-- buttondown-editor-mode: plaintext -->
+{% if subscriber.metadata.lang == "chinese" %}
+你好，你的邮箱已确认。
+
+{% if subscriber.metadata.newsletter_consent == "agreed" or subscriber.metadata.newsletter_consent == "True" %}
+感谢订阅 Agentic Data Stack Newsletter！我们将分享数据基础设施与 Agent 工具的实践、社区讨论，以及后续活动和参与机会。
+{% endif %}
+{% if subscriber.metadata.requested_resource %}
+如果你申请了活动资料，请查收单独发送的资料邮件，并通过邮件中的链接下载。没有收到时，请检查垃圾邮件或推广邮件文件夹。
+{% endif %}
+
+欢迎阅读[社区博客](https://agenticdatastack.org/zh/blog)，了解[后续活动](https://agenticdatastack.org/zh/events)，也欢迎直接回复邮件分享你的问题与实践。
+
+Agentic Data Stack 社区
+{% else %}
+Hi, your email address is confirmed.
+
+{% if subscriber.metadata.newsletter_consent == "agreed" or subscriber.metadata.newsletter_consent == "True" %}
+Thanks for subscribing to the Agentic Data Stack newsletter! We will share practical perspectives on data infrastructure and agent tooling, community conversations, and future events and ways to participate.
+{% endif %}
+{% if subscriber.metadata.requested_resource %}
+If you requested event resources, look for the separate resource email and follow its download link. Check your spam or promotions folder if it does not arrive.
+{% endif %}
+
+Explore the [community blog](https://agenticdatastack.org/blog) and [future events](https://agenticdatastack.org/events). You are welcome to reply with questions or lessons from your own work.
+
+The Agentic Data Stack community
+{% endif %}
+

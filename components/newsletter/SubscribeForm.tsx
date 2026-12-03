@@ -8,6 +8,8 @@ export default function SubscribeForm({ compact, locale = "en" }: { compact?: bo
       <span className="sr-only">{zh ? "邮箱地址" : "Email address"}</span>
       <input type="email" name="email" aria-label={zh ? "邮箱地址" : "Email address"} autoComplete="email" placeholder="your@email.com" required className="subscribe-input"/>
     </label>
+    <input type="hidden" name="metadata__newsletter_consent" value="agreed"/>
+    <input type="hidden" name="metadata__lang" value={zh ? "chinese" : "english"}/>
     <button type="submit" className="button">{zh ? "订阅" : "Subscribe"}</button>
     <p className="subscribe-credit"><a href={`https://buttondown.com/refer/${encodeURIComponent(username)}`} target="_blank" rel="noopener noreferrer">Powered by Buttondown.</a></p>
   </form>;

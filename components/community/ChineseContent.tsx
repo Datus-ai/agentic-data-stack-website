@@ -1,3 +1,4 @@
+import {EventResourceCard} from "./EventRecapContent";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
@@ -256,6 +257,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
   return (
     <Shell locale="zh">
       <section className="page-hero site-width">
+        {!category && <EventResourceCard locale="zh" compact/>}
         <p className="eyebrow">RESOURCE HUB</p>
         <h1>
           {category

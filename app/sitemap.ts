@@ -1,3 +1,4 @@
+import speakers from "@/content/speakers.json";
 import type { MetadataRoute } from "next";
 import { getEvents } from "@/lib/events";
 import { getAllBlogPosts } from "@/lib/blog";
@@ -15,6 +16,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog",
     "/newsletter",
     "/resources",
+    "/resources/events",
+    ...speakers.map(s=>`/speakers/${s.slug}`),
+    "/resources/events/hangzhou/2026",
     ...getEvents().flatMap((e) => [
       `/events/${e.slug}`,
       ...(e.recap ? [`/events/${e.slug}/recap`] : []),
