@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts/designer-theme'))
 import dom
 class ResourceDeliveryTests(unittest.TestCase):
-    def test_native_form_and_fallback(self):
+    def test_native_form_without_pre_submission_download(self):
         for prefix in ('','zh/'):
             with self.subTest(locale=prefix):
                 page=dom.parse(str(ROOT/f'out/{prefix}resources/events/hangzhou/2026.html'))
@@ -28,9 +28,11 @@ class ResourceDeliveryTests(unittest.TestCase):
                 self.assertEqual(inputs['metadata__resource_url'].attrs['value'],'https://agenticdatastack.org/downloads/hangzhou-2026-slides.pdf')
                 self.assertEqual(inputs['tag'].attrs['value'],'hangzhou-2026-resources')
                 self.assertEqual(form.find('button').attrs['type'],'submit')
-                fallback=page.find('details','resource-download-fallback')
-                self.assertEqual(fallback.find('a').attrs['href'],'/downloads/hangzhou-2026-slides.pdf')
-                self.assertNotIn('open',fallback.attrs)
+                self.assertIsNone(page.find('details','resource-download-fallback'))
+                self.assertFalse(any('/downloads/' in a.attrs.get('href','') for a in page.find_all('a')))
+                self.assertIsNone(form.find('p','resource-submit-note'))
+                self.assertNotIn('姓名、公司和职位用于了解资料领取者',form.t())
+                self.assertNotIn('Your name, company and role help us understand our readers',form.t())
     def test_newsletter_consent_on_all_exported_pages(self):
         count=0
         for path in (ROOT/'out').rglob('*.html'):
