@@ -1,11 +1,8 @@
 import { Events } from "@/components/community/Pages";
-import { pageMetadata, communityIntro } from "@/lib/community";
-export const metadata = pageMetadata(
-  { en: "Community events", zh: "社区活动" },
-  communityIntro,
-  "/events",
-  "en",
-);
+import { communityPageMetadata } from "@/lib/community-page-metadata";
+
+export const metadata = communityPageMetadata("/events", "en");
+
 export default function Page() {
   return <Events locale="en" />;
 }

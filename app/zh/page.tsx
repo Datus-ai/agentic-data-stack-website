@@ -1,11 +1,8 @@
 import { Home } from "@/components/community/Pages";
-import { pageMetadata, communityIntro } from "@/lib/community";
-export const metadata = pageMetadata(
-  { en: "Data systems for the agentic era", zh: "共探 Agent 时代的数据技术栈" },
-  communityIntro,
-  "/",
-  "zh",
-);
+import { communityPageMetadata } from "@/lib/community-page-metadata";
+
+export const metadata = communityPageMetadata("/", "zh");
+
 export default function Page() {
   return <Home locale="zh" />;
 }
