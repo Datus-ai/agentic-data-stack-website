@@ -543,6 +543,8 @@ def en_category(rel, root):
     intro = [p for p in main.find_all('p', 'mt-3')]
     h2 = main.find('h2'); h2t = texts(h2); cnt = ''.join(h2t[1:]) if len(h2t) > 1 else ''
     out = [f'<section class="page-hero site-width">{breadcrumb(crumbs)}<h1>{E(h1.t())}</h1><p class="hero-copy">{E(desc.t())}</p></section>']
+    jump = main.find(cls='bi-guide-jump')
+    if jump: out.append('<div class="site-width">' + jump.outer_html() + '</div>')
     if intro: out.append('<section class="site-section"><div class="site-width reading-width">' + ''.join(f'<p class="{"large-copy" if i == 0 else "muted-copy"}">{E(p.t())}</p>' for i, p in enumerate(intro)) + '</div></section>')
     out.append(f'<section class="site-section"><div class="site-width"><div class="section-heading"><h2>{E(h2t[0])} <span class="count">{E(cnt)}</span></h2></div><div class="tool-grid">')
     for a in main.find_all('a', pred=lambda n: n.has('text-lg') and re.match(r'^/resources/[^/]+/[^/]+$', n.attrs.get('href') or '')):
@@ -560,7 +562,10 @@ def en_category(rel, root):
     if soon and soon.find('p'): out.append(f'<div class="empty-note"><p>{inline_html(soon.find("p"))}</p></div>')
     example = main.find(cls='semantic-example-entry')
     if example: out.append(example.outer_html())
-    out.append('</div></section>'); return wrap_main(''.join(out))
+    out.append('</div></section>')
+    guide = main.find(cls='agentic-bi-guide')
+    if guide: out.append(guide.outer_html())
+    return wrap_main(''.join(out))
 
 def en_tool(rel, root):
     main = root.find('main'); bc = main.find('nav'); crumbs = [(a.t(), a.attrs.get('href')) for a in bc.find_all('a')]; h1 = main.find('h1'); crumbs.append((h1.t(), None))
