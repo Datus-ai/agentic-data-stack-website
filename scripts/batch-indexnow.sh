@@ -1,16 +1,17 @@
 #!/bin/bash
 
 # Bing IndexNow 批量提交脚本
-# 用法: ./scripts/batch-indexnow.sh [url-list-file]
+# 用法: ./scripts/batch-indexnow.sh changed-urls.txt
+# 仅列出新增、更新、重定向或删除的页面，不要提交全站清单。
 
-INDEXNOW_KEY="9d6c6de7fda040ce8c59e0a26fae2d83"
+INDEXNOW_KEY="b3220edf429b4387b6f0cae51866a4a7"
 HOST="agenticdatastack.org"
 ENDPOINT="https://api.indexnow.org/indexnow"
 
-URL_FILE="${1:-/tmp/all-urls.txt}"
+URL_FILE="${1:-}"
 
-if [ ! -f "$URL_FILE" ]; then
-  echo "❌ 文件不存在: $URL_FILE"
+if [ -z "$URL_FILE" ] || [ ! -f "$URL_FILE" ]; then
+  echo "用法: $0 changed-urls.txt（只包含本次变更的页面）"
   exit 1
 fi
 
