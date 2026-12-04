@@ -1,11 +1,8 @@
 import { About } from "@/components/community/Pages";
-import { pageMetadata, communityIntro } from "@/lib/community";
-export const metadata = pageMetadata(
-  { en: "About the community", zh: "关于社区" },
-  communityIntro,
-  "/about",
-  "en",
-);
+import { communityPageMetadata } from "@/lib/community-page-metadata";
+
+export const metadata = communityPageMetadata("/about", "en");
+
 export default function Page() {
   return <About locale="en" />;
 }

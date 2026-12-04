@@ -5,6 +5,23 @@ const fs = require('node:fs');
 const origin = 'https://agenticdatastack.org';
 const read = route => fs.readFileSync(`out/${route}.html`, 'utf8');
 
+test('the ten audited pages have one nonempty, unique rendered meta description each', () => {
+  const routes = ['index', 'about', 'cfp', 'events', 'zh', 'zh/about', 'zh/blog', 'zh/cfp', 'zh/events', 'zh/newsletter'];
+  const descriptions = new Map();
+  for (const route of routes) {
+    const html = read(route);
+    const tags = [...html.matchAll(/<meta\b[^>]*\bname="description"[^>]*>/gi)].map(match => match[0]);
+    assert.equal(tags.length, 1, `${route}: one description tag`);
+    const description = tags[0].match(/\bcontent="([^"]*)"/)[1].trim();
+    assert(description, `${route}: nonempty description`);
+    assert(!descriptions.has(description), `${route}: duplicates ${descriptions.get(description)}`);
+    descriptions.set(description, route);
+    const og = html.match(/<meta\b[^>]*property="og:description"[^>]*>/i);
+    assert(og && og[0].includes(`content="${description}"`), `${route}: social description matches`);
+  }
+  assert.equal(descriptions.size, routes.length);
+});
+
 test('meetup resource pages declare their own canonical and reciprocal language URLs', () => {
   const path = 'resources/events/hangzhou/2026';
   for (const prefix of ['', 'zh/']) {
