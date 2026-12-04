@@ -14,11 +14,9 @@ import { getAllNewsletterIssues, getNewsletterBySlug } from "@/lib/newsletter";
 import { categories } from "@/lib/categories";
 import { categoryZh, componentZh } from "@/lib/zh-resources";
 import { getTranslation } from "@/lib/translated-content";
-import SubscribeForm from "@/components/newsletter/SubscribeForm";
 export function chinesePaths(): string[][] {
   return [
     ["blog"],
-    ["newsletter"],
     ...getAllBlogPosts()
       .filter((p) => getTranslation("blog", p.slug))
       .map((p) => ["blog", p.slug]),
@@ -92,39 +90,6 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
     );
   }
   if (section === "blog") return <StackHub kind="insights" locale="zh"/>;
-  if (section === "newsletter")
-    return (
-      <Shell locale="zh">
-        <section className="page-hero site-width">
-          <p className="eyebrow">NEWSLETTER</p>
-          <h1>订阅与往期。</h1>
-          <p className="hero-copy">关注数据基础设施、Agent 工具与社区动态。</p>
-        </section>
-        <section className="site-section">
-          <div className="site-width reading-width">
-            <SubscribeForm locale="zh" />
-            {getAllNewsletterIssues().map((p) => {
-              const tr = getTranslation("newsletter", p.slug);
-              return (
-                <Link
-                  className="call-list-item"
-                  key={p.slug}
-                  href={
-                    tr ? `/zh/newsletter/${p.slug}` : `/newsletter/${p.slug}`
-                  }
-                >
-                  <span>
-                    <strong>{tr?.title || p.frontmatter.title}</strong>
-                    <small>{p.frontmatter.date}</small>
-                  </span>
-                  <span>阅读 →</span>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-      </Shell>
-    );
   if (section !== "resources") notFound();
   const category = categories.find((c) => c.slug === key);
   if (key && !category) notFound();

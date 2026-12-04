@@ -335,6 +335,10 @@ a, button, input, summary { -webkit-tap-highlight-color: transparent; }
 .live-dot { background:#8d70cf; box-shadow:0 0 10px #8d70cf30; }
 
 /* Community introduction and configurable photo layouts. */
+.newsletter-signup-grid { align-items: start; margin-bottom: 0; }
+.newsletter-signup-card h2 { font-size: var(--fs-22, 22px); line-height: 1.3; }
+.newsletter-signup-card .fine-print { margin-top: 16px; }
+.newsletter-landing .page-hero-art { display: none; }
 .agentic-bi-guide h3{font-size:1.45rem;margin:2rem 0 1rem;line-height:1.3}
 .bi-guide-jump{display:flex;flex-wrap:wrap;gap:1rem 2rem;margin:1.5rem 0}.bi-scroll-hint{display:none}
 #bi-guide-title,#bi-integration-paths{scroll-margin-top:110px}
