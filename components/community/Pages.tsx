@@ -401,6 +401,16 @@ export function Home({ locale }: { locale: Locale }) {
           <Link className="text-link" href={localPath("/agentic-data-tools", locale)}>
             {zh ? "探索架构中的组件" : "Explore the components"} →
           </Link>
+          <nav className="link-cards architecture-start" aria-label={zh ? "从这里开始学习" : "Start exploring"}>
+            <Link className="link-card" href={localPath("/semantic-layer-example", locale)}>
+              <strong>{zh ? "用一个小例子理解业务口径" : "Try a small semantic layer example"}</strong>
+              <span>{zh ? "切换筛选，检查定义、SQL 和结果。虚构数据，无需注册。" : "Change filters and inspect the definition, SQL and results. Fictional data; no signup required."}</span>
+            </Link>
+            <Link className="link-card" href={localPath("/blog/agentic-data-stack-evaluation-framework", locale)}>
+              <strong>{zh ? "评估你已有的数据栈" : "Evaluate the stack you already have"}</strong>
+              <span>{zh ? "从接口、业务上下文到执行与恢复，检查组件如何支持 Agent。" : "Check how your components support agent interfaces, context, execution and recovery."}</span>
+            </Link>
+          </nav>
         </div>
       </section>
       <Speakers locale={locale} />

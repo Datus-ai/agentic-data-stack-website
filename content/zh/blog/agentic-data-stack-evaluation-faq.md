@@ -32,7 +32,7 @@ Modern Data Stack 构成基础层，新增 Data Agent 与配套的记忆、沙�
 | 知识 | 文档、Wiki、隐性经验 | Skills、机器可读规范 |
 | 编排 | 定时 DAG | 目标驱动、自适应任务 |
 
-Modern Data Stack 提供构件，Agentic Data Stack 让机器能够可靠地操作这些构件。社区定义见[关于页面](/zh/about)。
+Modern Data Stack 提供构件，Agentic Data Stack 让机器能够可靠地操作这些构件。社区定义与参考架构见[首页架构说明](/zh#architecture)。
 
 ### 有 CLI/API 就算 Agent-ready 吗？
 

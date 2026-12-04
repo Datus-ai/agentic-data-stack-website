@@ -469,6 +469,12 @@ def build_community(rel, raw):
                 local_grid = original.find('div', 'topic-grid')
                 if target_grid and local_grid: dom.set_inner(target_grid, local_grid.inner_html(), raw=False)
                 template = parsed.root.inner_html()
+            if label == 'architecture':
+                start = original.find('nav', 'architecture-start')
+                if start:
+                    parsed = dom._P(); parsed.feed(template)
+                    parsed.root.find('div', 'site-width').children.append(Raw(start.outer_html()))
+                    template = parsed.root.inner_html()
             replace_parsed(original, template)
     if kind_of(rel) == 'about':
         organizing = main.find('section', 'community-organizing')
