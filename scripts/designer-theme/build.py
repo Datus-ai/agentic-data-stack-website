@@ -97,7 +97,7 @@ T = {
 def header(loc, rel):
     t = T[loc]; P = (lambda p: '/zh' + p) if loc == 'zh' else (lambda p: p); home = '/zh' if loc == 'zh' else '/'
     cur = section_of(rel); c = lambda k: ' aria-current="page"' if cur == k and (k != 'resources' or strip_loc(rel) == 'resources.html' or strip_loc(rel).startswith('resources/events')) else ''
-    learn_cur = ' is-current' if cur in ('blog', 'insights') or strip_loc(rel) == 'resources.html' or strip_loc(rel).startswith('resources/events') else ''
+    learn_cur = ' is-current' if cur in ('blog', 'insights', 'newsletter', 'issue') or strip_loc(rel) == 'resources.html' or strip_loc(rel).startswith('resources/events') else ''
     return f'''<a class="skip-link" href="#main-content">Skip to content / 跳至内容</a>
 <header class="site-header">
   <nav class="site-nav" aria-label="{t['nav']}">
@@ -117,6 +117,7 @@ def header(loc, rel):
         <div id="learn-menu" class="nav-learn-menu" hidden>
           <a href="{P('/insights')}"{c('insights')}><strong>{t['blog']}</strong><small>{t['blog_d']}</small></a>
           <a href="{P('/resources')}"{c('resources')}><strong>{t['res']}</strong><small>{t['res_d']}</small></a>
+          <a href="{P('/newsletter')}"{c('newsletter')}><strong>{"双周简报" if loc == "zh" else "Biweekly Digest"}</strong><small>{"订阅邮件，阅读往期简报" if loc == "zh" else "Subscribe and read past digests"}</small></a>
         </div>
       </div>
       <a href="{P('/about')}"{c('about')}>{t['about']}</a>
