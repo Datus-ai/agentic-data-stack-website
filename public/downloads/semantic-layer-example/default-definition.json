@@ -1,0 +1,23 @@
+{
+  "example_version": 1,
+  "metric": "order_value",
+  "description": "Illustrative order-value sum in sample units; not a financial reporting definition.",
+  "aggregation": "sum",
+  "measure": "orders.order_value",
+  "entity_grain": "orders.order_id",
+  "time_dimension": "created_at",
+  "window": {
+    "start_inclusive": "2026-11-01",
+    "end_exclusive": "2026-12-01"
+  },
+  "filters": {
+    "status": "completed",
+    "region": null
+  },
+  "relationship": {
+    "from": "orders",
+    "to": "order_items",
+    "cardinality": "one_to_many"
+  },
+  "validation": "Aggregate the order-level measure at order grain; do not sum it after expanding item rows."
+}

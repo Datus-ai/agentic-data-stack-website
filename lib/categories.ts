@@ -1225,7 +1225,7 @@ const originalCategories: Category[] = [
     title: "BI Tools",
     slug: "bi-tools",
     description:
-      "Open-source business intelligence platforms for data visualization, dashboards, and exploration.",
+      "Compare BI and analytics tools for AI agents, from dashboards and saved queries to MCP, APIs and governed metrics.",
     icon: "bi",
     components: [
       {
@@ -1239,7 +1239,7 @@ const originalCategories: Category[] = [
         docsUrl: "https://superset.apache.org/docs/",
         apiDocsUrl: "https://superset.apache.org/docs/api/",
         mcpSupport: true,
-        mcpServerUrl: "https://github.com/aptro/superset-mcp",
+        mcpServerUrl: "https://superset.apache.org/admin-docs/configuration/mcp-server/",
         cliSupport: true,
         cliName: "superset",
         cliDocsUrl: "https://superset.apache.org/docs/api/",
@@ -1257,10 +1257,10 @@ const originalCategories: Category[] = [
         ],
         externalLinks: [
           {
-            title: "Superset MCP Server",
-            url: "https://github.com/aptro/superset-mcp",
+            title: "Official Superset MCP deployment guide (Next)",
+            url: "https://superset.apache.org/admin-docs/configuration/mcp-server/",
             description:
-              "Community MCP server connecting AI agents to 50+ data stores via Superset",
+              "Built-in MCP deployment and authentication. The documentation is labeled Next; check it against your installed release.",
           },
           {
             title: "REST API Reference",

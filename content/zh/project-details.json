@@ -653,8 +653,8 @@
     ],
     "externalLinks": [
       {
-        "title": "Superset MCP 服务",
-        "description": "通过 Superset 将 Agent 连接到多种数据存储的社区服务。"
+        "title": "Superset 官方 MCP 部署指南（Next）",
+        "description": "内置 MCP 的部署与认证说明。文档标记为 Next，请对照已安装版本核实。"
       },
       {
         "title": "REST API 参考",

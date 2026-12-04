@@ -13,6 +13,9 @@ Both the Next.js prototype and the final designer export load the same
 | `newsletter_signup_submit` | A valid newsletter form was submitted to Buttondown. |
 | `resource_request_submit` | A valid resource form was submitted to Buttondown. |
 | `distribution_landing` | A production page loaded with a recognized public distribution code for that destination. |
+| `semantic_example_change` | A reader changed or reset the interactive example's public filters. |
+| `semantic_definition_download` | A reader requested the current example definition download. |
+| `share` | A reader copied the example link or opened LinkedIn's sharing dialog. |
 
 Submission events include `form_location` (`hero`, `article`, `footer`, `page`),
 `site_language` (`en`, `zh`) and `newsletter_opt_in` (boolean). They do not read
@@ -63,6 +66,13 @@ These events measure attempts, not confirmed subscribers or delivered resource
 emails. A visit to a confirmation page does not generate a signup event.
 Buttondown remains the authority for confirmed subscribers and consent.
 Submission uses the native form POST and never waits for Analytics.
+
+Example events include `site_language`; filter-change events also include the
+allowlisted `date_dimension`, `status_scope` and `region`. Sharing includes
+`method` (`copy_link`, `linkedin`) and `content_type=semantic_example`. No
+arbitrary URL parameters or form values are collected. A share event records
+an intent, not proof of a published post; a download event does not prove a
+file was saved. Initial page load does not emit an interaction event.
 
 ## Verify after merging
 

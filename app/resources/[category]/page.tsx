@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import AgenticBiGuide, {biGuideMeta, BiGuideJump} from '@/components/resources/AgenticBiGuide';
+import SemanticExampleLink from '@/components/resources/SemanticExampleLink';
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -22,11 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     alternates: { canonical: `/resources/${slug}`, languages: { en: `/resources/${slug}`, "zh-CN": `/zh${`/resources/${slug}`}` } },
-    title: `${category.title} — Agentic Data Stack Resources`,
-    description: category.description,
+    title: slug === 'bi-tools' ? biGuideMeta.en.title : `${category.title} — Agentic Data Stack Resources`,
+    description: slug === 'bi-tools' ? biGuideMeta.en.description : category.description,
     openGraph: {
-      title: `${category.title} — Agentic Data Stack Resources`,
-      description: category.description,
+      title: slug === 'bi-tools' ? biGuideMeta.en.title : `${category.title} — Agentic Data Stack Resources`,
+      description: slug === 'bi-tools' ? biGuideMeta.en.description : category.description,
       type: "website",
     },
   };
@@ -43,8 +45,8 @@ export default async function CategoryPage({ params }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: `${category.title} — Agentic Data Stack Resources`,
-    description: category.description,
+    name: slug === 'bi-tools' ? biGuideMeta.en.title : `${category.title} — Agentic Data Stack Resources`,
+    description: slug === 'bi-tools' ? biGuideMeta.en.description : category.description,
     url: `https://agenticdatastack.org/resources/${slug}`,
   };
 
@@ -68,7 +70,7 @@ export default async function CategoryPage({ params }: Props) {
           {/* Category Header */}
           <div className="mb-12 mt-6">
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              {category.title}
+              {slug === 'bi-tools' ? 'Agentic BI & Analytics Tools' : category.title}
             </h1>
             <p className="mt-4 max-w-3xl text-lg text-muted">
               {category.description}
@@ -82,6 +84,7 @@ export default async function CategoryPage({ params }: Props) {
                 ))}
               </div>
             )}
+            {slug==='bi-tools'&&<BiGuideJump locale="en"/>}
           </div>
 
           {/* Tools Section */}
@@ -153,7 +156,8 @@ export default async function CategoryPage({ params }: Props) {
           )}
 
           {/* Placeholder for future content */}
-          {resources.length === 0 && (
+          {slug === 'semantic-layer' && <SemanticExampleLink locale="en"/>}
+          {resources.length === 0 && !['semantic-layer','bi-tools'].includes(slug) && (
             <section className="mt-16 rounded-xl border border-dashed border-card-border p-8 text-center">
               <p className="text-muted">
                 Articles and case studies for {category.title} are coming soon.
@@ -161,6 +165,7 @@ export default async function CategoryPage({ params }: Props) {
             </section>
           )}
         </div>
+        {slug === 'bi-tools' && <AgenticBiGuide locale="en"/>}
       </main>
       <Footer />
     </>
