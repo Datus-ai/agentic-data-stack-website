@@ -90,7 +90,7 @@ export const componentZh: Record<string, string> = {
   langchain: "通过可组合工具与链构建大模型应用的框架。",
   crewai: "编排多个自主 AI Agent 协作完成复杂任务的框架。",
   "apache-airflow": "通过代码定义、调度和监控工作流的平台。",
-  dagster: "采用软件定义资产并内置可观测性的云原生数据编排工具。",
+  dagster: "围绕数据资产编排任务，提供定时调度、dg CLI 与面向 Agent 的托管 Dagster+ MCP 服务。",
   neo4j: "原生图数据库，提供 Cypher、向量搜索与成熟的 GraphRAG 生态。",
   tigergraph:
     "面向实时深层关联分析的分布式并行图数据库，提供 GSQL 与向量搜索。",

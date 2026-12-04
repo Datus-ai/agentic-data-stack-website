@@ -115,3 +115,38 @@ test('Metabase provides localized follow-up guides and email signup while retain
   assert(html.includes('class="tool-main"')&&html.includes('class="tool-aside"'));
  }
 });
+
+test('Dagster exports its existing bilingual URLs with scoped MCP access and current CLI setup',()=>{
+ for(const prefix of ['','zh/']){
+  const html=fs.readFileSync(`out/${prefix}resources/scheduler/dagster.html`,'utf8');
+  const title=html.match(/<title>([\s\S]*?)<\/title>/)[1];
+  assert(title.includes(prefix?'Dagster 调度、dg CLI 与 Dagster+ MCP':'Dagster Scheduler, dg CLI &amp; Dagster+ MCP'));
+  assert(html.includes('rel="canonical" href="https://agenticdatastack.org/'+prefix+'resources/scheduler/dagster"'));
+  const aside=html.match(/<aside class="tool-aside"[\s\S]*?<\/aside>/)[0];
+  for(const text of ['Python 3.11+','pip install dagster dagster-webserver dagster-dg-cli','superseded','dagster-expert','https://mcp.agent.dagster.cloud/mcp','https://mcp.agent.eu.dagster.cloud/mcp'])assert(aside.includes(text),prefix+text);
+  assert(aside.includes(prefix?'已有 Dagster+ 部署的 Beta 功能':'Dagster+ Beta feature for an existing Dagster+ deployment'));
+  assert(aside.includes(prefix?'OAuth 继承用户权限':'OAuth follows your user permissions'));
+  assert(aside.includes('https://dagster.io/docs/getting-started/ai-tools/dagster-mcp'));
+  assert(!html.includes('https://dagster.io/blog/dagsters-mcp-server'));
+  assert(html.includes('project-review-date')&&html.includes('2026-12-04'));
+ }
+});
+
+test('Dagster keeps validation, scheduling and deployment prerequisites visible in both languages',()=>{
+ const checks={
+  '':['passing validation does not prove an asset has executed successfully','Enable the schedule and keep dagster-daemon running','execution_timezone','an enabled automation condition sensor','A running webserver exposes /graphql','may introduce breaking changes','limited early access preview'],
+  'zh/':['校验通过不代表资产已执行成功','OSS 部署需要启用对应调度，并保持 dagster-daemon 运行','execution_timezone','已启用的自动化条件传感器','运行中的 Webserver 通过 /graphql','可能出现破坏性变更','有限早期访问预览阶段'],
+ };
+ for(const [prefix,texts] of Object.entries(checks)){
+  const html=fs.readFileSync(`out/${prefix}resources/scheduler/dagster.html`,'utf8');
+  const main=html.match(/<div class="tool-main">[\s\S]*?<aside class="tool-aside"/)[0];
+  for(const text of texts)assert(main.includes(text),prefix+text);
+  const commands=main.match(/<section class="project-commands">[\s\S]*?<section class="project-references">/)[0];
+  for(const command of ['dg --version','dg list defs','dg check defs','dg dev'])assert(commands.includes(command),prefix+command);
+  const related=main.match(/<section class="project-related">[\s\S]*?<\/section>/)[0];
+  for(const route of ['resources/scheduler','blog/agentic-data-stack-evaluation-framework','newsletter']){
+   assert(related.includes('href="/'+prefix+route+'"'));
+   assert(fs.existsSync('out/'+prefix+route+'.html'));
+  }
+ }
+});

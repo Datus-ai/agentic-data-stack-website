@@ -975,35 +975,56 @@
   },
   "dagster": {
     "mainFeatures": [
-      "以数据资产图组织流水线，强调资产而非单个任务",
-      "集成数据目录，自动生成文档与血缘",
-      "通过定时调度、传感器和事件触发自动执行流水线",
-      "原生集成 dbt、Spark 和 Databricks 等转换工具",
-      "支持类型检查、本地开发与单元测试",
-      "提供监控、Slack 告警和 AI 辅助调试",
-      "通过分区资产与回填处理增量和历史数据",
-      "Dagster+ 提供 SSO、RBAC、SOC 2 Type II 与无服务器部署等云端能力"
+      "资产描述数据产物及其依赖；Job 执行选定的资产，或由操作组成的 DAG。",
+      "定时调度按 cron 周期执行 Job 或资产，默认使用 UTC，可通过 execution_timezone 指定时区。OSS 部署需要启用对应调度，并保持 dagster-daemon 运行。",
+      "传感器通过事件触发任务；声明式自动化使用 AutomationCondition 与已启用的自动化条件传感器，评估资产及其依赖状态。",
+      "通过分区资产和回填，支持增量处理与历史数据刷新。",
+      "dg CLI 支持本地项目生成、定义发现、校验与执行；定义校验需要与执行测试和数据质量检查分别进行。",
+      "运行中的 Webserver 通过 /graphql 提供运行与定义查询、执行发起和运行终止。API 仍在演进，可能出现破坏性变更。",
+      "官方 Dagster+ MCP 是托管 Beta 接入，可读取部署上下文并执行所支持的操作（包括发起运行），需要 Dagster+ 访问权限与认证。",
+      "官方 dagster-expert Skill 为编程 Agent 提供持续维护的资产、dg 命令、自动化与项目实现说明。",
+      "Dagster+ 提供托管告警策略；Dagster+ AI 的故障调查与代码修复工作流处于有限早期访问预览阶段，可用性与行为仍可能变化。"
     ],
     "externalLinks": [
       {
-        "title": "Dagster MCP 服务介绍",
-        "description": "官方发布文章，说明 MCP 服务的能力与配置方式。"
+        "title": "Dagster+ MCP 服务",
+        "description": "托管 Beta 服务、US／EU 端点、OAuth、用户 Token Header 与支持的部署操作。"
       },
       {
-        "title": "API 参考",
-        "description": "CLI、核心 SDK、REST 与 GraphQL 接口参考。"
-      },
-      {
-        "title": "GraphQL API",
-        "description": "程序化触发运行、查询资产与管理调度。"
+        "title": "Dagster 安装指南",
+        "description": "Python 要求、项目配置与 dg CLI 所需的安装包。"
       },
       {
         "title": "dg CLI 参考",
-        "description": "包含 MCP 服务配置的 dg 命令官方文档。"
+        "description": "用于项目生成、定义发现、校验与本地开发的命令。"
       },
       {
-        "title": "AI 与机器学习方案",
-        "description": "面向 AI／ML 流水线的编排模式与自动化实践。"
+        "title": "GraphQL API 与兼容性",
+        "description": "Webserver 端点、执行相关查询和变更，以及 API 演进限制。"
+      },
+      {
+        "title": "调度与 OSS 故障排查",
+        "description": "检查调度启用状态、Tick、时区、已加载代码与 OSS Daemon。"
+      },
+      {
+        "title": "声明式自动化",
+        "description": "资产自动化条件、依赖行为与必需的条件传感器。"
+      },
+      {
+        "title": "官方 Dagster Agent Skill",
+        "description": "dagster-expert 操作说明、当前安装方式与 Skill／插件的区别。"
+      },
+      {
+        "title": "为 Dagster+ 配置 dg",
+        "description": "使用 Dagster+ CLI 操作前，完成认证并选择组织与部署。"
+      },
+      {
+        "title": "Dagster+ 告警",
+        "description": "Dagster+ 提供的托管通知服务与告警策略。"
+      },
+      {
+        "title": "Dagster+ AI 预览",
+        "description": "有限早期访问的对话式排错、主动监控与 AI 辅助修复。"
       }
     ]
   },
