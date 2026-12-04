@@ -129,5 +129,11 @@ export function pageMetadata(
       alternateLocale: locale === "zh" ? "en_US" : "zh_CN",
       images: ["/images/og-image.png"],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: text(title, locale),
+      description: text(description, locale),
+      images: ["/images/og-image.png"],
+    },
   };
 }
