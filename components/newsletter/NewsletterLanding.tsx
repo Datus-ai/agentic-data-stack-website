@@ -73,7 +73,7 @@ export default function NewsletterLanding({ locale }: { locale: Locale }) {
     {digests.length > 0 && <section className="site-section newsletter-digests" id="latest-digests" aria-labelledby="latest-digests-title">
       <div className="site-width">
         <div className="section-heading"><h2 id="latest-digests-title">{zh ? '最近发布的双周简报' : 'Recent published digests'}</h2>
-          <p>{zh ? '订阅前先看看内容。以下是网站已发布的简报；尚无中文译文的内容会链接到英文原文。' : 'Read before you subscribe. These are digests published on the website, with links to the full articles.'}</p>
+          <p>{zh ? '订阅前先看看内容，了解每期精选的行业进展、实践观点与原始资料。' : 'Read before you subscribe. These are digests published on the website, with links to the full articles.'}</p>
         </div>
         <div className="article-list">{digests.map(post => {
           const translation = zh ? getTranslation('blog', post.slug) : null;
