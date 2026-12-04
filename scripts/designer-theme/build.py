@@ -15,6 +15,7 @@ SRC = os.path.join(HERE, '..', '..', '.designer-source')
 OUT = os.path.join(HERE, '..', '..', 'out')
 NEWSLETTER = json.load(open(os.path.join(HERE, '..', '..', 'content', 'newsletter-settings.json'), encoding='utf-8'))
 BUTTONDOWN_USERNAME = NEWSLETTER['buttondownUsername']
+SEMANTIC_EXAMPLE_VERSION = sha256(b''.join(open(os.path.join(HERE, '..', '..', 'public', f), 'rb').read() for f in ('semantic-layer-example.mjs', 'semantic-layer-example-model.mjs'))).hexdigest()[:12]
 ANALYTICS = json.load(open(os.path.join(HERE, '..', '..', 'content', 'analytics-settings.json'), encoding='utf-8'))
 ANALYTICS_VERSION = sha256(open(os.path.join(HERE, '..', '..', 'public', 'analytics.js'), 'rb').read()).hexdigest()[:12]
 ASSET_VERSION = sha256(b''.join(open(os.path.join(HERE, 'assets', f), 'rb').read() for f in ('site.css', 'site.js')) + open(os.path.join(HERE, '..', '..', 'app', 'globals.css'), 'rb').read()).hexdigest()[:12]
@@ -160,6 +161,7 @@ def forms(node, loc):
             fm.children.append(Raw(f'<p class="subscribe-credit"><a href="https://buttondown.com/refer/{E(BUTTONDOWN_USERNAME)}" target="_blank" rel="noopener noreferrer">Powered by Buttondown.</a></p>'))
 def page(rel, title, meta, body, body_cls=''):
     loc = loc_of(rel); t = T[loc]
+    semantic_module = f'<script type="module" src="/semantic-layer-example.mjs?v={SEMANTIC_EXAMPLE_VERSION}"></script>' if strip_loc(rel) == 'semantic-layer-example.html' else ''
     form_tree = dom._P(); form_tree.feed(body); forms(form_tree.root, loc)
     legacy_category = strip_loc(rel).split('/')[1] if strip_loc(rel).startswith('resources/') else ''
     if legacy_category in CAT_ICONS:
@@ -204,6 +206,7 @@ def page(rel, title, meta, body, body_cls=''):
 {foot_html}
 <script src="/assets/site.js?v={ASSET_VERSION}" defer></script>
 <script src="/assets/local-overrides.js?v={ASSET_VERSION}" defer></script>
+{semantic_module}
 </body>
 </html>
 '''
@@ -557,6 +560,8 @@ def en_category(rel, root):
     out.append('</div>')
     soon = main.find('section', pred=lambda n: n.has('border-dashed'))
     if soon and soon.find('p'): out.append(f'<div class="empty-note"><p>{inline_html(soon.find("p"))}</p></div>')
+    example = main.find(cls='semantic-example-entry')
+    if example: out.append(example.outer_html())
     out.append('</div></section>')
     guide = main.find(cls='agentic-bi-guide')
     if guide: out.append(guide.outer_html())
@@ -742,6 +747,8 @@ def build():
     for f in ('CNAME', 'robots.txt', 'sitemap.xml', 'preview.py', 'analytics.js'):
         if os.path.exists(os.path.join(SRC, f)): shutil.copy(os.path.join(SRC, f), os.path.join(OUT, f))
     shutil.copytree(os.path.join(HERE, 'assets'), os.path.join(OUT, 'assets'))
+    for module in ('semantic-layer-example.mjs', 'semantic-layer-example-model.mjs'):
+        shutil.copyfile(os.path.join(SRC, module), os.path.join(OUT, module))
     fd = os.path.join(OUT, 'assets', 'fonts'); os.makedirs(fd, exist_ok=True)
     for f in os.listdir(os.path.join(HERE, 'static')) if os.path.isdir(os.path.join(HERE, 'static')) else []:
         s = os.path.join(HERE, 'static', f); d = os.path.join(OUT, f)

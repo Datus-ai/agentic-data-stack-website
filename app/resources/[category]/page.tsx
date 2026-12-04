@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AgenticBiGuide, {biGuideMeta, BiGuideJump} from '@/components/resources/AgenticBiGuide';
+import SemanticExampleLink from '@/components/resources/SemanticExampleLink';
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -155,7 +156,8 @@ export default async function CategoryPage({ params }: Props) {
           )}
 
           {/* Placeholder for future content */}
-          {resources.length === 0 && slug !== 'bi-tools' && (
+          {slug === 'semantic-layer' && <SemanticExampleLink locale="en"/>}
+          {resources.length === 0 && !['semantic-layer','bi-tools'].includes(slug) && (
             <section className="mt-16 rounded-xl border border-dashed border-card-border p-8 text-center">
               <p className="text-muted">
                 Articles and case studies for {category.title} are coming soon.

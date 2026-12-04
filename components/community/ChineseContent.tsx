@@ -1,5 +1,6 @@
 import ProjectDetail from '@/components/resources/ProjectDetail';
 import AgenticBiGuide, {biGuideMeta, BiGuideJump} from '@/components/resources/AgenticBiGuide';
+import SemanticExampleLink from '@/components/resources/SemanticExampleLink';
 import StackHub from '@/components/discovery/StackHub';
 import {EventResourceCard} from "./EventRecapContent";
 import Link from "next/link";
@@ -178,6 +179,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
         </div>
       </section>
       {key==='bi-tools'&&<AgenticBiGuide locale="zh"/>}
+      {key==='semantic-layer'&&<section className="site-section"><div className="site-width"><SemanticExampleLink locale="zh"/></div></section>}
     </Shell>
   );
 }

@@ -1,0 +1,7 @@
+order_id,created_at,completed_at,status,region,order_value
+O-101,2026-11-02,2026-11-03,completed,APAC,120
+O-102,2026-11-05,2026-12-01,completed,EMEA,80
+O-103,2026-11-08,,cancelled,APAC,60
+O-104,2026-11-20,2026-11-22,completed,AMER,200
+O-105,2026-11-24,,pending,EMEA,150
+O-106,2026-12-02,2026-12-03,completed,APAC,90
