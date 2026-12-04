@@ -4,8 +4,21 @@ import { localPath, siteUrl, pageMetadata, type Locale } from '@/lib/community';
 import { orders, orderItems, evaluate } from '@/public/semantic-layer-example-model.mjs';
 
 export function semanticExampleMetadata(locale: Locale) {
-  return pageMetadata({en:'Semantic Layer Example for AI Agents',zh:'面向 AI Agent 的语义层交互示例'},
+  const metadata = pageMetadata({en:'Semantic Layer Example for AI Agents',zh:'面向 AI Agent 的语义层交互示例'},
     {en:'Explore a semantic layer example with sample data, metric definitions and SQL. Change time, status and region filters to see why grain and context matter.',zh:'用样例数据、指标定义和 SQL 理解语义层。切换时间口径、订单状态与地区，检查结果，并观察一对多关联如何重复计数。'},'/semantic-layer-example',locale);
+  const image = {
+    url: `/images/semantic-layer-example/share-${locale}.png`,
+    width: 1200,
+    height: 630,
+    alt: locale === 'zh'
+      ? '默认虚构示例：按订单粒度得到 400，直接关联明细后得到 920，数值均为样例单位。'
+      : 'Default fictional example: 400 at order grain versus 920 after a naive item join, in sample units.',
+  };
+  return {
+    ...metadata,
+    openGraph: {...metadata.openGraph, images: [image]},
+    twitter: {...metadata.twitter, images: [{url: image.url, alt: image.alt}]},
+  };
 }
 export default function SemanticLayerExample({locale}:{locale:Locale}) {
   const zh=locale==='zh';const result=evaluate();const base=siteUrl+localPath('/semantic-layer-example',locale);
