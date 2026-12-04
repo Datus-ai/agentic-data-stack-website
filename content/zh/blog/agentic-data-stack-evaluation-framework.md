@@ -112,6 +112,17 @@ CLI 参数和 MCP Schema 应像公开 API 一样维护版本、文档和弃用�
 
 **检验方法**：故障下的任务完成率、自动恢复率，以及每年的破坏性接口变更次数，目标为零。
 
+## 下载评估工作表
+
+用模板记录你们自己的部署和代表性任务中的验证证据。先与业务和系统负责人约定验收条件，再填写组件版本、执行角色、预期与实际结果、证据、后续行动和负责人。所有检查默认**未验证**；选择**不适用**时，请说明原因。
+
+- [下载完整工作表包（ZIP）](/downloads/agent-readiness/agent-readiness-zh.zip)：包含评估表、任务记录和 Markdown 模板。
+- [评估表（CSV）](/downloads/agent-readiness/assessment-zh.csv)：六项原则、验证提示和观察结果填写区。
+- [任务记录（CSV）](/downloads/agent-readiness/mission-log-zh.csv)：供团队填写任务与执行结果的空白记录。
+- [工作表与填写说明（Markdown）](/downloads/agent-readiness/worksheet-zh.md)：可与项目一起管理版本的验证记录。
+
+这些文件无需注册即可获取。执行测试后在团队副本中补充实际结果，并在部署变化时重新验证。[订阅双周简报](/zh/newsletter)，接收后续行业进展与实践指南。
+
 ## 六项原则检查表
 
 | 原则 | 核心问题 |
@@ -125,4 +136,4 @@ CLI 参数和 MCP Schema 应像公开 API 一样维护版本、文档和弃用�
 
 Agent-readiness 的关键是 Agent 能否**控制、学习、恢复、扩展、优化并信任**系统，将意图转化为生产成果。
 
-继续阅读：[评估常见问题](/zh/blog/agentic-data-stack-evaluation-faq)。探索组件及其 MCP、CLI、Skills 支持：[资源中心](/zh/resources)。
+继续阅读：[评估常见问题](/zh/blog/agentic-data-stack-evaluation-faq)。探索组件及其 MCP、CLI、Skills 接口资料：[工具目录](/zh/agentic-data-tools)。
