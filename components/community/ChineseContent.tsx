@@ -1,4 +1,5 @@
 import ProjectDetail from '@/components/resources/ProjectDetail';
+import SemanticExampleLink from '@/components/resources/SemanticExampleLink';
 import StackHub from '@/components/discovery/StackHub';
 import {EventResourceCard} from "./EventRecapContent";
 import Link from "next/link";
@@ -35,7 +36,7 @@ export function chineseTitle(slug: string[]) {
     const c = categories.find((c) => c.slug === slug[1]);
     const t = c?.components.find((t) => t.slug === slug[2]);
     return t
-      ? { title: t.name, description: componentZh[t.slug] }
+      ? { title: t.seoTitle?.zh || t.name, description: componentZh[t.slug] }
       : categoryZh[slug[1]];
   }
   return {
@@ -139,6 +140,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
               ))}
         </div>
       </section>
+      {key==='semantic-layer'&&<section className="site-section"><div className="site-width"><SemanticExampleLink locale="zh"/></div></section>}
     </Shell>
   );
 }

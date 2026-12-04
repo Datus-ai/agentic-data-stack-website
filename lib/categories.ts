@@ -14,6 +14,8 @@ export interface AgentSkill {
 
 export interface ComponentInfo {
   logo?: string;
+  seoTitle?: {en:string;zh:string};
+  relatedResources?: {title:{en:string;zh:string};description:{en:string;zh:string};href:string}[];
   overview?: {en:string;zh:string};
   reviewedAt?: string;
   mcpRole?: 'server'|'client'|'gateway'|'unverified';
@@ -1290,44 +1292,100 @@ const originalCategories: Category[] = [
         name: "Metabase",
         slug: "metabase",
         description:
-          "Simple and powerful analytics tool that lets anyone ask questions and learn from data.",
+          "Open-source business intelligence with dashboards, Metabot AI, native MCP and an Agent API for data agent workflows.",
+        seoTitle: {
+          en: "What Is Metabase? BI, Metabot & MCP",
+          zh: "Metabase 是什么？BI、Metabot 与 MCP",
+        },
+        relatedResources: [
+          {
+            title: {en: "Semantic layers for data agents", zh: "面向 Data Agent 的语义层"},
+            description: {en: "Explore tools that give agents consistent metric definitions and business meaning.", zh: "了解为 Agent 提供一致指标定义与业务含义的工具。"},
+            href: "/resources/semantic-layer",
+          },
+          {
+            title: {en: "Evaluate agent-ready data tools", zh: "评估 Agent-ready 数据工具"},
+            description: {en: "Use the community framework to assess interfaces, versioning and reliable execution.", zh: "使用社区框架，检查工具接口、版本管理与执行可靠性。"},
+            href: "/blog/agentic-data-stack-evaluation-framework",
+          },
+          {
+            title: {en: "Follow the biweekly digest", zh: "订阅 Agentic Data Stack 双周简报"},
+            description: {en: "Get selected data agent releases, open-source updates and practical insights by email.", zh: "通过邮件接收精选 Data Agent 产品发布、开源进展与实践洞察。"},
+            href: "/newsletter",
+          },
+        ],
+        overview: {
+          en: "Metabase is an open-source business intelligence platform for exploring connected databases and sharing charts and dashboards. People can use its visual query builder or SQL editor, while Metabot adds an AI assistant. In an Agentic Data Stack, we place Metabase at the analytics and interaction layer: agents can access its business context and query capabilities through native MCP or the Agent API, or use the CLI to work with saved content. The underlying databases still provide storage and query execution.",
+          zh: "Metabase 是一个开源商业智能（BI）平台，用于探索已连接的数据库，并创建和分享图表与仪表盘。用户可以使用可视化查询构建器或 SQL 编辑器，也可以使用 Metabot AI 助手。在 Agentic Data Stack 中，本站将它归入分析与交互层：Agent 可通过原生 MCP 或 Agent API 使用业务上下文和查询能力，也可通过 CLI 管理已保存的内容；底层数据库继续承担数据存储与查询执行。",
+        },
+        reviewedAt: "2026-12-03",
         website: "https://www.metabase.com",
         github: "https://github.com/metabase/metabase",
         license: "AGPL-3.0",
         docsUrl: "https://www.metabase.com/docs/latest/",
         apiDocsUrl: "https://www.metabase.com/docs/latest/api",
         mcpSupport: true,
+        mcpRole: "server",
         mcpServerUrl:
-          "https://github.com/CognitionAI/metabase-mcp-server",
+          "https://www.metabase.com/docs/latest/ai/mcp",
         cliSupport: true,
-        cliName: "java -jar metabase.jar",
+        cliName: "mb",
         cliDocsUrl:
-          "https://www.metabase.com/docs/latest/installation-and-operation/commands",
+          "https://www.metabase.com/docs/latest/installation-and-operation/metabase-cli",
         cliInstall:
-          "Download JAR from https://www.metabase.com/start/oss/",
-        agentSkills: [],
+          "npm install -g @metabase/cli",
+        agentSkills: [{name: "metabase-cli", url: "https://www.metabase.com/docs/latest/installation-and-operation/metabase-cli#the-metabase-cli-skill"}],
+        integrationNotes: {
+          mcp: {
+            en: "Metabase has a built-in MCP endpoint at /api/metabase-mcp. Connect an MCP client and authenticate with Metabase; requests follow the connecting user's permissions. Group-level MCP tool controls require Pro or Enterprise. Check your instance version and admin settings before connecting.",
+            zh: "Metabase 内置 MCP 端点 /api/metabase-mcp。连接 MCP 客户端并通过 Metabase 认证后，请求受当前用户权限约束。按用户组控制 MCP 工具需要 Pro 或 Enterprise。接入前请核对实例版本与管理员设置。",
+          },
+          cli: {
+            en: "The mb client reads and writes Metabase content over its API; it does not start the server. It requires Node.js 20.6+ and Metabase 58+. Browser login requires Metabase 63+; older versions use an API key. API keys inherit their assigned group's permissions, not each application's end-user identity.",
+            zh: "mb 客户端通过 API 读写 Metabase 内容，不会启动服务。需要 Node.js 20.6+ 与 Metabase 58+。浏览器登录需要 Metabase 63+，较早版本使用 API Key。API Key 继承所分配用户组的权限，并不代表应用中每位终端用户的身份。",
+          },
+          skills: {
+            en: "The official metabase-cli skill tells a coding agent how to load instructions bundled with the installed CLI. Review the agent's content changes in a development instance; the documented Remote Sync deployment workflow requires Pro or Enterprise.",
+            zh: "官方 metabase-cli Skill 指导编程 Agent 加载已安装 CLI 自带的操作说明。先在开发实例中检查 Agent 对内容的修改；官方 Remote Sync 部署工作流需要 Pro 或 Enterprise。",
+          },
+        },
+        commandExamples: [
+          {
+            title: {en: "Install and inspect the client", zh: "安装并查看客户端帮助"},
+            description: {en: "Requires Node.js 20.6+. These commands install the mb client and show its help; they do not install or start a Metabase server.", zh: "需要 Node.js 20.6+。这些命令安装 mb 客户端并查看帮助，不会安装或启动 Metabase 服务。"},
+            code: "npm install -g @metabase/cli\nmb --help",
+            sourceUrl: "https://www.metabase.com/docs/latest/installation-and-operation/metabase-cli",
+          },
+          {
+            title: {en: "Connect to an existing Metabase", zh: "连接已有 Metabase 实例"},
+            description: {en: "Replace the example address with your instance. Metabase 63+ supports browser login; otherwise choose API-key authentication when prompted. Review permissions before asking an agent to create or edit content.", zh: "将示例地址替换为你的实例。Metabase 63+ 支持浏览器登录，否则按提示选择 API Key 认证。让 Agent 创建或修改内容前，请核对权限。"},
+            code: "mb auth login --url https://metabase.example.com\nmb auth status",
+            sourceUrl: "https://www.metabase.com/docs/latest/installation-and-operation/metabase-cli",
+          },
+        ],
         mainFeatures: [
-          "Visual query builder with joins, custom expressions, filters, and grouping (no SQL required)",
-          "Full SQL editor escape hatch for advanced queries",
-          "Interactive dashboards with tabs, filters, Markdown cards, and iframe cards",
-          "Models (curated datasets) that combine and clean data from multiple tables",
-          "Alerts and scheduled notifications via email, Slack, or webhooks",
-          "Embeddable analytics (modular embedding via SDK, or full-app iframe embedding)",
-          "Granular permissions with SSO integration (SAML, LDAP, JWT, Google)",
-          "REST API at /api/v1 with interactive docs at /api/docs",
+          "A visual query builder supports joins, filters and aggregation; the SQL editor supports more advanced queries and human review.",
+          "Interactive dashboards, filters, alerts and scheduled subscriptions help teams share and revisit analysis.",
+          "Models provide reusable datasets and column metadata. Current documentation recommends transforms as their successor and describes converting existing models.",
+          "Modular embedding supports charts, dashboards, the query builder and AI chat. Full-app embedding uses an iframe and requires Pro or Enterprise.",
+          "Metabot assists with natural-language questions, SQL and charts. Review generated results; the documentation recommends English prompts for the most reliable behavior.",
+          "The native MCP server connects external AI clients to Metabase's semantic layer under the connecting user's permissions.",
+          "The versioned Agent API supports table and metric discovery, field inspection and query construction; query results can be paginated with continuation tokens.",
+          "The general Metabase REST API is unversioned. It is distinct from the versioned /api/agent/v1 endpoints; API-key authentication uses X-API-Key.",
+          "The mb CLI lets a person or coding agent manage questions, dashboards, collections and other content in an existing Metabase instance.",
+          "The official metabase-cli skill loads instructions from the installed CLI so the agent can use the matching commands.",
+          "The documented agent-driven development workflow uses a development instance and versioned YAML content; Remote Sync requires Pro or Enterprise.",
         ],
         externalLinks: [
           {
-            title: "Metabase MCP Server (CognitionAI)",
-            url: "https://github.com/CognitionAI/metabase-mcp-server",
-            description:
-              "Comprehensive MCP server by Cognition with 80+ tools for dashboards, cards, databases",
+            title: "AI interfaces: Metabot, MCP and CLI",
+            url: "https://www.metabase.com/docs/latest/ai/overview",
+            description: "Official guidance on choosing an interface, model provider and permission boundary.",
           },
           {
-            title: "REST API Documentation",
-            url: "https://www.metabase.com/docs/latest/api",
-            description:
-              "Official API reference for all Metabase endpoints with session token auth",
+            title: "Native MCP server",
+            url: "https://www.metabase.com/docs/latest/ai/mcp",
+            description: "Built-in endpoint, client authentication and plan-dependent tool controls.",
           },
           {
             title: "Metabot AI (Native AI Assistant)",
@@ -1336,16 +1394,44 @@ const originalCategories: Category[] = [
               "Built-in AI assistant for natural language querying, SQL generation, and result summarization",
           },
           {
-            title: "Metabase MCP Server (EaseCloud)",
-            url: "https://github.com/easecloudio/mcp-metabase-server",
-            description:
-              "Full-featured MCP server with 70+ tools covering permissions, monitoring, and enterprise workflows",
+            title: "Versioned Agent API",
+            url: "https://www.metabase.com/docs/latest/ai/agent-api",
+            description: "Agent-oriented query endpoints, pagination and authentication options.",
           },
           {
-            title: "Working with the Metabase API (Wiki)",
-            url: "https://github.com/metabase/metabase/wiki/Using-the-REST-API",
-            description:
-              "Community wiki with practical examples for authentication, MBQL queries, and API usage",
+            title: "Metabase CLI and agent skill",
+            url: "https://www.metabase.com/docs/latest/installation-and-operation/metabase-cli",
+            description: "Client requirements, installation, authentication and bundled agent instructions.",
+          },
+          {
+            title: "API keys and REST API compatibility",
+            url: "https://www.metabase.com/docs/latest/people-and-groups/api-keys",
+            description: "Group-scoped credentials and the compatibility limits of the unversioned general API.",
+          },
+          {
+            title: "Agent-driven development",
+            url: "https://www.metabase.com/docs/latest/ai/agent-driven-development",
+            description: "Development instances, human review and the paid Remote Sync workflow.",
+          },
+          {
+            title: "Metabase JAR commands",
+            url: "https://www.metabase.com/docs/latest/installation-and-operation/commands",
+            description: "Server maintenance commands, separate from the mb client.",
+          },
+          {
+            title: "Models and the transition to transforms",
+            url: "https://www.metabase.com/docs/latest/data-modeling/models/models",
+            description: "Reusable datasets, metadata and the documented path from models to transforms.",
+          },
+          {
+            title: "Embedding interfaces",
+            url: "https://www.metabase.com/docs/latest/embedding/introduction",
+            description: "Modular components, React SDK, full-app embedding and authentication choices.",
+          },
+          {
+            title: "Dashboard subscriptions",
+            url: "https://www.metabase.com/docs/latest/dashboards/subscriptions",
+            description: "Scheduled delivery of dashboard results and plan-dependent customization.",
           },
         ],
       },

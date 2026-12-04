@@ -27,7 +27,6 @@ const cliNotes:Record<string,string>={
  'apache-spark':'可通过 brew install apache-spark 安装 Spark，或通过 pip install pyspark 安装 Python 包；两者用途不同。',
  'cube':'可使用 npx cubejs-cli 执行子命令，或通过 npm install -g cubejs-cli 安装 CLI；子命令请参阅文档。',
  'apache-flink':'从 Flink 官方下载页获取发行包并解压，再按对应版本的文档配置和运行。',
- 'metabase':'从官方开源版本下载页获取 JAR，按运行环境要求部署。',
  'redash':'Redash 的管理命令需在已配置的 Docker Compose 环境中执行，具体子命令请查阅项目文档。',
  'wrenai':'从项目 Releases 获取对应平台的启动器，按该版本文档完成自托管部署。',
  'neo4j':'可通过 brew install cypher-shell 安装客户端；Neo4j 发行包也包含该工具。客户端用于连接数据库，并不启动服务。',

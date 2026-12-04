@@ -82,7 +82,7 @@ export const componentZh: Record<string, string> = {
   dbt: "以 SQL 为核心的转换工作流，让分析工程师在数仓中构建数据模型。",
   "apache-flink": "面向实时流水线与事件驱动应用的流处理框架。",
   "apache-superset": "支持丰富图表的数据探索与可视化平台。",
-  metabase: "易用的分析工具，帮助团队提出问题并从数据中获得洞察。",
+  metabase: "开源商业智能平台，提供仪表盘、Metabot AI、原生 MCP 与 Agent API，支持 Data Agent 的分析工作流。",
   redash: "通过可分享仪表盘与协作式探索查询和可视化数据。",
   lightdash: "面向 dbt 用户的开源 BI 工具，基于 dbt 模型提供自助分析。",
   datusai: "通过智能规划与执行自动化数据工程任务的 AI 原生 Data Agent 平台。",
