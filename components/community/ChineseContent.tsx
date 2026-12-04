@@ -1,4 +1,5 @@
 import ProjectDetail from '@/components/resources/ProjectDetail';
+import AgenticBiGuide, {biGuideMeta, BiGuideJump} from '@/components/resources/AgenticBiGuide';
 import SemanticExampleLink from '@/components/resources/SemanticExampleLink';
 import StackHub from '@/components/discovery/StackHub';
 import {EventResourceCard} from "./EventRecapContent";
@@ -33,6 +34,7 @@ export function chineseTitle(slug: string[]) {
   if (slug[0] === "newsletter" && slug[1])
     return getTranslation("newsletter", slug[1]);
   if (slug[0] === "resources" && slug[1]) {
+    if(slug[1]==='bi-tools' && slug.length===2) return biGuideMeta.zh;
     const c = categories.find((c) => c.slug === slug[1]);
     const t = c?.components.find((t) => t.slug === slug[2]);
     return t
@@ -101,7 +103,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
         <p className="eyebrow">RESOURCE HUB</p>
         <h1>
           {category
-            ? categoryZh[category.slug].title
+            ? (key==='bi-tools'?'Agentic BI 与分析工具':categoryZh[category.slug].title)
             : "探索 Agent-ready\n数据技术栈。"}
         </h1>
         <p className="hero-copy">
@@ -110,6 +112,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
             : "从目录、湖表、计算与语义层，到 Data Agent 与图数据库，了解数据组件及其 MCP、CLI 和 Skills 能力。"}
         </p>
       </section>
+      {key==='bi-tools'&&<div className="site-width"><BiGuideJump locale="zh"/></div>}
       <section className="site-section">
         <div className="site-width topic-grid">
           {category
@@ -140,6 +143,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
               ))}
         </div>
       </section>
+      {key==='bi-tools'&&<AgenticBiGuide locale="zh"/>}
       {key==='semantic-layer'&&<section className="site-section"><div className="site-width"><SemanticExampleLink locale="zh"/></div></section>}
     </Shell>
   );

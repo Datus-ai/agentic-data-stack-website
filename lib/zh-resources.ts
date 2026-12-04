@@ -34,7 +34,7 @@ export const categoryZh: Record<
   },
   "bi-tools": {
     title: "BI 与分析工具",
-    description: "通过数据探索、可视化与仪表盘，让分析结果可理解、可分享。",
+    description: "了解 AI Agent 如何使用 BI 与分析工具，对比仪表盘、已保存查询、MCP、API 与受治理的指标。",
   },
   "data-agents": {
     title: "Data Agents",
