@@ -564,8 +564,9 @@ def en_category(rel, root):
     example = main.find(cls='semantic-example-entry')
     if example: out.append(example.outer_html())
     out.append('</div></section>')
-    guide = main.find(cls='agentic-bi-guide')
-    if guide: out.append(guide.outer_html())
+    for guide_class in ('agentic-bi-guide', 'catalog-agent-guide'):
+        guide = main.find(cls=guide_class)
+        if guide: out.append(guide.outer_html())
     return wrap_main(''.join(out))
 
 def en_tool(rel, root):

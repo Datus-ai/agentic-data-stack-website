@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import AgenticBiGuide, {biGuideMeta, BiGuideJump} from '@/components/resources/AgenticBiGuide';
+import CatalogGuide, {catalogGuideMeta, CatalogGuideJump} from '@/components/resources/CatalogGuide';
 import SemanticExampleLink from '@/components/resources/SemanticExampleLink';
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
@@ -21,14 +22,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category: slug } = await params;
   const category = getCategoryBySlug(slug);
   if (!category) return {};
+  const guideMeta = slug === 'bi-tools' ? biGuideMeta.en : slug === 'catalog-service' ? catalogGuideMeta.en : undefined;
 
   return {
     alternates: { canonical: `/resources/${slug}`, languages: { en: `/resources/${slug}`, "zh-CN": `/zh${`/resources/${slug}`}` } },
-    title: slug === 'bi-tools' ? biGuideMeta.en.title : `${category.title} — Agentic Data Stack Resources`,
-    description: slug === 'bi-tools' ? biGuideMeta.en.description : category.description,
+    title: guideMeta?.title || `${category.title} — Agentic Data Stack Resources`,
+    description: guideMeta?.description || category.description,
     openGraph: {
-      title: slug === 'bi-tools' ? biGuideMeta.en.title : `${category.title} — Agentic Data Stack Resources`,
-      description: slug === 'bi-tools' ? biGuideMeta.en.description : category.description,
+      title: guideMeta?.title || `${category.title} — Agentic Data Stack Resources`,
+      description: guideMeta?.description || category.description,
       type: "website",
     },
   };
@@ -41,12 +43,13 @@ export default async function CategoryPage({ params }: Props) {
 
   const overview = getCategoryOverview(slug);
   const resources = getResourcesByCategory(slug);
+  const guideMeta = slug === 'bi-tools' ? biGuideMeta.en : slug === 'catalog-service' ? catalogGuideMeta.en : undefined;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: slug === 'bi-tools' ? biGuideMeta.en.title : `${category.title} — Agentic Data Stack Resources`,
-    description: slug === 'bi-tools' ? biGuideMeta.en.description : category.description,
+    name: guideMeta?.title || `${category.title} — Agentic Data Stack Resources`,
+    description: guideMeta?.description || category.description,
     url: `https://agenticdatastack.org/resources/${slug}`,
   };
 
@@ -70,12 +73,12 @@ export default async function CategoryPage({ params }: Props) {
           {/* Category Header */}
           <div className="mb-12 mt-6">
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              {slug === 'bi-tools' ? 'Agentic BI & Analytics Tools' : category.title}
+              {slug === 'bi-tools' ? 'Agentic BI & Analytics Tools' : slug === 'catalog-service' ? catalogGuideMeta.en.heading : category.title}
             </h1>
             <p className="mt-4 max-w-3xl text-lg text-muted">
-              {category.description}
+              {slug === 'catalog-service' ? catalogGuideMeta.en.lead : category.description}
             </p>
-            {overview && (
+            {overview && slug !== 'catalog-service' && (
               <div className="mt-6 max-w-3xl text-muted leading-relaxed">
                 {overview.content.split("\n").filter(Boolean).map((p, i) => (
                   <p key={i} className="mt-3">
@@ -85,6 +88,7 @@ export default async function CategoryPage({ params }: Props) {
               </div>
             )}
             {slug==='bi-tools'&&<BiGuideJump locale="en"/>}
+            {slug==='catalog-service'&&<CatalogGuideJump locale="en"/>}
           </div>
 
           {/* Tools Section */}
@@ -157,7 +161,7 @@ export default async function CategoryPage({ params }: Props) {
 
           {/* Placeholder for future content */}
           {slug === 'semantic-layer' && <SemanticExampleLink locale="en"/>}
-          {resources.length === 0 && !['semantic-layer','bi-tools'].includes(slug) && (
+          {resources.length === 0 && !['semantic-layer','bi-tools','catalog-service'].includes(slug) && (
             <section className="mt-16 rounded-xl border border-dashed border-card-border p-8 text-center">
               <p className="text-muted">
                 Articles and case studies for {category.title} are coming soon.
@@ -166,6 +170,7 @@ export default async function CategoryPage({ params }: Props) {
           )}
         </div>
         {slug === 'bi-tools' && <AgenticBiGuide locale="en"/>}
+        {slug === 'catalog-service' && <CatalogGuide locale="en"/>}
       </main>
       <Footer />
     </>
