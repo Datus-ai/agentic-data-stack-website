@@ -750,7 +750,10 @@ def build():
     shutil.copytree(os.path.join(SRC, 'images'), os.path.join(OUT, 'images'))
     if os.path.isdir(os.path.join(SRC, 'downloads')):
         shutil.copytree(os.path.join(SRC, 'downloads'), os.path.join(OUT, 'downloads'))
-    for f in ('CNAME', 'robots.txt', 'sitemap.xml', 'preview.py', 'analytics.js'):
+    # Keep root IndexNow verification files in the final designer export.
+    for f in ('CNAME', 'robots.txt', 'sitemap.xml', 'preview.py', 'analytics.js',
+              '8fab83347c1146fc8b954570c1038852.txt',
+              'b3220edf429b4387b6f0cae51866a4a7.txt'):
         if os.path.exists(os.path.join(SRC, f)): shutil.copy(os.path.join(SRC, f), os.path.join(OUT, f))
     shutil.copytree(os.path.join(HERE, 'assets'), os.path.join(OUT, 'assets'))
     for module in ('semantic-layer-example.mjs', 'semantic-layer-example-model.mjs'):
