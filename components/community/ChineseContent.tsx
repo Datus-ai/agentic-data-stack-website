@@ -14,6 +14,7 @@ import { getAllNewsletterIssues, getNewsletterBySlug } from "@/lib/newsletter";
 import { categories } from "@/lib/categories";
 import { categoryZh, componentZh } from "@/lib/zh-resources";
 import { getTranslation } from "@/lib/translated-content";
+import SubscribeForm from "@/components/newsletter/SubscribeForm";
 export function chinesePaths(): string[][] {
   return [
     ["blog"],
@@ -55,14 +56,32 @@ export function chineseTitle(slug: string[]) {
 export default function ChineseContent({ slug }: { slug: string[] }) {
   const [section, key, tool] = slug;
   if ((section === "blog" || section === "newsletter") && key) {
-    const original =
-      section === "blog" ? getBlogPostBySlug(key) : getNewsletterBySlug(key);
+    const post = section === "blog" ? getBlogPostBySlug(key) : null;
+    const original = post || (section === "newsletter" ? getNewsletterBySlug(key) : null);
     const translation = getTranslation(section, key);
     if (!original || !translation) notFound();
+    const digest = post?.frontmatter.series === "biweekly-digest";
+    const jsonLd = post && {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: translation.title,
+      description: translation.description,
+      datePublished: post.frontmatter.date,
+      author: { "@type": "Organization", name: post.frontmatter.author },
+      publisher: { "@type": "Organization", name: "Agentic Data Stack", url: "https://agenticdatastack.org" },
+      image: post.frontmatter.image,
+      inLanguage: "zh-CN",
+      mainEntityOfPage: `https://agenticdatastack.org/zh/blog/${key}`,
+      ...(digest ? {
+        isPartOf: { "@type": "CreativeWorkSeries", name: "Agentic Data Stack 双周简报", url: "https://agenticdatastack.org/zh/newsletter" },
+        temporalCoverage: `${post.frontmatter.coverageStart}/${post.frontmatter.coverageEnd}`,
+      } : {}),
+    };
     return (
       <Shell locale="zh">
+        {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />}
         <article className="site-width translated-article">
-          <Link href={`/zh/${section}`} className="text-link">
+          <Link href={section === "blog" ? "/zh/insights" : "/zh/newsletter"} className="text-link">
             ← {section === "blog" ? "全部文章" : "全部期刊"}
           </Link>
           <p className="eyebrow spaced">
@@ -75,13 +94,14 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
               source={translation.content}
               options={{
                 mdxOptions: {
-                  format: "md",
+                  format: translation.format,
                   remarkPlugins: [remarkGfm],
                   rehypePlugins: [rehypeSlug],
                 },
               }}
             />
           </div>
+          {digest && <section className="digest-subscribe" aria-label="订阅双周简报"><SubscribeForm locale="zh" /></section>}
           <Link className="text-link block-link" href={`/${section}/${key}`}>
             查看英文原文 →
           </Link>
