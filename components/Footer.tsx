@@ -66,6 +66,7 @@ export default function Footer() {
                 {label}
               </Link>
             ))}
+            <a href={localPath('/feed.xml', locale)}>RSS</a>
             <a href={calendarUrl} target="_blank" rel="noopener noreferrer">Luma ↗</a>
             <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">
               LinkedIn ↗
