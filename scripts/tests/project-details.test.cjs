@@ -59,7 +59,7 @@ test('all project pages retain the designer main column and information sidebar'
   if(project.agentSkills?.length)assert(aside.includes('Agent Skills'),project.slug+' skills');
  }
  const cube=fs.readFileSync('out/resources/semantic-layer/cube.html','utf8');
- for(const title of ['About Cube','Key Features','External Links','Links','MCP Server','CLI','Playground'])assert(cube.includes('>'+title+'</h'),title);
+ for(const title of ['About Cube','Key Features','External Links','Links','MCP Server','CLI','Continue learning'])assert(cube.includes('>'+title+'</h'),title);
 });
 
 test('all 38 additions contain researched bilingual content and explicit integration evidence',()=>{

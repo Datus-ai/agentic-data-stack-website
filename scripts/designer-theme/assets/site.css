@@ -414,6 +414,9 @@ ul.guidelines li::before{content:"";top:29px;width:10px;height:2px;background:va
 .aside-strong{font-weight:600}
 .aside-card .button{margin-top:16px}
 .aside-card .code-wrap{margin:10px 0}
+.tool-learning-list{display:grid;gap:20px;padding:0;list-style:none}
+.tool-learning-list .aside-link{align-items:flex-start;padding:0;line-height:1.5}
+.tool-learning-list .aside-meta{margin-top:6px;font-family:var(--font-sans);letter-spacing:0}
 @media (hover:hover){.aside-link:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--signal)}.tool-ext a:hover{color:var(--fg)}}
 .code-wrap{position:relative;margin-top:16px}
 .code-block{margin:0;padding:16px 84px 16px 18px;border-radius:var(--r-control);background:var(--ink);color:var(--paper);font-family:var(--font-mono);font-size:var(--fs-14);line-height:1.6;overflow-x:auto;white-space:pre}
