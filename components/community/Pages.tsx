@@ -295,8 +295,8 @@ export function Home({ locale }: { locale: Locale }) {
               ? "一个开放、厂商中立、实践驱动的社区，共探 Data Agent 与下一代数据基础设施。"
               : "An open, vendor-neutral community exploring Data Agents and next-generation data infrastructure through practice and shared experience."}</p>
             <div className="hero-newsletter">
-              <h2>{zh ? "订阅社区 Newsletter" : "Stay in the loop"}</h2>
-              <p>{zh ? "获取活动预告、技术分享与社区精选。" : "Get upcoming events, technical talks, and community highlights."}</p>
+              <h2>{zh ? "订阅双周简报" : "Get the biweekly digest"}</h2>
+              <p>{zh ? "每两周精选 Data Agent、业务上下文与数据基础设施的进展和实践洞察。" : "Selected releases and practical insights across the Agentic Data Stack, every two weeks."}{" "}<a className="text-link" href={localPath("/newsletter#latest-digests", locale)}>{zh ? "先阅读最近的简报" : "Preview recent digests"} →</a></p>
               <SubscribeForm compact locale={locale} />
             </div>
             <p className="hero-principles">
