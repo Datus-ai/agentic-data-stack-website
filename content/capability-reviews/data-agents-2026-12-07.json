@@ -1,0 +1,352 @@
+{
+  "category": "data-agents",
+  "reviewedAt": "2026-12-07",
+  "newMemberships": 18,
+  "projects": [
+    {
+      "slug": "datusai",
+      "canonicalPath": "/resources/data-agents/datusai",
+      "addedCategories": [
+        "semantic-layer",
+        "bi-tools",
+        "etl-elt-tools"
+      ],
+      "evidence": [
+        {
+          "category": "semantic-layer",
+          "scope": {
+            "en": "Author semantic datasets, relationships and metrics, then validate and query them through the DOSI engine.",
+            "zh": "编写语义数据集、关系与指标，并通过 DOSI 引擎验证和查询。"
+          },
+          "sourceUrls": [
+            "https://docs.datus.ai/dev/subagent/semantic_modeling/",
+            "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.6"
+          ]
+        },
+        {
+          "category": "bi-tools",
+          "scope": {
+            "en": "Generate self-contained HTML reports or live HTML dashboards with query-backed filters through built-in subagents.",
+            "zh": "通过内置子 Agent 生成独立 HTML 报告，或带查询筛选器的实时 HTML 仪表盘。"
+          },
+          "sourceUrls": [
+            "https://docs.datus.ai/dev/subagent/gen_visual_report/",
+            "https://docs.datus.ai/dev/subagent/gen_visual_dashboard/",
+            "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.6"
+          ]
+        },
+        {
+          "category": "etl-elt-tools",
+          "scope": {
+            "en": "Use the built-in gen_job agent for SQL transformations and cross-database transfers, with adapter-dependent migration checks.",
+            "zh": "通过内置 gen_job Agent 执行 SQL 转换与跨库迁移，并根据适配器能力校验迁移结果。"
+          },
+          "sourceUrls": [
+            "https://docs.datus.ai/dev/subagent/gen_job/",
+            "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.6"
+          ]
+        }
+      ],
+      "availability": "Documented available capability; no new GA claim. Deployment and integration limits are recorded in scope.",
+      "excludedCategories": [
+        {
+          "category": "scheduler",
+          "reason": "External Airflow adapters do not establish a native general scheduler."
+        },
+        {
+          "category": "agent-memory",
+          "reason": "Internal MEMORY.md is not a standalone developer memory interface."
+        },
+        {
+          "category": "agent-frameworks",
+          "reason": "Configurable data subagents do not establish a general-purpose agent framework."
+        }
+      ]
+    },
+    {
+      "slug": "wrenai",
+      "canonicalPath": "/resources/data-agents/wrenai",
+      "addedCategories": [
+        "semantic-layer",
+        "bi-tools",
+        "agent-memory"
+      ],
+      "evidence": [
+        {
+          "category": "semantic-layer",
+          "scope": {
+            "en": "Use MDL models, relationships, calculated fields and cubes to compile reusable measures and dimensions into SQL.",
+            "zh": "通过 MDL 模型、关系、计算字段与 Cube，将可复用的度量和维度编译为 SQL。"
+          },
+          "sourceUrls": [
+            "https://docs.getwren.ai/oss/reference/mdl"
+          ]
+        },
+        {
+          "category": "bi-tools",
+          "scope": {
+            "en": "Build and publish browser dashboards with the GenBI CLI, semantic queries and interactive filters.",
+            "zh": "通过 GenBI CLI、语义查询和交互筛选构建并发布浏览器仪表盘。"
+          },
+          "sourceUrls": [
+            "https://docs.getwren.ai/oss/guides/genbi"
+          ]
+        },
+        {
+          "category": "agent-memory",
+          "scope": {
+            "en": "Store and recall reviewed SQL examples and business rules as project memory, with Markdown files and optional LanceDB retrieval.",
+            "zh": "将审核后的 SQL 示例与业务规则保存为项目记忆，通过 Markdown 文件及可选 LanceDB 检索召回。"
+          },
+          "sourceUrls": [
+            "https://docs.getwren.ai/oss/concepts/memory_system"
+          ]
+        }
+      ],
+      "availability": "Documented available capability; no new GA claim. Deployment and integration limits are recorded in scope.",
+      "excludedCategories": [
+        {
+          "category": "vector-databases",
+          "reason": "Optional LanceDB retrieval is a backend integration, not a Wren vector database product."
+        }
+      ]
+    },
+    {
+      "slug": "langchain",
+      "canonicalPath": "/resources/data-agents/langchain",
+      "addedCategories": [
+        "agent-frameworks"
+      ],
+      "evidence": [
+        {
+          "category": "agent-frameworks",
+          "scope": {
+            "en": "Build agents with create_agent, configurable models, tools and middleware, with LangGraph providing the underlying execution runtime.",
+            "zh": "通过 create_agent、可配置模型、工具与中间件构建 Agent，由 LangGraph 提供底层执行运行时。"
+          },
+          "sourceUrls": [
+            "https://docs.langchain.com/oss/python/langchain/overview"
+          ]
+        }
+      ],
+      "availability": "Documented available capability; no new GA claim. Deployment and integration limits are recorded in scope.",
+      "excludedCategories": [
+        {
+          "category": "agent-memory",
+          "reason": "Long-term stores belong to the separately documented LangGraph runtime; no separate LangChain memory service is claimed."
+        },
+        {
+          "category": "agent-observability",
+          "reason": "LangSmith is a separate product, not inherited by this LangChain record."
+        },
+        {
+          "category": "agent-sandbox",
+          "reason": "Deep Agents sandbox integrations are not inherited by this LangChain record."
+        }
+      ]
+    },
+    {
+      "slug": "crewai",
+      "canonicalPath": "/resources/data-agents/crewai",
+      "addedCategories": [
+        "agent-frameworks",
+        "agent-memory"
+      ],
+      "evidence": [
+        {
+          "category": "agent-frameworks",
+          "scope": {
+            "en": "Compose role-based Crews and event-driven Flows for multi-agent collaboration and controlled workflows.",
+            "zh": "通过基于角色的 Crew 与事件驱动 Flow，构建多 Agent 协作和可控工作流。"
+          },
+          "sourceUrls": [
+            "https://docs.crewai.com/en/introduction"
+          ]
+        },
+        {
+          "category": "agent-memory",
+          "scope": {
+            "en": "Use the unified Memory API independently or with Crews, with remember/recall operations and scoped memory views.",
+            "zh": "独立使用或在 Crew 中使用统一 Memory API，通过 remember／recall 及限定范围的记忆视图管理记忆。"
+          },
+          "sourceUrls": [
+            "https://docs.crewai.com/en/concepts/memory"
+          ]
+        }
+      ],
+      "availability": "Documented available capability; no new GA claim. Deployment and integration limits are recorded in scope.",
+      "excludedCategories": [
+        {
+          "category": "agent-observability",
+          "reason": "Hosted enterprise tracing is not treated as a standalone observability product in this framework record."
+        },
+        {
+          "category": "scheduler",
+          "reason": "Task sequencing alone does not establish a general scheduling product."
+        }
+      ]
+    },
+    {
+      "slug": "basedash",
+      "canonicalPath": "/resources/data-agents/basedash",
+      "addedCategories": [
+        "bi-tools",
+        "semantic-layer",
+        "data-platforms",
+        "etl-elt-tools"
+      ],
+      "evidence": [
+        {
+          "category": "bi-tools",
+          "scope": {
+            "en": "Create shared, automatically refreshed dashboards with filters, tabs and embedded charts over connected data.",
+            "zh": "基于已连接的数据构建共享仪表盘，支持自动刷新、筛选、标签页与嵌入图表。"
+          },
+          "sourceUrls": [
+            "https://www.basedash.com/docs/features/dashboards"
+          ]
+        },
+        {
+          "category": "semantic-layer",
+          "scope": {
+            "en": "Define SQL-backed Models with reusable measures, segments and relationships for dashboards and AI analysis.",
+            "zh": "通过基于 SQL 的 Model 定义可复用度量、分群与关系，供仪表盘和 AI 分析使用。"
+          },
+          "sourceUrls": [
+            "https://www.basedash.com/features/models"
+          ]
+        },
+        {
+          "category": "data-platforms",
+          "scope": {
+            "en": "Basedash Cloud provides a managed warehouse powered by MotherDuck and DuckDB, with provisioning, scaling and backups.",
+            "zh": "Basedash Cloud 提供基于 MotherDuck 与 DuckDB 的托管仓库，管理开通、扩容与备份。"
+          },
+          "sourceUrls": [
+            "https://www.basedash.com/features/warehouse"
+          ]
+        },
+        {
+          "category": "etl-elt-tools",
+          "scope": {
+            "en": "Basedash Cloud manages Fivetran-powered SaaS ingestion into its own warehouse; this service is unavailable in self-hosted deployments.",
+            "zh": "Basedash Cloud 管理基于 Fivetran 的 SaaS 数据接入，目标为自身仓库；自托管部署不提供此服务。"
+          },
+          "sourceUrls": [
+            "https://www.basedash.com/features/data-ingestion"
+          ]
+        }
+      ],
+      "availability": "Documented available capability; no new GA claim. Deployment and integration limits are recorded in scope.",
+      "excludedCategories": [
+        {
+          "category": "sql-engine",
+          "reason": "MotherDuck/DuckDB supplies the underlying engine; Basedash is not listed as a new SQL engine."
+        },
+        {
+          "category": "agent-memory",
+          "reason": "Reusing conversational context does not establish a developer-facing memory product."
+        }
+      ]
+    },
+    {
+      "slug": "julius-ai",
+      "canonicalPath": "/resources/data-agents/julius-ai",
+      "addedCategories": [
+        "bi-tools"
+      ],
+      "evidence": [
+        {
+          "category": "bi-tools",
+          "scope": {
+            "en": "Produce visual reports and shareable analysis artifacts, with Scheduled Runs delivering recurring analytical results.",
+            "zh": "生成可视化报告与可分享分析产物，并通过 Scheduled Runs 定期发送分析结果。"
+          },
+          "sourceUrls": [
+            "https://julius.ai/product/scheduled-runs",
+            "https://julius.ai/use-case/marketing"
+          ]
+        }
+      ],
+      "availability": "Documented available capability; no new GA claim. Deployment and integration limits are recorded in scope.",
+      "excludedCategories": [
+        {
+          "category": "scheduler",
+          "reason": "Scheduled analytics is a BI feature, not a general-purpose workflow scheduler."
+        },
+        {
+          "category": "agent-sandbox",
+          "reason": "Internal code execution does not establish a public sandbox service."
+        },
+        {
+          "category": "semantic-layer",
+          "reason": "Contextual analysis is not evidence of a governed semantic modeling contract."
+        }
+      ]
+    },
+    {
+      "slug": "textql",
+      "canonicalPath": "/resources/data-agents/textql",
+      "addedCategories": [
+        "semantic-layer",
+        "bi-tools",
+        "agent-sandbox",
+        "agent-memory"
+      ],
+      "evidence": [
+        {
+          "category": "semantic-layer",
+          "scope": {
+            "en": "Define metrics, entities and join paths in Git-backed .tql business definitions that compile into governed SQL.",
+            "zh": "通过 Git 管理的 .tql 业务定义描述指标、实体与连接路径，并编译为受控 SQL。"
+          },
+          "sourceUrls": [
+            "https://docs.textql.com/core/ontology/overview"
+          ]
+        },
+        {
+          "category": "bi-tools",
+          "scope": {
+            "en": "Publish persistent Streamlit Data Apps and dashboards with interactive filters and refreshable analytical results.",
+            "zh": "发布持久化的 Streamlit Data App 与仪表盘，支持交互筛选和可刷新分析结果。"
+          },
+          "sourceUrls": [
+            "https://docs.textql.com/core/how-it-works/dashboards"
+          ]
+        },
+        {
+          "category": "agent-sandbox",
+          "scope": {
+            "en": "Run your own agent loop against the Sandcastle API, with stateful Python, Bash, files and permission-scoped data access.",
+            "zh": "通过 Sandcastle API 运行自己的 Agent 循环，使用有状态 Python、Bash、文件和限定权限的数据访问。"
+          },
+          "sourceUrls": [
+            "https://docs.textql.com/core/guides/agent-loop-sandcastles"
+          ]
+        },
+        {
+          "category": "agent-memory",
+          "scope": {
+            "en": "Reuse permission-scoped, Git-backed business memory across Threads and agent loops, with reviewed writeback to canonical definitions.",
+            "zh": "在 Thread 和 Agent 循环间复用限定权限、由 Git 管理的业务记忆，经审核后将修改写回正式定义。"
+          },
+          "sourceUrls": [
+            "https://docs.textql.com/core/ontology/overview",
+            "https://docs.textql.com/core/guides/agent-loop-sandcastles"
+          ]
+        }
+      ],
+      "availability": "Documented available capability; no new GA claim. Deployment and integration limits are recorded in scope.",
+      "excludedCategories": [
+        {
+          "category": "graph-database",
+          "reason": "An entity graph in semantic definitions is not a standalone graph database."
+        },
+        {
+          "category": "sql-engine",
+          "reason": "Compiling queries does not make TextQL the database execution engine."
+        }
+      ]
+    }
+  ]
+}
