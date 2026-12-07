@@ -500,9 +500,13 @@ def inline_html(node):
     return re.sub(r'\s+', ' ', ''.join(out)).strip()
 def prose_html(node):
     """Article body passthrough: keep structure, drop presentational classes."""
+    semantic_classes = {'digest-update', 'digest-update-meta', 'digest-update-projects', 'digest-update-body'}
     for n in node.iter():
         for k in list(n.attrs):
             if k in ('class', 'style') or k.startswith('data-'):
+                if k == 'class' and semantic_classes.intersection((n.attrs.get(k) or '').split()):
+                    n.attrs[k] = ' '.join(c for c in n.attrs[k].split() if c in semantic_classes)
+                    continue
                 if not (k == 'class' and n.tag == 'code'): n.attrs.pop(k)
         if n.tag == 'a' and (n.attrs.get('href') or '').startswith('http'): n.attrs.update({'target': '_blank', 'rel': 'noopener'})
         if n.tag == 'img': n.attrs.update({'loading': 'lazy', 'decoding': 'async'})

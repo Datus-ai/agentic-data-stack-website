@@ -1,0 +1,26 @@
+---
+title: "LangChain brings asynchronous subagents to Deep Agents"
+summary: "Deep Agents gained asynchronous subagents for background tasks while the orchestrator remains responsive."
+date: "2026-11-05"
+kind: "framework-update"
+organizations: [{"id": "langchain", "name": "LangChain"}]
+projectIds: []
+stackBlocks: ["agent-sandbox"]
+sourceUrl: "https://www.langchain.com/blog/agents-are-going-async"
+digestSlug: "data-agent-ontology-memory-digest-november-2026-part-1"
+draft: false
+legacyAnchor: "langchain-brings-asynchronous-subagents-to-deep-agents"
+---
+
+LangChain introduced [asynchronous subagents](https://docs.langchain.com/oss/python/deepagents/async-subagents) that run background tasks while an orchestrator remains available to the user. The pattern is available in Deep Agents for Python and JavaScript and in Managed Deep Agents; task notifications were described as beta. [Read LangChain’s technical announcement](https://www.langchain.com/blog/agents-are-going-async).
+
+
+
+<figure>
+  <a href="/images/blog/biweekly-digest/langchain-async-subagents.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Sequence diagram comparing blocking synchronous subagents with asynchronous workers that let an agent respond to users.">
+    <img src="/images/blog/biweekly-digest/langchain-async-subagents.png" alt="Sequence diagram comparing blocking synchronous subagents with asynchronous workers that let an agent respond to users." width="3864" height="2424" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Synchronous and asynchronous subagent execution compared. Source: <a href="https://www.langchain.com/blog/agents-are-going-async" target="_blank" rel="noopener noreferrer">LangChain</a>. Open the image for full size.</figcaption>
+</figure>
+
+This is relevant to analytical work that involves several investigations: checking a pipeline, exploring a dataset, and retrieving a business definition may take different amounts of time. Background execution creates room for parallel work and user corrections. It also makes cancellation, intermediate results, and shared state part of the architecture that builders need to evaluate.

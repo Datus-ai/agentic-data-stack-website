@@ -23,70 +23,19 @@ image: "/images/og-image.png"
 
 ## 业务上下文与语义层
 
-### Snowflake 推出 Business Ontology
+<DigestUpdate id="2026-11-03-snowflake-business-ontology" />
 
-*11 月 3 日 · 产品公告*
-
-[Snowflake](/zh/resources/data-platforms/snowflake) 宣布推出 Business Ontology，用于在治理框架下定义业务术语、实体、关系和指标，并将它们连接到具体实现。其架构区分了三项职责：Cortex Sense 推断上下文，Business Ontology 治理业务含义，[Semantic Views](https://docs.snowflake.com/en/user-guide/views-semantic/overview) 计算指标。公告发布时，公开预览仍处于待推出状态。[阅读 Snowflake 公告](https://www.snowflake.com/en/blog/business-ontology-context/)。
-
-对 Data Agent 开发者来说，这种划分带来了一个有用的设计问题：Agent 需要帮助的是发现某个定义、识别已经批准的定义，还是计算结果？不同环节出错，需要不同的解决办法。仅仅记录“收入不包含退款”，并不能保证查询实际执行了这条规则。
-
-### Databricks 宣布 Genie Ontology 正式可用
-
-*11 月 11 日 · 产品发布公告*
-
-[Databricks](/zh/resources/data-platforms/databricks) 宣布 [Genie Ontology](https://docs.databricks.com/aws/en/genie/genie-ontology) 正式可用，将从分析资产中学习到的知识与显式建模的业务定义结合起来。学习得到的上下文包括从仪表盘、查询、Notebook 和语义模型中提取的计算逻辑与关系；受治理的知识则包括通过 Unity Catalog 维护的认证指标和权威定义。[阅读 Databricks 公告](https://www.databricks.com/blog/announcing-ga-genie-ontology)。
-
-<figure>
-  <a href="/images/blog/biweekly-digest/databricks-genie-ontology.png" target="_blank" rel="noopener noreferrer" aria-label="查看原图：Genie Ontology 将学习得到和显式建模的业务知识连接到 Genie、Agent Bricks 与外部 Agent。">
-    <img src="/images/blog/biweekly-digest/databricks-genie-ontology.png" alt="Genie Ontology 架构图：将学习得到和显式建模的业务知识连接到 Genie、Agent Bricks 与外部 Agent。" width="1424" height="1052" loading="lazy" decoding="async" />
-  </a>
-  <figcaption>Genie Ontology 将学习得到和显式建模的知识连接到 Agent 应用。来源：<a href="https://www.databricks.com/blog/announcing-ga-genie-ontology" target="_blank" rel="noopener noreferrer">Databricks</a>。点击图片查看原图。</figcaption>
-</figure>
-
-我们更关注这些知识来源如何相互配合。自动提取上下文可以扩大覆盖范围，但一条经常使用的查询，并不一定代表经过批准的业务规则。评估[本体与语义层](/zh/resources/semantic-layer)时，团队应测试系统如何处理相互冲突的定义、记录定义的权威来源，以及在业务发生变化时更新依赖这些定义的上下文。
+<DigestUpdate id="2026-11-11-databricks-genie-ontology" />
 
 ## Agent 执行与编排
 
-### LangChain 为 Deep Agents 引入异步子 Agent
+<DigestUpdate id="2026-11-05-langchain-async-subagents" />
 
-*11 月 5 日 · 框架更新*
-
-LangChain 引入了[异步子 Agent](https://docs.langchain.com/oss/python/deepagents/async-subagents)，使任务可以在后台运行，同时让负责协调的 Agent 继续响应用户。这种模式适用于 Python 和 JavaScript 版本的 Deep Agents，以及 Managed Deep Agents；公告中的任务通知功能仍处于测试阶段。[阅读 LangChain 技术公告](https://www.langchain.com/blog/agents-are-going-async)。
-
-<figure>
-  <a href="/images/blog/biweekly-digest/langchain-async-subagents.png" target="_blank" rel="noopener noreferrer" aria-label="查看原图：同步子 Agent 的阻塞调用，与允许 Agent 继续响应用户的异步工作者之间的时序对比。">
-    <img src="/images/blog/biweekly-digest/langchain-async-subagents.png" alt="同步与异步子 Agent 的时序对比：同步调用会阻塞协调者，异步工作者则让 Agent 在任务运行期间继续响应用户。" width="3864" height="2424" loading="lazy" decoding="async" />
-  </a>
-  <figcaption>同步与异步子 Agent 执行方式对比。来源：<a href="https://www.langchain.com/blog/agents-are-going-async" target="_blank" rel="noopener noreferrer">LangChain</a>。点击图片查看原图。</figcaption>
-</figure>
-
-这与需要同时展开多项调查的分析工作密切相关：检查流水线、探索数据集和查找业务定义，所需的时间可能各不相同。后台执行为并行工作和用户中途纠正提供了空间，也让任务取消、中间结果和共享状态成为开发者需要评估的架构能力。
-
-### Mistral 扩展 Studio 的 Agent、工作流与应用能力
-
-*11 月 5 日 · 平台公告*
-
-[Mistral](https://mistral.ai/) 扩展了 Studio，引入托管 Agent 和应用，并提供工作流、企业上下文、可观测性与评估能力。公告描述的架构包括 Skills、代码执行沙箱、子 Agent、可恢复的工作流和人工审批环节。OpenTelemetry 追踪记录可呈现模型调用、工具使用和审批过程。[阅读 Mistral 公告](https://mistral.ai/news/build-with-studio/)。
-
-数据团队实际需要评估的是，这些组件如何协同工作。探索性调查可以允许 Agent 尝试不同的推理路径，而更新生产数据集则需要受控执行。平台应清楚地呈现这些边界，并让团队能够检查操作暂停、失败或需要审批时发生了什么。
+<DigestUpdate id="2026-11-05-mistral-studio" />
 
 ## Agent 记忆
 
-### Anthropic 探讨 Agent 记忆的构建与维护
-
-*11 月 6 日 · 工程研究*
-
-Anthropic 发布了一篇关于 [Agent 记忆](/zh/resources/agent-memory)的工程文章，围绕会话记录、记忆笔记、Wiki 等知识表示，以及注入后续会话的上下文展开。文中的 [“dreaming”](https://platform.claude.com/docs/en/managed-agents/dreams) 指一种后台处理过程：重新审视先前的工作，纠正错误并重新组织知识。文章也讨论了失败案例，包括 Agent 覆盖共享信息的问题。[阅读 Anthropic 工程文章](https://www.anthropic.com/research/components-of-agent-memory)。
-
-<figure>
-  <a href="/images/blog/biweekly-digest/anthropic-agent-memory.webp" target="_blank" rel="noopener noreferrer" aria-label="查看原图：Anthropic 的 Agent 记忆层次，通过 dreaming 维护会话记录、记忆笔记、知识表示与上下文。">
-    <img src="/images/blog/biweekly-digest/anthropic-agent-memory.webp" alt="Anthropic 的 Agent 记忆层次图：会话记录、记忆笔记、知识表示与后续上下文，通过 dreaming 后台过程维护。" width="2560" height="1169" loading="lazy" decoding="async" />
-  </a>
-  <figcaption>Anthropic 的记忆层次与后台整理过程。来源：<a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener noreferrer">Anthropic</a>。点击图片查看原图。</figcaption>
-</figure>
-
-我们从中得到的启发是，应把 Data Agent 的记忆视为需要持续维护的知识。记住一个指标定义，还需要记录其来源、处理冲突，并在定义过时时将其替换。评估时可以检查：Agent 能否更新过时的业务规则、保留原始证据，并解释回答采用了哪个版本的定义。
+<DigestUpdate id="2026-11-06-anthropic-agent-memory" />
 
 ## 留给开发者的问题
 

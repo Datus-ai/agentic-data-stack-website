@@ -1,0 +1,16 @@
+---
+title: "LangChain 为 Deep Agents 引入异步子 Agent"
+summary: "Deep Agents 引入异步子 Agent，让任务在后台运行，同时让负责协调的 Agent 继续响应用户。"
+legacyAnchor: "langchain-为-deep-agents-引入异步子-agent"
+---
+
+LangChain 引入了[异步子 Agent](https://docs.langchain.com/oss/python/deepagents/async-subagents)，使任务可以在后台运行，同时让负责协调的 Agent 继续响应用户。这种模式适用于 Python 和 JavaScript 版本的 Deep Agents，以及 Managed Deep Agents；公告中的任务通知功能仍处于测试阶段。[阅读 LangChain 技术公告](https://www.langchain.com/blog/agents-are-going-async)。
+
+<figure>
+  <a href="/images/blog/biweekly-digest/langchain-async-subagents.png" target="_blank" rel="noopener noreferrer" aria-label="查看原图：同步子 Agent 的阻塞调用，与允许 Agent 继续响应用户的异步工作者之间的时序对比。">
+    <img src="/images/blog/biweekly-digest/langchain-async-subagents.png" alt="同步与异步子 Agent 的时序对比：同步调用会阻塞协调者，异步工作者则让 Agent 在任务运行期间继续响应用户。" width="3864" height="2424" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>同步与异步子 Agent 执行方式对比。来源：<a href="https://www.langchain.com/blog/agents-are-going-async" target="_blank" rel="noopener noreferrer">LangChain</a>。点击图片查看原图。</figcaption>
+</figure>
+
+这与需要同时展开多项调查的分析工作密切相关：检查流水线、探索数据集和查找业务定义，所需的时间可能各不相同。后台执行为并行工作和用户中途纠正提供了空间，也让任务取消、中间结果和共享状态成为开发者需要评估的架构能力。

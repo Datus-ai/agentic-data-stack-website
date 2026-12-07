@@ -335,6 +335,17 @@ a, button, input, summary { -webkit-tap-highlight-color: transparent; }
 .live-dot { background:#8d70cf; box-shadow:0 0 10px #8d70cf30; }
 
 /* Community introduction and configurable photo layouts. */
+.project-update-list{list-style:none;padding:0;margin:1.3rem 0 2rem;border-top:1px solid var(--line,#cad7dc)}
+.project-update-list>li{padding:22px 0;border-bottom:1px solid var(--line,#cad7dc)}
+.project-update-list h3{font-size:1.25rem;line-height:1.4;margin:.5rem 0 .65rem}
+.project-update-list h3 a{text-decoration:none}.project-update-list h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+.project-update-list p{line-height:1.75}.project-update-meta,.project-update-edition{color:var(--muted,#526b78);font-size:.85rem}
+.project-update-edition{margin-top:.7rem}.project-update-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:12px}
+.digest-update{scroll-margin-top:110px}.digest-update-meta{color:var(--muted,#526b78);font-size:.9rem}
+.prose .digest-update-projects{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:1rem 0;font-size:.9rem}
+.prose .digest-update-projects li{padding:0;margin:0}
+.prose .digest-update-projects li::before{content:none}
+.prose .digest-update-projects a{display:inline-flex;align-items:center;gap:8px}
 .newsletter-signup-grid { align-items: start; margin-bottom: 0; }
 .newsletter-signup-card h2 { font-size: var(--fs-22, 22px); line-height: 1.3; }
 .newsletter-signup-card .fine-print { margin-top: 16px; }

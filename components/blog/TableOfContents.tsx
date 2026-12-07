@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import {headingAnchor} from '@/lib/headings';
 
 interface Heading {
   id: string;
@@ -10,25 +11,17 @@ interface Heading {
 
 export default function TableOfContents({ content }: { content: string }) {
   const [activeId, setActiveId] = useState<string>("");
-  const [headings, setHeadings] = useState<Heading[]>([]);
-
-  useEffect(() => {
-    const parsed = content
+  const headings = useMemo(() => content
       .split("\n")
       .filter((line) => /^#{2,3}\s/.test(line))
       .map((line) => {
         const match = line.match(/^(#{2,3})\s+(.+)/);
         if (!match) return null;
         const text = match[2].replace(/\*\*/g, "");
-        const id = text
-          .toLowerCase()
-          .replace(/[^a-z0-9\s-]/g, "")
-          .replace(/\s+/g, "-");
+        const id = headingAnchor(text);
         return { id, text, level: match[1].length };
       })
-      .filter((h): h is Heading => h !== null);
-    setHeadings(parsed);
-  }, [content]);
+      .filter((h): h is Heading => h !== null), [content]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(

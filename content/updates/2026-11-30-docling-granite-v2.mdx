@@ -1,0 +1,26 @@
+---
+title: "Docling adds Granite Docling V2 presets"
+summary: "Docling 2.155.0 added Granite Docling V2 presets for 500M and 2B models, including MLX support."
+date: "2026-11-30"
+kind: "open-source-update"
+organizations: [{"id": "docling", "name": "Docling"}, {"id": "ibm", "name": "IBM"}]
+projectIds: []
+stackBlocks: ["etl-tools"]
+sourceUrl: "https://github.com/docling-project/docling/releases/tag/v2.155.0"
+digestSlug: "data-agent-workflows-mcp-observability-digest-november-2026-part-2"
+draft: false
+legacyAnchor: "docling-adds-granite-docling-v2-presets"
+---
+
+[Docling](https://github.com/docling-project/docling) 2.155.0 added presets for Granite Docling V2’s 500M and 2B models, including MLX support. IBM’s model documentation describes conversion from page images into DocLang, which represents content together with layout, reading order, and structured elements such as tables and formulas. The 2B model card lists an Apache 2.0 license. [Read the Docling release](https://github.com/docling-project/docling/releases/tag/v2.155.0) and [IBM’s model documentation](https://huggingface.co/ibm-granite/granite-docling-v2-2b).
+
+
+
+<figure>
+  <a href="/images/blog/biweekly-digest/ibm-doclang-document-structure.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size IBM DocLang example mapping document layout, reading order, tables, captions and formulas into structured markup.">
+    <img src="/images/blog/biweekly-digest/ibm-doclang-document-structure.png" alt="IBM DocLang example mapping document layout, reading order, tables, captions and formulas into structured markup." width="2400" height="1524" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>A source page and its structured DocLang representation, shown side by side. Source: <a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b" target="_blank" rel="noopener noreferrer">IBM Granite</a>. Open the image for full size.</figcaption>
+</figure>
+
+For document-grounded data agents, structure is part of the evidence. A table header determines what a value means; a caption or footnote may qualify a conclusion. Evaluations should therefore test whether those relationships survive conversion, alongside text recognition accuracy.

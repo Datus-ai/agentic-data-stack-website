@@ -1,0 +1,9 @@
+---
+title: "Mistral 扩展 Studio 的 Agent、工作流与应用能力"
+summary: "Studio 扩展了托管 Agent、应用、可恢复工作流，以及可观测性与评估能力。"
+legacyAnchor: "mistral-扩展-studio-的-agent工作流与应用能力"
+---
+
+[Mistral](https://mistral.ai/) 扩展了 Studio，引入托管 Agent 和应用，并提供工作流、企业上下文、可观测性与评估能力。公告描述的架构包括 Skills、代码执行沙箱、子 Agent、可恢复的工作流和人工审批环节。OpenTelemetry 追踪记录可呈现模型调用、工具使用和审批过程。[阅读 Mistral 公告](https://mistral.ai/news/build-with-studio/)。
+
+数据团队实际需要评估的是，这些组件如何协同工作。探索性调查可以允许 Agent 尝试不同的推理路径，而更新生产数据集则需要受控执行。平台应清楚地呈现这些边界，并让团队能够检查操作暂停、失败或需要审批时发生了什么。

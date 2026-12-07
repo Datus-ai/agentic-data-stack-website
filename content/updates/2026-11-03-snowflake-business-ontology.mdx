@@ -1,0 +1,17 @@
+---
+title: "Snowflake introduces Business Ontology"
+summary: "Snowflake announced governed business terms, entities, relationships, and metrics, with public preview described as forthcoming."
+date: "2026-11-03"
+kind: "product-announcement"
+organizations: [{"id": "snowflake", "name": "Snowflake"}]
+projectIds: ["data-platforms/snowflake"]
+stackBlocks: ["semantic-layer", "data-context-store"]
+sourceUrl: "https://www.snowflake.com/en/blog/business-ontology-context/"
+digestSlug: "data-agent-ontology-memory-digest-november-2026-part-1"
+draft: false
+legacyAnchor: "snowflake-introduces-business-ontology"
+---
+
+[Snowflake](/resources/data-platforms/snowflake) announced Business Ontology as a governed place to define business terms, entities, relationships, and metrics, and connect them to their implementations. Its architecture distinguishes three responsibilities: Cortex Sense infers context, Business Ontology governs meaning, and [Semantic Views](https://docs.snowflake.com/en/user-guide/views-semantic/overview) calculate metrics. The announcement described public preview as forthcoming. [Read Snowflake’s announcement](https://www.snowflake.com/en/blog/business-ontology-context/).
+
+For data-agent builders, this separation provides a useful design question: does the agent need help discovering a definition, identifying the approved definition, or calculating the result? Those failures require different remedies. Recording that “revenue excludes refunds” does not, by itself, ensure that the query implements that rule.

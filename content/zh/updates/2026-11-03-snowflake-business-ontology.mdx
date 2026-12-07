@@ -1,0 +1,9 @@
+---
+title: "Snowflake 推出 Business Ontology"
+summary: "Snowflake 宣布推出受治理的业务术语、实体、关系与指标，公告发布时公开预览仍待推出。"
+legacyAnchor: "snowflake-推出-business-ontology"
+---
+
+[Snowflake](/zh/resources/data-platforms/snowflake) 宣布推出 Business Ontology，用于在治理框架下定义业务术语、实体、关系和指标，并将它们连接到具体实现。其架构区分了三项职责：Cortex Sense 推断上下文，Business Ontology 治理业务含义，[Semantic Views](https://docs.snowflake.com/en/user-guide/views-semantic/overview) 计算指标。公告发布时，公开预览仍处于待推出状态。[阅读 Snowflake 公告](https://www.snowflake.com/en/blog/business-ontology-context/)。
+
+对 Data Agent 开发者来说，这种划分带来了一个有用的设计问题：Agent 需要帮助的是发现某个定义、识别已经批准的定义，还是计算结果？不同环节出错，需要不同的解决办法。仅仅记录“收入不包含退款”，并不能保证查询实际执行了这条规则。

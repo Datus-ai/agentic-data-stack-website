@@ -16,6 +16,8 @@ import { categories } from "@/lib/categories";
 import { categoryZh, componentZh } from "@/lib/zh-resources";
 import { getTranslation } from "@/lib/translated-content";
 import SubscribeForm from "@/components/newsletter/SubscribeForm";
+import DigestUpdate from '@/components/blog/DigestUpdate';
+import {validateDigestUpdateReferences} from '@/lib/update-records';
 export function chinesePaths(): string[][] {
   return [
     ["blog"],
@@ -64,6 +66,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
     const translation = getTranslation(section, key);
     if (!original || !translation) notFound();
     const digest = post?.frontmatter.series === "biweekly-digest";
+    if(digest)validateDigestUpdateReferences(translation.content,key,post.isDraft,'zh');
     const jsonLd = post && {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -95,6 +98,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
           <div className="prose  prose-lg max-w-none prose-headings:tracking-tight prose-p:text-muted prose-li:text-muted prose-a:text-violet-300 prose-pre:bg-card-bg prose-img:rounded-xl prose-table:text-sm">
             <MDXRemote
               source={translation.content}
+              components={{DigestUpdate:({id}:{id:string})=><DigestUpdate id={id} locale="zh"/>}}
               options={{
                 mdxOptions: {
                   format: translation.format,
