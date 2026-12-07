@@ -770,8 +770,9 @@ def build():
         shutil.copyfile(os.path.join(SRC, feed), target)
     # static files
     shutil.copytree(os.path.join(SRC, 'images'), os.path.join(OUT, 'images'))
-    if os.path.isdir(os.path.join(SRC, 'downloads')):
-        shutil.copytree(os.path.join(SRC, 'downloads'), os.path.join(OUT, 'downloads'))
+    for directory in ('downloads', 'contribute'):
+        if os.path.isdir(os.path.join(SRC, directory)):
+            shutil.copytree(os.path.join(SRC, directory), os.path.join(OUT, directory))
     # Keep root IndexNow verification files in the final designer export.
     for f in ('CNAME', 'robots.txt', 'sitemap.xml', 'preview.py', 'analytics.js',
               '8fab83347c1146fc8b954570c1038852.txt',

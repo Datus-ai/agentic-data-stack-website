@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "npm run build && python3 scripts/preview-designer.py --port 8001",
-    "build": "next build && python3 scripts/designer-theme/integrate.py && python3 scripts/designer-theme/audit.py",
+    "build": "npm run generate:tool-submissions && next build && python3 scripts/designer-theme/integrate.py && python3 scripts/designer-theme/audit.py",
     "start": "npx serve out -l 8001",
     "lint": "eslint",
     "build:prototype": "next build",
-    "dev:prototype": "next dev -p 8002"
+    "dev:prototype": "next dev -p 8002",
+    "generate:tool-submissions": "node scripts/generate-tool-submissions.cjs"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.19",

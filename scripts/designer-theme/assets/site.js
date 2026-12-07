@@ -60,6 +60,37 @@
     });
   });
 
+  /* Agent prompts: report actual clipboard success and offer manual selection on failure. */
+  $$('.tool-prompt-copy').forEach(function (btn) {
+    var input = doc.getElementById(btn.getAttribute('aria-controls'));
+    var panel = btn.closest('.tool-agent-submission');
+    var status = panel && $('.tool-prompt-status', panel);
+    if (!input || !status) return;
+    var zh = root.lang.toLowerCase().indexOf('zh') === 0;
+    btn.addEventListener('click', function () {
+      function copied() { status.textContent = zh ? '已复制，可粘贴给你的 Agent。' : 'Copied. Paste it into your agent.'; }
+      function manual() {
+        var details = input.closest('details');
+        if (details) details.open = true;
+        input.focus(); input.select();
+        status.textContent = zh ? '请复制已选中的提示词，或使用下载链接。' : 'Copy the selected prompt, or use the download link.';
+      }
+      function fallback() {
+        var text = doc.createElement('textarea');
+        text.value = input.value; text.style.position = 'fixed'; text.style.opacity = '0';
+        body.appendChild(text); text.select();
+        var success = false;
+        try { success = doc.execCommand('copy'); } catch (e) {}
+        body.removeChild(text);
+        if (success) { btn.focus(); copied(); } else manual();
+      }
+      status.textContent = '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try { navigator.clipboard.writeText(input.value).then(copied, fallback); } catch (e) { fallback(); }
+      } else fallback();
+    });
+  });
+
   /* Luma embeds fade in once loaded */
   $$('.luma-frame').forEach(function (f) { f.addEventListener('load', function () { f.classList.add('is-loaded'); }); setTimeout(function () { f.classList.add('is-loaded'); }, 4000); });
 

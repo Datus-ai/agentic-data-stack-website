@@ -1,0 +1,311 @@
+[
+  {
+    "id": "tool_name",
+    "type": "input",
+    "label": {
+      "en": "Tool or project name",
+      "zh": "工具或项目名称"
+    },
+    "description": {
+      "en": "Use the official product or project name.",
+      "zh": "填写官方产品或项目名称。"
+    },
+    "placeholder": {
+      "en": "ExampleDB",
+      "zh": "ExampleDB"
+    },
+    "required": true,
+    "pageFields": [
+      "name",
+      "slug"
+    ]
+  },
+  {
+    "id": "official_url",
+    "type": "input",
+    "label": {
+      "en": "Official website",
+      "zh": "官方网站"
+    },
+    "description": {
+      "en": "Link to the official product or open-source project.",
+      "zh": "提供官方产品或开源项目的网址。"
+    },
+    "placeholder": {
+      "en": "https://example.org",
+      "zh": "https://example.org"
+    },
+    "required": true,
+    "pageFields": [
+      "website"
+    ]
+  },
+  {
+    "id": "overview",
+    "type": "textarea",
+    "label": {
+      "en": "Overview and use cases",
+      "zh": "产品介绍与使用场景"
+    },
+    "description": {
+      "en": "Provide a one-sentence summary and a short overview: what it does, who uses it and which Agent/data problems it solves. English or Chinese is welcome; editors prepare both site languages.",
+      "zh": "提供一句话简介与简短介绍：产品做什么、面向谁、解决哪些 Agent／数据问题。中英文均可，编辑会整理两个语言版本。"
+    },
+    "placeholder": {
+      "en": "Summary:\nOverview:\nPrimary use cases:",
+      "zh": "一句话简介：\n产品介绍：\n主要场景："
+    },
+    "required": true,
+    "pageFields": [
+      "description",
+      "overview.en",
+      "overview.zh",
+      "componentZh"
+    ]
+  },
+  {
+    "id": "logo",
+    "type": "textarea",
+    "label": {
+      "en": "Logo and source",
+      "zh": "Logo 与来源"
+    },
+    "description": {
+      "en": "Attach a usable logo or provide its direct image URL, plus the official brand/source page. A marketing screenshot is not a logo.",
+      "zh": "上传可用 Logo 或提供图片直链，并附官方品牌／来源页。产品截图不能替代 Logo。"
+    },
+    "placeholder": {
+      "en": "Logo file or image URL:\nOfficial logo source:",
+      "zh": "Logo 文件或图片链接：\n官方 Logo 来源："
+    },
+    "required": true,
+    "pageFields": [
+      "logo",
+      "public/images/projects"
+    ]
+  },
+  {
+    "id": "categories",
+    "type": "dropdown",
+    "label": {
+      "en": "Capability categories",
+      "zh": "能力分类"
+    },
+    "description": {
+      "en": "Select all directly supported categories. Explain evidence and availability for each in the next field; an integration does not imply ownership of the connected product.",
+      "zh": "选择直接提供的全部能力分类，并在下一项说明各项依据及可用状态；能连接某产品不代表自身提供该产品的全部能力。"
+    },
+    "placeholder": {
+      "en": "",
+      "zh": ""
+    },
+    "required": true,
+    "optionsFrom": "categories",
+    "pageFields": [
+      "owningCategory",
+      "categorySlugs"
+    ]
+  },
+  {
+    "id": "capability_evidence",
+    "type": "textarea",
+    "label": {
+      "en": "Capability evidence and availability",
+      "zh": "能力依据与可用状态"
+    },
+    "description": {
+      "en": "For EACH selected category, give its scope, official source, release/version or date, and availability: GA, released, public/private preview, early access, experimental, development, archived or unverified. Include Cloud, plan and extension limits. For ontology, describe actual concept/relationship/mapping/rule support.",
+      "zh": "对每个所选分类写明能力范围、官方依据、版本或日期，以及 GA、已发布、公开／私有预览、早期试用、实验性、开发中、已归档或未核实等状态，并注明 Cloud、套餐与扩展限制。本体分类需说明实际概念、关系、映射或规则能力。"
+    },
+    "placeholder": {
+      "en": "Category:\nCapability and limits:\nAvailability and version/date:\nOfficial source URL:\n\nRepeat for each category.",
+      "zh": "分类：\n能力与限制：\n可用状态及版本／日期：\n官方来源链接：\n\n每个分类分别填写。"
+    },
+    "required": true,
+    "pageFields": [
+      "categoryDescriptions.en",
+      "categoryDescriptions.zh",
+      "ontologyEvidence",
+      "reviewedAt"
+    ]
+  },
+  {
+    "id": "stack_blocks",
+    "type": "dropdown",
+    "label": {
+      "en": "Stack blocks",
+      "zh": "Stack 板块"
+    },
+    "description": {
+      "en": "Select the specific capabilities that apply. Stack layers are derived from these blocks; explain additional framework/protocol layers in the capability evidence if no block fits.",
+      "zh": "选择适用的具体能力板块，Stack 分层由这些板块推导；若框架／协议能力没有合适板块，请在能力依据中说明额外分层。"
+    },
+    "placeholder": {
+      "en": "",
+      "zh": ""
+    },
+    "required": true,
+    "optionsFrom": "blocks",
+    "pageFields": [
+      "stackBlocks",
+      "stackLayers"
+    ]
+  },
+  {
+    "id": "features",
+    "type": "textarea",
+    "label": {
+      "en": "Technical features",
+      "zh": "技术特性"
+    },
+    "description": {
+      "en": "Provide 4–8 concrete features with supporting official links. Explain implementation or behavior, not marketing superlatives.",
+      "zh": "提供 4–8 项具体技术特性及官方依据，描述实现方式或实际行为，避免纯宣传口号。"
+    },
+    "placeholder": {
+      "en": "- Feature — official source URL\n- Feature — official source URL",
+      "zh": "- 技术特性 — 官方来源链接\n- 技术特性 — 官方来源链接"
+    },
+    "required": true,
+    "pageFields": [
+      "mainFeatures",
+      "translations.mainFeatures"
+    ]
+  },
+  {
+    "id": "documentation",
+    "type": "textarea",
+    "label": {
+      "en": "Documentation and references",
+      "zh": "文档与参考资料"
+    },
+    "description": {
+      "en": "Include the main documentation or official usage guide, an API/SDK reference if available, and at least two useful references with title, URL and a brief description. Third-party material is welcome but not required. Explain when an API is unavailable.",
+      "zh": "提供主文档或官方使用指南；如有 API／SDK，提供接口参考；另列至少两条有标题、URL 和简短说明的实用资料。第三方资料可选；若没有 API，请明确说明。"
+    },
+    "placeholder": {
+      "en": "Documentation URL:\nAPI/SDK URL or availability note:\nReferences:\n- Title | URL | Description\n- Title | URL | Description",
+      "zh": "主文档链接：\nAPI／SDK 链接或可用性说明：\n参考资料：\n- 标题 | URL | 简介\n- 标题 | URL | 简介"
+    },
+    "required": true,
+    "pageFields": [
+      "docsUrl",
+      "apiDocsUrl",
+      "externalLinks",
+      "translations.externalLinks"
+    ]
+  },
+  {
+    "id": "project_access",
+    "type": "textarea",
+    "label": {
+      "en": "Project access and license",
+      "zh": "项目获取与许可"
+    },
+    "description": {
+      "en": "State open-source, commercial or mixed distribution; provide the source repository and license when applicable. For closed-source services, say so and link the official access/pricing page.",
+      "zh": "说明开源、商业或混合分发方式；如适用，提供源码仓库和许可证。闭源服务请明确说明，并链接官方获取／定价页。"
+    },
+    "placeholder": {
+      "en": "Distribution:\nRepository or closed-source note:\nLicense or commercial terms:\nOfficial access / pricing source:",
+      "zh": "分发方式：\n源码仓库或闭源说明：\n许可证或商业条款：\n官方获取／定价依据："
+    },
+    "required": true,
+    "pageFields": [
+      "github",
+      "license"
+    ]
+  },
+  {
+    "id": "integrations",
+    "type": "textarea",
+    "label": {
+      "en": "CLI, MCP and Agent Skills",
+      "zh": "CLI、MCP 与 Agent Skills"
+    },
+    "description": {
+      "en": "Address ALL THREE: supported, unavailable or unverified, with sources or an explicit verification gap. For CLI, give its name, install/setup and docs; distinguish a client from server startup. For MCP, state server/client/gateway and endpoint or setup guide. For Skills, give the official package/repository. Include authentication prerequisites without credentials.",
+      "zh": "三项都需回答：支持、不提供或未核实，并附依据或明确的核实缺口。CLI 写名称、安装／配置及文档，并区分客户端与服务启动；MCP 写 server／client／gateway 角色及端点或配置指南；Skills 写官方包／仓库。说明认证前置条件，不填写凭据。"
+    },
+    "placeholder": {
+      "en": "CLI: status, name, installation, docs, prerequisites\nMCP: status, role, endpoint/setup guide\nAgent Skills: status, official package/repository or verification gap",
+      "zh": "CLI：状态、名称、安装、文档、前置条件\nMCP：状态、角色、端点／配置指南\nAgent Skills：状态、官方包／仓库或核实缺口"
+    },
+    "required": true,
+    "pageFields": [
+      "cliSupport",
+      "cliName",
+      "cliInstall",
+      "cliDocsUrl",
+      "mcpSupport",
+      "mcpRole",
+      "mcpServerUrl",
+      "agentSkills",
+      "integrationNotes"
+    ]
+  },
+  {
+    "id": "setup",
+    "type": "textarea",
+    "label": {
+      "en": "Installation and usage",
+      "zh": "安装与使用"
+    },
+    "description": {
+      "en": "Give an official quickstart and practical setup/use steps. Add documented commands only when applicable, naming runtime/version, configuration and whether each command starts a server or calls a client. For hosted-only tools, provide browser/API onboarding instead.",
+      "zh": "提供官方快速入门与实际配置／使用步骤。仅在适用时填写已记录的命令，说明运行环境／版本、配置要求，以及命令用于启动服务还是调用客户端。纯托管工具可以填写网页／API 入门步骤。"
+    },
+    "placeholder": {
+      "en": "Quickstart URL:\nPrerequisites:\nSteps or documented commands:\nExpected result:\nCommand source URL (if applicable):",
+      "zh": "快速入门链接：\n前置条件：\n操作步骤或文档命令：\n预期结果：\n命令来源链接（如适用）："
+    },
+    "required": true,
+    "pageFields": [
+      "commandExamples",
+      "cliSetup",
+      "integrationNotes"
+    ]
+  },
+  {
+    "id": "learning",
+    "type": "textarea",
+    "label": {
+      "en": "Learning resources",
+      "zh": "学习资料"
+    },
+    "description": {
+      "en": "Provide 1–3 tutorials, guides or examples with title, URL, description and what a reader learns. Official quickstarts are fine if there is no independent tutorial.",
+      "zh": "提供 1–3 个教程、指南或示例，包括标题、URL、简介及读者能学到的内容。没有独立教程时可用官方快速入门。"
+    },
+    "placeholder": {
+      "en": "- Title | URL | What the reader learns",
+      "zh": "- 标题 | URL | 学习内容"
+    },
+    "required": true,
+    "pageFields": [
+      "externalLinks",
+      "toolLearningPaths",
+      "relatedResources"
+    ]
+  },
+  {
+    "id": "updates",
+    "type": "textarea",
+    "label": {
+      "en": "Product updates (optional)",
+      "zh": "产品动态（选填）"
+    },
+    "description": {
+      "en": "Optional: a dated release or technical update with its original source. Leave blank if none; a tool submission does not require a news item.",
+      "zh": "可选填写有日期、原始来源的发布或技术进展；没有可以留空，提交工具不要求同时提供动态。"
+    },
+    "placeholder": {
+      "en": "Date | Update | Source URL",
+      "zh": "日期 | 动态内容 | 来源链接"
+    },
+    "required": false,
+    "pageFields": [
+      "projectUpdates"
+    ]
+  }
+]
