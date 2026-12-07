@@ -88,6 +88,7 @@ test('every bilingual tool page offers only working page anchors for its actual 
    project.externalLinks?.length?'tool-references':null,
    html.includes('class="project-updates"')?'tool-updates':null,
    project.relatedResources?.length?'tool-related':null,
+   'tool-share',
    'tool-integrations',
   ].filter(Boolean);
   const targets=[...nav.matchAll(/href="#([^"]+)"/g)].map(match=>match[1]);

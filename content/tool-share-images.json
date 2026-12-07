@@ -1,0 +1,702 @@
+{
+  "/resources/catalog-service/apache-polaris": {
+    "image": "/images/tool-profiles/apache-polaris-en.png",
+    "sourceHash": "fc583eab122246ccc0f1542d1c69f14e1a6f1b3270960b403b34d880d11cadcb",
+    "pngHash": "b8c0fbd3c2dcb522a6ecf771f034c924930d36932aacf0e5bca4a10a5c48e06d"
+  },
+  "/zh/resources/catalog-service/apache-polaris": {
+    "image": "/images/tool-profiles/apache-polaris-zh.png",
+    "sourceHash": "9e05130c7fb79737696370908b109468b393ae6bdf636cd4dbb008181e37ebc5",
+    "pngHash": "a5ba083a4daa911e8850f5df450cdc0ca14838de8f96e1841df0ae30e65bd3d4"
+  },
+  "/resources/catalog-service/unity-catalog": {
+    "image": "/images/tool-profiles/unity-catalog-en.png",
+    "sourceHash": "21db981f7e744ae15d1c586df2f47c1e89de0474977892e254b92d5857a5d1d2",
+    "pngHash": "54e030f9bfb310a44a5d3ae0e7d47c1d00fb36c3441445f66026903751750172"
+  },
+  "/zh/resources/catalog-service/unity-catalog": {
+    "image": "/images/tool-profiles/unity-catalog-zh.png",
+    "sourceHash": "d284af3199edbd6acede4b5bd0111acbc966a969e9f4a224ad2d5b19b2f27fb6",
+    "pngHash": "f98efc3a1eee4d318ba658f3be8a03d357edc36bbc6ea49f61ff015d2e95c637"
+  },
+  "/resources/catalog-service/gravitino": {
+    "image": "/images/tool-profiles/gravitino-en.png",
+    "sourceHash": "9e869d563b17142084ce3a15b58b6a71ac4806576b3e8314ab055742f367ad77",
+    "pngHash": "07fe993ed2b3e4563b9ecf6ffc3905071a45d3ed44b7fc25d5a53bddc4cfcfdc"
+  },
+  "/zh/resources/catalog-service/gravitino": {
+    "image": "/images/tool-profiles/gravitino-zh.png",
+    "sourceHash": "3cb1014bfd0c823afe2889c42020d0933b1f2415f4714b4b1caa1f6faef5faf6",
+    "pngHash": "e7caa3db3f1d62c55714781b92fd2d8712577c899b2efb048ed6e2644004466f"
+  },
+  "/resources/catalog-service/hive-metastore": {
+    "image": "/images/tool-profiles/hive-metastore-en.png",
+    "sourceHash": "d6ad1f357159375f856d04bcce1cda5fe4eda5edb06047613fc6f97b6fc72b1b",
+    "pngHash": "8214d8554e3dd4c809cdd5a4e19fd29f6e417522ef0197bd50d36c02cd7ae7d5"
+  },
+  "/zh/resources/catalog-service/hive-metastore": {
+    "image": "/images/tool-profiles/hive-metastore-zh.png",
+    "sourceHash": "c035eaeae3d809ff26e42600e1f29d71e72a87288761b3e469a3ac08c549713c",
+    "pngHash": "f59766430ba53e79e56c0f90f2a10499a4d99db927ec7ddf4a3263ed71638338"
+  },
+  "/resources/catalog-service/atlan": {
+    "image": "/images/tool-profiles/atlan-en.png",
+    "sourceHash": "2665484eb7c8c4a743c3a3def86aecea8c2acf7c7759bfcee5b73aa5508bdb21",
+    "pngHash": "7b384e34a07c13054dcb8faa6afea02f9711ee192102b7c6725d73915d6a525b"
+  },
+  "/zh/resources/catalog-service/atlan": {
+    "image": "/images/tool-profiles/atlan-zh.png",
+    "sourceHash": "11f3f0d0b890c69c5d30210936ae55d280151091fa9b3d67b05d3abcdc1082e5",
+    "pngHash": "9c768fef15438b59c65c32c18ca37bf46d2f85c5788b36f0582921ef90a91f5f"
+  },
+  "/resources/catalog-service/alation": {
+    "image": "/images/tool-profiles/alation-en.png",
+    "sourceHash": "b46069d5a2e274bbc5b0dfc4ebae5aed52e9e1a3b9fe8814e44ee82631ff8c57",
+    "pngHash": "7150aa6c3a32f3a4d8ff916aa9db8eac3bf64467f0666418cb4e1a42b5016b5f"
+  },
+  "/zh/resources/catalog-service/alation": {
+    "image": "/images/tool-profiles/alation-zh.png",
+    "sourceHash": "47d24cffd2707aae7d36640dcf13e4908bebf5ac0a42421e3cd5f263517cfd53",
+    "pngHash": "576e25920f06f35e5d31d3707300c02a3938cab490db12e99e5c11a4cbddb6ba"
+  },
+  "/resources/lake-format/apache-iceberg": {
+    "image": "/images/tool-profiles/apache-iceberg-en.png",
+    "sourceHash": "079fb2cc675bf851a9077fbce9eb746e451f909d198562971d17da9c1580e029",
+    "pngHash": "81595ded5f1fec215a2a4c1e5447e1e001dd03c74a4eb9aef31185b5238dcec5"
+  },
+  "/zh/resources/lake-format/apache-iceberg": {
+    "image": "/images/tool-profiles/apache-iceberg-zh.png",
+    "sourceHash": "776eb5f6980d9f6a1f250b6dc08d606b28d290b8d2e85e001038b1a729b5a5fa",
+    "pngHash": "aa044dfe5adcd798fb83b94107301c173e615be6a06c9bda771e9ffce6cfc330"
+  },
+  "/resources/lake-format/delta-lake": {
+    "image": "/images/tool-profiles/delta-lake-en.png",
+    "sourceHash": "56347574d948f37073fac88ae47add1d81edacfea427cc5da4a14483b34e39c9",
+    "pngHash": "fb5f169ec02047a2501a81c368a27f50659cc69ef9add121da3fcea83363f0a0"
+  },
+  "/zh/resources/lake-format/delta-lake": {
+    "image": "/images/tool-profiles/delta-lake-zh.png",
+    "sourceHash": "914a2ee337c1b6bba4d4255e940c1e875ce1c107d5051ed2e53f7584f600d333",
+    "pngHash": "9b4250b5a19541f5ff1bf1bb94e48c0766068e7f8cabf69a7c9252b2ee47943d"
+  },
+  "/resources/lake-format/apache-hudi": {
+    "image": "/images/tool-profiles/apache-hudi-en.png",
+    "sourceHash": "9a8883419f06faf4613242c13140980be570e359c2a274cff87a9c6ecf5bfb88",
+    "pngHash": "bf6d75aa9ef20291ef3c4bc756aed57e0cc3b7b3cdf16308c858b8e45adb2766"
+  },
+  "/zh/resources/lake-format/apache-hudi": {
+    "image": "/images/tool-profiles/apache-hudi-zh.png",
+    "sourceHash": "b8118d06f2734991c42f74ffd627e280690037ad907d3d8a81d8eeb07b49aace",
+    "pngHash": "134071ada585003ca5b2226bc031c0839cf4ef214051a36761ebc664f7d66ed5"
+  },
+  "/resources/lake-format/apache-paimon": {
+    "image": "/images/tool-profiles/apache-paimon-en.png",
+    "sourceHash": "c4ae4afc1ab196dbde760e61b42a4cd9eda0b3dbb7f05454fb23550e8876630a",
+    "pngHash": "33a0c49ce50e65b2bff17f0bd125668d8df7686d752ee5fc77edf712dd3ac947"
+  },
+  "/zh/resources/lake-format/apache-paimon": {
+    "image": "/images/tool-profiles/apache-paimon-zh.png",
+    "sourceHash": "34af30dc11c832302d2386d51804f4930ffac09837a20418b4fd97a0cf4e20ce",
+    "pngHash": "0127cb9e841df1fb81e1d57afc217bbcca580e1ffd964aefd7c838638f9a0cdf"
+  },
+  "/resources/sql-engine/trino": {
+    "image": "/images/tool-profiles/trino-en.png",
+    "sourceHash": "e74f03129eafdc9a2a1688b3c23945ad026f05d7e2dde02be1419152248c15b1",
+    "pngHash": "87e2d2370ee4e13ed1d64bd332b6a68e8274b5633abd56c5f9150d3127c5a65f"
+  },
+  "/zh/resources/sql-engine/trino": {
+    "image": "/images/tool-profiles/trino-zh.png",
+    "sourceHash": "7a9ca71a076c90cbf531df7a73c4b6e6416371a8d6e04b80b8b302a764cdc8b7",
+    "pngHash": "f75684c21d06635ced3ba1715017f00174f658119499e22a6fcee1e9537342cd"
+  },
+  "/resources/sql-engine/duckdb": {
+    "image": "/images/tool-profiles/duckdb-en.png",
+    "sourceHash": "7b9522bda6ff3911b059f7d9c136756f93a6b60ceba02394c8ec0ac12dc8c135",
+    "pngHash": "a78679ad680c4cd58369d80a09b819d460e15f789f402a89f64dc557827ad4df"
+  },
+  "/zh/resources/sql-engine/duckdb": {
+    "image": "/images/tool-profiles/duckdb-zh.png",
+    "sourceHash": "fea27c357ca5dffc2e65643bde9511632c81d920e6818b291d0c1d2313b1e1f7",
+    "pngHash": "82acd2fe5513afe19677c2fc779ccafce69c5edd59db02177d9450403530ade7"
+  },
+  "/resources/sql-engine/apache-spark": {
+    "image": "/images/tool-profiles/apache-spark-en.png",
+    "sourceHash": "6ccdfcb4dcaba619da5c98917c5c6dfaa63f6cf500a4d429694abb061912cec0",
+    "pngHash": "933d3be86793bc154078bafff3d4bee532a8d696ca96fe8ce8754de789b8c319"
+  },
+  "/zh/resources/sql-engine/apache-spark": {
+    "image": "/images/tool-profiles/apache-spark-zh.png",
+    "sourceHash": "4c398b82508681ff2486e9684f1b0cddd42a9f0a0f4f21c441c29a03099cd209",
+    "pngHash": "1565c0b28450669c01484b8155ba55d97c6defbb5dd62a0bd719cd9786b82b3d"
+  },
+  "/resources/sql-engine/starrocks": {
+    "image": "/images/tool-profiles/starrocks-en.png",
+    "sourceHash": "18801b7dc919a1a12960fc89ddab3f6a221418f43abe211bf014534e5b8bc039",
+    "pngHash": "a9410478a5b4e6a2e1b6331de600b74d5a391321264c49efde4c9a9ff236268d"
+  },
+  "/zh/resources/sql-engine/starrocks": {
+    "image": "/images/tool-profiles/starrocks-zh.png",
+    "sourceHash": "254354485828377fd1455e1234f508f27b0ef4d5f2ea6bdbaca6ba7680605854",
+    "pngHash": "377bd60cd40168756ed264f832690005fece3c2edf6f0ca0fa7a2de28af9881e"
+  },
+  "/resources/sql-engine/clickhouse": {
+    "image": "/images/tool-profiles/clickhouse-en.png",
+    "sourceHash": "e5ebd1fc1653b89a3b82c84b90a2bb84661c6bc509974297fa8802191da3a872",
+    "pngHash": "fde63d852cb1f028ea7f3d5c5d5a61369bdf24dc0ce8b453734826f1253812dd"
+  },
+  "/zh/resources/sql-engine/clickhouse": {
+    "image": "/images/tool-profiles/clickhouse-zh.png",
+    "sourceHash": "7a9a0b70c89cb6b7207439ef562023c15d44d243d411325fdc6e48991edb7302",
+    "pngHash": "5f29d8b3572437a16a477105ac9a685c52212e77cb9c74457a35366b1ef73c62"
+  },
+  "/resources/semantic-layer/dosi": {
+    "image": "/images/tool-profiles/dosi-en.png",
+    "sourceHash": "be089b9938f627dd627c149ba87c99d026672f2aed836c3ea335a360095c5700",
+    "pngHash": "b0e102f73a9e98359f8874452647019bc041df95e24fc8e366c9b26a206ed5fe"
+  },
+  "/zh/resources/semantic-layer/dosi": {
+    "image": "/images/tool-profiles/dosi-zh.png",
+    "sourceHash": "65eb0594c99fddd942e24589417104153a9bddac62303c74de289319d9421615",
+    "pngHash": "063f673943d22c6a4d4414015550a5b1a483eb432ae5ecb37549013f24bddd31"
+  },
+  "/resources/semantic-layer/cube": {
+    "image": "/images/tool-profiles/cube-en.png",
+    "sourceHash": "0041e9bd186ae20fd206e88d606a6d20cf0856b9fe3ac424b3164aadd8a246c0",
+    "pngHash": "17bb4712a439eb41af1ef30e0b85a097fe90d95d2689a1a24ae1fc596c91e6c6"
+  },
+  "/zh/resources/semantic-layer/cube": {
+    "image": "/images/tool-profiles/cube-zh.png",
+    "sourceHash": "5571fe44956397548656df8cc7165e29e6351cf9a7b72a951be5840b3a145bdd",
+    "pngHash": "05de0eeb6a9fc9c37081e66f1e71f5d7d52670d92c0fe0ee49c9f589d7f28e5a"
+  },
+  "/resources/semantic-layer/dbt-semantic-layer": {
+    "image": "/images/tool-profiles/dbt-semantic-layer-en.png",
+    "sourceHash": "115441adb09971ef291d4a370436bfb5821d3e477f6056f6a31d10b805243341",
+    "pngHash": "cdc9383f76cf6c4f8423e59ab6b390ddde8a04c63f2a98116e3d906d36fa93d0"
+  },
+  "/zh/resources/semantic-layer/dbt-semantic-layer": {
+    "image": "/images/tool-profiles/dbt-semantic-layer-zh.png",
+    "sourceHash": "5732e65487dc91810f7d9188f04c808957ad20d1561747e07cb48f4b1f32448c",
+    "pngHash": "f375a0f264b583c2381738e4586e72d95377719848f39beb46b1a6d94bda2e0b"
+  },
+  "/resources/semantic-layer/honeydew": {
+    "image": "/images/tool-profiles/honeydew-en.png",
+    "sourceHash": "481214bb1c8cfc111983e16cb4fa32cd1bd4f2e879ebb0f4586b28e30e9286b3",
+    "pngHash": "953a1af2dac8857a1a9f532c725fa10f61ae383c6eb58ccb0920eeeee480fd14"
+  },
+  "/zh/resources/semantic-layer/honeydew": {
+    "image": "/images/tool-profiles/honeydew-zh.png",
+    "sourceHash": "ad4e291d9dfe72d4e117c8e0c2346d39564e8134393c059882ebcf1bc00d179a",
+    "pngHash": "10282f7c63d01105ca54633a999cbd5f33247a4bb1e3923e8de4c5a12e0cdb5a"
+  },
+  "/resources/semantic-layer/relationalai": {
+    "image": "/images/tool-profiles/relationalai-en.png",
+    "sourceHash": "9e1fb620ecbeaeb08bc330ff140a313dfa9e564ab53ddb7effd54fde2effe7ea",
+    "pngHash": "470c3f43f6a8d201e58893b64b540bd0aa511a2ea99090e58bbbd125dfdf51b2"
+  },
+  "/zh/resources/semantic-layer/relationalai": {
+    "image": "/images/tool-profiles/relationalai-zh.png",
+    "sourceHash": "bcf6e99893a65c0ef36b97bff56d2c2642f05a078bf4dec986cadab73abbdffc",
+    "pngHash": "821ab48e9dbfa36aa9efff5894ba7a3f61baa0bbf029a32633cfd6f1fe57caa3"
+  },
+  "/resources/etl-elt-tools/airbyte": {
+    "image": "/images/tool-profiles/airbyte-en.png",
+    "sourceHash": "a64aa4b12fb11487ae5088ee45ba5512bfd245032cb6b8ce1ac6b283d0549070",
+    "pngHash": "ff845ce09a63ec1f7d0b69da4ae832b97966e37d5805be430c9f480ae2ad03eb"
+  },
+  "/zh/resources/etl-elt-tools/airbyte": {
+    "image": "/images/tool-profiles/airbyte-zh.png",
+    "sourceHash": "60e79aede4ff0a60588e896fafa4e32ced4cca2e16f6712ddabfbf739aca8823",
+    "pngHash": "f6981f97b76a542b864ce34a13ce664fdde25c3670c4f5d90b26db6dacac75d7"
+  },
+  "/resources/etl-elt-tools/dbt": {
+    "image": "/images/tool-profiles/dbt-en.png",
+    "sourceHash": "f6bd04facfcec1493c5b5b0a0b5403a222fa3f1b0758906069d34cc67db187d2",
+    "pngHash": "985734c010e0569c027ec8fba89b109ed913d00e279566ffc4503d74d60c3470"
+  },
+  "/zh/resources/etl-elt-tools/dbt": {
+    "image": "/images/tool-profiles/dbt-zh.png",
+    "sourceHash": "dc2336db7f5288316fa833760b9b34d894d4594e820e3bee83ac009d023e125b",
+    "pngHash": "4864d92a7abe37d27bb09465359b86da360b57b54c5fc365df48dee2e84ece8f"
+  },
+  "/resources/etl-elt-tools/apache-flink": {
+    "image": "/images/tool-profiles/apache-flink-en.png",
+    "sourceHash": "3fd225a8e32b8a64693e34cb4439b7fd8c56d08a3ab8ea1d4e1ab1f96a189fe2",
+    "pngHash": "e07f9fadbf63a31e23e3d4ad08333aa0c7fb12041d582208ad31a53ff09dfaf7"
+  },
+  "/zh/resources/etl-elt-tools/apache-flink": {
+    "image": "/images/tool-profiles/apache-flink-zh.png",
+    "sourceHash": "619b56d3037658548422af5cc64067f1e72a6d86afd9ae665c0567dba7efaa2f",
+    "pngHash": "d235cf474c5dd53cc087c24f245f2ebab57418dcd0e9126f101660f42cff58eb"
+  },
+  "/resources/etl-elt-tools/unstructured": {
+    "image": "/images/tool-profiles/unstructured-en.png",
+    "sourceHash": "b6f3fcc39b10a7dfb1b7fc7482d6f3031bdfc42ecb345389e9f342b534ff79d3",
+    "pngHash": "24c698d6d730a7baead3a29deb35f2c3c68a8e78d39c5fbd4890925755f55a19"
+  },
+  "/zh/resources/etl-elt-tools/unstructured": {
+    "image": "/images/tool-profiles/unstructured-zh.png",
+    "sourceHash": "05765f8a27f79e10e2ed36b6d3a9b3977f028a287b63e80fcbf8762dc79308d3",
+    "pngHash": "1c3e18a1bf6a7ce4404dc3861f45eabf27ed6e30f4d63e41862ff71d020277b4"
+  },
+  "/resources/etl-elt-tools/fivetran": {
+    "image": "/images/tool-profiles/fivetran-en.png",
+    "sourceHash": "e6343719e949d2c2fc6bb467982c1cc46f2ced5ef14473a3883449f66343ff37",
+    "pngHash": "a822a9ae6fce1f72765d29d5a7a6d0e3332e8aafa3c969b2d69d75356eb871c0"
+  },
+  "/zh/resources/etl-elt-tools/fivetran": {
+    "image": "/images/tool-profiles/fivetran-zh.png",
+    "sourceHash": "b1ba9b5658db47059903fee5021eea6ee8276bc4a968f0a2fcb4dfd70f13ff90",
+    "pngHash": "670b83e4f187e5eebe4c2f576ab8d137367d57fd824d2bcdc60bad180edd8d0d"
+  },
+  "/resources/etl-elt-tools/apache-kafka": {
+    "image": "/images/tool-profiles/apache-kafka-en.png",
+    "sourceHash": "da0ee6b0cd6ad8497b05bab349daacb9e907c8766c34b3a97e356f76ef6489ac",
+    "pngHash": "464674044f6f04b358628e3e8ffc908a41f90b64244922b7c85ba31130eefd13"
+  },
+  "/zh/resources/etl-elt-tools/apache-kafka": {
+    "image": "/images/tool-profiles/apache-kafka-zh.png",
+    "sourceHash": "78e3d55941546f16451d178c82a04b0af3ea597c6f439441efeb272cad63407c",
+    "pngHash": "9944da9e28d94262bd65298cad3874b0bf168c279d67578ef41c464ebc88e0a2"
+  },
+  "/resources/etl-elt-tools/llamaparse": {
+    "image": "/images/tool-profiles/llamaparse-en.png",
+    "sourceHash": "90477f4104ca739e3db8b91f85db6a0b004b346042d4a1805e8903dd8951677a",
+    "pngHash": "b6687bb456abbfab595545f209a5763a40045409096bb203b4f968edf3c76fcb"
+  },
+  "/zh/resources/etl-elt-tools/llamaparse": {
+    "image": "/images/tool-profiles/llamaparse-zh.png",
+    "sourceHash": "ea9c1b8be2037fca79d0cacee82ee70dc07d66f0ccec1fe11ba32fee397f83bd",
+    "pngHash": "bfb74cc2549e3ecd7a62df07134f632ff67e8c297451c5ebf7dc70b0205a6613"
+  },
+  "/resources/etl-elt-tools/sqlmesh": {
+    "image": "/images/tool-profiles/sqlmesh-en.png",
+    "sourceHash": "f3e0aa26541319a8791c39f9a7b51a24ab5d12ecfffde51081437489e86a290d",
+    "pngHash": "5b301083cb9f32dbf7077b1aed428c50c739f494864b8c33cd6f0d151cc1dc55"
+  },
+  "/zh/resources/etl-elt-tools/sqlmesh": {
+    "image": "/images/tool-profiles/sqlmesh-zh.png",
+    "sourceHash": "3972446a205f0e0c139f684eafa53b77498889b1751320049d4ee867b5489962",
+    "pngHash": "f765c484bd4267ad73934739203be08ed48c49f66c29bc14c35c685e1b6c0e79"
+  },
+  "/resources/bi-tools/apache-superset": {
+    "image": "/images/tool-profiles/apache-superset-en.png",
+    "sourceHash": "77c090cf0b5f54ba491347432db9fde4a905eaf21042d397bac66d971f91c51f",
+    "pngHash": "89a225f2c4c63e3cd0c7848fbf22a1e5eef0c6d7c41363dcf5da1213b584e184"
+  },
+  "/zh/resources/bi-tools/apache-superset": {
+    "image": "/images/tool-profiles/apache-superset-zh.png",
+    "sourceHash": "5625ea65cdf839edf269c491969e97acd253f05363b2af029555d1f543c2dbfe",
+    "pngHash": "2b9e0697b817f5c63b640a2ce329f36187058a267859adfaa3261ad7e0635f9e"
+  },
+  "/resources/bi-tools/metabase": {
+    "image": "/images/tool-profiles/metabase-en.png",
+    "sourceHash": "bbfb58a25ca046a5b83b3081f626980dffe229bb12b0914c779d27657d7cc350",
+    "pngHash": "dcb8b6c579715ee9146c7b9840103c838bec4bbb35c66c216bc3c941524712be"
+  },
+  "/zh/resources/bi-tools/metabase": {
+    "image": "/images/tool-profiles/metabase-zh.png",
+    "sourceHash": "1cd9d0e731d9899c9a506da4dfd015b15147f01501ec5f62d709e5fb092bb876",
+    "pngHash": "d81b962225db892911f18862f626e4cf1b11717c0339c301af361cf9e6816a80"
+  },
+  "/resources/bi-tools/redash": {
+    "image": "/images/tool-profiles/redash-en.png",
+    "sourceHash": "8de75c111bd623b02e1e698dd290422006b3b1b38bceacd0b68b9433d0d7c275",
+    "pngHash": "46a6fd5aa2063eb080e733e08da89bf39e2de0f32c09145ead73abcd1483ec7b"
+  },
+  "/zh/resources/bi-tools/redash": {
+    "image": "/images/tool-profiles/redash-zh.png",
+    "sourceHash": "ba36c31985905b822d7e6b4436b730bc93ce752b4a32fc322a1720157b62e2dc",
+    "pngHash": "fe2a906d0a4609ebd03886e9e757dc5997ece76f11f29275e2a1455900ef3e15"
+  },
+  "/resources/bi-tools/lightdash": {
+    "image": "/images/tool-profiles/lightdash-en.png",
+    "sourceHash": "7ec5ac16ff9d74b733cfeb1937fb4a4f22a2f6f6024d0c9c19ad27065dc49acb",
+    "pngHash": "ac97c41997a52b3b031dd854fc3bd3836fbce19e280b6e4afd3dff73d1c807b8"
+  },
+  "/zh/resources/bi-tools/lightdash": {
+    "image": "/images/tool-profiles/lightdash-zh.png",
+    "sourceHash": "2849303c312d00cb9c22469c0bcae0ca530822a0492351012f0f7fbdf736b00f",
+    "pngHash": "89baab5ad798ff5cb57af4db29fdcc7747bbe098ed71981e61ea427e47bd0272"
+  },
+  "/resources/bi-tools/hex": {
+    "image": "/images/tool-profiles/hex-en.png",
+    "sourceHash": "8f58b6e3c210205025d32d3bb166e06842907fb49f06020ffe9b9f11820eca8e",
+    "pngHash": "5a4d9643f7f16181198ebdbe92bc6ca64716d4a36b31979deb06c3780cc5e22a"
+  },
+  "/zh/resources/bi-tools/hex": {
+    "image": "/images/tool-profiles/hex-zh.png",
+    "sourceHash": "22b99a93c75282ffe48ff464d2abdc44282661df3818a0ef8cc910695163160a",
+    "pngHash": "1087e43da40d670b8c688b4540d419d24eb6e3df4dc39489415602c17f9e134f"
+  },
+  "/resources/bi-tools/deepnote": {
+    "image": "/images/tool-profiles/deepnote-en.png",
+    "sourceHash": "81fa5d4e7643e455a426fd13dbae8f91d897cbb68ed836ee5cb40af1c54a4543",
+    "pngHash": "d94d13f19b2a0984a8719f945e9712922d39dd97099eb9c03bd6c75ebf9627d5"
+  },
+  "/zh/resources/bi-tools/deepnote": {
+    "image": "/images/tool-profiles/deepnote-zh.png",
+    "sourceHash": "4b5aa614cae1f203afc506b064975ecb9f6a9e6f08753904859c517ae57e452b",
+    "pngHash": "e004106b93f63be4115f5e48ad2513c4752aacea8c03420616c89c463edc376e"
+  },
+  "/resources/data-agents/datusai": {
+    "image": "/images/tool-profiles/datusai-en.png",
+    "sourceHash": "ead4482555d5d5527cb9f64310601cb12f7f6636eee00277eceae9b3a3933bb4",
+    "pngHash": "3d0f1f7612dfdb02d6a3aa90b0fe175f4201736fe042e03604369ed30e069e70"
+  },
+  "/zh/resources/data-agents/datusai": {
+    "image": "/images/tool-profiles/datusai-zh.png",
+    "sourceHash": "2e76b00fa485baf34050fbb434325d02781d43f18e4ed39aff77a22b01a55488",
+    "pngHash": "67d60fdb068efaf81abe28cff2c684e4e8f7b5bdf3447ee7cf58ef23705ddeb7"
+  },
+  "/resources/data-agents/wrenai": {
+    "image": "/images/tool-profiles/wrenai-en.png",
+    "sourceHash": "e81e25a458b6285ab396d9210871edaf8af7865db064b57768895269c8a72a50",
+    "pngHash": "4a2b8f50af0fb41b19b4fe14d825d3dad2fbca6cc2d059809cbb84b3d8dbb97a"
+  },
+  "/zh/resources/data-agents/wrenai": {
+    "image": "/images/tool-profiles/wrenai-zh.png",
+    "sourceHash": "5681b08b2c92410125c36fbbc8423420bd3c11fd05ba87cef16c10aec99a5c94",
+    "pngHash": "6c8eb6b3d76cf221017024b3823b753857b5c8cf6ef08e62470941b8087839d5"
+  },
+  "/resources/data-agents/langchain": {
+    "image": "/images/tool-profiles/langchain-en.png",
+    "sourceHash": "054fbd69d1390cb83b30630876485895be96b3f5bf3e836926377b18f4749740",
+    "pngHash": "58adba0200bd6c654a7a602b90ed021b87730d7b6f53a4819516539402c9d1d8"
+  },
+  "/zh/resources/data-agents/langchain": {
+    "image": "/images/tool-profiles/langchain-zh.png",
+    "sourceHash": "88480b1dfa761db7143ca4393fa53c02b077b9a140ad5c09b2abc6a5b9448949",
+    "pngHash": "99c439a55f13c614367e3f3e714eb34986f42e72513a491d14ded4fa647c4628"
+  },
+  "/resources/data-agents/crewai": {
+    "image": "/images/tool-profiles/crewai-en.png",
+    "sourceHash": "0c8585bb17c0bf87a4c0d7f814475cd1ce510f54bee99cb79b08c66b8364c3e4",
+    "pngHash": "4e5d91060e73fe4ea8dfac500873f4712bc3a173a3c5f273c071e298221810d7"
+  },
+  "/zh/resources/data-agents/crewai": {
+    "image": "/images/tool-profiles/crewai-zh.png",
+    "sourceHash": "b8b28b5ab44bb67ad45810dd425607e112c0c5ae26aa3f74fc1559332c779bf7",
+    "pngHash": "6ef545d852faa70cd94295874bc97b35c1233d533327662d58ec1cf0052994e5"
+  },
+  "/resources/data-agents/basedash": {
+    "image": "/images/tool-profiles/basedash-en.png",
+    "sourceHash": "0a36ebb44f08c5ea5994dd265a85b16c132be60c90a8d18bd51fd60c61f0cc77",
+    "pngHash": "89784da6b495b3a0f96cb5962eb6e2bdc6f574eb5141ad8829f10a4b32c1e996"
+  },
+  "/zh/resources/data-agents/basedash": {
+    "image": "/images/tool-profiles/basedash-zh.png",
+    "sourceHash": "4154598ea01ffef4b88c386a8806b7ae707e7448ddda3aba616fe237d8a43c59",
+    "pngHash": "7b0d09f5d8561258ad3d6a17859b76d348d525eca317419e5f466349134e3229"
+  },
+  "/resources/data-agents/julius-ai": {
+    "image": "/images/tool-profiles/julius-ai-en.png",
+    "sourceHash": "f78a9b43307d675ed5987e6f4d5cff5da241d54bc09536d004688318d560af62",
+    "pngHash": "4ee9fc6a69a3f84fb93fe714233db81a3b941a1cf68c397e098db64600317508"
+  },
+  "/zh/resources/data-agents/julius-ai": {
+    "image": "/images/tool-profiles/julius-ai-zh.png",
+    "sourceHash": "b1ee031908e5f8fdcbaad8feac8543368fada311d4f8199a837cc0210d7c5f65",
+    "pngHash": "fab1a58f88a791aa623a7a39edc28d5cb48a1096a4af5a1fc1c40aee5923fab1"
+  },
+  "/resources/data-agents/textql": {
+    "image": "/images/tool-profiles/textql-en.png",
+    "sourceHash": "5a4a5d5f3c8a821defe26e385477e2bcaac4735ddd75f2d0375f59f971693c60",
+    "pngHash": "b78ffedfd9f9098bf47f788a9e56259749333ddf10dbea50d2b700b980db3e2d"
+  },
+  "/zh/resources/data-agents/textql": {
+    "image": "/images/tool-profiles/textql-zh.png",
+    "sourceHash": "988059a61474b901bacb40a68692736dc76c409be25a3d33e47ccd875b2caf93",
+    "pngHash": "b74314f2d6e692da920fde59b2b750bedcfdc34f821a1706babf9d2323d55a60"
+  },
+  "/resources/scheduler/apache-airflow": {
+    "image": "/images/tool-profiles/apache-airflow-en.png",
+    "sourceHash": "0a510bb52c5bdb91bb248cffa676ac57a07939059ab2382a6a7108ea8fe8fc1b",
+    "pngHash": "24d3f20eb0e91ec645a6e673ddb739678d406fd19d76b6c807bf7fe5b6a851ad"
+  },
+  "/zh/resources/scheduler/apache-airflow": {
+    "image": "/images/tool-profiles/apache-airflow-zh.png",
+    "sourceHash": "0b4e7edd33c6ea7f7602cafa568b4071cdee08c13dab75fc48bd6c66c5a9c540",
+    "pngHash": "0af5856e1c7776b3cc07f9f6825c20a002f4b8458ae98663482f3bb028a8d531"
+  },
+  "/resources/scheduler/dagster": {
+    "image": "/images/tool-profiles/dagster-en.png",
+    "sourceHash": "642b1e9f34aef6248b0a67911b785fd1fea8c43dfde685bac3a77248ae13e236",
+    "pngHash": "b87c385131f5b01838c414769a526ff2122b4b7a1a187da8771abba47b44bc72"
+  },
+  "/zh/resources/scheduler/dagster": {
+    "image": "/images/tool-profiles/dagster-zh.png",
+    "sourceHash": "4ab5a3134a92a649df97222a2e6171ad0349e7369f38c7f5951307bec2dbe539",
+    "pngHash": "822760934fe60d2c579efde4478a60250dfb2bb6e23eca7637b50edad50a407f"
+  },
+  "/resources/scheduler/prefect": {
+    "image": "/images/tool-profiles/prefect-en.png",
+    "sourceHash": "fc0a222098551d82c62ba2aa8d06c385832f6f77caf89b2836ef33bb3aed5609",
+    "pngHash": "cd2fe86488c629aaebc7bff6bd72699432c83a19f82527fbd2a7ed688ebd18c8"
+  },
+  "/zh/resources/scheduler/prefect": {
+    "image": "/images/tool-profiles/prefect-zh.png",
+    "sourceHash": "c7a731115c9628316dd02613915b99f026cfaa2ed8871f15996f0b2ff839b380",
+    "pngHash": "bc46b56c2deaafa60cbc5a4e90b7555e7c20224c58df344eaafd34fc061e1dd5"
+  },
+  "/resources/graph-database/neo4j": {
+    "image": "/images/tool-profiles/neo4j-en.png",
+    "sourceHash": "408dbdfa3af985814b4ec7aa58494de195638f7be43d8b5e55ef430e041ad6d4",
+    "pngHash": "27a09dc2e02ab2149eb7386b2180f1a8904990cbc502c276a904cec849254c6a"
+  },
+  "/zh/resources/graph-database/neo4j": {
+    "image": "/images/tool-profiles/neo4j-zh.png",
+    "sourceHash": "2c927e4477ef8d1795b59629c2579afc5cddbd22d2b9a9f3e9f9f4a48d368f52",
+    "pngHash": "a36d35f9c6200e52d84fc79b3aea64e598894a093134874cf0221aa06e8350a2"
+  },
+  "/resources/graph-database/tigergraph": {
+    "image": "/images/tool-profiles/tigergraph-en.png",
+    "sourceHash": "9c4a2e57d6f40c690027d648fd87afbe41483c4fea130a580428838c2c4e46ce",
+    "pngHash": "da18d727ea29a855fa07f0fa7186458865ffcd166747d22495c9a5ce21fc969d"
+  },
+  "/zh/resources/graph-database/tigergraph": {
+    "image": "/images/tool-profiles/tigergraph-zh.png",
+    "sourceHash": "208af52f9d4773fda1f6274a3e8ab9ba3c93e0de188cb9e682537d0117e0b38d",
+    "pngHash": "313a1b45d6261c1284c4b858e4973f90c7b85f834c8a4598006ce47b66b234e8"
+  },
+  "/resources/graph-database/puppygraph": {
+    "image": "/images/tool-profiles/puppygraph-en.png",
+    "sourceHash": "9910752e66c398778bd79bd9824ba693fee5ef08a34594e06a6db3ca4ac58a5d",
+    "pngHash": "0acf62567dd4f1c3da5ed0b2c29a9441ca6059dc892fb1aee752be7cea571377"
+  },
+  "/zh/resources/graph-database/puppygraph": {
+    "image": "/images/tool-profiles/puppygraph-zh.png",
+    "sourceHash": "b279d14d35c2ebc6348bf057b5b02ba184e76713e87b5540016c8e48dadb249b",
+    "pngHash": "207e0b938bfd3edbb5f5a6aafc7fdca0cd97c78d8fcc80a989ba3bc52759e1ed"
+  },
+  "/resources/graph-database/nebulagraph": {
+    "image": "/images/tool-profiles/nebulagraph-en.png",
+    "sourceHash": "478a3913038239bdc21c9601db96935cd360aa0722705bf6bd3553929b592707",
+    "pngHash": "2a242598966c2a7f4566c02cb3e3c95b5709e68cea44657dc907e748a2f6fe07"
+  },
+  "/zh/resources/graph-database/nebulagraph": {
+    "image": "/images/tool-profiles/nebulagraph-zh.png",
+    "sourceHash": "44c12048879769efbae0e396cd1181432c929092f54eebc61ac14d2248a69949",
+    "pngHash": "fd08ca4f9f232e94a2ad9a1a17afbd9b1b5f680dfbfe9799de4f6122a3b96d89"
+  },
+  "/resources/agent-memory/evermind": {
+    "image": "/images/tool-profiles/evermind-en.png",
+    "sourceHash": "b93ee0fc5da242343a924bb9eb81d9c3cfe0c54365488403549666cd05c954fb",
+    "pngHash": "1b82c5be56323271f26dcc9a0f082e094db3942b87442695a33da8e46610981e"
+  },
+  "/zh/resources/agent-memory/evermind": {
+    "image": "/images/tool-profiles/evermind-zh.png",
+    "sourceHash": "8351517693a5537ba9ed01bbcbdd710635707b11677b4db59c4295fb7e1b898a",
+    "pngHash": "aa4808edfdb76e7d65602a8d5960f6e6681671380e3678ed6caef33a9e0d46c3"
+  },
+  "/resources/agent-memory/mem0": {
+    "image": "/images/tool-profiles/mem0-en.png",
+    "sourceHash": "b8ec7b3b0f53f318170bc855248f88f13827ee86c070e597eace0c9f35d1c89d",
+    "pngHash": "4af671a6e7576a39bb70acb75a5c6d4f46b87902583cb7f1345d28efad55f63c"
+  },
+  "/zh/resources/agent-memory/mem0": {
+    "image": "/images/tool-profiles/mem0-zh.png",
+    "sourceHash": "e00e986da2b9bafae5febc0a0620cab6fbdfd25d61ec6c3b37d020415e5021b6",
+    "pngHash": "e3b15d0982e0dfb3929e63dbe899645f5ac093b00809c445e8143ae8ceee95b1"
+  },
+  "/resources/agent-memory/letta": {
+    "image": "/images/tool-profiles/letta-en.png",
+    "sourceHash": "e6c7061fe5c18e9bc750e1b0a70842b06854609a162914736497eb4e10028f2c",
+    "pngHash": "977589cc8baaa1e97acf33639f45f4363977a580048c17ce710ba4a1ca1c6f40"
+  },
+  "/zh/resources/agent-memory/letta": {
+    "image": "/images/tool-profiles/letta-zh.png",
+    "sourceHash": "1429e825e38b5986f88955a83b1aefff3aa66a713103bdfe60aefd6f51daf4a7",
+    "pngHash": "1e50e78fb1a1f813a95dac51115140161077803032bbef6b14acc1a8b26173db"
+  },
+  "/resources/agent-memory/zep": {
+    "image": "/images/tool-profiles/zep-en.png",
+    "sourceHash": "aa122fe97a97fd03a33f3114866eb69e3f457b755f48c3227cba453658451157",
+    "pngHash": "104585cd46e402db141a4481342c2d924aff35ac96e7209b905115af82aba564"
+  },
+  "/zh/resources/agent-memory/zep": {
+    "image": "/images/tool-profiles/zep-zh.png",
+    "sourceHash": "38270e0d8dfc6f924ac62da6ccd95d009721028b37d2fcb2f5efe8cdd17cb54d",
+    "pngHash": "ce349843ea0fe2244667803e3fd38c0a9f8cc62fee63f4054d096c0dd7d07b1a"
+  },
+  "/resources/agent-sandbox/e2b": {
+    "image": "/images/tool-profiles/e2b-en.png",
+    "sourceHash": "d5af1a417c629064e82cf53f974643be05f6013266a07e7e825121e9508c85cc",
+    "pngHash": "660c181c2aaba032a040e3d4ffa4725146f9a2da728d39d854d0bcb446aab019"
+  },
+  "/zh/resources/agent-sandbox/e2b": {
+    "image": "/images/tool-profiles/e2b-zh.png",
+    "sourceHash": "703a72a5ad6074e1a53f7c8faf27bd7bd49d07af5a09ecb6c77309f1cc6466da",
+    "pngHash": "eb2fba8c0f7d137c1efe3f91f98dff89b8efc9b4dd2fbdb8c95b488613be8502"
+  },
+  "/resources/agent-sandbox/modal": {
+    "image": "/images/tool-profiles/modal-en.png",
+    "sourceHash": "3baddb8e1d595db7d605f3970dae3e51339ea133a5a84577761e695ee8fd230c",
+    "pngHash": "f5fabe063c6c4debc0b0e8dbc7d90957994a085da4ce70b66e9b9c62ece6bd16"
+  },
+  "/zh/resources/agent-sandbox/modal": {
+    "image": "/images/tool-profiles/modal-zh.png",
+    "sourceHash": "8fe4f3fb76e29b23543adcbb936312fd482b51c108a1a96c08c536f4755e0d8c",
+    "pngHash": "ff7a90dd45e2ff2681a6dc1bb43115a000c1f479665e2cf893522d01101783de"
+  },
+  "/resources/agent-observability/langfuse": {
+    "image": "/images/tool-profiles/langfuse-en.png",
+    "sourceHash": "87ca3c4cd5ac0e62f57e74712da11b1e7979ceb7802756bb8d09ba6954b4eeb7",
+    "pngHash": "4a39b4cfe5f58e56571a63dbf33870d32d71e1d19b70fca688da2c07eab9136d"
+  },
+  "/zh/resources/agent-observability/langfuse": {
+    "image": "/images/tool-profiles/langfuse-zh.png",
+    "sourceHash": "996ec04547f6026e2cd32927f38602bb19d5dd7ff451fd0c734e2ee84eda517e",
+    "pngHash": "c6adc1102eaf7885a4c5208e36aef29176e4cbe3acc281c5d464507e6c81b304"
+  },
+  "/resources/agent-observability/arize-phoenix": {
+    "image": "/images/tool-profiles/arize-phoenix-en.png",
+    "sourceHash": "b0bb069df24b4aed555526e548b8518c5913082b8b811a6c780dd056b722b4fa",
+    "pngHash": "83296c773a8fe9ed9868ed864c8d587b95c7c27c1cc97d503753ec7886a65ccc"
+  },
+  "/zh/resources/agent-observability/arize-phoenix": {
+    "image": "/images/tool-profiles/arize-phoenix-zh.png",
+    "sourceHash": "a891b737b3383b8b4b11d4fe7719c30fc8c5d3f350ba8c95080f18229c964464",
+    "pngHash": "50d48670e47d828f787dae1d5f036cc6fc1faeee5728b61af33ed4b83b4a7fca"
+  },
+  "/resources/agent-observability/braintrust": {
+    "image": "/images/tool-profiles/braintrust-en.png",
+    "sourceHash": "998e71fdf0cd29b6daf12c107d6f74c317b1acd002bc8dca35a09ea5308f8d04",
+    "pngHash": "7befd67948af8794e2d6c775fda31d43cc2613003edaf5a37602d88333e33f52"
+  },
+  "/zh/resources/agent-observability/braintrust": {
+    "image": "/images/tool-profiles/braintrust-zh.png",
+    "sourceHash": "b61c737897d42f00f76bcd9838f485a7ba4b0a61329f3241f565a192de6bf71a",
+    "pngHash": "606d4f3e12d5514240c856e4a4e7ad99379738809bd21c0cab3d85253bd518b3"
+  },
+  "/resources/agent-observability/ragas": {
+    "image": "/images/tool-profiles/ragas-en.png",
+    "sourceHash": "c08cb2f0857bd75cf29880ce13ca74456c3e5103d94d7fdae25cc0e2cd1043d0",
+    "pngHash": "4094a42f4086e94e13ea9628ba5afdfcdd979505a21dc8978ba2404620c3b50b"
+  },
+  "/zh/resources/agent-observability/ragas": {
+    "image": "/images/tool-profiles/ragas-zh.png",
+    "sourceHash": "01033fb28544b679c1aac4642503d07cd8bbca994198963869f9c65ba0fee256",
+    "pngHash": "127504f0de4c6a32884888ae4a6fc886e8826d2b7e64b939d44703361e11b120"
+  },
+  "/resources/agent-observability/langsmith": {
+    "image": "/images/tool-profiles/langsmith-en.png",
+    "sourceHash": "0ff39cb651424d7997b548ca5abf02b0639bc3133e1209f9f29c5cc35b6b4386",
+    "pngHash": "331bf25081dd59f15a8f1b2173f4f1d7cfd95198fd01e2048666b194226a674d"
+  },
+  "/zh/resources/agent-observability/langsmith": {
+    "image": "/images/tool-profiles/langsmith-zh.png",
+    "sourceHash": "deac88a099d74272812b7a9408169717916900c26fa8aeb666991572961080e5",
+    "pngHash": "5a4a3863d869f91712d52813ae8681136ec44c5cd394312e6697d7f7fb8476fd"
+  },
+  "/resources/data-platforms/snowflake": {
+    "image": "/images/tool-profiles/snowflake-en.png",
+    "sourceHash": "f673d8a2b8cc58d2e012010411ed0bfe72c4b679f39765ad516291f0e955ed31",
+    "pngHash": "5acd500913242b335bb8cb33b2eb71b8270c7e11cfae926222aa40f5dc978861"
+  },
+  "/zh/resources/data-platforms/snowflake": {
+    "image": "/images/tool-profiles/snowflake-zh.png",
+    "sourceHash": "d0a1cc717627dbf795099b57092c28e2f49c2b5c8ef75709d5f0eadce4e771da",
+    "pngHash": "a714422791173a1a672adc957261536317f6c61e691557a04568b4fee64ef057"
+  },
+  "/resources/data-platforms/databricks": {
+    "image": "/images/tool-profiles/databricks-en.png",
+    "sourceHash": "1d17af2e76c5cccad4e0b4d159f4cc897f5642fe543085c5523b12483a726d60",
+    "pngHash": "dcdb39b1cc02e7fea9dba4173a94c12381752119d84e6ec4d646045ad887b8d0"
+  },
+  "/zh/resources/data-platforms/databricks": {
+    "image": "/images/tool-profiles/databricks-zh.png",
+    "sourceHash": "a856f0f4f3042c553b88344039f6f3d9a90a25f9818fb7434bab87b70f88bb16",
+    "pngHash": "9fa293147ccdd29109c1015c0dca51f843874c06833dccb0b8c43aed956fc064"
+  },
+  "/resources/data-platforms/motherduck": {
+    "image": "/images/tool-profiles/motherduck-en.png",
+    "sourceHash": "8db0a5df3adcfcf7d788ac01f72f7e36c08a49c1d360597fc48769071d855af4",
+    "pngHash": "a693ef117070b6048e34cfe1daa45384eb57337a532ea78d0d21c4a6a60042f3"
+  },
+  "/zh/resources/data-platforms/motherduck": {
+    "image": "/images/tool-profiles/motherduck-zh.png",
+    "sourceHash": "c901ebb74a1b5dbe711c71c4c3d3f050ebf0d9cbd5f47689eb16e074a0926f57",
+    "pngHash": "4a2e8e4ec8fa5d97e829a17f004ec3469a0b157d950ed3a33c4e62f01aaf71d0"
+  },
+  "/resources/vector-databases/qdrant": {
+    "image": "/images/tool-profiles/qdrant-en.png",
+    "sourceHash": "b950fce0358ed17c928e089c0e298973c923c1f8da00e3335af0ebe9bb8bd843",
+    "pngHash": "27838588456fe9b0c512a8dff4652f497465c9559b5f5c732d6bb7f1203dfc06"
+  },
+  "/zh/resources/vector-databases/qdrant": {
+    "image": "/images/tool-profiles/qdrant-zh.png",
+    "sourceHash": "2b2d845d2c1dcc4bca16611cca9349b7f549f313b216c7b01b8a943ab0b1c9b6",
+    "pngHash": "2412ab1ac7f5f094be7a7d99c9d38d51a58924115acff331e07311fb2b33b6ec"
+  },
+  "/resources/vector-databases/pgvector": {
+    "image": "/images/tool-profiles/pgvector-en.png",
+    "sourceHash": "915cb587e707735bfcbcd8f83340ed072420317a94403bbcfc62c58341facf87",
+    "pngHash": "a945b69c4c86539b67f2313322a10151a8ea909259e29d18adce85edbedbe014"
+  },
+  "/zh/resources/vector-databases/pgvector": {
+    "image": "/images/tool-profiles/pgvector-zh.png",
+    "sourceHash": "61fd4bdecca132f83dafac832471262bb761409206757df03ce189d4aafa2348",
+    "pngHash": "770bc22462c2b0d5249a8cf56ad72c87071909801c5f2ce6ea865694e8adc7b8"
+  },
+  "/resources/vector-databases/pinecone": {
+    "image": "/images/tool-profiles/pinecone-en.png",
+    "sourceHash": "1ef7e071458792da0671c8380971b16dedb739416625c0d1053d34b7713f06f2",
+    "pngHash": "16fde049f001f844a3e007fff7754b6513659416c43c42b85667b6ae5748ed4e"
+  },
+  "/zh/resources/vector-databases/pinecone": {
+    "image": "/images/tool-profiles/pinecone-zh.png",
+    "sourceHash": "7acb1f3093a6c8f4c31a8696de6bd11b163f2831e9310a650543777ee333754d",
+    "pngHash": "deefa6e9e15f665e3fe7e2e21557570619d064cd8e12ebdc0b031fd2479d15ec"
+  },
+  "/resources/vector-databases/weaviate": {
+    "image": "/images/tool-profiles/weaviate-en.png",
+    "sourceHash": "6720419d9ba8dede51883a46c8ecb127135f8af84ae7461ba1ffdfa818f532bf",
+    "pngHash": "d8990c9bed5de30d716d38bd17cf4c5956bcc429275bdc6411e814e3155363c3"
+  },
+  "/zh/resources/vector-databases/weaviate": {
+    "image": "/images/tool-profiles/weaviate-zh.png",
+    "sourceHash": "02e0a288d633bc3a78b83c2c256d3e53882ab469fb966cc7f61132b34d2c6f0f",
+    "pngHash": "19e8e5594e05eea33dc53bcad666df60d5e1b72b26c33ea450b57b297364347d"
+  },
+  "/resources/agent-frameworks/langgraph": {
+    "image": "/images/tool-profiles/langgraph-en.png",
+    "sourceHash": "bba5ddb419fe802d2fcf2c3f3b55a8957309649bb390507f16ed3caf0afb1e64",
+    "pngHash": "67e63a699980ea0cdcf62ca25d42580ca1a56afd9142eba197816c9f236792bc"
+  },
+  "/zh/resources/agent-frameworks/langgraph": {
+    "image": "/images/tool-profiles/langgraph-zh.png",
+    "sourceHash": "d4aae0e72a1ff0f74478819e6cf245f76eef11830814c4f849060b29b11e4326",
+    "pngHash": "16b3c736fe66e2978f9d8cfdbf5394ba4cd42ccae0dbc187531379e2fdc48da6"
+  },
+  "/resources/agent-frameworks/pydanticai": {
+    "image": "/images/tool-profiles/pydanticai-en.png",
+    "sourceHash": "41f8cbd5ff936abe7defdad86691b101c47ad792c4581372009514d91c2faae6",
+    "pngHash": "edae1cbca49420c20c88acc248b1ab78d76f5c73500e84e389a638223ac77494"
+  },
+  "/zh/resources/agent-frameworks/pydanticai": {
+    "image": "/images/tool-profiles/pydanticai-zh.png",
+    "sourceHash": "ba71674ba68d8215f65281e3fc6e5cd1e8577bdaf92fd52fab0c03d7c6dc8c8e",
+    "pngHash": "db75aee51fd3a1ce1d55023ee453bb92dcf898e08bff35a7fc02ad0bb453a0ed"
+  },
+  "/resources/tool-integrations/composio": {
+    "image": "/images/tool-profiles/composio-en.png",
+    "sourceHash": "cb475a05d7575434b91d2c25e9d0ee57f9d70818a93019d98fbf199d8fe033c0",
+    "pngHash": "5ab2f64fbb96ee49c8eccdfdf5d70fabac136c8cc19eacba1126af8d557bf1d5"
+  },
+  "/zh/resources/tool-integrations/composio": {
+    "image": "/images/tool-profiles/composio-zh.png",
+    "sourceHash": "dfe0f386d3ee757e3673fd7764c02efbf59a16d9b0c7cbe379c010f2c85adc4e",
+    "pngHash": "3add61f9078197bcd1b9be7bad6953709ed2ee065cd0288e013b87d248e4b035"
+  },
+  "/resources/tool-integrations/arcade": {
+    "image": "/images/tool-profiles/arcade-en.png",
+    "sourceHash": "84518625abcb0102e20cb3582c692c80624f0b5d194af6c7234bf46efb35b3de",
+    "pngHash": "823419758034d1077098a7fdd158455d6111f57deaeabf5479a8f3e05ccb1b82"
+  },
+  "/zh/resources/tool-integrations/arcade": {
+    "image": "/images/tool-profiles/arcade-zh.png",
+    "sourceHash": "51b6c3f33395120eb93a18711a950c09f394eda37ba5f1d1e6f34faf7b5de3a3",
+    "pngHash": "cd09c6d7378c9def40a90340b6c0b2b2c0a11d72db9a0e261d5bd6fc3754f8de"
+  }
+}

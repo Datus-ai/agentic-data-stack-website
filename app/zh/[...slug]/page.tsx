@@ -3,6 +3,8 @@ import ChineseContent, {
   chinesePaths,
   chineseTitle,
 } from "@/components/community/ChineseContent";
+import {categories} from "@/lib/categories";
+import {toolProfileMetadata} from "@/lib/tool-sharing";
 import { pageMetadata } from "@/lib/community";
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -21,6 +23,11 @@ export async function generateMetadata({ params }: Props) {
       '/insights',
       'zh',
     );
+  }
+  if(slug.length===3&&slug[0]==="resources"){
+    const category=categories.find(c=>c.slug===slug[1]);
+    const component=category?.components.find(p=>p.slug===slug[2]);
+    if(category&&component)return toolProfileMetadata(category,component,"zh");
   }
   const t = chineseTitle(slug);
   if (!t) return {};

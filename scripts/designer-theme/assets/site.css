@@ -913,3 +913,15 @@ ul.guidelines li::before{content:"";top:29px;width:10px;height:2px;background:va
 .tool-submission-checklist ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px;padding-left:20px;color:var(--muted);font-size:var(--fs-14);line-height:1.7}
 .tool-submission-checklist>p{font-size:var(--fs-14);margin-top:20px}
 @media(max-width:760px){.tool-submission{padding-top:36px}.tool-submission-options,.tool-submission-checklist ul{grid-template-columns:minmax(0,1fr)}.tool-submission-option,.tool-submission-option+.tool-submission-option{padding:24px 0;border-left:0}.tool-submission-option+.tool-submission-option{border-top:1px solid var(--line)}.tool-submission-actions{gap:14px}}
+
+/* Tool profiles are shareable reference pages; the controls never publish a post. */
+.tool-share{scroll-margin-top:calc(var(--header-h) + 28px);padding-top:28px;border-top:1px solid var(--line-strong)}
+.tool-share>.subheading{margin-top:0}.tool-share>p{color:var(--muted);font-size:var(--fs-14);line-height:1.75}
+.tool-share-url,.tool-share-markdown{display:block;box-sizing:border-box;width:100%;min-width:0;padding:12px;border:1px solid var(--line);border-radius:var(--r-control);background:var(--paper);color:var(--ink);font:13px/1.6 var(--font-mono);margin:16px 0;resize:vertical}
+.tool-share-actions{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}.tool-share-actions .button{font-size:var(--fs-14);min-height:42px}
+.tool-share-reference{margin-top:24px}.tool-share-reference summary{cursor:pointer;font-size:var(--fs-14)}
+.tool-share-reference .text-link{font-size:var(--fs-14)}.tool-share-reference button{cursor:pointer;background:none;border:0;padding:4px 0;color:var(--ink)}
+.tool-share-markdown{white-space:pre-wrap;overflow-wrap:anywhere}
+.tool-share>.tool-share-status{min-height:1.6em;color:var(--ink);margin:14px 0}
+.tool-share>.tool-share-subscribe{padding:18px 0 0;border-top:1px solid var(--line)}
+.tool-share-subscribe a{text-decoration:underline;text-underline-offset:4px}

@@ -100,3 +100,18 @@ References:
 - [GA4 page views](https://developers.google.com/analytics/devguides/collection/ga4/views)
 - [GA4 custom events](https://developers.google.com/analytics/devguides/collection/ga4/events)
 - [GA4 event-scoped custom dimensions](https://support.google.com/analytics/answer/14240153)
+
+## Tool profile sharing
+
+Tool reference links use the fixed `via=tool-profile-share` code. On an actual
+matching canonical tool profile, this records `distribution_landing` with
+`distribution_channel=reader_share`, `content_campaign=tool_profiles`,
+`site_language` and `item_id` (the canonical tool path, without the locale).
+Repeated codes, non-tool pages and mismatched paths are ignored. The code
+identifies the link used, not a verified referrer or endorsement.
+
+Successful copies and LinkedIn dialog clicks use the existing `share` event
+with `content_type=tool_profile`, `method=copy_link|copy_reference|linkedin`,
+`item_id` and `site_language`. A manual-selection fallback does not report a
+successful copy. These are sharing intentions, not published posts. See
+`docs/TOOL-PROFILE-SHARING.md` for the experiment and asset maintenance.

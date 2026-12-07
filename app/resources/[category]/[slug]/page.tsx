@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import {toolProfileMetadata} from "@/lib/tool-sharing";
 import ProjectDetail from "@/components/resources/ProjectDetail";
 import {
   categories,
   getCategoryBySlug,
-  getAllCategorySlugs,
 } from "@/lib/categories";
 import { getResourceBySlug } from "@/lib/resources";
 
@@ -30,18 +30,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const component = category.components.find((t) => t.slug === slug);
   const resource = getResourceBySlug(catSlug, slug);
 
-  const title = resource?.frontmatter.title || component?.name || slug;
+  if(component)return toolProfileMetadata(category,component,"en");
+
+  const title = resource?.frontmatter.title || slug;
   const description =
     resource?.frontmatter.description ||
-    component?.description ||
     `${title} — ${category.title} component in the agentic data stack ecosystem.`;
 
   return {
     alternates: { canonical: `/resources/${catSlug}/${slug}`, languages: { en: `/resources/${catSlug}/${slug}`, "zh-CN": `/zh${`/resources/${catSlug}/${slug}`}` } },
-    title: component?.seoTitle?.en ? `${component.seoTitle.en} | Agentic Data Stack` : `${title} — ${category.title} — Agentic Data Stack`,
+    title: `${title} — ${category.title} — Agentic Data Stack`,
     description,
     openGraph: {
-      title: `${component?.seoTitle?.en || title} — Agentic Data Stack`,
+      title: `${title} — Agentic Data Stack`,
       description,
       type: "article",
     },

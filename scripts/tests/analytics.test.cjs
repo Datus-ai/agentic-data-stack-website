@@ -6,13 +6,13 @@ const path = require('node:path');
 const settings = require('../../content/analytics-settings.json');
 const source = fs.readFileSync('public/analytics.js', 'utf8');
 
-function browser({host = 'agenticdatastack.org', locale = 'en', canonical = 'https://agenticdatastack.org/newsletter/confirmed?token=private#email', href = canonical, id = settings.measurementId} = {}) {
+function browser({host = 'agenticdatastack.org', locale = 'en', canonical = 'https://agenticdatastack.org/newsletter/confirmed?token=private#email', href = canonical, toolProfile = false, id = settings.measurementId} = {}) {
   const events = {}, scripts = [];
   const document = {
     currentScript: { getAttribute: () => id },
     documentElement: { lang: locale },
     referrer: 'https://example.org/story?email=private@example.org#private',
-    querySelector: () => ({href: canonical}),
+    querySelector: selector => selector==='link[rel="canonical"]'?{href:canonical}:selector==='.tool-share'&&toolProfile?{}:null,
     createElement: () => ({}),
     head: { appendChild: node => scripts.push(node) },
     addEventListener: (name, handler) => { events[name] = handler; },
@@ -163,4 +163,24 @@ test('all final exported pages load exactly one shared tracker and export its as
     assert(!html.includes('src="https://www.googletagmanager.com/gtag/js'), file + ' no duplicate loader');
   }
   assert.equal(fs.readFileSync('out/analytics.js', 'utf8'), source);
+});
+
+
+test('tool-profile share arrivals use static labels and only the current canonical profile',()=>{
+ for(const prefix of ['', '/zh']){
+  const path=prefix+'/resources/semantic-layer/cube';
+  const b=browser({locale:prefix?'zh-CN':'en',toolProfile:true,canonical:'https://agenticdatastack.org'+path,href:'https://agenticdatastack.org'+path+'?via=tool-profile-share&email=private@example.org&token=private#private'});
+  const events=b.calls().filter(c=>c[0]==='event');assert.equal(events.length,1);
+  assert.deepEqual(JSON.parse(JSON.stringify(events[0])),['event','distribution_landing',{distribution_channel:'reader_share',content_campaign:'tool_profiles',item_id:'/resources/semantic-layer/cube',site_language:prefix?'zh':'en'}]);
+  assert(!JSON.stringify(b.calls()).includes('private'));
+ }
+ for(const options of [
+  {canonical:'https://agenticdatastack.org/newsletter',toolProfile:true},
+  {canonical:'https://agenticdatastack.org/resources/semantic-layer/cube',toolProfile:false},
+  {canonical:'https://agenticdatastack.org/resources/semantic-layer/cube',toolProfile:true,extra:'&via=tool-profile-share'},
+  {canonical:'https://agenticdatastack.org/resources/semantic-layer/cube',toolProfile:true,path:'/resources/data-agents/datusai'},
+ ]){
+  const b=browser({...options,href:(options.path?'https://agenticdatastack.org'+options.path:options.canonical)+'?via=tool-profile-share'+(options.extra||'')});
+  assert(!b.calls().some(c=>c[1]==='distribution_landing'));
+ }
 });

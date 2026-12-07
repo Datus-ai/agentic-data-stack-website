@@ -7,6 +7,7 @@ import {getToolLearningLinks} from '@/lib/tool-learning-paths';
 import {getProjectUpdates} from '@/lib/project-updates';
 import ToolUpdates from '@/components/resources/ToolUpdates';
 import OntologyStatus from '@/components/resources/OntologyStatus';
+import ToolShare from './ToolShare';
 function shortUrl(url:string){try{const parsed=new URL(url);return parsed.hostname.replace(/^www\./,'')+(parsed.hostname==='github.com'?parsed.pathname:'')}catch{return url}}
 export default function ProjectDetail({component,category,locale}:{component:ComponentInfo;category:Category;locale:Locale}){
  const zh=locale==='zh';const {features,links}=projectDetails(component,locale);const setup=cliSetup(component,locale);
@@ -21,6 +22,7 @@ export default function ProjectDetail({component,category,locale}:{component:Com
   {id:'tool-references',label:zh?'官方与第三方资料':'External links',show:links.length>0},
   {id:'tool-updates',label:zh?'最新动态':'Latest updates',show:updates.length>0},
   {id:'tool-related',label:zh?'相关指南':'Related guides',show:!!component.relatedResources?.length},
+  {id:'tool-share',label:zh?'分享条目':'Share profile',show:true},
   {id:'tool-integrations',label:zh?'项目与集成':'Links & integrations',show:true},
  ].filter(section=>section.show);
  const primary=[[component.website?shortUrl(component.website):'',component.website],[component.github?shortUrl(component.github):'',component.github],[zh?'文档':'Documentation',component.docsUrl],[zh?'API 参考':'API Reference',component.apiDocsUrl]].filter((x):x is [string,string]=>!!x[1]);
@@ -33,6 +35,7 @@ export default function ProjectDetail({component,category,locale}:{component:Com
    {links.length>0&&<section className="project-references" id="tool-references"><h2 className="subheading">{zh?'官方与第三方资料':'External Links'}</h2><div className="link-cards">{links.map(link=><a className="link-card" key={link.url} href={link.url} target="_blank" rel="noopener noreferrer"><strong>{link.title}<span className="arr" aria-hidden="true">↗</span></strong><span>{link.description}</span></a>)}</div>{component.reviewedAt&&<p className="project-review-date">{zh?'资料核对日期':'Sources reviewed'} · {component.reviewedAt}</p>}{component.ontologyEvidence&&<p className="project-review-date">{zh?'本体能力核查日期':'Ontology capability reviewed'} · {component.ontologyEvidence.reviewedAt}</p>}</section>}
    <ToolUpdates updates={updates} locale={locale}/>
    {!!component.relatedResources?.length&&<section className="project-related" id="tool-related"><h2 className="subheading">{zh?'相关指南与动态':'Related guides & updates'}</h2><div className="link-cards">{component.relatedResources.map(link=><a className="link-card" key={link.href} href={localPath(link.href,locale)}><strong>{link.title[locale]}<span className="arr" aria-hidden="true">→</span></strong><span>{link.description[locale]}</span></a>)}</div></section>}
+   <ToolShare category={category} component={component} locale={locale}/>
    <a className="text-link back-link" href={localPath(`/resources/${category.slug}`,locale)}>← {zh?'返回':'Back to'} {zh?categoryZh[category.slug].title:category.title}</a>
   </div><aside className="tool-aside" id="tool-integrations" aria-label={zh?'项目链接与集成信息':'Project links and integrations'}>
    <section className="aside-card"><h3>{zh?'项目链接':'Links'}</h3>{primary.map(([label,url])=><a className="aside-link" key={label} href={url} target="_blank" rel="noopener noreferrer">{label}<span className="arr" aria-hidden="true">↗</span></a>)}{component.license&&<p className="aside-meta">{component.license}</p>}</section>
