@@ -268,6 +268,8 @@ function Recaps({ locale }: { locale: Locale }) {
 }
 export function Home({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
+  const hangzhou = getEvents().find((event) => event.slug === "hangzhou/2026" && isPast(event));
+  const hangzhouRecap = hangzhou?.recap;
   return (
     <Shell locale={locale}>
       <section className="home-hero">
@@ -461,6 +463,19 @@ export function Home({ locale }: { locale: Locale }) {
                   </span>
                 </Link>
               ))}
+            {hangzhou && hangzhouRecap && (
+              <Link
+                href={localPath(`/events/${hangzhou.slug}/recap`, locale)}
+                className="article-card"
+              >
+                <span className="eyebrow">
+                  {zh ? "活动回顾" : "EVENT RECAP"} / <time dateTime={hangzhou.startAt}>{eventDate(hangzhou, locale)}</time>
+                </span>
+                <h3>{text(hangzhouRecap.title, locale)}</h3>
+                <p>{text(hangzhouRecap.seoDescription || hangzhouRecap.summary, locale)}</p>
+                <span className="text-link">{zh ? "阅读回顾" : "Read recap"} →</span>
+              </Link>
+            )}
           </div>
         </div>
       </section>
