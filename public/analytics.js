@@ -38,6 +38,17 @@
     var code = codes.length === 1 ? codes[0] : '';
     var distribution = Object.prototype.hasOwnProperty.call(distributionLinks, code) ? distributionLinks[code] : null;
     var arrivalPath = arrival.pathname.replace(/^\/zh(?=\/)/, '').replace(/\/$/, '');
+    var toolProfileShare = code === 'tool-profile-share' &&
+      /^\/(?:zh\/)?resources\/[a-z0-9-]+\/[a-z0-9-]+$/.test(page.pathname) &&
+      arrivalPath === page.pathname.replace(/^\/zh(?=\/)/, '').replace(/\/$/, '') &&
+      !!document.querySelector('.tool-share');
+    if (toolProfileShare) {
+      window.gtag('event', 'distribution_landing', {
+        distribution_channel: 'reader_share', content_campaign: 'tool_profiles',
+        item_id: page.pathname.replace(/^\/zh(?=\/)/, ''),
+        site_language: document.documentElement.lang.startsWith('zh') ? 'zh' : 'en'
+      });
+    }
     if (distribution && arrivalPath === distribution[2]) {
       // This records a tagged page load, not proof that the named community
       // endorsed the resource, nor a confirmed newsletter subscription.

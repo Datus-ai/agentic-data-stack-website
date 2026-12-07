@@ -296,6 +296,36 @@ document.querySelectorAll('.home-speakers').forEach(section => {
     : (zh ? '本次申请未选择订阅 Newsletter；不会撤销你之前已有的订阅。' : 'You did not opt into the newsletter with this request. Any existing subscription is unchanged.');
 })();
 
+// Tool profile sharing: copy only the prepared reference, record intent, never publish.
+(function () {
+  var panel=document.querySelector('.tool-share');
+  if(!panel)return;
+  var zh=document.documentElement.lang.startsWith('zh'),status=panel.querySelector('.tool-share-status');
+  function track(method){
+    if(!window.adsAnalyticsLoaded||typeof window.gtag!=='function')return;
+    var canonical=document.querySelector('link[rel="canonical"]');
+    try{
+      var url=new URL(canonical.href);
+      if(url.origin!=='https://agenticdatastack.org'||!/^\/(?:zh\/)?resources\/[a-z0-9-]+\/[a-z0-9-]+$/.test(url.pathname))return;
+      window.gtag('event','share',{method:method,content_type:'tool_profile',item_id:url.pathname.replace(/^\/zh(?=\/)/,''),site_language:zh?'zh':'en'});
+    }catch(_){}
+  }
+  panel.querySelectorAll('.tool-share-copy').forEach(function(button){
+    var input=document.getElementById(button.getAttribute('aria-controls'));
+    if(!input)return;
+    button.addEventListener('click',function(){
+      var method=input.tagName==='TEXTAREA'?'copy_reference':'copy_link';
+      function done(){status.textContent=zh?'已复制。':'Copied.';button.focus();track(method);}
+      function manual(){var details=input.closest('details');if(details)details.open=true;input.focus();input.select();status.textContent=zh?'请手动复制已选中的内容。':'Copy the selected text manually.';}
+      function fallback(){var el=document.createElement('textarea');el.value=input.value;el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();var ok=false;try{ok=document.execCommand('copy');}catch(_){}document.body.removeChild(el);if(ok)done();else manual();}
+      status.textContent='';
+      if(navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(input.value).then(done,fallback);}catch(_){fallback();}}else fallback();
+    });
+  });
+  var linkedin=panel.querySelector('.tool-share-linkedin');
+  if(linkedin)linkedin.addEventListener('click',function(){track('linkedin');});
+})();
+
 // Shared Stack filters: combinable, addressable and scoped to each hub.
 (function () {
   document.querySelectorAll('.discovery-hub').forEach(function (hub) {
