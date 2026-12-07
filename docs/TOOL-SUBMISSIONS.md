@@ -1,6 +1,6 @@
 # Community tool submissions
 
-The tools directory offers two ways to propose an entry: a GitHub Issue Form or a copyable prompt for the contributor's agent. Both use `content/tool-submission-fields.json`; `lib/tool-submissions.ts` supplies current categories and Stack blocks. The product-updates field is optional. The other sections require either supported content or an explicit, sourced availability note where a feature does not apply.
+The tools directory offers two ways to propose an entry: a GitHub issue with a prefilled Markdown draft or a copyable prompt for the contributor's agent. Both use `content/tool-submission-fields.json`; `lib/tool-submissions.ts` supplies current categories and Stack blocks. The product-updates field is optional. The other sections require either supported content or an explicit, sourced availability note where a feature does not apply.
 
 ## Contributor entry points
 
@@ -10,7 +10,7 @@ The tools directory offers two ways to propose an entry: a GitHub Issue Form or 
 - GitHub forms: `.github/ISSUE_TEMPLATE/tool-entry-en.yml` and `tool-entry-zh.yml`.
 - Downloadable prompts: `/contribute/tool-entry-agent-en.txt` and `tool-entry-agent-zh.txt`.
 
-The repository has public Issues enabled. GitHub loads templates from its default branch: the forms become available after this change is merged into `main`. The website does not send credentials or create issues itself. An agent uses the contributor's existing GitHub access after the contributor approves the completed draft; without access, it returns the draft and manual form link.
+The repository has public Issues enabled. The website link embeds a compact, editable Markdown template in the issue URL, so the draft is available even before this PR is merged. Native Issue Forms also include editable text scaffolding; GitHub loads those forms from the default branch after merge. The website does not send credentials or create issues itself. An agent uses the contributor's existing GitHub access after the contributor approves the completed draft; without access, it returns the draft and manual form link.
 
 ## Keeping both paths aligned
 
@@ -21,7 +21,7 @@ npm run generate:tool-submissions
 node scripts/generate-tool-submissions.cjs --check
 ```
 
-The normal site build also regenerates the committed forms and text downloads. Category and block choices come from the same catalog/taxonomy used by the directory. The page preview, clipboard text and text download are generated from the same prompt function. Do not edit generated files directly.
+The normal site build also regenerates the committed forms and text downloads. Category and block choices come from the same catalog/taxonomy used by the directory. The website issue body and native forms use the same field checklist. The page preview, clipboard text and text download are generated from the same prompt function. Do not edit generated files directly.
 
 ## Mapping a submission to a complete tool page
 

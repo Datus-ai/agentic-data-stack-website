@@ -6,7 +6,7 @@ body:
   -
     type: "markdown"
     attributes:
-      value: "请先[查看工具目录](https://agenticdatastack.org/zh/agentic-data-tools)与[现有投稿](https://github.com/Datus-ai/agentic-data-stack-website/issues?q=is%3Aissue%20%22%5BTool%5D%22)，避免重复提交。中英文均可。请填写有依据的产品信息；产品动态选填。投稿会公开显示，由维护者审核后收录。"
+      value: "请先[查看工具目录](https://agenticdatastack.org/zh/agentic-data-tools)与[现有投稿](https://github.com/Datus-ai/agentic-data-stack-website/issues?q=is%3Aissue%20%22%5BTool%5D%22)，避免重复提交。请填写有依据的产品信息；产品动态选填。投稿会公开显示，由维护者审核后收录。"
   -
     type: "input"
     id: "tool_name"
@@ -30,8 +30,9 @@ body:
     id: "overview"
     attributes:
       label: "产品介绍与使用场景"
-      description: "提供一句话简介与简短介绍：产品做什么、面向谁、解决哪些 Agent／数据问题。中英文均可，编辑会整理两个语言版本。"
+      description: "提供一句话简介与简短介绍：产品做什么、面向谁、解决哪些 Agent／数据问题。"
       placeholder: "一句话简介：\n产品介绍：\n主要场景："
+      value: "一句话简介：\n产品介绍：\n主要场景："
     validations:
       required: true
   -
@@ -41,6 +42,7 @@ body:
       label: "Logo 与来源"
       description: "上传可用 Logo 或提供图片直链，并附官方品牌／来源页。产品截图不能替代 Logo。"
       placeholder: "Logo 文件或图片链接：\n官方 Logo 来源："
+      value: "Logo 文件或图片链接：\n官方 Logo 来源："
     validations:
       required: true
   -
@@ -77,6 +79,7 @@ body:
       label: "能力依据与可用状态"
       description: "对每个所选分类写明能力范围、官方依据、版本或日期，以及 GA、已发布、公开／私有预览、早期试用、实验性、开发中、已归档或未核实等状态，并注明 Cloud、套餐与扩展限制。本体分类需说明实际概念、关系、映射或规则能力。"
       placeholder: "分类：\n能力与限制：\n可用状态及版本／日期：\n官方来源链接：\n\n每个分类分别填写。"
+      value: "分类：\n能力与限制：\n可用状态及版本／日期：\n官方来源链接：\n\n每个分类分别填写。"
     validations:
       required: true
   -
@@ -124,6 +127,7 @@ body:
       label: "技术特性"
       description: "提供 4–8 项具体技术特性及官方依据，描述实现方式或实际行为，避免纯宣传口号。"
       placeholder: "- 技术特性 — 官方来源链接\n- 技术特性 — 官方来源链接"
+      value: "- 技术特性 — 官方来源链接\n- 技术特性 — 官方来源链接"
     validations:
       required: true
   -
@@ -133,6 +137,7 @@ body:
       label: "文档与参考资料"
       description: "提供主文档或官方使用指南；如有 API／SDK，提供接口参考；另列至少两条有标题、URL 和简短说明的实用资料。第三方资料可选；若没有 API，请明确说明。"
       placeholder: "主文档链接：\nAPI／SDK 链接或可用性说明：\n参考资料：\n- 标题 | URL | 简介\n- 标题 | URL | 简介"
+      value: "主文档链接：\nAPI／SDK 链接或可用性说明：\n参考资料：\n- 标题 | URL | 简介\n- 标题 | URL | 简介"
     validations:
       required: true
   -
@@ -142,6 +147,7 @@ body:
       label: "项目获取与许可"
       description: "说明开源、商业或混合分发方式；如适用，提供源码仓库和许可证。闭源服务请明确说明，并链接官方获取／定价页。"
       placeholder: "分发方式：\n源码仓库或闭源说明：\n许可证或商业条款：\n官方获取／定价依据："
+      value: "分发方式：\n源码仓库或闭源说明：\n许可证或商业条款：\n官方获取／定价依据："
     validations:
       required: true
   -
@@ -151,6 +157,7 @@ body:
       label: "CLI、MCP 与 Agent Skills"
       description: "三项都需回答：支持、不提供或未核实，并附依据或明确的核实缺口。CLI 写名称、安装／配置及文档，并区分客户端与服务启动；MCP 写 server／client／gateway 角色及端点或配置指南；Skills 写官方包／仓库。说明认证前置条件，不填写凭据。"
       placeholder: "CLI：状态、名称、安装、文档、前置条件\nMCP：状态、角色、端点／配置指南\nAgent Skills：状态、官方包／仓库或核实缺口"
+      value: "CLI：状态、名称、安装、文档、前置条件\nMCP：状态、角色、端点／配置指南\nAgent Skills：状态、官方包／仓库或核实缺口"
     validations:
       required: true
   -
@@ -160,6 +167,7 @@ body:
       label: "安装与使用"
       description: "提供官方快速入门与实际配置／使用步骤。仅在适用时填写已记录的命令，说明运行环境／版本、配置要求，以及命令用于启动服务还是调用客户端。纯托管工具可以填写网页／API 入门步骤。"
       placeholder: "快速入门链接：\n前置条件：\n操作步骤或文档命令：\n预期结果：\n命令来源链接（如适用）："
+      value: "快速入门链接：\n前置条件：\n操作步骤或文档命令：\n预期结果：\n命令来源链接（如适用）："
     validations:
       required: true
   -
@@ -169,6 +177,7 @@ body:
       label: "学习资料"
       description: "提供 1–3 个教程、指南或示例，包括标题、URL、简介及读者能学到的内容。没有独立教程时可用官方快速入门。"
       placeholder: "- 标题 | URL | 学习内容"
+      value: "- 标题 | URL | 学习内容"
     validations:
       required: true
   -

@@ -13,13 +13,39 @@ export const toolSubmissionFields=fieldData as ToolSubmissionField[];
 export const toolSubmissionRepo='Datus-ai/agentic-data-stack-website';
 export const toolSubmissionSite='https://agenticdatastack.org';
 export const toolIssueTemplate=(locale:Locale)=>`tool-entry-${locale}.yml`;
-export const toolIssueUrl=(locale:Locale)=>`https://github.com/${toolSubmissionRepo}/issues/new?template=${toolIssueTemplate(locale)}`;
+export const toolIssueFormUrl=(locale:Locale)=>`https://github.com/${toolSubmissionRepo}/issues/new?template=${toolIssueTemplate(locale)}`;
 export const toolPromptPath=(locale:Locale)=>`/contribute/tool-entry-agent-${locale}.txt`;
 
 export function toolFieldOptions(field:ToolSubmissionField,locale:Locale):string[]{
  if(field.optionsFrom==='categories')return categories.map(c=>`${c.slug} — ${locale==='zh'?categoryZh[c.slug].title:c.title}`);
  if(field.optionsFrom==='blocks')return [...stackBlocks.map(b=>`${b.id} — ${b.label[locale]}`),locale==='zh'?'no-exact-block — 无对应板块；请在能力依据中说明分层':'no-exact-block — Explain the layer in capability evidence'];
  return [];
+}
+
+// A compact Markdown draft is passed in the URL so the website link works before
+// the repository's generated Issue Forms have reached the default branch.
+export function toolIssueBody(locale:Locale):string{
+ const zh=locale==='zh';
+ const introduction=zh?
+  '请替换下面的填写提示，提供工具信息与官方依据。不适用的集成请注明，产品动态可留空。提交后由维护者审核收录。':
+  'Replace the prompts below with tool details and official sources. State when an integration does not apply. Product updates are optional; maintainers review submissions before publication.';
+ return [introduction,'',...toolSubmissionFields.flatMap(field=>{
+  let guidance=field.placeholder[locale];
+  if(field.id==='tool_name')guidance=zh?'填写官方工具／项目名称。':'Enter the official tool/project name.';
+  if(field.id==='official_url')guidance=zh?'填写官网或开源项目网址。':'Enter the official website or project URL.';
+  if(field.id==='categories')guidance=(zh?'选择适用分类：':'Choose applicable categories: ')+categories.map(c=>c.slug).join(', ');
+  if(field.id==='stack_blocks')guidance=(zh?'填写适用板块；无对应板块时说明分层：':'List applicable blocks; explain the layer if none fit: ')+stackBlocks.map(b=>b.id).join(', ');
+  if(field.id==='features')guidance=(zh?'提供 4–8 项技术特性，并逐项附官方依据。':'Provide 4–8 technical features with official source links.')+'\n'+guidance;
+  if(field.id==='capability_evidence')guidance=(zh?'逐项注明 GA、已发布、预览或开发中等状态，以及使用限制。':'State GA/released/preview/development status and access limits for each capability.')+'\n'+guidance;
+  return ['### '+field.label[locale],guidance,''];
+ })].join('\n');
+}
+
+export function toolIssueUrl(locale:Locale):string{
+ const url=new URL(`https://github.com/${toolSubmissionRepo}/issues/new`);
+ url.searchParams.set('title','[Tool]: ');
+ url.searchParams.set('body',toolIssueBody(locale));
+ return url.toString();
 }
 
 export function toolIssueForm(locale:Locale){
@@ -30,12 +56,12 @@ export function toolIssueForm(locale:Locale){
   title:'[Tool]: ',
   body:[
    {type:'markdown',attributes:{value:zh?
-    '请先[查看工具目录](https://agenticdatastack.org/zh/agentic-data-tools)与[现有投稿](https://github.com/Datus-ai/agentic-data-stack-website/issues?q=is%3Aissue%20%22%5BTool%5D%22)，避免重复提交。中英文均可。请填写有依据的产品信息；产品动态选填。投稿会公开显示，由维护者审核后收录。':
-    'Check the [tools directory](https://agenticdatastack.org/agentic-data-tools) and [existing submissions](https://github.com/Datus-ai/agentic-data-stack-website/issues?q=is%3Aissue%20%22%5BTool%5D%22) before proposing a new entry. English or Chinese is welcome. Include supported product information; product updates are optional. Submissions are public and reviewed by maintainers before publication.'}},
+    '请先[查看工具目录](https://agenticdatastack.org/zh/agentic-data-tools)与[现有投稿](https://github.com/Datus-ai/agentic-data-stack-website/issues?q=is%3Aissue%20%22%5BTool%5D%22)，避免重复提交。请填写有依据的产品信息；产品动态选填。投稿会公开显示，由维护者审核后收录。':
+    'Check the [tools directory](https://agenticdatastack.org/agentic-data-tools) and [existing submissions](https://github.com/Datus-ai/agentic-data-stack-website/issues?q=is%3Aissue%20%22%5BTool%5D%22) before proposing a new entry. Include supported product information; product updates are optional. Submissions are public and reviewed by maintainers before publication.'}},
    ...toolSubmissionFields.map(field=>({
     type:field.type,id:field.id,
     attributes:{label:field.label[locale],description:field.description[locale],
-     ...(field.type==='dropdown'?{multiple:true,options:toolFieldOptions(field,locale)}:{placeholder:field.placeholder[locale]}),
+     ...(field.type==='dropdown'?{multiple:true,options:toolFieldOptions(field,locale)}:{placeholder:field.placeholder[locale],...(field.type==='textarea'&&field.required?{value:field.placeholder[locale]}:{})}),
     },validations:{required:field.required},
    })),
   ],
@@ -47,7 +73,7 @@ export function toolAgentPrompt(locale:Locale):string{
  const opening=zh?[
   '请帮助我向 Agentic Data Stack 推荐一个工具或开源项目，并最终向网站仓库提交 GitHub Issue。',
   `目标仓库：https://github.com/${toolSubmissionRepo}`,
-  `人工填写模板：${toolIssueUrl(locale)}`,
+  `人工填写模板：${toolIssueFormUrl(locale)}`,
   `先查看工具目录：${toolSubmissionSite}/zh/agentic-data-tools`,
   '',
   '工作方式：',
@@ -61,7 +87,7 @@ export function toolAgentPrompt(locale:Locale):string{
  ]:[
   'Help me propose a tool or open-source project for Agentic Data Stack, then submit a GitHub issue to the website repository.',
   `Target repository: https://github.com/${toolSubmissionRepo}`,
-  `Manual issue form: ${toolIssueUrl(locale)}`,
+  `Manual issue form: ${toolIssueFormUrl(locale)}`,
   `Check the existing directory first: ${toolSubmissionSite}/agentic-data-tools`,
   '',
   'Workflow:',

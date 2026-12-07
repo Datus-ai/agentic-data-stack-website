@@ -48,8 +48,8 @@
       "zh": "产品介绍与使用场景"
     },
     "description": {
-      "en": "Provide a one-sentence summary and a short overview: what it does, who uses it and which Agent/data problems it solves. English or Chinese is welcome; editors prepare both site languages.",
-      "zh": "提供一句话简介与简短介绍：产品做什么、面向谁、解决哪些 Agent／数据问题。中英文均可，编辑会整理两个语言版本。"
+      "en": "Provide a one-sentence summary and a short overview: what it does, who uses it and which Agent/data problems it solves.",
+      "zh": "提供一句话简介与简短介绍：产品做什么、面向谁、解决哪些 Agent／数据问题。"
     },
     "placeholder": {
       "en": "Summary:\nOverview:\nPrimary use cases:",

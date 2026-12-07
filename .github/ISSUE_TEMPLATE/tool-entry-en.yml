@@ -6,7 +6,7 @@ body:
   -
     type: "markdown"
     attributes:
-      value: "Check the [tools directory](https://agenticdatastack.org/agentic-data-tools) and [existing submissions](https://github.com/Datus-ai/agentic-data-stack-website/issues?q=is%3Aissue%20%22%5BTool%5D%22) before proposing a new entry. English or Chinese is welcome. Include supported product information; product updates are optional. Submissions are public and reviewed by maintainers before publication."
+      value: "Check the [tools directory](https://agenticdatastack.org/agentic-data-tools) and [existing submissions](https://github.com/Datus-ai/agentic-data-stack-website/issues?q=is%3Aissue%20%22%5BTool%5D%22) before proposing a new entry. Include supported product information; product updates are optional. Submissions are public and reviewed by maintainers before publication."
   -
     type: "input"
     id: "tool_name"
@@ -30,8 +30,9 @@ body:
     id: "overview"
     attributes:
       label: "Overview and use cases"
-      description: "Provide a one-sentence summary and a short overview: what it does, who uses it and which Agent/data problems it solves. English or Chinese is welcome; editors prepare both site languages."
+      description: "Provide a one-sentence summary and a short overview: what it does, who uses it and which Agent/data problems it solves."
       placeholder: "Summary:\nOverview:\nPrimary use cases:"
+      value: "Summary:\nOverview:\nPrimary use cases:"
     validations:
       required: true
   -
@@ -41,6 +42,7 @@ body:
       label: "Logo and source"
       description: "Attach a usable logo or provide its direct image URL, plus the official brand/source page. A marketing screenshot is not a logo."
       placeholder: "Logo file or image URL:\nOfficial logo source:"
+      value: "Logo file or image URL:\nOfficial logo source:"
     validations:
       required: true
   -
@@ -77,6 +79,7 @@ body:
       label: "Capability evidence and availability"
       description: "For EACH selected category, give its scope, official source, release/version or date, and availability: GA, released, public/private preview, early access, experimental, development, archived or unverified. Include Cloud, plan and extension limits. For ontology, describe actual concept/relationship/mapping/rule support."
       placeholder: "Category:\nCapability and limits:\nAvailability and version/date:\nOfficial source URL:\n\nRepeat for each category."
+      value: "Category:\nCapability and limits:\nAvailability and version/date:\nOfficial source URL:\n\nRepeat for each category."
     validations:
       required: true
   -
@@ -124,6 +127,7 @@ body:
       label: "Technical features"
       description: "Provide 4–8 concrete features with supporting official links. Explain implementation or behavior, not marketing superlatives."
       placeholder: "- Feature — official source URL\n- Feature — official source URL"
+      value: "- Feature — official source URL\n- Feature — official source URL"
     validations:
       required: true
   -
@@ -133,6 +137,7 @@ body:
       label: "Documentation and references"
       description: "Include the main documentation or official usage guide, an API/SDK reference if available, and at least two useful references with title, URL and a brief description. Third-party material is welcome but not required. Explain when an API is unavailable."
       placeholder: "Documentation URL:\nAPI/SDK URL or availability note:\nReferences:\n- Title | URL | Description\n- Title | URL | Description"
+      value: "Documentation URL:\nAPI/SDK URL or availability note:\nReferences:\n- Title | URL | Description\n- Title | URL | Description"
     validations:
       required: true
   -
@@ -142,6 +147,7 @@ body:
       label: "Project access and license"
       description: "State open-source, commercial or mixed distribution; provide the source repository and license when applicable. For closed-source services, say so and link the official access/pricing page."
       placeholder: "Distribution:\nRepository or closed-source note:\nLicense or commercial terms:\nOfficial access / pricing source:"
+      value: "Distribution:\nRepository or closed-source note:\nLicense or commercial terms:\nOfficial access / pricing source:"
     validations:
       required: true
   -
@@ -151,6 +157,7 @@ body:
       label: "CLI, MCP and Agent Skills"
       description: "Address ALL THREE: supported, unavailable or unverified, with sources or an explicit verification gap. For CLI, give its name, install/setup and docs; distinguish a client from server startup. For MCP, state server/client/gateway and endpoint or setup guide. For Skills, give the official package/repository. Include authentication prerequisites without credentials."
       placeholder: "CLI: status, name, installation, docs, prerequisites\nMCP: status, role, endpoint/setup guide\nAgent Skills: status, official package/repository or verification gap"
+      value: "CLI: status, name, installation, docs, prerequisites\nMCP: status, role, endpoint/setup guide\nAgent Skills: status, official package/repository or verification gap"
     validations:
       required: true
   -
@@ -160,6 +167,7 @@ body:
       label: "Installation and usage"
       description: "Give an official quickstart and practical setup/use steps. Add documented commands only when applicable, naming runtime/version, configuration and whether each command starts a server or calls a client. For hosted-only tools, provide browser/API onboarding instead."
       placeholder: "Quickstart URL:\nPrerequisites:\nSteps or documented commands:\nExpected result:\nCommand source URL (if applicable):"
+      value: "Quickstart URL:\nPrerequisites:\nSteps or documented commands:\nExpected result:\nCommand source URL (if applicable):"
     validations:
       required: true
   -
@@ -169,6 +177,7 @@ body:
       label: "Learning resources"
       description: "Provide 1–3 tutorials, guides or examples with title, URL, description and what a reader learns. Official quickstarts are fine if there is no independent tutorial."
       placeholder: "- Title | URL | What the reader learns"
+      value: "- Title | URL | What the reader learns"
     validations:
       required: true
   -

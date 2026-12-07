@@ -12,7 +12,7 @@ function load(file){
   return !target?require(name):target.endsWith('.json')?require(target):load(target+'.ts');
  },m.exports,m);return m.exports;
 }
-const {toolSubmissionFields,toolIssueUrl,toolIssueTemplate,toolIssueForm,toolPromptPath,toolAgentPrompt,toolFieldOptions}=load('lib/tool-submissions.ts');
+const {toolSubmissionFields,toolIssueUrl,toolIssueFormUrl,toolIssueBody,toolIssueTemplate,toolIssueForm,toolPromptPath,toolAgentPrompt,toolFieldOptions}=load('lib/tool-submissions.ts');
 const {categories}=load('lib/categories.ts');
 const {stackBlocks}=load('lib/stack-taxonomy.ts');
 
@@ -30,6 +30,7 @@ test('both GitHub forms parse as YAML and require every tool-page section except
   for(const field of fields){
    const source=toolSubmissionFields.find(f=>f.id===field.id);
    assert.equal(field.validations.required,source.required);assert(field.attributes.label&&field.attributes.description);
+   if(field.type==='textarea'&&source.required)assert.equal(field.attributes.value,source.placeholder[locale],'editable scaffolding stays visible inside the field');
    if(field.type==='dropdown'){assert(field.attributes.multiple);assert.deepEqual(field.attributes.options,toolFieldOptions(source,locale));}
   }
   assert.equal(fields.find(f=>f.id==='categories').attributes.options.length,categories.length);
@@ -43,7 +44,7 @@ test('agent prompts retain the complete checklist, real submission target and re
  for(const locale of ['en','zh']){
   const prompt=toolAgentPrompt(locale);
   assert.equal(fs.readFileSync('public'+toolPromptPath(locale),'utf8'),prompt);
-  assert(prompt.includes(toolIssueUrl(locale)));
+  assert(prompt.includes(toolIssueFormUrl(locale)));
   for(const field of toolSubmissionFields){assert(prompt.includes('### '+field.label[locale]));for(const option of toolFieldOptions(field,locale))assert(prompt.includes(option));}
   for(const token of ['Datus-ai/agentic-data-stack-website','--body-file','[Tool]:','GA','CLI','MCP','Agent Skills'])assert(prompt.includes(token));
   assert(prompt.includes(locale==='zh'?'只有我确认草稿后才提交':'Submit only after I approve the draft'));
@@ -58,7 +59,10 @@ test('final directory and every tool profile expose localized working submission
   const html=fs.readFileSync(`out${prefix}/agentic-data-tools.html`,'utf8');
   assert(html.includes('href="#submit-tool"'));
   assert.equal((html.match(/id="submit-tool"/g)||[]).length,1);
-  assert(html.includes(`href="${toolIssueUrl(locale)}"`));
+  assert(html.includes(`href="${toolIssueUrl(locale).replaceAll('&','&amp;')}"`));
+  assert(html.includes(locale==='zh'?'提交工具到目录':'Submit a tool to the directory'));
+  assert(!html.includes('English or Chinese is welcome'));
+  assert(!html.includes('中英文均可'));
   assert(html.includes(`href="${toolPromptPath(locale)}"`));
   assert.equal(fs.readFileSync('out'+toolPromptPath(locale),'utf8'),toolAgentPrompt(locale));
   assert(html.includes('class="button button-outline tool-prompt-copy"'));
@@ -71,5 +75,20 @@ test('final directory and every tool profile expose localized working submission
    const panel=profile.match(/<section class="aside-card tool-contribute">[\s\S]*?<\/section>/)?.[0];assert(panel,p.slug);
    assert(panel.includes(`href="${prefix}/agentic-data-tools#submit-tool"`));
   }
+ }
+});
+
+
+test('the website issue URL carries a complete editable Markdown template without a default-branch dependency',()=>{
+ for(const locale of ['en','zh']){
+  const url=new URL(toolIssueUrl(locale)),body=url.searchParams.get('body');
+  assert.equal(url.origin,'https://github.com');assert.equal(url.pathname,'/Datus-ai/agentic-data-stack-website/issues/new');
+  assert.equal(url.searchParams.get('title'),'[Tool]: ');
+  assert(!url.searchParams.has('template'),'do not depend on an unmerged GitHub form');
+  assert.equal(body,toolIssueBody(locale));
+  assert(url.href.length<7500,'compact URL stays below typical request-line limits');
+  for(const field of toolSubmissionFields)assert(body.includes('### '+field.label[locale]));
+  assert(body.includes(locale==='zh'?'产品动态可留空':'Product updates are optional'));
+  assert(!body.includes('English or Chinese is welcome'));assert(!body.includes('中英文均可'));
  }
 });

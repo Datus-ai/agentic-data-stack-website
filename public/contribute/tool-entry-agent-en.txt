@@ -21,7 +21,7 @@ Use the official product or project name.
 Link to the official product or open-source project.
 
 ### Overview and use cases (required)
-Provide a one-sentence summary and a short overview: what it does, who uses it and which Agent/data problems it solves. English or Chinese is welcome; editors prepare both site languages.
+Provide a one-sentence summary and a short overview: what it does, who uses it and which Agent/data problems it solves.
 
 ### Logo and source (required)
 Attach a usable logo or provide its direct image URL, plus the official brand/source page. A marketing screenshot is not a logo.
