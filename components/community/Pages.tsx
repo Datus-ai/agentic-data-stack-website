@@ -268,6 +268,8 @@ function Recaps({ locale }: { locale: Locale }) {
 }
 export function Home({ locale }: { locale: Locale }) {
   const zh = locale === "zh";
+  const hangzhou = getEvents().find((event) => event.slug === "hangzhou/2026" && isPast(event));
+  const hangzhouRecap = hangzhou?.recap;
   return (
     <Shell locale={locale}>
       <section className="home-hero">
@@ -295,8 +297,8 @@ export function Home({ locale }: { locale: Locale }) {
               ? "一个开放、厂商中立、实践驱动的社区，共探 Data Agent 与下一代数据基础设施。"
               : "An open, vendor-neutral community exploring Data Agents and next-generation data infrastructure through practice and shared experience."}</p>
             <div className="hero-newsletter">
-              <h2>{zh ? "订阅社区 Newsletter" : "Stay in the loop"}</h2>
-              <p>{zh ? "获取活动预告、技术分享与社区精选。" : "Get upcoming events, technical talks, and community highlights."}</p>
+              <h2>{zh ? "订阅双周简报" : "Get the biweekly digest"}</h2>
+              <p>{zh ? "每两周精选 Data Agent、业务上下文与数据基础设施的进展和实践洞察。" : "Selected releases and practical insights across the Agentic Data Stack, every two weeks."}{" "}<a className="text-link" href={localPath("/newsletter#latest-digests", locale)}>{zh ? "先阅读最近的简报" : "Preview recent digests"} →</a></p>
               <SubscribeForm compact locale={locale} />
             </div>
             <p className="hero-principles">
@@ -461,6 +463,19 @@ export function Home({ locale }: { locale: Locale }) {
                   </span>
                 </Link>
               ))}
+            {hangzhou && hangzhouRecap && (
+              <Link
+                href={localPath(`/events/${hangzhou.slug}/recap`, locale)}
+                className="article-card"
+              >
+                <span className="eyebrow">
+                  {zh ? "活动回顾" : "EVENT RECAP"} / <time dateTime={hangzhou.startAt}>{eventDate(hangzhou, locale)}</time>
+                </span>
+                <h3>{text(hangzhouRecap.title, locale)}</h3>
+                <p>{text(hangzhouRecap.seoDescription || hangzhouRecap.summary, locale)}</p>
+                <span className="text-link">{zh ? "阅读回顾" : "Read recap"} →</span>
+              </Link>
+            )}
           </div>
         </div>
       </section>
