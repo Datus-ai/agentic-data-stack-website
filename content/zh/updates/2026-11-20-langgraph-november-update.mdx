@@ -1,0 +1,8 @@
+---
+title: "LangGraph：修正消息删除和增量 checkpoint"
+summary: "LangGraph 1.2.24 修复消息增量 reducer 中 REMOVE_ALL_MESSAGES 的处理，以及 DeltaChannel 中空 checkpoint 的行为。"
+---
+
+[LangGraph](/zh/resources/agent-frameworks/langgraph) — LangGraph 1.2.24 修复消息增量 reducer 中 REMOVE_ALL_MESSAGES 的处理，以及 DeltaChannel 中空 checkpoint 的行为。恢复工作流时，不能因为运行表面成功，就把应用原本要求删除的消息悄悄保留下来。
+
+[官方来源](https://github.com/langchain-ai/langgraph/releases/tag/1.2.24).

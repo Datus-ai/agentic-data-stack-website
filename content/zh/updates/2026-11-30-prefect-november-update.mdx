@@ -1,0 +1,8 @@
+---
+title: "Prefect：遵守 Retry-After 并保留 future 状态"
+summary: "Prefect 3.9.6 在获取并发槽位时解析 Retry-After，并修复限时等待返回的 future 状态。"
+---
+
+[Prefect](/zh/resources/scheduler/prefect) — Prefect 3.9.6 在获取并发槽位时解析 Retry-After，并修复限时等待返回的 future 状态。Agent 批量提交任务时，既需要背压，也需要可信的完成状态，不能仅凭提交成功推断执行结果。
+
+[官方来源](https://github.com/PrefectHQ/prefect/releases/tag/3.9.6).

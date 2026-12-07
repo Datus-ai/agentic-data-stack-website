@@ -1,0 +1,8 @@
+---
+title: "Cube：修复预聚合匹配与 LIMIT 下推"
+summary: "Cube 1.8.26 修复过滤成员的关联路径与预聚合之间的匹配，并将符合条件、无排序或分组的查询 LIMIT 下推到 worker。"
+---
+
+[Cube](/zh/resources/semantic-layer/cube) — Cube 1.8.26 修复过滤成员的关联路径与预聚合之间的匹配，并将符合条件、无排序或分组的查询 LIMIT 下推到 worker。这些属于查询规划改进；大量 Agent 请求复用同一语义模型时，正确匹配与执行效率都很重要。
+
+[官方来源](https://github.com/cube-js/cube/releases/tag/v1.8.26).

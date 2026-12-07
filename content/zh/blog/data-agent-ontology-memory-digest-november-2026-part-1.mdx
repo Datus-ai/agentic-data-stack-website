@@ -1,44 +1,127 @@
 ---
-contentType: industry
-series: biweekly-digest
+contentType: "industry"
+series: "biweekly-digest"
 coverageStart: "2026-11-01"
 coverageEnd: "2026-11-15"
-title: "Data Agent 双周简报：本体、记忆与长时任务 | 2026 年 11 月 1–15 日"
-description: "回顾 Data Agent 行业进展：Snowflake 与 Databricks 的业务本体、Anthropic 的 Agent 记忆，以及 LangChain 和 Mistral 在异步执行与工作流上的更新。"
+title: "Data Agent 双周简报：本体、记忆与执行｜2026 年 11 月上旬"
+description: "按技术类别与工具整理 11 月 1–15 日动态，涵盖 Snowflake 与 Databricks 本体、DatusAI、WrenAI、Hex、记忆、检索和 Agent 执行。"
 date: "2026-12-03"
 author: "Agentic Data Stack Community"
-keywords: ["Data Agent 行业趋势", "Agentic Data Stack", "业务本体", "语义层", "Agent 记忆", "异步 Agent", "AI 双周简报"]
-tags: ["Biweekly Digest", "Ontology", "Semantic Layer", "Agent Memory", "Agent Orchestration"]
-stackBlocks: ["ontology", "data-analytic-agents", "semantic-layer", "data-context-store", "agent-memory", "agent-sandbox", "agent-observability"]
+keywords: ["Data Agent 动态", "Agentic Data Stack", "AI 数据工具", "业务本体", "语义层", "Agent 记忆", "数据基础设施", "双周简报"]
+tags: ["Biweekly Digest", "Data Agents", "Ontology", "Semantic Layer", "Agent Memory", "Agent Observability", "Data Infrastructure"]
+stackBlocks: ["ontology", "semantic-layer", "data-context-store", "agent-sandbox", "data-analytic-agents", "etl-tools", "bi", "data-engineering-agent", "agent-observability", "agent-memory", "metadata"]
 image: "/images/og-image.png"
+updated: "2026-12-07"
 ---
 
 **Agentic Data Stack 双周简报 · 第 01 期 · 覆盖时间：2026 年 11 月 1–15 日**
 
-我们每两周整理 Agentic Data Stack 各层的行业进展与实践洞察，关注 Data Agent、业务上下文、数据基础设施，以及支撑 Agent 工作流可靠运行的系统。我们精选与这些主题有关的产品发布、开源更新和工程进展，不逐一罗列所有厂商公告。[订阅 Newsletter](/zh/newsletter)，通过邮件接收双周简报。
+我们每两周整理 Agentic Data Stack 的市场趋势与工程进展。本期按照**技术类别 → 工具**组织，每条进展归入实际发生变化的能力，而不是厂商最宽泛的产品类别。[订阅 Newsletter](/zh/newsletter)，通过邮件接收双周简报。
 
-构建有用的 Data Agent，需要在多个层面做出选择：如何表达业务含义，如何让任务在后台持续运行，以及哪些知识需要在会话之间保留下来。
+11 月上半月的进展连接着三个问题：Agent 信任哪些业务定义，哪些知识能够跨会话保留，以及一次执行如何被检查或恢复。扩展后的梳理也包括分析应用、检索引擎及其底层基础设施。
 
-我们对 11 月上半月进展的观察是，这些职责正在变得更加明确。数据平台开始加强共享业务上下文的建设，Agent 框架和模型厂商则从系统设计的角度处理执行与记忆问题。
+我们核查了网站目录中的 70 个工具，收录能够核实日期的发布、文档明确的产品更新，以及标注开发状态的里程碑。每条内容都链接官方来源；目录中已有对应工具的，也链接其介绍页。预览、候选版和已合并的开发变更保留原有状态；覆盖时间内没有核实到更新的工具，不会被填入虚构的发布条目。
 
-## 业务上下文与语义层
+<DigestCategory slug="data-agents" />
 
-<DigestUpdate id="2026-11-03-snowflake-business-ontology" />
+<DigestUpdate id="2026-11-13-datusai-november-update" />
+
+<DigestUpdate id="2026-11-10-wrenai-november-update" />
+
+<DigestCategory slug="bi-tools" />
+
+<DigestUpdate id="2026-11-10-hex-november-update" />
+
+<DigestUpdate id="2026-11-10-lightdash-november-update" />
+
+<DigestUpdate id="2026-11-13-metabase-november-update" />
+
+<DigestCategory slug="ontology" />
 
 <DigestUpdate id="2026-11-11-databricks-genie-ontology" />
 
-## Agent 执行与编排
+<DigestUpdate id="2026-11-03-snowflake-business-ontology" />
 
-<DigestUpdate id="2026-11-05-langchain-async-subagents" />
+<DigestCategory slug="semantic-layer" />
 
-<DigestUpdate id="2026-11-05-mistral-studio" />
+<DigestUpdate id="2026-11-15-cube-november-update" />
 
-## Agent 记忆
+<DigestUpdate id="2026-11-07-dosi-november-update" />
+
+<DigestCategory slug="catalog-service" />
+
+<DigestUpdate id="2026-11-14-apache-polaris-november-update" />
+
+<DigestCategory slug="data-platforms" />
+
+<DigestUpdate id="2026-11-12-motherduck-november-update" />
+
+<DigestCategory slug="vector-databases" />
+
+<DigestUpdate id="2026-11-15-pinecone-november-update" />
+
+<DigestUpdate id="2026-11-13-qdrant-november-update" />
+
+<DigestCategory slug="etl-elt-tools" />
+
+<DigestUpdate id="2026-11-12-dbt-november-update" />
+
+<DigestUpdate id="2026-11-03-fivetran-november-update" />
+
+<DigestUpdate id="2026-11-06-unstructured-november-update" />
+
+<DigestCategory slug="scheduler" />
+
+<DigestUpdate id="2026-11-13-apache-airflow-november-update" />
+
+<DigestUpdate id="2026-11-12-dagster-november-update" />
+
+<DigestUpdate id="2026-11-13-prefect-november-update" />
+
+<DigestCategory slug="graph-database" />
+
+<DigestUpdate id="2026-11-06-nebulagraph-november-update" />
+
+<DigestUpdate id="2026-11-11-puppygraph-november-update" />
+
+<DigestUpdate id="2026-11-11-tigergraph-november-update" />
+
+<DigestCategory slug="agent-memory" />
 
 <DigestUpdate id="2026-11-06-anthropic-agent-memory" />
 
-## 留给开发者的问题
+<DigestUpdate id="2026-11-13-evermind-november-update" />
 
-哪些知识可以由 Agent 推断，哪些定义需要明确的负责人，哪些操作必须经过显式审批？回答这些问题，有助于将业务上下文、记忆和执行连接成一个完整的系统。
+<DigestUpdate id="2026-11-13-zep-november-update" />
 
-[阅读 11 月 16–30 日简报](/zh/blog/data-agent-workflows-mcp-observability-digest-november-2026-part-2) · [探索 Data Agent 与数据基础设施工具](/zh/agentic-data-tools)
+<DigestCategory slug="agent-frameworks" />
+
+<DigestUpdate id="2026-11-12-crewai-november-update" />
+
+<DigestUpdate id="2026-11-05-langchain-async-subagents" />
+
+<DigestUpdate id="2026-11-14-langgraph-november-update" />
+
+<DigestUpdate id="2026-11-12-pydanticai-november-update" />
+
+<DigestCategory slug="agent-sandbox" />
+
+<DigestUpdate id="2026-11-12-modal-november-update" />
+
+<DigestCategory slug="agent-observability" />
+
+<DigestUpdate id="2026-11-13-arize-phoenix-november-update" />
+
+<DigestUpdate id="2026-11-11-braintrust-november-update" />
+
+<DigestUpdate id="2026-11-13-langfuse-november-update" />
+
+<DigestUpdate id="2026-11-05-mistral-studio" />
+
+<DigestUpdate id="2026-11-14-ragas-november-update" />
+
+## 接下来可以验证什么
+
+选择一个真实工作流，沿业务定义、源数据、执行状态、检索结果和人工审阅追踪证据。再检查每项能力更新改善了哪一步，以及引入了哪些权限、迁移要求或故障模式。
+
+[阅读 11 月下半月简报](/zh/blog/data-agent-workflows-mcp-observability-digest-november-2026-part-2) · [按能力探索工具](/zh/agentic-data-tools) · [订阅双周简报](/zh/newsletter)

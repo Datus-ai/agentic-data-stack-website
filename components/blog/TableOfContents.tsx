@@ -9,19 +9,19 @@ interface Heading {
   level: number;
 }
 
-export default function TableOfContents({ content }: { content: string }) {
+export default function TableOfContents({ content, maxLevel = 3 }: { content: string; maxLevel?: 2 | 3 }) {
   const [activeId, setActiveId] = useState<string>("");
   const headings = useMemo(() => content
       .split("\n")
       .filter((line) => /^#{2,3}\s/.test(line))
       .map((line) => {
         const match = line.match(/^(#{2,3})\s+(.+)/);
-        if (!match) return null;
+        if (!match || match[1].length > maxLevel) return null;
         const text = match[2].replace(/\*\*/g, "");
         const id = headingAnchor(text);
         return { id, text, level: match[1].length };
       })
-      .filter((h): h is Heading => h !== null), [content]);
+      .filter((h): h is Heading => h !== null), [content, maxLevel]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
