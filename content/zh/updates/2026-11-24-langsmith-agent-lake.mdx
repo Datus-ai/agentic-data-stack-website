@@ -1,0 +1,16 @@
+---
+title: "LangChain 介绍面向执行追踪与结果的 Agent Lake"
+summary: "LangChain 介绍 Agent Lake 架构，将执行追踪、任务结果、评估信号与 LangSmith 中的分析能力联系起来。"
+legacyAnchor: "langchain-介绍面向执行追踪与结果的-agent-lake"
+---
+
+LangChain 介绍了 Agent Lake 架构，将面向 Agent 执行追踪优化的存储，与用于搜索、分析和从这些记录中学习的计算能力结合起来。文章强调，除了执行追踪，还应关注任务结果，并介绍了 [LangSmith](/zh/resources/agent-observability/langsmith) 如何使用评估信号和分析工具支持持续改进。这是一篇介绍平台架构的文章，并不表示其中所有底层能力都在当天首次发布。[阅读 LangChain 架构文章](https://www.langchain.com/blog/the-agent-lake)。
+
+<figure>
+  <a href="/images/blog/biweekly-digest/langsmith-agent-lake.png" target="_blank" rel="noopener noreferrer" aria-label="查看原图：LangSmith Agent Lake 将生产环境执行追踪连接到评估器、AI Search 与 Agent 改进工作流。">
+    <img src="/images/blog/biweekly-digest/langsmith-agent-lake.png" alt="LangSmith Agent Lake 架构图：将生产环境的执行追踪连接到评估器、AI Search 与 Agent 改进工作流。" width="3200" height="1485" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>LangChain 的 Agent Lake 架构将生产环境执行追踪与评估、改进流程连接起来。来源：<a href="https://www.langchain.com/blog/the-agent-lake" target="_blank" rel="noopener noreferrer">LangChain</a>。点击图片查看原图。</figcaption>
+</figure>
+
+对 Data Agent 来说，这意味着需要将运行记录连接到分析结果。SQL 成功执行，并不能充分说明业务问题得到了正确回答。有用的 [Agent 评估](/zh/blog/agentic-data-stack-evaluation-framework)记录，应将问题、所选定义、查询、证据、用户反馈，以及最终的接受或修正结果联系起来。

@@ -1,0 +1,26 @@
+---
+title: "Anthropic examines how agent memory is constructed and maintained"
+summary: "An engineering account examines transcripts, memory notes, knowledge representations, and background memory consolidation."
+date: "2026-11-06"
+kind: "research"
+organizations: [{"id": "anthropic", "name": "Anthropic"}]
+projectIds: []
+stackBlocks: ["agent-memory"]
+sourceUrl: "https://www.anthropic.com/research/components-of-agent-memory"
+digestSlug: "data-agent-ontology-memory-digest-november-2026-part-1"
+draft: false
+legacyAnchor: "anthropic-examines-how-agent-memory-is-constructed-and-maintained"
+---
+
+Anthropic published an engineering account of [agent memory](/resources/agent-memory) organized around transcripts, memory notes, representations such as wikis, and context injected into subsequent sessions. It describes [“dreaming”](https://platform.claude.com/docs/en/managed-agents/dreams) as background processing that revisits earlier work to correct mistakes and reorganize knowledge. The article also discusses failure cases, including agents overwriting shared information. [Read Anthropic’s engineering article](https://www.anthropic.com/research/components-of-agent-memory).
+
+
+
+<figure>
+  <a href="/images/blog/biweekly-digest/anthropic-agent-memory.webp" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Anthropic agent memory hierarchy showing transcripts, memory notes, representations and context maintained through dreaming.">
+    <img src="/images/blog/biweekly-digest/anthropic-agent-memory.webp" alt="Anthropic agent memory hierarchy showing transcripts, memory notes, representations and context maintained through dreaming." width="2560" height="1169" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Anthropic’s memory hierarchy and background consolidation process. Source: <a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener noreferrer">Anthropic</a>. Open the image for full size.</figcaption>
+</figure>
+
+Our takeaway for data agents is to evaluate memory as maintained knowledge. A remembered metric definition needs provenance, a way to resolve conflicts, and a way to become obsolete. Useful tests include whether an agent can replace an outdated business rule, preserve the original evidence, and explain which version informed its answer.

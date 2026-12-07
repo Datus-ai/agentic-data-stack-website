@@ -1,5 +1,7 @@
 import Link from "next/link";
 import AgentBadges from "./AgentBadges";
+import OntologyStatus from './OntologyStatus';
+import type {OntologyMaturity} from '@/lib/ontology-status';
 
 interface ComponentCardProps {
   name: string;
@@ -12,6 +14,7 @@ interface ComponentCardProps {
   cliSupport?: boolean;
   agentSkills?: { name: string; url: string }[];
   categorySlug: string;
+  ontologyStatus?: OntologyMaturity;
 }
 
 export default function ComponentCard({
@@ -25,6 +28,7 @@ export default function ComponentCard({
   cliSupport,
   agentSkills,
   categorySlug,
+  ontologyStatus,
 }: ComponentCardProps) {
   return (
     <div className="group relative flex flex-col rounded-2xl border border-card-border bg-card-bg p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet-500/50 hover:shadow-lg hover:shadow-violet-500/5">
@@ -45,6 +49,8 @@ export default function ComponentCard({
       <p className="mb-4 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">
         {description}
       </p>
+
+      {ontologyStatus && <OntologyStatus status={ontologyStatus} locale="en" />}
 
       <div className="mb-4">
         <AgentBadges mcpSupport={mcpSupport} cliSupport={cliSupport} agentSkills={agentSkills} />

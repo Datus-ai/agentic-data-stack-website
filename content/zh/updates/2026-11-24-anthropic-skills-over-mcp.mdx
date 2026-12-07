@@ -1,0 +1,16 @@
+---
+title: "Anthropic 新增 Skills over MCP，并支持更长时间、可交互的任务"
+summary: "Skills over MCP 进入公开测试阶段，Tasks 与 Elicitation 正式可用，同时存在组织级发布范围限制。"
+legacyAnchor: "anthropic-新增-skills-over-mcp并支持更长时间可交互的任务"
+---
+
+Anthropic 宣布 [Skills over MCP](https://code.claude.com/docs/en/mcp) 进入公开测试阶段，让服务端可以在提供工具的同时分发工作流指引。公告还宣布，Tasks 与 Elicitation 在 Claude 和 Claude Code 中正式可用，同时说明了组织级的发布范围限制。File Uploads 则仍处于即将推出的状态。Tasks 支持后台操作，Elicitation 允许服务端在操作过程中向用户请求补充信息。[阅读 Anthropic 公告](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more)。
+
+<figure>
+  <a href="/images/blog/biweekly-digest/claude-skills-over-mcp.png" target="_blank" rel="noopener noreferrer" aria-label="查看原图：Anthropic 通过同一个 MCP 服务提供 Skills、工具与资源的架构。">
+    <img src="/images/blog/biweekly-digest/claude-skills-over-mcp.png" alt="Anthropic 的 Skills over MCP 架构图：通过同一个 MCP 服务提供 Skills、工具与资源。" width="3840" height="2160" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Skills over MCP 将工作流指引、工具与资源结合起来。来源：<a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more" target="_blank" rel="noopener noreferrer">Anthropic</a>。点击图片查看原图。</figcaption>
+</figure>
+
+当数据工具需要说明自身应该如何使用时，这项能力就很有意义。一条工作流可能包含选择已批准的指标、检查前置条件，以及在有重大影响的操作前请求确认。开发者应分别评估操作指引、身份认证和强制执行的权限约束：指引帮助 Agent 遵循流程，访问控制则决定它实际能做什么。

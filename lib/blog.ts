@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { calculateReadingTime } from "./reading-time";
+import {extractUpdateReferences,expandUpdateReferences,validateDigestUpdateReferences} from './update-records';
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog");
 
@@ -27,6 +28,7 @@ export interface BlogPost {
   content: string;
   slug: string;
   readingTime: number;
+  readingContent: string;
   format: "md" | "mdx";
   isDraft: boolean;
 }
@@ -50,11 +52,18 @@ export function getBlogPostBySlug(slug: string): BlogPost | null {
   // In production, skip drafts; in dev, show them for preview
   if (isDraft && process.env.NODE_ENV !== "development") return null;
 
+  const updateIds=data.series==='biweekly-digest'
+    ?validateDigestUpdateReferences(content,slug,isDraft,'en')
+    :extractUpdateReferences(content);
+  if(new Set(updateIds).size!==updateIds.length)throw new Error(`Digest ${slug} repeats an update reference`);
+  const readingContent=updateIds.length?expandUpdateReferences(content):content;
+
   return {
     frontmatter: data as BlogFrontmatter,
     content,
     slug,
-    readingTime: calculateReadingTime(content),
+    readingTime: calculateReadingTime(readingContent),
+    readingContent,
     format: filePath.endsWith(".mdx") ? "mdx" : "md",
     isDraft,
   };

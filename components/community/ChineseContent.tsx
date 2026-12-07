@@ -12,10 +12,13 @@ import rehypeSlug from "rehype-slug";
 import { Shell } from "./Pages";
 import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog";
 import { getAllNewsletterIssues, getNewsletterBySlug } from "@/lib/newsletter";
-import { categories } from "@/lib/categories";
+import { categories, getCategoryProjects } from "@/lib/categories";
 import { categoryZh, componentZh } from "@/lib/zh-resources";
 import { getTranslation } from "@/lib/translated-content";
 import SubscribeForm from "@/components/newsletter/SubscribeForm";
+import DigestUpdate from '@/components/blog/DigestUpdate';
+import {validateDigestUpdateReferences} from '@/lib/update-records';
+import OntologyStatus from '@/components/resources/OntologyStatus';
 export function chinesePaths(): string[][] {
   return [
     ["blog"],
@@ -64,6 +67,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
     const translation = getTranslation(section, key);
     if (!original || !translation) notFound();
     const digest = post?.frontmatter.series === "biweekly-digest";
+    if(digest)validateDigestUpdateReferences(translation.content,key,post.isDraft,'zh');
     const jsonLd = post && {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -95,6 +99,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
           <div className="prose  prose-lg max-w-none prose-headings:tracking-tight prose-p:text-muted prose-li:text-muted prose-a:text-violet-300 prose-pre:bg-card-bg prose-img:rounded-xl prose-table:text-sm">
             <MDXRemote
               source={translation.content}
+              components={{DigestUpdate:({id}:{id:string})=><DigestUpdate id={id} locale="zh"/>}}
               options={{
                 mdxOptions: {
                   format: translation.format,
@@ -141,14 +146,15 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
       <section className="site-section">
         <div className="site-width topic-grid">
           {category
-            ? category.components.map((c) => (
+            ? getCategoryProjects(category).map(({component:c,category:canonicalCategory}) => (
                 <Link
                   className="topic-card"
                   key={c.slug}
-                  href={`/zh/resources/${category.slug}/${c.slug}`}
+                  href={`/zh/resources/${canonicalCategory.slug}/${c.slug}`}
                 >
                   <h3>{c.name}</h3>
-                  <p>{componentZh[c.slug]}</p>
+                  <p>{c.categoryDescriptions?.[category.slug]?.zh||componentZh[c.slug]}</p>
+                  {c.ontologyEvidence&&<OntologyStatus status={c.ontologyEvidence.status} locale="zh"/>}
                   <span className="text-link">查看组件 →</span>
                 </Link>
               ))
@@ -159,7 +165,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
                   href={`/zh/resources/${c.slug}`}
                 >
                   <span className="topic-index">
-                    {c.components.length} 个组件
+                    {getCategoryProjects(c).length} 个组件
                   </span>
                   <h3>{categoryZh[c.slug].title}</h3>
                   <p>{categoryZh[c.slug].description}</p>

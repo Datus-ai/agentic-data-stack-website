@@ -1,0 +1,16 @@
+---
+title: "Anthropic 探讨 Agent 记忆的构建与维护"
+summary: "这篇工程文章探讨会话记录、记忆笔记、知识表示，以及在后台整理和维护 Agent 记忆的过程。"
+legacyAnchor: "anthropic-探讨-agent-记忆的构建与维护"
+---
+
+Anthropic 发布了一篇关于 [Agent 记忆](/zh/resources/agent-memory)的工程文章，围绕会话记录、记忆笔记、Wiki 等知识表示，以及注入后续会话的上下文展开。文中的 [“dreaming”](https://platform.claude.com/docs/en/managed-agents/dreams) 指一种后台处理过程：重新审视先前的工作，纠正错误并重新组织知识。文章也讨论了失败案例，包括 Agent 覆盖共享信息的问题。[阅读 Anthropic 工程文章](https://www.anthropic.com/research/components-of-agent-memory)。
+
+<figure>
+  <a href="/images/blog/biweekly-digest/anthropic-agent-memory.webp" target="_blank" rel="noopener noreferrer" aria-label="查看原图：Anthropic 的 Agent 记忆层次，通过 dreaming 维护会话记录、记忆笔记、知识表示与上下文。">
+    <img src="/images/blog/biweekly-digest/anthropic-agent-memory.webp" alt="Anthropic 的 Agent 记忆层次图：会话记录、记忆笔记、知识表示与后续上下文，通过 dreaming 后台过程维护。" width="2560" height="1169" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Anthropic 的记忆层次与后台整理过程。来源：<a href="https://www.anthropic.com/research/components-of-agent-memory" target="_blank" rel="noopener noreferrer">Anthropic</a>。点击图片查看原图。</figcaption>
+</figure>
+
+我们从中得到的启发是，应把 Data Agent 的记忆视为需要持续维护的知识。记住一个指标定义，还需要记录其来源、处理冲突，并在定义过时时将其替换。评估时可以检查：Agent 能否更新过时的业务规则、保留原始证据，并解释回答采用了哪个版本的定义。

@@ -29,6 +29,11 @@ export const toolLearningPaths: Record<string, ToolLearningLink[]> = {
     title: { en: 'Try a semantic layer teaching example', zh: '体验语义层教学示例' },
     description: { en: 'Inspect definitions, SQL and results with fictional data. A general teaching example, not a product integration or benchmark.', zh: '用虚构数据检查指标定义、SQL 与结果。通用教学示例，不代表本工具的集成或性能评测。' },
   }],
+  'ontology': [{
+    href: memoryDigest,
+    title: { en: 'Explore ontology and business context', zh: '了解本体与业务上下文' },
+    description: { en: 'Read the November 1–15 digest on business ontology developments and their implications for data agents.', zh: '阅读 11 月 1–15 日简报，了解业务本体进展及其对 Data Agent 的意义。' },
+  }],
   'etl-elt-tools': [{
     href: framework,
     title: { en: 'Evaluate repeatable data pipelines', zh: '评估可重复执行的数据流水线' },

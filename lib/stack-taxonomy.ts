@@ -5,7 +5,7 @@ export const categoryBlocks:Record<string,string[]>={
  'data-platforms':['data-warehouse'], 'vector-databases':[],
  'agent-frameworks':[], 'tool-integrations':[],
  'catalog-service':['metadata'], 'lake-format':['data-lake'],
- 'sql-engine':['query-engine'], 'semantic-layer':['semantic-layer'],
+ 'sql-engine':['query-engine'], 'semantic-layer':['semantic-layer'], 'ontology':['ontology'],
  'etl-elt-tools':['etl-tools'], 'bi-tools':['bi'],
  'data-agents':['data-analytic-agents'], 'scheduler':[],
  'graph-database':[], 'agent-memory':['agent-memory'],

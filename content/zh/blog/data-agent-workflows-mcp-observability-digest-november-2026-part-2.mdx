@@ -9,7 +9,7 @@ date: "2026-12-03"
 author: "Agentic Data Stack Community"
 keywords: ["Data Agent 行业趋势", "Agentic Data Stack", "MCP Skills", "数据工作流", "业务本体", "文档解析", "Agent 可观测性", "AI 双周简报"]
 tags: ["Biweekly Digest", "Data Agents", "Ontology", "MCP", "Document Processing", "Agent Observability"]
-stackBlocks: ["data-analytic-agents", "semantic-layer", "metadata", "data-context-store", "etl-tools", "agent-observability"]
+stackBlocks: ["ontology", "data-analytic-agents", "semantic-layer", "metadata", "data-context-store", "etl-tools", "agent-observability"]
 image: "/images/og-image.png"
 ---
 
@@ -23,81 +23,23 @@ image: "/images/og-image.png"
 
 ## Data Agent 与分析界面
 
-### OpenAI 演示 ChatGPT 中的 Data Agent
-
-*11 月 20 日 · 官方产品演示*
-
-OpenAI 在 “Meet the Data Agent in ChatGPT” 视频中展示了 [Data 插件](https://chatgpt.com/plugins/Plugin_fc9843a6fb34819195d6c7802398a8a7)，用于围绕数据提问、创建可视化与仪表盘，以及分享报告。视频说明还介绍了文件、已连接的工具，以及面向数据质量、KPI 定义和业务分析的 Skills。具体可用范围取决于工作区设置。[观看 OpenAI 演示](https://www.youtube.com/watch?v=KrlfehIapEA)。
-
-对开发者来说，这个界面展示了如何将多种分析任务放入同一条工作流。评估仍需沿着证据展开：使用了哪些文件和系统，KPI 如何定义，其他人能否复现结果。一张精美的图表，只是可靠分析成果的一部分。
+<DigestUpdate id="2026-11-20-openai-data-agent" />
 
 ## 元数据、本体与业务上下文
 
-### Collate 2.1 将本体建模与 Agent 访问、审批工作流连接起来
-
-*11 月 17 日 · 产品发布公告*
-
-Collate 宣布推出 [Ontology Studio](https://www.getcollate.io/ontology-studio)，用于创建概念、带类型的关系，以及到数据的映射，并通过 MCP 提供图谱访问能力。本次发布还介绍了从上传文件和对话中提取记忆，以及在审批前暂存变更的治理工作流。公告的功能可用性表区分了 Collate 能力与开源 [OpenMetadata](https://github.com/open-metadata/OpenMetadata) 所包含的功能；Ontology Studio 和 Memory Agent 被列为 Collate 功能。[阅读 Collate 发布公告](https://www.getcollate.io/blog/announcing-collate-21)。
-
-<figure>
-  <a href="/images/blog/biweekly-digest/collate-ontology-studio.png" target="_blank" rel="noopener noreferrer" aria-label="查看原图：Collate Ontology Studio 中的贷款与账户概念、带类型的关系，以及业务贷款的详情面板。">
-    <img src="/images/blog/biweekly-digest/collate-ontology-studio.png" alt="Collate Ontology Studio 截图：贷款与账户概念、带类型的关系，以及业务贷款的详情面板。" width="2048" height="1199" loading="lazy" decoding="async" />
-  </a>
-  <figcaption>Ontology Studio 展示业务概念及其关系。来源：<a href="https://www.getcollate.io/blog/announcing-collate-21" target="_blank" rel="noopener noreferrer">Collate</a>。点击图片查看原图。</figcaption>
-</figure>
-
-值得检查的是，一条陈述如何成为权威定义。从文档中提取的定义，可以立即作为证据发挥作用；但要将它提升为共享的业务含义，仍需要审核。团队应检查，这一过程是否保留来源记录，以及使用这些知识的 Agent 能否清楚地识别审批状态。
+<DigestUpdate id="2026-11-17-collate-2-1" />
 
 ## 工具访问与 Agent 执行
 
-### Anthropic 新增 Skills over MCP，并支持更长时间、可交互的任务
-
-*11 月 24 日 · 产品更新*
-
-Anthropic 宣布 [Skills over MCP](https://code.claude.com/docs/en/mcp) 进入公开测试阶段，让服务端可以在提供工具的同时分发工作流指引。公告还宣布，Tasks 与 Elicitation 在 Claude 和 Claude Code 中正式可用，同时说明了组织级的发布范围限制。File Uploads 则仍处于即将推出的状态。Tasks 支持后台操作，Elicitation 允许服务端在操作过程中向用户请求补充信息。[阅读 Anthropic 公告](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more)。
-
-<figure>
-  <a href="/images/blog/biweekly-digest/claude-skills-over-mcp.png" target="_blank" rel="noopener noreferrer" aria-label="查看原图：Anthropic 通过同一个 MCP 服务提供 Skills、工具与资源的架构。">
-    <img src="/images/blog/biweekly-digest/claude-skills-over-mcp.png" alt="Anthropic 的 Skills over MCP 架构图：通过同一个 MCP 服务提供 Skills、工具与资源。" width="3840" height="2160" loading="lazy" decoding="async" />
-  </a>
-  <figcaption>Skills over MCP 将工作流指引、工具与资源结合起来。来源：<a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more" target="_blank" rel="noopener noreferrer">Anthropic</a>。点击图片查看原图。</figcaption>
-</figure>
-
-当数据工具需要说明自身应该如何使用时，这项能力就很有意义。一条工作流可能包含选择已批准的指标、检查前置条件，以及在有重大影响的操作前请求确认。开发者应分别评估操作指引、身份认证和强制执行的权限约束：指引帮助 Agent 遵循流程，访问控制则决定它实际能做什么。
+<DigestUpdate id="2026-11-24-anthropic-skills-over-mcp" />
 
 ## 数据接入与文档处理
 
-### Docling 新增 Granite Docling V2 预设
-
-*11 月 30 日 · 开源更新*
-
-[Docling](https://github.com/docling-project/docling) 2.155.0 新增了 Granite Docling V2 的 500M 和 2B 模型预设，包括 MLX 支持。IBM 的模型文档介绍了如何将页面图像转换为 DocLang；这种表示方式将内容与版面、阅读顺序，以及表格和公式等结构化元素结合起来。2B 模型卡列明采用 Apache 2.0 许可证。[阅读 Docling 发布说明](https://github.com/docling-project/docling/releases/tag/v2.155.0)和 [IBM 模型文档](https://huggingface.co/ibm-granite/granite-docling-v2-2b)。
-
-<figure>
-  <a href="/images/blog/biweekly-digest/ibm-doclang-document-structure.png" target="_blank" rel="noopener noreferrer" aria-label="查看原图：IBM DocLang 将文档版面、阅读顺序、表格、图注与公式映射为结构化标记。">
-    <img src="/images/blog/biweekly-digest/ibm-doclang-document-structure.png" alt="IBM DocLang 示例：将文档版面、阅读顺序、表格、图注与公式映射为结构化标记。" width="2400" height="1524" loading="lazy" decoding="async" />
-  </a>
-  <figcaption>原始页面与结构化 DocLang 表示的并排对照。来源：<a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b" target="_blank" rel="noopener noreferrer">IBM Granite</a>。点击图片查看原图。</figcaption>
-</figure>
-
-对于基于文档开展工作的 Data Agent，结构本身就是证据的一部分。表头决定数值的含义，图注或脚注可能限定某个结论。因此，评估时除了检查文字识别准确性，还应测试这些关系能否在转换后保留下来。
+<DigestUpdate id="2026-11-30-docling-granite-v2" />
 
 ## Agent 可观测性与评估
 
-### LangChain 介绍面向执行追踪与结果的 Agent Lake
-
-*11 月 24 日 · 架构观点*
-
-LangChain 介绍了 Agent Lake 架构，将面向 Agent 执行追踪优化的存储，与用于搜索、分析和从这些记录中学习的计算能力结合起来。文章强调，除了执行追踪，还应关注任务结果，并介绍了 [LangSmith](/zh/resources/agent-observability/langsmith) 如何使用评估信号和分析工具支持持续改进。这是一篇介绍平台架构的文章，并不表示其中所有底层能力都在当天首次发布。[阅读 LangChain 架构文章](https://www.langchain.com/blog/the-agent-lake)。
-
-<figure>
-  <a href="/images/blog/biweekly-digest/langsmith-agent-lake.png" target="_blank" rel="noopener noreferrer" aria-label="查看原图：LangSmith Agent Lake 将生产环境执行追踪连接到评估器、AI Search 与 Agent 改进工作流。">
-    <img src="/images/blog/biweekly-digest/langsmith-agent-lake.png" alt="LangSmith Agent Lake 架构图：将生产环境的执行追踪连接到评估器、AI Search 与 Agent 改进工作流。" width="3200" height="1485" loading="lazy" decoding="async" />
-  </a>
-  <figcaption>LangChain 的 Agent Lake 架构将生产环境执行追踪与评估、改进流程连接起来。来源：<a href="https://www.langchain.com/blog/the-agent-lake" target="_blank" rel="noopener noreferrer">LangChain</a>。点击图片查看原图。</figcaption>
-</figure>
-
-对 Data Agent 来说，这意味着需要将运行记录连接到分析结果。SQL 成功执行，并不能充分说明业务问题得到了正确回答。有用的 [Agent 评估](/zh/blog/agentic-data-stack-evaluation-framework)记录，应将问题、所选定义、查询、证据、用户反馈，以及最终的接受或修正结果联系起来。
+<DigestUpdate id="2026-11-24-langsmith-agent-lake" />
 
 ## 留给开发者的问题
 

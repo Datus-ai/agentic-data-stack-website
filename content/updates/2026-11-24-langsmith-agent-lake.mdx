@@ -1,0 +1,26 @@
+---
+title: "LangChain describes an “Agent Lake” for traces and outcomes"
+summary: "LangChain outlined Agent Lake, connecting execution traces, outcomes, evaluation signals, and analysis in LangSmith."
+date: "2026-11-24"
+kind: "architecture"
+organizations: [{"id": "langchain", "name": "LangChain"}]
+projectIds: ["agent-observability/langsmith"]
+stackBlocks: ["agent-observability"]
+sourceUrl: "https://www.langchain.com/blog/the-agent-lake"
+digestSlug: "data-agent-workflows-mcp-observability-digest-november-2026-part-2"
+draft: false
+legacyAnchor: "langchain-describes-an-agent-lake-for-traces-and-outcomes"
+---
+
+LangChain outlined an Agent Lake architecture combining storage optimized for agent traces with computation for searching, analyzing, and learning from them. The article emphasizes outcomes alongside execution traces and describes how [LangSmith](/resources/agent-observability/langsmith) uses evaluation signals and analysis tools to support improvement. This is an architectural account of the platform, rather than a claim that every underlying capability launched that day. [Read LangChain’s architecture article](https://www.langchain.com/blog/the-agent-lake).
+
+
+
+<figure>
+  <a href="/images/blog/biweekly-digest/langsmith-agent-lake.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size LangSmith Agent Lake diagram connecting production traces to evaluators, AI Search and agent improvement workflows.">
+    <img src="/images/blog/biweekly-digest/langsmith-agent-lake.png" alt="LangSmith Agent Lake diagram connecting production traces to evaluators, AI Search and agent improvement workflows." width="3200" height="1485" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>LangChain’s Agent Lake architecture links production traces to evaluation and improvement. Source: <a href="https://www.langchain.com/blog/the-agent-lake" target="_blank" rel="noopener noreferrer">LangChain</a>. Open the image for full size.</figcaption>
+</figure>
+
+For data agents, this suggests connecting operational records to analytical outcomes. A successful SQL execution says little about whether the business question was answered correctly. Useful [agent evaluation](/blog/agentic-data-stack-evaluation-framework) records should connect the question, chosen definitions, queries, evidence, user feedback, and eventual acceptance or correction.

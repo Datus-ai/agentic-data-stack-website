@@ -1,0 +1,16 @@
+---
+title: "Databricks 宣布 Genie Ontology 正式可用"
+summary: "Genie Ontology 正式可用，将从分析资产中学习到的上下文与 Unity Catalog 中受治理的业务定义结合起来。"
+legacyAnchor: "databricks-宣布-genie-ontology-正式可用"
+---
+
+[Databricks](/zh/resources/data-platforms/databricks) 宣布 [Genie Ontology](https://docs.databricks.com/aws/en/genie/genie-ontology) 正式可用，将从分析资产中学习到的知识与显式建模的业务定义结合起来。学习得到的上下文包括从仪表盘、查询、Notebook 和语义模型中提取的计算逻辑与关系；受治理的知识则包括通过 Unity Catalog 维护的认证指标和权威定义。[阅读 Databricks 公告](https://www.databricks.com/blog/announcing-ga-genie-ontology)。
+
+<figure>
+  <a href="/images/blog/biweekly-digest/databricks-genie-ontology.png" target="_blank" rel="noopener noreferrer" aria-label="查看原图：Genie Ontology 将学习得到和显式建模的业务知识连接到 Genie、Agent Bricks 与外部 Agent。">
+    <img src="/images/blog/biweekly-digest/databricks-genie-ontology.png" alt="Genie Ontology 架构图：将学习得到和显式建模的业务知识连接到 Genie、Agent Bricks 与外部 Agent。" width="1424" height="1052" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Genie Ontology 将学习得到和显式建模的知识连接到 Agent 应用。来源：<a href="https://www.databricks.com/blog/announcing-ga-genie-ontology" target="_blank" rel="noopener noreferrer">Databricks</a>。点击图片查看原图。</figcaption>
+</figure>
+
+我们更关注这些知识来源如何相互配合。自动提取上下文可以扩大覆盖范围，但一条经常使用的查询，并不一定代表经过批准的业务规则。评估[本体与语义层](/zh/resources/semantic-layer)时，团队应测试系统如何处理相互冲突的定义、记录定义的权威来源，以及在业务发生变化时更新依赖这些定义的上下文。

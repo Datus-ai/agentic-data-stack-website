@@ -1,0 +1,1609 @@
+{
+  "reviewedAt": "2026-12-07",
+  "criterion": {
+    "en": "Explicit documented ontology modeling, semantic mappings, RDF/OWL support, or a specific ontology integration. Plain graph storage, vector retrieval, metric joins and vendor ownership alone do not qualify. not_verified means no sufficient evidence found in this review, not proof that a capability cannot exist.",
+    "zh": "依据明确的本体建模、语义映射、RDF/OWL 支持或专用本体集成收录。普通图存储、向量检索、指标关联或厂商归属本身不足以收录。not_verified 表示本次未找到足够依据，并非断言该工具绝不支持。"
+  },
+  "projects": [
+    {
+      "id": "agent-frameworks/langgraph",
+      "decision": "not_verified",
+      "reason": "LangGraph 的图表示执行与状态流；不能将 LangChain 其他集成、Deep Agents 产品或任意自定义图应用等同为其本体功能。",
+      "sources": [
+        {
+          "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+          "detail": "已查官方持久化、状态图、内存、流式、人工介入与 MCP 集成，并定向搜索本体；未核实直接能力。"
+        }
+      ]
+    },
+    {
+      "id": "agent-frameworks/pydanticai",
+      "decision": "not_verified",
+      "reason": "Pydantic 模型与结构化输出是通用类型约束；用户构建本体应用不证明框架自身有本体定义或专用集成。",
+      "sources": [
+        {
+          "url": "https://pydantic.dev/docs/ai/overview/",
+          "detail": "已查官方 Agent、类型化 Output、Dependencies、工具与 MCP 文档，并定向搜索本体；未核实直接能力。"
+        }
+      ]
+    },
+    {
+      "id": "agent-memory/evermind",
+      "decision": "not_verified",
+      "reason": "Official reference describes persistent episodic/procedural memory, thematic organization, multimodal retrieval and shared agent memory; no qualifying ontology definition/mapping integration was verified.",
+      "sources": [
+        {
+          "url": "https://evermind.ai/ai-info-page",
+          "detail": "Official factual reference last reviewed November 4, 2026 identifies EverOS memory infrastructure, readable Markdown/SQLite/LanceDB, cross-agent memory, Cases and Skills."
+        },
+        {
+          "url": "https://evermind.ai/faqs",
+          "detail": "Explains MemCells, semantic consolidation and reconstructive retrieval as memory mechanisms rather than an explicit business/domain ontology contract."
+        }
+      ]
+    },
+    {
+      "id": "agent-memory/letta",
+      "decision": "not_verified",
+      "reason": "Reviewed current docs describe MemFS files, persisted agent state, shared memory and background consolidation; no qualifying domain ontology or ontology integration was verified.",
+      "sources": [
+        {
+          "url": "https://docs.letta.com/configuration/memory",
+          "detail": "Memory uses a git-backed inspectable/editable filesystem; dreaming consolidates lessons into memory, and the memory graph is presented alongside MemFS files."
+        },
+        {
+          "url": "https://docs.letta.com/reference/terminology",
+          "detail": "Defines Letta as a stateful-agent runtime and hosted/local state ecosystem rather than an ontology platform."
+        }
+      ]
+    },
+    {
+      "id": "agent-memory/mem0",
+      "decision": "not_verified",
+      "reason": "Current graph-memory docs explicitly describe entity-to-memory co-occurrence links, without typed labeled entity relationships or a declared relationship schema; this does not meet the ontology threshold.",
+      "sources": [
+        {
+          "url": "https://docs.mem0.ai/platform/features/graph-memory",
+          "detail": "Current native graph links entities to memories and boosts retrieval. Documentation explicitly says it does not assign typed labeled relationships between entities; earlier external graph-store integration was replaced."
+        }
+      ]
+    },
+    {
+      "id": "agent-memory/zep",
+      "decision": "include",
+      "reason": "Zep offers custom domain entity/edge definitions, attributes and source/target restrictions through project/graph ontology APIs, plus hierarchies and strict ontology extraction.",
+      "sources": [
+        {
+          "url": "https://help.getzep.com/customizing-graph-structure",
+          "detail": "Current v4 docs describe project.set_ontology/graph.set_ontology, entity/edge types and properties, source-target constraints, entity/edge hierarchies and strict_ontology behavior."
+        },
+        {
+          "url": "https://help.getzep.com/v2/graphiti/core-concepts/custom-entity-and-edge-types",
+          "detail": "Official Graphiti documentation shows custom Pydantic entity/edge ontologies and an edge_type_map constraining relationship types by entity pair; this is separate supporting implementation evidence."
+        }
+      ],
+      "scope": "Current v4 Zep docs. Set ontology before ingestion; changes affect newly processed data and do not automatically re-extract existing graph data. Custom-type limits depend on plan.",
+      "mode": "native",
+      "description": {
+        "en": "Define a domain ontology with custom entity and relationship types, attributes and type hierarchies; project or graph settings guide extraction, with optional strict ontology enforcement.",
+        "zh": "通过自定义实体与关系类型、属性及类型层级定义领域本体；在项目或图范围内指导抽取，并可启用严格本体约束。"
+      },
+      "releaseSources": [
+        {
+          "url": "https://help.getzep.com/v4/changelog/2026/11/10",
+          "detail": "General availability of type hierarchies says entity_type_hierarchy and edge_type_hierarchy may now be set in project or graph ontologies without requesting access, whereas previously they were enabled only for select accounts."
+        },
+        {
+          "url": "https://www.getzep.com/pricing/",
+          "detail": "Current self-serve Flex and Flex Plus plans include custom entity and edge types, establishing ordinary customer access to custom graph ontology modeling."
+        },
+        {
+          "url": "https://help.getzep.com/v3/changelog/2026/7/10",
+          "detail": "July 10 product changelog shipped strict ontology enforcement for edge types in addition to existing entity-type constraints."
+        },
+        {
+          "url": "https://help.getzep.com/customizing-graph-structure",
+          "detail": "Current default v4 docs implement project.set_ontology and graph.set_ontology, typed attributes/endpoints, type hierarchies, and strict_ontology extraction."
+        }
+      ],
+      "release": {
+        "status": "released",
+        "sourceUrl": "https://help.getzep.com/v4/changelog/2026/11/10",
+        "note": "Custom ontology types are available on self-serve plans; even the previously closed-beta entity/edge hierarchies became generally available without an access request on November 10, 2026."
+      },
+      "status": "ga"
+    },
+    {
+      "id": "agent-observability/arize-phoenix",
+      "decision": "not_verified",
+      "reason": "追踪、评价与数据集管理本身不建模业务本体；本轮未发现明确符合标准的直接证据。",
+      "sources": [
+        {
+          "url": "https://arize.com/docs/phoenix",
+          "detail": "已查官方 OpenTelemetry/OpenInference、Trace、Evaluation、Prompt 与实验功能；未核实本体能力。"
+        }
+      ]
+    },
+    {
+      "id": "agent-observability/braintrust",
+      "decision": "not_verified",
+      "reason": "所查资料定位为 AI 评测与观测；未发现业务本体定义、RDF/OWL 或专用本体集成证据。",
+      "sources": [
+        {
+          "url": "https://docs.braintrust.dev/",
+          "detail": "已查官方开发文档、评测、追踪、数据集与集成目录，并定向搜索本体；未核实直接能力。"
+        }
+      ]
+    },
+    {
+      "id": "agent-observability/langfuse",
+      "decision": "not_verified",
+      "reason": "Agent Graph 在此表示工作流追踪可视化；所查官方资料未给出业务本体定义或专用本体集成。",
+      "sources": [
+        {
+          "url": "https://langfuse.com/docs",
+          "detail": "已查官方 Trace、Agent Graph、Prompt、Evaluation 与 SDK 概览；未核实本体能力。"
+        }
+      ]
+    },
+    {
+      "id": "agent-observability/langsmith",
+      "decision": "not_verified",
+      "reason": "Agent 运行追踪和评测不构成业务本体建模；本轮未核实 LangSmith 本身的专用本体功能或集成。",
+      "sources": [
+        {
+          "url": "https://docs.langchain.com/langsmith/observability",
+          "detail": "已查官方 Observability、运行追踪与 Evaluation，并定向搜索本体；未核实直接能力。"
+        },
+        {
+          "url": "https://docs.langchain.com/langsmith/evaluation-types",
+          "detail": "已查官方 Observability、运行追踪与 Evaluation，并定向搜索本体；未核实直接能力。"
+        }
+      ]
+    },
+    {
+      "id": "agent-observability/ragas",
+      "decision": "not_verified",
+      "reason": "Ragas 的知识图以文档/分块、命名实体与相似性关系辅助生成测试题；这并非明确的业务概念、关系约束或本体语义模型。",
+      "sources": [
+        {
+          "url": "https://docs.ragas.io/en/stable/",
+          "detail": "已查官方评测、Graph API 与测试集生成知识图；未核实业务本体功能。"
+        },
+        {
+          "url": "https://docs.ragas.io/en/stable/concepts/test_data_generation/rag/",
+          "detail": "已查官方评测、Graph API 与测试集生成知识图；未核实业务本体功能。"
+        },
+        {
+          "url": "https://docs.ragas.io/en/stable/references/graph/",
+          "detail": "已查官方评测、Graph API 与测试集生成知识图；未核实业务本体功能。"
+        }
+      ]
+    },
+    {
+      "id": "agent-sandbox/e2b",
+      "decision": "not_verified",
+      "reason": "隔离执行环境可运行用户代码，但任意代码执行不能单独作为本体能力证据。",
+      "sources": [
+        {
+          "url": "https://docs.e2b.dev/",
+          "detail": "已查官方 Sandbox、模板、持久化、进程与文件执行文档；未核实本体专用功能。"
+        }
+      ]
+    },
+    {
+      "id": "agent-sandbox/modal",
+      "decision": "not_verified",
+      "reason": "通用云计算与沙箱运行能力不直接提供本体建模、映射或语义推理。",
+      "sources": [
+        {
+          "url": "https://modal.com/docs/guide/sandboxes",
+          "detail": "已查官方 Sandbox、容器镜像、命令执行、网络与文件接口；未核实本体专用功能。"
+        }
+      ]
+    },
+    {
+      "id": "bi-tools/apache-superset",
+      "decision": "not_verified",
+      "reason": "No qualifying official ontology evidence found. Reviewed capabilities cover SQL exploration, physical/virtual datasets, unified metrics, semantic SQL transformations and dashboards.",
+      "sources": [
+        {
+          "url": "https://superset.apache.org/",
+          "detail": "Current product site documents SQL-oriented datasets and semantic transformation capabilities. Targeted official-domain ontology/SPARQL searches did not reveal an ontology modeling or supported ontology integration surface."
+        }
+      ]
+    },
+    {
+      "id": "bi-tools/deepnote",
+      "decision": "not_verified",
+      "reason": "No qualifying dedicated ontology implementation found. Its manifesto mentions ontologies written as notebook context, while documented product capabilities are notebooks, modules and semantic integrations.",
+      "sources": [
+        {
+          "url": "https://deepnote.com/docs/getting-started",
+          "detail": "Documents agent notebooks, semantic-layer modules, LookML/dbt integration and executable data workflows."
+        },
+        {
+          "url": "https://deepnote.com/manifesto",
+          "detail": "The context-layer vision includes plain-language ontologies alongside executable notebook code, but does not specify a native ontology schema or a supported ontology integration."
+        }
+      ]
+    },
+    {
+      "id": "bi-tools/hex",
+      "decision": "not_verified",
+      "reason": "No qualifying ontology-specific evidence found. Current semantic authoring and sync focus on metrics, dimensions and analytical relationships.",
+      "sources": [
+        {
+          "url": "https://learn.hex.tech/docs/connect-to-data/semantic-models/intro-to-semantic-models",
+          "detail": "Documents native semantic authoring and sync from Cube, dbt MetricFlow, Snowflake Semantic Views and Apache Ossie semantic models."
+        },
+        {
+          "url": "https://learn.hex.tech/docs/connect-to-data/semantic-models/semantic-authoring/semantic-authoring-overview",
+          "detail": "Defines semantic models/views and their relationships based on warehouse tables and columns."
+        }
+      ]
+    },
+    {
+      "id": "bi-tools/lightdash",
+      "decision": "not_verified",
+      "reason": "No qualifying ontology-specific evidence found beyond dbt-derived tables, dimensions, metrics and SQL join configuration.",
+      "sources": [
+        {
+          "url": "https://docs.lightdash.com/semantic-layer/tables",
+          "detail": "Current documentation says queryable Tables derive from dbt models and describes primary keys, sql_from, joins, explores, metrics and dimensions. Targeted official-domain ontology searches found no dedicated ontology feature."
+        }
+      ]
+    },
+    {
+      "id": "bi-tools/metabase",
+      "decision": "not_verified",
+      "reason": "No qualifying native or officially supported ontology evidence found. Its official community-driver directory lists a third-party SPARQL driver but explicitly says those databases are not officially supported.",
+      "sources": [
+        {
+          "url": "https://www.metabase.com/docs/latest/data-modeling/start",
+          "detail": "Documents analysis-oriented metadata, models and metrics."
+        },
+        {
+          "url": "https://www.metabase.com/docs/latest/developers-guide/community-drivers",
+          "detail": "Lists SPARQL among community drivers; states these connect self-hosted Metabase to databases it does not officially support and are unavailable on Metabase Cloud."
+        },
+        {
+          "url": "https://github.com/jhisse/metabase-sparql-driver",
+          "detail": "Provides RDF class/property discovery and optional SHACL schema mapping, but is community-maintained rather than a native or official extension."
+        }
+      ]
+    },
+    {
+      "id": "bi-tools/redash",
+      "decision": "include",
+      "reason": "Current core README lists SPARQL, core changelog documents the eccenca connector, and official integration/backend docs establish SPARQL querying of an RDF/OWL ontology-capable Corporate Memory graph.",
+      "sources": [
+        {
+          "url": "https://github.com/getredash/redash/blob/master/CHANGELOG.md",
+          "detail": "The official core changelog explicitly records the SPARQL and eccenca data sources. The current official README also lists SPARQL."
+        },
+        {
+          "url": "https://github.com/getredash/redash",
+          "detail": "Current supported data-source list includes SPARQL."
+        },
+        {
+          "url": "https://documentation.eccenca.com/25.2/consume/consuming-graphs-with-redash/",
+          "detail": "The integration vendor documents the core eccenca query runner added in March 2021, adding a Corporate Memory data source, running SPARQL over the knowledge graph and turning results into visualizations/dashboards."
+        },
+        {
+          "url": "https://documentation.eccenca.com/latest/explore-and-author/bke-module/visually-authoring-ontologies/",
+          "detail": "Current official backend documentation creates a new owl:Ontology graph and visually authors classes, properties and relationships in Corporate Memory. This establishes the ontology-capable backend Redash queries; ontology authoring belongs to Corporate Memory, not Redash."
+        }
+      ],
+      "scope": "Integration/building-block consumption only. Redash is not presented as an ontology authoring or OWL reasoning engine. Inclusion is based on documented RDF/SPARQL semantics, not plain generic SQL access.",
+      "mode": "integration",
+      "description": {
+        "en": "Reads RDF ontology-backed data through SPARQL endpoints and the eccenca Corporate Memory connector for analysis and dashboards.",
+        "zh": "通过 SPARQL 端点及 eccenca Corporate Memory 连接器读取 RDF 本体支撑的数据，用于分析和仪表盘。"
+      },
+      "releaseSources": [
+        {
+          "url": "https://github.com/getredash/redash/blob/v26.9.0/CHANGELOG.md",
+          "detail": "Release-tagged changelog lists SPARQL Endpoint and Eccenca Corporate Memory as new data sources in v10 beta, and records stable v10.0.0 dated 2021-10-01."
+        },
+        {
+          "url": "https://github.com/getredash/redash/releases/tag/v10.0.0",
+          "detail": "Stable release specifies Docker tag redash/redash:10.0.0.b50363 and concrete upgrade/deployment instructions; states v10 is the first non-beta release since v8."
+        },
+        {
+          "url": "https://github.com/getredash/redash/releases/tag/v26.9.0",
+          "detail": "Latest public release v26.9.0 dated September 24, 2026 supplies additional evidence of ongoing public distribution; the integration was released years earlier."
+        },
+        {
+          "url": "https://documentation.eccenca.com/25.2/consume/consuming-graphs-with-redash/",
+          "detail": "Versioned integration documentation says the core Corporate Memory query runner was added in March 2021 and walks through the data source's base URL/client credentials, SPARQL querying and dashboards."
+        }
+      ],
+      "release": {
+        "status": "released",
+        "sourceUrl": "https://github.com/getredash/redash/releases/tag/v10.0.0",
+        "note": "SPARQL/Eccenca data sources shipped in v10.0.0-beta (2021-06-16), carried into stable v10.0.0 (2021-10-01); stable release Docker image redash/redash:10.0.0.b50363; latest public release v26.9.0"
+      },
+      "status": "released"
+    },
+    {
+      "id": "catalog-service/alation",
+      "decision": "include",
+      "reason": "AIOS Ontologies explicitly model business entities, directed/cardinality relationships and constraints, bind concepts to tables/columns, and support OWL/RDF, SHACL and Turtle export.",
+      "sources": [
+        {
+          "url": "https://www.alation.com/aios/ontologies/",
+          "detail": "Explicitly specifies typed concepts, real-data bindings, relationship direction/cardinality, OWL/RDF models, SHACL constraints, .ttl export and MCP publication."
+        }
+      ],
+      "scope": "Current AIOS Ontologies product page; no independent GA/release claim inferred.",
+      "mode": "native",
+      "description": {
+        "en": "Early-access AIOS Ontologies models business entities, relationships and rules with OWL/RDF and SHACL; GA and public access scope are not yet confirmed.",
+        "zh": "早期试用的 AIOS Ontologies 以 OWL/RDF 与 SHACL 建模业务实体、关系和规则；尚未核实为 GA 或确认公开访问范围。"
+      },
+      "releaseSources": [
+        {
+          "url": "https://www.alation.com/news-and-press/alation-launches-aios-tm-expansion-with-six-products-that-accelerate-ai-transformation/",
+          "detail": "September 17, 2026 official release explicitly separates immediately available AI Governance/Semantic Model Mastering enhancements from Ontologies, Intelligent Feeds, Console and Governed Collections in early access. All are included in pricing; it does not state the early access is public or open to every customer."
+        },
+        {
+          "url": "https://www.alation.com/blog/ai-governance-semantic-model-mastering/",
+          "detail": "September 17 product-management launch recap describes ontology grounding, W3C standards and MCP export, with Ontologies expressly labeled beta at revAlation."
+        },
+        {
+          "url": "https://www.alation.com/aios/ontologies/",
+          "detail": "Documents the intended ontology capability: concepts bound to catalog data, relationship direction/cardinality, OWL/RDF, SHACL, Turtle export and MCP publication. Only a conversation CTA is present; no publicly usable preview/access procedure or GA claim was verified."
+        }
+      ],
+      "availability": "early_access_public_scope_not_verified",
+      "followUp": {
+        "en": "Confirm an official public release and ordinary customer access for this specific ontology capability.",
+        "zh": "等待 AIOS Ontologies 的公开可用或正式发布说明，并确认访问条件不再仅为早期试用。"
+      },
+      "tracking": true,
+      "status": "early-access"
+    },
+    {
+      "id": "catalog-service/apache-polaris",
+      "decision": "not_verified",
+      "reason": "Reviewed official documentation describes an Iceberg REST catalog and governance/interoperability capabilities; no qualifying ontology modeling or integration was verified.",
+      "sources": [
+        {
+          "url": "https://polaris.apache.org/",
+          "detail": "Official homepage identifies Polaris as an Apache Iceberg catalog implementing the Iceberg REST API for engine interoperability."
+        }
+      ]
+    },
+    {
+      "id": "catalog-service/atlan",
+      "decision": "include",
+      "reason": "Current product evidence goes beyond a glossary: Orion maps contextual meaning and relationships between domains, terms and assets; semantic models bind business definitions to technical columns, joins, filters and rules for agents.",
+      "sources": [
+        {
+          "url": "https://atlan.com/data-glossary/",
+          "detail": "Product page describes contextual definitions, business-to-column semantic mappings and an ontology of term/domain/asset relationships delivered to agents."
+        },
+        {
+          "url": "https://atlan.com/context-agents/",
+          "detail": "Orion is the Ontologist agent responsible for contextual meanings and relationships among domains, terms and assets."
+        },
+        {
+          "url": "https://docs.atlan.com/product/capabilities/governance/context-engineering-studio/concepts/whats-in-a-context-repository",
+          "detail": "CES semantic models define table fields, joins, derived metrics, named filters, verified queries and custom business rules on linked governed assets."
+        }
+      ],
+      "scope": "Current product positioning and documentation; this is a pragmatic contextual ontology, not a verified claim of OWL reasoning.",
+      "mode": "native",
+      "description": {
+        "en": "Atlan describes a contextual ontology of business terms, assets and relationships through Orion and context tooling; the ontology-specific GA status and access scope remain unconfirmed.",
+        "zh": "Atlan 通过 Orion 及上下文工具描述业务术语、资产与关系本体；该本体能力的 GA 状态与开放范围尚待核实。"
+      },
+      "releaseSources": [
+        {
+          "url": "https://atlan.com/data-glossary/",
+          "detail": "Markets Orion as the Ontologist mapping contextual meanings and term/domain/asset relationships. Does not specify Orion's release tier or give an enablement procedure."
+        },
+        {
+          "url": "https://docs.atlan.com/get-started/references/feature-maturity-matrix",
+          "detail": "Official availability matrix lists CES GA as of September 9, 2026 (account-team enablement); GA enrichment agents are descriptions, README and SQL intelligence. Additional glossary/metric agents are in development. Orion is not identified as publicly released."
+        },
+        {
+          "url": "https://docs.atlan.com/product/capabilities/governance/context-agents-studio",
+          "detail": "Current implementation docs distinguish collection enrichment from agent templates and explicitly label agent templates private preview. They document metadata enrichment and glossary term/link templates rather than an accessible Orion ontology workflow."
+        },
+        {
+          "url": "https://docs.atlan.com/product/capabilities/governance/context-engineering-studio/concepts/whats-in-a-context-repository",
+          "detail": "Public CES documentation specifies an analytical semantic model of fields, joins, metrics, filters and instructions; the page contains no ontology surface. This verifies CES separately without establishing public release of Orion."
+        }
+      ],
+      "availability": "ontology_specific_public_release_not_verified",
+      "followUp": {
+        "en": "Confirm an official public release and ordinary customer access for this specific ontology capability.",
+        "zh": "等待 Orion 或本体建模能力的明确公开发布与可用文档；CES 的正式发布不作为替代依据。"
+      },
+      "tracking": true,
+      "status": "unconfirmed"
+    },
+    {
+      "id": "catalog-service/gravitino",
+      "decision": "include",
+      "reason": "Native Apache Ossie ontologies and mappings have implemented business concept definitions and bindings to semantic-model fields/expressions; official implementation and docs merged to main on November 30. Must retain experimental/development-build status.",
+      "sources": [
+        {
+          "url": "https://github.com/apache/gravitino/pull/15435",
+          "detail": "Merged November 30, 2026; users can manage ontology/mapping objects through REST, Java/Python SDKs and MCP, with Ossie import/export and reference protection."
+        },
+        {
+          "url": "https://github.com/apache/gravitino/pull/15453/files",
+          "detail": "Merged docs call ontology/mapping management experimental, show CustomerId concept mapped to customers.customer_id, and explain concept/identifier/relationship reference checks."
+        },
+        {
+          "url": "https://github.com/apache/gravitino/releases",
+          "detail": "Latest published release shown is 1.3.1 dated September 30, 2026; ontology work is newer development code."
+        }
+      ],
+      "scope": "Experimental implementation merged to main and branch-2.0; latest official published release observed is 1.3.1, so do not present this as a released 1.3.1 capability.",
+      "mode": "native",
+      "description": {
+        "en": "Experimental ontology support in the main/unreleased development version: govern shared Apache Ossie concepts and map them to semantic models through REST, SDKs and MCP.",
+        "zh": "main 分支未发布开发版本中的实验性本体支持：治理共享的 Apache Ossie 业务概念，并通过 REST、SDK 和 MCP 将其映射到语义模型。"
+      },
+      "availability": "development",
+      "releaseSources": [
+        {
+          "url": "https://github.com/apache/gravitino/releases",
+          "detail": "Current releases index marks Apache Gravitino 1.3.1 as Latest; release date September 30, 2026. No ontology-containing 2.0 release was present."
+        },
+        {
+          "url": "https://github.com/apache/gravitino/releases/tag/v1.3.1",
+          "detail": "v1.3.1 release is a September 30 patch release; the page shows more than 1,300 commits to main since release."
+        },
+        {
+          "url": "https://github.com/apache/gravitino/pull/15453",
+          "detail": "Ontology/mapping documentation merged to apache:main November 30, 2026 and cherry-picked to branch-2.0; documented examples were run against a locally built implementation from PR #15435."
+        }
+      ],
+      "followUp": {
+        "en": "An official published Gravitino release/tag and distributed artifacts including ontology/mapping APIs, accompanied by release-version documentation. Public experimental status is acceptable once shipped.",
+        "zh": "等待包含本体及映射 API 的正式发行版本、可下载产物及对应版本文档。"
+      },
+      "tracking": true,
+      "status": "development"
+    },
+    {
+      "id": "catalog-service/hive-metastore",
+      "decision": "not_verified",
+      "reason": "Official metastore documentation covers runtime database/table/function metadata, statistics and authorization records; no qualifying ontology functionality was verified.",
+      "sources": [
+        {
+          "url": "https://hive.apache.org/docs/latest/admin/adminmanual-metastore-3-0-administration/",
+          "detail": "The metastore persists Hive object definitions in an RDBMS for query parsing, authorization and execution planning."
+        }
+      ]
+    },
+    {
+      "id": "catalog-service/unity-catalog",
+      "decision": "not_verified",
+      "reason": "This catalog entry is Unity Catalog OSS. Its object registry, views and metric views do not establish the separate Databricks Genie Ontology capability for this product.",
+      "sources": [
+        {
+          "url": "https://unitycatalog.io/docs/explanation/uc-basics/",
+          "detail": "OSS documentation defines a registry of securable tables/views, volumes, functions and registered models in a three-level namespace."
+        },
+        {
+          "url": "https://unitycatalog.io/docs/",
+          "detail": "Current OSS docs list SQL/metric views and governance workflows but no verified ontology model or Genie Ontology service."
+        }
+      ]
+    },
+    {
+      "id": "data-agents/basedash",
+      "decision": "not_verified",
+      "reason": "No qualifying ontology-specific evidence found beyond reusable SQL models, metrics/segments, business metadata and free-text AI context.",
+      "sources": [
+        {
+          "url": "https://www.basedash.com/docs/features/models",
+          "detail": "Models are SQL datasets with semantic metadata, dimensions, measures, segments and row grain; they remain within one data source."
+        },
+        {
+          "url": "https://www.basedash.com/docs/features/ai-context",
+          "detail": "Organization, group and data-source/table/column context supplies terminology and descriptions. No dedicated ontology schema or mapping interface is documented."
+        }
+      ]
+    },
+    {
+      "id": "data-agents/crewai",
+      "decision": "not_verified",
+      "reason": "No qualifying ontology-specific feature or direct ontology integration found in the reviewed official framework documentation. Knowledge retrieval and unified agent memory are insufficient by themselves.",
+      "sources": [
+        {
+          "url": "https://docs.crewai.com/en/concepts/knowledge",
+          "detail": "Describes external information sources and retrieval for agent tasks."
+        },
+        {
+          "url": "https://docs.crewai.com/en/concepts/memory",
+          "detail": "Current unified Memory API analyzes scope/categories/importance and recalls by semantic similarity, recency and importance."
+        },
+        {
+          "url": "https://help.getzep.com/v4/crewai-memory",
+          "detail": "Official provider integration offers temporal knowledge-graph memory/search tools. The reviewed integration guide does not establish ontology modeling, semantic ontology mapping, or RDF/OWL operations."
+        }
+      ]
+    },
+    {
+      "id": "data-agents/datusai",
+      "decision": "include",
+      "reason": "Built-in OntologyAnalyst loads Apache Ossie ontology mappings, browses concepts and relationship roles, and retrieves mapped data through DOSI.",
+      "sources": [
+        {
+          "url": "https://docs.datus.ai/dev/subagent/ontology_analyst/",
+          "detail": "The guide documents concept catalogs, allowed ValueType filters, role-specific paths, metric grouping repair and record queries. Apache Ossie mapping documents bind ontology concepts to semantic models. The installed dosi-engine must expose Engine.describe/paths."
+        },
+        {
+          "url": "https://docs.datus.ai/dev/semantic/dosi_engine/",
+          "detail": "Datus includes dosi-engine as a locked dependency. Apache Ossie ontologies and mappings have a first-class project directory and only ontology_analyst loads them by default."
+        },
+        {
+          "url": "https://datus.ai/solutions/ontology/",
+          "detail": "Official product page demonstrates business concepts, properties, relationships and mappings to semantic definitions/source fields; explicitly notes the DOSI ontology reference is experimental."
+        }
+      ],
+      "scope": "The specific tutorial is under /dev/. Preserve the DOSI experimental runtime qualifier. Do not imply all Datus subagents load ontologies or that ontology support is a general OWL reasoner.",
+      "mode": "native",
+      "description": {
+        "en": "Released in Datus Agent 0.4.4, OntologyAnalyst explores Apache Ossie concepts and relationship roles, then queries mapped data through DOSI’s experimental ontology runtime.",
+        "zh": "Datus Agent 0.4.4 已发布 OntologyAnalyst，可探索 Apache Ossie 概念与关系角色，并通过 DOSI 的实验性本体运行时查询映射数据。"
+      },
+      "availability": "experimental",
+      "releaseSources": [
+        {
+          "url": "https://docs.datus.ai/dev/release_notes/#044",
+          "detail": "0.4.4 explicitly introduces built-in OntologyAnalyst using Apache Ossie concepts, relationship roles, enumeration values and grouping paths for metric and record queries, with project-level ontology/mapping files."
+        },
+        {
+          "url": "https://pypi.org/project/datus-agent/0.4.4/",
+          "detail": "Public Datus_ai package lists October 28, 2026 as release date and two downloadable release files; Apache-2.0 license."
+        },
+        {
+          "url": "https://datus.ai/blog/semantic-layer-lod-ontology/",
+          "detail": "Dated October release recap says Datus Agent 0.4.4 shipped a built-in OntologyAnalyst and DOSI 0.2.0 added ontology rules; corroborates the exact feature and release."
+        },
+        {
+          "url": "https://docs.datus.ai/dev/subagent/ontology_analyst/",
+          "detail": "Shows loading ontology/mapping files, selecting OntologyAnalyst and running role-aware concept/metric/record queries; documents DOSI runtime limitations."
+        }
+      ],
+      "release": {
+        "status": "experimental",
+        "sourceUrl": "https://docs.datus.ai/dev/release_notes/#044",
+        "note": "Datus Agent 0.4.4, publicly released October 28, 2026."
+      },
+      "status": "experimental"
+    },
+    {
+      "id": "data-agents/julius-ai",
+      "decision": "not_verified",
+      "reason": "No qualifying official ontology evidence found. Current documentation establishes a general research/analysis workspace, connectors and artifact creation.",
+      "sources": [
+        {
+          "url": "https://julius.ai/docs/get-started/welcome",
+          "detail": "Documents file and data analysis, database/warehouse/file connectors, teams and Data Explorer; targeted official-domain ontology search found no dedicated ontology modeling, mapping or reasoning capability."
+        }
+      ]
+    },
+    {
+      "id": "data-agents/langchain",
+      "decision": "include",
+      "reason": "Official API references expose RDF/OWL SPARQL question-answering and an Ontotext GraphDB wrapper accepting an ontology query or local RDF file.",
+      "sources": [
+        {
+          "url": "https://reference.langchain.com/python/langchain-community",
+          "detail": "The official package index includes GraphSparqlQAChain, RdfGraph, OntotextGraphDBGraph and OntotextGraphDBQAChain."
+        },
+        {
+          "url": "https://reference.langchain.com/python/langchain-community/graphs/ontotext_graphdb_graph/OntotextGraphDBGraph",
+          "detail": "Official constructor accepts query_endpoint, query_ontology, local_file and local_file_format; get_schema returns Turtle."
+        },
+        {
+          "url": "https://reference.langchain.com/python/langchain-community/graphs/rdf_graph/RdfGraph",
+          "detail": "RDFlib wrapper handles source files or SPARQL query/update endpoints and loads graph schema."
+        },
+        {
+          "url": "https://www.ontotext.com/blog/natural-language-querying-of-graphdb-in-langchain/",
+          "detail": "Integration provider documents supplying ontology classes/properties via SPARQL CONSTRUCT or RDF files; Turtle ontology is fed to the LLM to generate SPARQL."
+        }
+      ],
+      "scope": "An ontology integration/building block, not a standalone native ontology management system. The implementation is in langchain-community, not solely the core langchain package.",
+      "mode": "integration",
+      "description": {
+        "en": "Use released, now-archived langchain-community components to connect RDF/OWL ontologies and Ontotext GraphDB to SPARQL question-answering workflows.",
+        "zh": "通过已发布、现已归档的 langchain-community 组件，将 RDF/OWL 本体及 Ontotext GraphDB 接入 SPARQL 问答工作流。"
+      },
+      "releaseSources": [
+        {
+          "url": "https://pypi.org/project/langchain-community/0.4.2/",
+          "detail": "Public PyPI 0.4.2 release supplies wheel and source distribution, pip installation, Python >=3.10 and <4 requirements, and a maintainer notice that the package is sunset/archived. Latest upload is May 22, 2026 and archival June 24, 2026."
+        },
+        {
+          "url": "https://github.com/langchain-ai/langchain-community/releases",
+          "detail": "Official latest release langchain-community==0.4.2 points to tag libs/community/v0.4.2, commit 7c10a5fa327f6aaaf7c932822a9e5d144891406e, and explicitly announces sunsetting."
+        },
+        {
+          "url": "https://reference.langchain.com/python/langchain-community/graphs/ontotext_graphdb_graph/OntotextGraphDBGraph",
+          "detail": "Generated reference marks the class since v0.3 and exposes query_endpoint, query_ontology, local RDF-file inputs and Turtle schema retrieval. Search-reader results expose the API despite intermittent direct page fetch errors."
+        },
+        {
+          "url": "https://reference.langchain.com/python/langchain-community",
+          "detail": "Official API index lists RdfGraph, OntotextGraphDBGraph, GraphSparqlQAChain and OntotextGraphDBQAChain; the latter chains generate SPARQL against RDF/OWL or GraphDB."
+        },
+        {
+          "url": "https://www.ontotext.com/blog/natural-language-querying-of-graphdb-in-langchain/",
+          "detail": "Integration provider's February 2024 tutorial (updated November 2025) imports OntotextGraphDBGraph, supplies ontology via SPARQL CONSTRUCT or RDF file, grounds an LLM with classes/properties and executes generated SPARQL. It documents actual usage years before this audit."
+        }
+      ],
+      "release": {
+        "status": "released",
+        "sourceUrl": "https://pypi.org/project/langchain-community/0.4.2/",
+        "note": "langchain-community 0.4.2 (PyPI wheel/sdist published May 22, 2026; archived June 24, 2026); API references mark ontology wrapper since v0.3"
+      },
+      "status": "archived"
+    },
+    {
+      "id": "data-agents/textql",
+      "decision": "include",
+      "reason": "TextQL has a named native Ontology product: version-controlled business knowledge, relationships, definitions and executable .tql queries used by Ana.",
+      "sources": [
+        {
+          "url": "https://www.textql.com/blog/ontology-ga",
+          "detail": "October 1, 2026 announcement establishes GA, a file-tree knowledge environment and bidirectional Git sync. Definitions, documentation, methods and executable .tql queries are reused by chats, playbooks and agents."
+        },
+        {
+          "url": "https://www.textql.com/blog/ontology-v3",
+          "detail": "May 21, 2026 technical release documents entity relationship discovery, persistent business knowledge graph, Git-backed repository and .tql semantic modeling with human-reviewed proposed changes."
+        },
+        {
+          "url": "https://www.textql.com/products/ontology",
+          "detail": "Current product page presents business definitions, context, playbooks, permissions and cross-agent reuse as the native Ontology product."
+        }
+      ],
+      "scope": "This is TextQL’s business-knowledge ontology product; do not assert RDF/OWL conformance or a standalone logical reasoner.",
+      "mode": "native",
+      "description": {
+        "en": "Generally available TextQL Ontology maintains Git-backed business definitions, entity relationships and executable .tql queries for Ana to inspect and reuse.",
+        "zh": "已正式发布的 TextQL Ontology 以 Git 管理业务定义、实体关系及可执行 .tql 查询，供 Ana 检查与复用。"
+      },
+      "releaseSources": [
+        {
+          "url": "https://www.textql.com/blog/ontology-ga",
+          "detail": "October 1, 2026 announcement explicitly states Ontology is generally available to all TextQL customers; documents file-tree business knowledge, executable queries and bidirectional Git sync."
+        },
+        {
+          "url": "https://www.textql.com/blog/ontology-v3",
+          "detail": "May 21, 2026 release explicitly ships Ontology 3.0, persistent entity relationship knowledge, a Git-backed repository, .tql and human review of proposed ontology updates."
+        }
+      ],
+      "release": {
+        "status": "released",
+        "sourceUrl": "https://www.textql.com/blog/ontology-ga",
+        "note": "TextQL Ontology GA October 1, 2026; Ontology 3.0 shipped May 21, 2026."
+      },
+      "status": "ga"
+    },
+    {
+      "id": "data-agents/wrenai",
+      "decision": "include",
+      "reason": "Official engineering material explicitly identifies its MDL graph as an ontology and describes meaningful business relationships beyond database keys; current docs implement the mappings and relationship definitions.",
+      "sources": [
+        {
+          "url": "https://www.getwren.ai/post/how-we-design-our-semantic-engine-for-llms-the-backbone-of-the-semantic-layer-for-llm-architecture",
+          "detail": "The official technical article defines entity/property relationships as an ontology, explains semantic relationships beyond PK/FK structure, and explicitly ties graph-based ontology modeling to Wren Engine MDL."
+        },
+        {
+          "url": "https://docs.getwren.ai/oss/concepts/what_is_mdl",
+          "detail": "Current docs describe the machine-readable business meaning contract, entity relations, logical models over physical tables/SQL, reusable calculations and query planning."
+        },
+        {
+          "url": "https://docs.getwren.ai/oss/reference/mdl",
+          "detail": "Documents physical-table/ref_sql mappings, typed columns, model relationships, cardinalities and calculated fields; relationship conditions are equality joins."
+        }
+      ],
+      "scope": "Classify as an analytical/business ontology implemented in MDL. No RDF/OWL standards or general logical entailment are established. The explicit ontology framing is in official engineering material; current schema remains data-model based.",
+      "mode": "native",
+      "description": {
+        "en": "Released MDL models business entities, semantic relationships, calculations and source mappings that guide agent SQL generation.",
+        "zh": "已发布的 MDL 通过业务实体、语义关系、计算与数据源映射，为 Agent 生成 SQL 提供语义约束。"
+      },
+      "releaseSources": [
+        {
+          "url": "https://www.getwren.ai/post/how-we-design-our-semantic-engine-for-llms-the-backbone-of-the-semantic-layer-for-llm-architecture",
+          "detail": "Official engineering article published August 20, 2024 and updated December 18, 2025 explicitly ties graph/ontology relationships to Wren MDL and its semantic engine."
+        },
+        {
+          "url": "https://docs.getwren.ai/oss/reference/mdl",
+          "detail": "Current reference documents logical models, typed columns, source mappings, equality-based relationship conditions/cardinalities and calculated fields. Direct traversal handles in arbitrary SQL remain unsupported; supported calculations traverse declared relationships."
+        },
+        {
+          "url": "https://github.com/Canner/WrenAI/releases/tag/wren-v0.18.0",
+          "detail": "Public November 10, 2026 release includes governed project-bound agent/MCP and fixes for source-column mappings and semantic-model expansion, confirming shipped use of those model surfaces."
+        },
+        {
+          "url": "https://docs.getwren.ai/oss/get_started/installation",
+          "detail": "Public installation procedure and bundled sample workflow provide a usable entry to the released open-source engine; docs state OSS/commercial use the same MDL and engine."
+        }
+      ],
+      "release": {
+        "status": "released",
+        "sourceUrl": "https://github.com/Canner/WrenAI/releases/tag/wren-v0.18.0",
+        "note": "Released open-source MDL/semantic engine; public wren-v0.18.0 release dated November 10, 2026."
+      },
+      "status": "released"
+    },
+    {
+      "id": "data-platforms/databricks",
+      "decision": "include",
+      "reason": "Genie Ontology combines governed modeled business definitions with learned calculations, business rules and data relationships, ranks authoritative meanings, and supplies context to agents.",
+      "sources": [
+        {
+          "url": "https://www.databricks.com/blog/announcing-ga-genie-ontology",
+          "detail": "GA announcement describes learned ontology snippets (rules/calculations/relationships), modeled Metric Views/Domains/Pages and OntoRank authority-aware selection."
+        },
+        {
+          "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november",
+          "detail": "November 9 release note explicitly declares Genie Ontology generally available and distinguishes modeled Unity Catalog semantics from learned knowledge."
+        }
+      ],
+      "scope": "Generally available: official product notes November 9, 2026 and GA announcement November 11, 2026. This does not transfer automatically to the separate Unity Catalog OSS entry.",
+      "mode": "native",
+      "description": {
+        "en": "Genie Ontology combines governed business definitions with continuously learned rules, calculations and data relationships, supplying authoritative context to Genie and external agents; now generally available.",
+        "zh": "Genie Ontology 将受治理的业务定义与持续学习的规则、计算逻辑和数据关系结合，为 Genie 及外部 Agent 提供权威上下文；现已正式可用。"
+      },
+      "releaseSources": [
+        {
+          "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/november",
+          "detail": "Section Genie Ontology is now generally available, dated November 9, 2026, identifies it as the context layer combining modeled Unity Catalog semantics and learned business knowledge for Genie and other agents."
+        },
+        {
+          "url": "https://docs.databricks.com/aws/en/genie/genie-ontology/",
+          "detail": "Current product documentation describes Genie Ontology as a released context layer with modeled and learned knowledge."
+        }
+      ],
+      "release": {
+        "status": "released",
+        "sourceUrl": "https://docs.databricks.com/aws/en/release-notes/product/2026/november",
+        "note": "The product release notes explicitly declare Genie Ontology generally available on November 9, 2026."
+      },
+      "status": "ga"
+    },
+    {
+      "id": "data-platforms/motherduck",
+      "decision": "not_verified",
+      "reason": "Reviewed official capability is Guides: warehouse-resident Markdown context, SQL/MCP management and metric/join instructions. A distinct ontology concept model or documented ontology integration was not verified.",
+      "sources": [
+        {
+          "url": "https://motherduck.com/blog/context-belongs-in-the-warehouse/",
+          "detail": "Guides are versioned/queryable Markdown documents with catalog references, metric definitions, join guidance and examples; they are a context layer."
+        },
+        {
+          "url": "https://motherduck.com/blog/AI-writes-the-semantic-layer/",
+          "detail": "Official experiment uses Malloy analytical models and Markdown plus SQL; it does not establish a MotherDuck ontology feature."
+        }
+      ]
+    },
+    {
+      "id": "data-platforms/snowflake",
+      "decision": "include",
+      "reason": "Business Ontology defines governed concepts, relationships, policies and canonical meanings across domains, with representations linking ontology nodes to data objects/semantic-view metrics.",
+      "sources": [
+        {
+          "url": "https://www.snowflake.com/en/developers/guides/getting-started-with-business-ontology/",
+          "detail": "Current guide states Private Preview, shows domains, entity/metric/policy concepts, typed relationships and representations to semantic-view objects, plus ontology-first Cortex Agent lookup."
+        }
+      ],
+      "scope": "Private Preview, selected accounts, as explicitly stated in current official getting-started guide. Semantic Views compute metrics; changing ontology text does not change metric SQL.",
+      "mode": "native",
+      "description": {
+        "en": "Business Ontology links approved business concepts, relationships and policies to implementing data and semantic-view metrics; currently Private Preview for selected accounts.",
+        "zh": "Business Ontology 将经审批的业务概念、关系和政策关联到底层数据与语义视图指标；目前为面向选定账户的私有预览。"
+      },
+      "availability": "private_preview",
+      "releaseSources": [
+        {
+          "url": "https://www.snowflake.com/en/developers/guides/getting-started-with-business-ontology/",
+          "detail": "The Overview states Business Ontology is currently in Private Preview, available to selected accounts. The guide has concrete ontology SQL workflows, but public documentation does not make this private preview publicly available."
+        }
+      ],
+      "followUp": {
+        "en": "Snowflake announces Public Preview or general availability of Business Ontology with ordinary eligible-account enablement, rather than selection/invitation.",
+        "zh": "等待 Business Ontology 明确进入公开预览或正式可用，不再限制为选定账户。"
+      },
+      "tracking": true,
+      "status": "private-preview"
+    },
+    {
+      "id": "etl-elt-tools/airbyte",
+      "decision": "not_verified",
+      "reason": "Chat With Your Schema 虽称 ontology tools，当前已交付的是连接器目录、外键标注与同步流选择；可搜索业务模型在该文章中仍列为后续目标。",
+      "sources": [
+        {
+          "url": "https://docs.airbyte.com/",
+          "detail": "已查官方复制与 Context Layer 文档、Ontology 文章及 Chat With Your Schema；未核实业务本体产品能力。"
+        },
+        {
+          "url": "https://airbyte.com/blog/chat-with-schema",
+          "detail": "已查官方复制与 Context Layer 文档、Ontology 文章及 Chat With Your Schema；未核实业务本体产品能力。"
+        },
+        {
+          "url": "https://docs.airbyte.com/platform/context-layer/search",
+          "detail": "已查官方复制与 Context Layer 文档、Ontology 文章及 Chat With Your Schema；未核实业务本体产品能力。"
+        }
+      ]
+    },
+    {
+      "id": "etl-elt-tools/apache-flink",
+      "decision": "not_verified",
+      "reason": "流批处理与 Table API Schema 本身不构成业务本体定义；本轮官方资料未提供明确收录证据。",
+      "sources": [
+        {
+          "url": "https://nightlies.apache.org/flink/flink-docs-lts/",
+          "detail": "已查官方 DataStream、Table/SQL、状态、事件时间与 Connectors 概览，并定向搜索 RDF/本体；未核实直接能力。"
+        }
+      ]
+    },
+    {
+      "id": "etl-elt-tools/apache-kafka",
+      "decision": "not_verified",
+      "reason": "事件流及通用连接器可传输各种数据，但没有直接证据表明 Kafka 提供本体定义、映射或推理功能。",
+      "sources": [
+        {
+          "url": "https://kafka.apache.org/documentation/",
+          "detail": "已查官方事件流、Connect 与 Streams 文档目录，并定向搜索 RDF/本体；未核实直接能力。"
+        }
+      ]
+    },
+    {
+      "id": "etl-elt-tools/dbt",
+      "decision": "not_verified",
+      "reason": "本项为 dbt 数据转换工具；Semantic Layer 的实体关系与本体证据应归入现有 semantic-layer/dbt-semantic-layer 卡片，避免跨产品重复归属。",
+      "sources": [
+        {
+          "url": "https://docs.getdbt.com/docs/introduction",
+          "detail": "已查转换框架概览、Semantic Models 与官方本体文章；发现的本体证据属于独立 Semantic Layer 产品。"
+        },
+        {
+          "url": "https://docs.getdbt.com/docs/build/semantic-models",
+          "detail": "已查转换框架概览、Semantic Models 与官方本体文章；发现的本体证据属于独立 Semantic Layer 产品。"
+        },
+        {
+          "url": "https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026",
+          "detail": "已查转换框架概览、Semantic Models 与官方本体文章；发现的本体证据属于独立 Semantic Layer 产品。"
+        }
+      ]
+    },
+    {
+      "id": "etl-elt-tools/fivetran",
+      "decision": "not_verified",
+      "reason": "所查资料支持源数据同步与管线管理；未发现该 Fivetran 连接与复制工具直接建模本体或集成本体操作的明确证据。",
+      "sources": [
+        {
+          "url": "https://fivetran.com/docs/getting-started",
+          "detail": "已查官方数据管线入门与产品文档，并定向搜索本体；未核实直接能力。"
+        }
+      ]
+    },
+    {
+      "id": "etl-elt-tools/llamaparse",
+      "decision": "not_verified",
+      "reason": "文档解析及按 JSON Schema 提取结构化字段不等于业务本体建模；不能把独立 LlamaIndex Framework 的知识图能力归给 LlamaParse。",
+      "sources": [
+        {
+          "url": "https://developers.llamaindex.ai/llamaparse/parse/",
+          "detail": "已查官方 Parse、Extract、Index 功能及 FAQ；未核实 LlamaParse 本身的本体能力。"
+        },
+        {
+          "url": "https://developers.llamaindex.ai/llamaparse/general/faq/",
+          "detail": "已查官方 Parse、Extract、Index 功能及 FAQ；未核实 LlamaParse 本身的本体能力。"
+        },
+        {
+          "url": "https://developers.llamaindex.ai/llamaparse/extract/",
+          "detail": "已查官方 Parse、Extract、Index 功能及 FAQ；未核实 LlamaParse 本身的本体能力。"
+        }
+      ]
+    },
+    {
+      "id": "etl-elt-tools/sqlmesh",
+      "decision": "not_verified",
+      "reason": "所查资料为转换模型生命周期与执行规划；普通数据模型及任意 Python 扩展不构成本体能力证据。",
+      "sources": [
+        {
+          "url": "https://sqlmesh.readthedocs.io/en/stable/",
+          "detail": "已查官方 SQL/Python 模型、计划、环境及集成目录，并定向搜索本体；未核实直接能力。"
+        }
+      ]
+    },
+    {
+      "id": "etl-elt-tools/unstructured",
+      "decision": "not_verified",
+      "reason": "Document Element Ontology 用于标题、段落、表格等文档元素分类；普通字段提取及命名实体抽取不足以证明业务概念关系本体。",
+      "sources": [
+        {
+          "url": "https://docs.unstructured.io/transform/first-request",
+          "detail": "已查官方 Parse/Extract、NER 与 Document Element Ontology 介绍；未核实业务本体模型能力。"
+        },
+        {
+          "url": "https://unstructured.io/events/pushing-the-boundaries-of-document-transformation-quality",
+          "detail": "已查官方 Parse/Extract、NER 与 Document Element Ontology 介绍；未核实业务本体模型能力。"
+        },
+        {
+          "url": "https://unstructured.io/pricing/",
+          "detail": "已查官方 Parse/Extract、NER 与 Document Element Ontology 介绍；未核实业务本体模型能力。"
+        }
+      ]
+    },
+    {
+      "id": "graph-database/nebulagraph",
+      "decision": "not_verified",
+      "reason": "Official sources describe NebulaGraph as the storage/query substrate beneath an ontology and generic richer graph modeling; no distinct ontology management, semantic mapping/rule execution or formal ontology integration satisfying the threshold was verified.",
+      "sources": [
+        {
+          "url": "https://www.nebula-graph.com.cn/posts/ai-and-ontology",
+          "detail": "November 24 CTO article separates ontology meaning, knowledge-graph facts and database storage/query; says OWL/SHACL-related capabilities are not fully implemented and rules/actions are an evolution direction."
+        },
+        {
+          "url": "https://nebula-graph.io/posts/nebulagraph-enterprise-v5.3-graph-native-intelligence-for-the-ontology-driven-ai-era",
+          "detail": "Enterprise v5.3 describes SET/MAP types, graph algorithms, aggregation and SubGraph as infrastructure for externally defined ontology-driven applications."
+        }
+      ]
+    },
+    {
+      "id": "graph-database/neo4j",
+      "decision": "include",
+      "reason": "Neo4j Labs neosemantics (n10s) is a documented extension for RDF/OWL/RDFS/SKOS ontology import/export, model mapping, SHACL validation and basic inference. This is extension capability, not plain core graph storage.",
+      "sources": [
+        {
+          "url": "https://neo4j.com/labs/neosemantics/",
+          "detail": "Official Labs page lists ontology import/export, model mapping, SHACL and basic inference, and limits deployment to self-hosted Neo4j."
+        },
+        {
+          "url": "https://neo4j.com/labs/neosemantics/4.3/importing-ontologies/",
+          "detail": "Ontology loader imports class/property declarations, hierarchies, domain/range and OWL restrictions; other ontology elements are ignored by that loader."
+        }
+      ],
+      "scope": "n10s extension for self-hosted CE/EE; official page explicitly says it is not available in Aura. Appropriate version compatibility is required.",
+      "mode": "extension",
+      "description": {
+        "en": "Use the self-hosted Neo4j Labs n10s extension to import OWL/RDFS/SKOS, map RDF, validate SHACL and run basic inference; not available in Aura.",
+        "zh": "通过自托管 Neo4j Labs n10s 扩展导入 OWL/RDFS/SKOS、映射 RDF、校验 SHACL 并执行基础推理；不适用于 Aura。"
+      },
+      "releaseSources": [
+        {
+          "url": "https://github.com/neo4j-labs/neosemantics/releases/tag/2025.06.1",
+          "detail": "Public plugin release 2025.06.1 with release assets; the release describes a Jackson CVE bug fix."
+        },
+        {
+          "url": "https://github.com/neo4j-labs/neosemantics/blob/2025.06.1/README.md",
+          "detail": "Tagged README establishes the ontology/SHACL/mapping/inference capabilities and instructs users to install the release JAR in Neo4j's plugins folder or through Desktop."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/neo4j-labs/neosemantics/2025.06.1/pom.xml",
+          "detail": "Release POM names artifact neosemantics 2025.06.1 and Neo4j dependency 2025.06.2; choose a compatible plugin/database pair, rather than assuming compatibility with every current Neo4j version."
+        },
+        {
+          "url": "https://neo4j.com/labs/neosemantics/",
+          "detail": "Official availability section explicitly supports self-hosted Community and Enterprise editions, excludes Aura, and instructs downloading the appropriate database-compatible release."
+        }
+      ],
+      "release": {
+        "status": "released",
+        "sourceUrl": "https://github.com/neo4j-labs/neosemantics/releases/tag/2025.06.1",
+        "note": "neosemantics/n10s 2025.06.1; tagged build declares Neo4j dependency 2025.06.2"
+      },
+      "status": "released"
+    },
+    {
+      "id": "graph-database/puppygraph",
+      "decision": "include",
+      "reason": "PuppyGraph explicitly exposes a business entity/relationship ontology over source tables, with named/aliased types, semantic descriptions, source-field mappings and typed endpoints that ground agent queries.",
+      "sources": [
+        {
+          "url": "https://www.puppygraph.com/",
+          "detail": "Current product page explicitly calls the shared business entity/relationship model an ontology, and says invalid entity/relationship references are rejected."
+        },
+        {
+          "url": "https://docs.puppygraph.com/modeling/building-a-graph/",
+          "detail": "Documents sourceFieldName-to-targetFieldName mappings, entity type aliases, directional typed relationship endpoints and semantic descriptions supplied to AI chat."
+        },
+        {
+          "url": "https://docs.puppygraph.com/modeling/apache-ossie/",
+          "detail": "Documented import/export of graph schema as Apache Ossie semantic models; datasets map to nodes and relationships to edges, with explicit round-trip limits."
+        }
+      ],
+      "scope": "Current graph-modeling capability; ontology here is a virtual business graph model, not a verified OWL/SHACL reasoner. Ossie round trips have documented omissions.",
+      "mode": "native",
+      "description": {
+        "en": "Map source tables to a virtual business entity and relationship ontology, with typed endpoints, semantic descriptions and Apache Ossie interchange.",
+        "zh": "将源表映射为虚拟业务实体与关系本体，定义带类型的关系端点与语义说明，并支持 Apache Ossie 交换。"
+      },
+      "releaseSources": [
+        {
+          "url": "https://docs.puppygraph.com/releases/",
+          "detail": "PuppyGraph 1.13.0 (2026-09-30) added Apache Ossie graph-schema export and renamed the prior OSI import. 1.20.0 (2026-11-18) supports top-level Ossie 0.2.0 import; 1.20.1 (2026-11-22) improves Ossie compatibility."
+        },
+        {
+          "url": "https://docs.puppygraph.com/modeling/building-a-graph/",
+          "detail": "Published modeling guide documents entity and relationship types, source table/field mappings, typed endpoints, aliases and semantic descriptions."
+        },
+        {
+          "url": "https://docs.puppygraph.com/modeling/apache-ossie/",
+          "detail": "Published guide explains graph-schema export and upload/import of Apache Ossie models and the limits of round trips."
+        },
+        {
+          "url": "https://docs.puppygraph.com/getting-started/launching-puppygraph-in-docker/",
+          "detail": "Official public quickstart distributes the product as puppygraph/puppygraph Docker images for local use."
+        }
+      ],
+      "release": {
+        "status": "released",
+        "sourceUrl": "https://docs.puppygraph.com/releases/",
+        "note": "The relevant modeling and Apache Ossie exchange are explicitly present in numbered public PuppyGraph product releases, not just current marketing or unversioned docs."
+      },
+      "status": "released"
+    },
+    {
+      "id": "graph-database/tigergraph",
+      "decision": "include",
+      "reason": "The vendor's GraphRAG toolkit explicitly builds or accepts concept ontologies, supports domain-specific entity/relationship definitions and can enforce them during extraction; it is more than graph storage alone.",
+      "sources": [
+        {
+          "url": "https://github.com/tigergraph/graphrag",
+          "detail": "Knowledge Graph Query section explicitly builds or accepts a concept ontology. The llm extractor supports domain schemas and strict_mode drops entities/relationships outside them; customization defines canonical entity types and edge verbs."
+        }
+      ],
+      "scope": "Separate vendor GraphRAG toolkit requiring TigerGraph DB 4.2+ and an LLM. Repository states self-service/as-is support limits; do not imply core OWL reasoning.",
+      "mode": "integration",
+      "description": {
+        "en": "Use the official GraphRAG toolkit to build or supply a domain concept ontology, guide entity and relationship extraction, and retrieve connected context from TigerGraph.",
+        "zh": "使用官方 GraphRAG 工具包生成或提供领域概念本体，指导实体与关系抽取，并从 TigerGraph 检索相互关联的上下文。"
+      },
+      "releaseSources": [
+        {
+          "url": "https://github.com/tigergraph/graphrag/releases/tag/v2.0.4",
+          "detail": "Public immutable release v2.0.4, tag ba5f13c, shown as the latest published release in the official release list."
+        },
+        {
+          "url": "https://github.com/tigergraph/graphrag/blob/v2.0.4/README.md",
+          "detail": "Release-tagged README says GraphRAG identifies concepts/builds an ontology or accepts a supplied concept ontology. It provides Docker Compose/Kubernetes deployment instructions and requires TigerGraph DB 4.2+ plus an LLM. The disclaimer limits official support and identifies self-service/as-is functionality."
+        },
+        {
+          "url": "https://github.com/tigergraph/graphrag/releases/tag/v1.4.0",
+          "detail": "The May 2026 immutable release explicitly introduced schema-aware knowledge graphs: declare or generate domain schema and ingest into the declared vertex/edge types. This corroborates released domain-model functionality beyond a generic GraphRAG announcement."
+        }
+      ],
+      "release": {
+        "status": "released",
+        "sourceUrl": "https://github.com/tigergraph/graphrag/releases/tag/v2.0.4",
+        "note": "TigerGraph GraphRAG v2.0.4 (public immutable release); schema-aware graph construction explicitly released in v1.4.0"
+      },
+      "status": "released"
+    },
+    {
+      "id": "lake-format/apache-hudi",
+      "decision": "not_verified",
+      "reason": "官方概览介绍开放湖仓表格式与表服务；这些功能没有直接给出业务概念、关系或 RDF/OWL 建模。",
+      "sources": [
+        {
+          "url": "https://hudi.apache.org/docs/overview/",
+          "detail": "已查官方表类型、增量管线、事务、索引与查询引擎集成；未核实明确本体能力。"
+        }
+      ]
+    },
+    {
+      "id": "lake-format/apache-iceberg",
+      "decision": "not_verified",
+      "reason": "官方文档定位为分析数据的开放表格式；表 Schema 和 REST Catalog 本身不能证明业务本体建模。",
+      "sources": [
+        {
+          "url": "https://iceberg.apache.org/docs/latest/",
+          "detail": "已查官方表格式概览、Schema 演进、分区、版本与引擎集成；未核实明确本体能力。"
+        }
+      ]
+    },
+    {
+      "id": "lake-format/apache-paimon",
+      "decision": "not_verified",
+      "reason": "官方概览显示湖表存储与查询能力；普通表 Schema 和向量检索未达到本轮本体收录标准。",
+      "sources": [
+        {
+          "url": "https://paimon.apache.org/docs/master/",
+          "detail": "已查官方批流湖表、主键表、Schema 演进、向量与多模态功能；未核实明确本体能力。"
+        }
+      ]
+    },
+    {
+      "id": "lake-format/delta-lake",
+      "decision": "not_verified",
+      "reason": "公开功能集中于湖表事务与数据访问；未发现符合本轮标准的本体建模或专用本体集成证据。",
+      "sources": [
+        {
+          "url": "https://docs.delta.io/",
+          "detail": "已查官方 ACID、Schema、时间旅行、批流与连接器概览；未核实明确本体能力。"
+        }
+      ]
+    },
+    {
+      "id": "scheduler/apache-airflow",
+      "decision": "not_verified",
+      "reason": "任务依赖图与通用数据系统 Provider 不等同业务概念关系模型；本轮未核实明确本体功能或专用集成。",
+      "sources": [
+        {
+          "url": "https://airflow.apache.org/docs/",
+          "detail": "已查官方 DAG/任务文档与活跃 Provider 目录，并搜索本体/Palantir；未核实专用本体操作。"
+        }
+      ]
+    },
+    {
+      "id": "scheduler/dagster",
+      "decision": "not_verified",
+      "reason": "Definitions 文档出现 ontology 一词用于旧版代码组织方式；这是资产/任务定义的结构，不是业务本体建模。",
+      "sources": [
+        {
+          "url": "https://dagster.io/docs",
+          "detail": "已查官方资产、资源、依赖、调度与 Definitions API；未核实业务本体功能。"
+        },
+        {
+          "url": "https://dagster.io/docs/api/dagster/definitions",
+          "detail": "已查官方资产、资源、依赖、调度与 Definitions API；未核实业务本体功能。"
+        }
+      ]
+    },
+    {
+      "id": "scheduler/prefect",
+      "decision": "not_verified",
+      "reason": "工作流及依赖图描述执行过程；所查官方资料未给出业务本体建模或专用本体集成证据。",
+      "sources": [
+        {
+          "url": "https://www.prefect.io/docs/v3/get-started",
+          "detail": "已查官方 Python Flow/Task、状态、调度与集成概览，并搜索本体/Palantir；未核实直接能力。"
+        }
+      ]
+    },
+    {
+      "id": "semantic-layer/cube",
+      "decision": "not_verified",
+      "reason": "No qualifying dedicated ontology capability found. Current official material describes metric/dimension/join models and descriptive ontology definitions retrieved through generic MCP connectors.",
+      "sources": [
+        {
+          "url": "https://cube.dev/blog/the-context-layer-needs-a-semantic-layer",
+          "detail": "Distinguishes executable semantic metrics from descriptive ontologies/entity definitions read through MCP connectors. Mentions reading an entities document; does not establish a dedicated ontology modeling or mapping surface."
+        },
+        {
+          "url": "https://cube.dev/product/ai-context-layer",
+          "detail": "Lists metrics/dimensions/joins/access rules, business glossary and guidance, lineage and generic external context through MCP Connectors."
+        }
+      ]
+    },
+    {
+      "id": "semantic-layer/dbt-semantic-layer",
+      "decision": "include",
+      "reason": "Official dbt engineering material explicitly documents its metrics, dimensions, entities and relationships as a structured ontology used by MetricFlow.",
+      "sources": [
+        {
+          "url": "https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026",
+          "detail": "The April 7, 2026 official technical article explicitly calls dbt Semantic Layer ontology-driven and says MetricFlow handles deterministic query generation from the modeled definitions."
+        },
+        {
+          "url": "https://docs.getdbt.com/docs/build/semantic-models",
+          "detail": "Semantic models are connected by entities in a graph used for metric calculations; YAML annotations define the graph. This confirms the concrete analytical implementation behind the official ontology terminology."
+        }
+      ],
+      "scope": "Scope to the dbt Semantic Layer product, not dbt Core by vendor ownership. This is an analytical ontology; do not claim OWL/RDF reasoning or a separate general-purpose ontology editor.",
+      "mode": "native",
+      "description": {
+        "en": "Defines an analytical ontology of metrics, dimensions, entities and relationships; MetricFlow compiles modeled questions into SQL.",
+        "zh": "以指标、维度、实体及其关系定义分析本体，由 MetricFlow 将已建模问题编译为 SQL。"
+      },
+      "releaseSources": [
+        {
+          "url": "https://docs.getdbt.com/docs/dbt-versions/2023-release-notes",
+          "detail": "October 2023 Semantic layer GA entry announces the dbt Semantic Layer generally available with MetricFlow-era APIs and integrations."
+        },
+        {
+          "url": "https://docs.getdbt.com/docs/use-dbt-semantic-layer/setup-sl",
+          "detail": "Current setup guide lists Starter, Enterprise and Enterprise+ accounts, all tenant configurations, and free-trial access; provides environment, credentials and token setup."
+        },
+        {
+          "url": "https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026",
+          "detail": "April 7, 2026 engineering article explicitly calls the dbt Semantic Layer a structured ontology of metrics, dimensions, entities and their relationships; MetricFlow generates the queries."
+        },
+        {
+          "url": "https://docs.getdbt.com/docs/build/semantic-models",
+          "detail": "Current concrete implementation defines entity-linked semantic models with YAML annotations and uses MetricFlow for metric queries."
+        }
+      ],
+      "release": {
+        "status": "released",
+        "sourceUrl": "https://docs.getdbt.com/docs/dbt-versions/2023-release-notes",
+        "note": "The analytical ontology is the existing released Semantic Layer/MetricFlow modeling and query functionality, rather than a future separate ontology product."
+      },
+      "status": "ga"
+    },
+    {
+      "id": "semantic-layer/dosi",
+      "decision": "include",
+      "reason": "Explicit Apache Ossie ontology loading, concept mappings, role-aware paths and concept-path querying are implemented in the native runtime.",
+      "sources": [
+        {
+          "url": "https://dosi.datus.ai/reference/ontology/",
+          "detail": "The reference labels the surface experimental. A mapping document connects one ontology to one semantic model; lowering produces a core Ossie model plus ConceptMap. describe exposes concepts and mapped properties; paths lists relationship roles and equivalences. select/query accept concept paths. EntityTypes, ValueTypes, derived subtypes and closed string domains are documented."
+        },
+        {
+          "url": "https://dosi.datus.ai/lineage/",
+          "detail": "The ontology overlay adds mapped concept nodes and relationship edges over physical tables, datasets and metrics."
+        }
+      ],
+      "scope": "Preserve the experimental qualifier. Supported lowering is selective; n-ary/unmapped constructs are reported. No general OWL reasoner or arbitrary business-rule enforcement should be claimed.",
+      "mode": "native",
+      "description": {
+        "en": "Publicly released experimental Apache Ossie ontology support maps business concepts, relationship roles and value domains to semantic models and concept-path SQL queries.",
+        "zh": "已公开发布的实验性 Apache Ossie 本体支持，将业务概念、关系角色及值域映射到语义模型，并通过概念路径生成 SQL 查询。"
+      },
+      "availability": "experimental",
+      "releaseSources": [
+        {
+          "url": "https://dosi.datus.ai/release-notes/#0114",
+          "detail": "0.1.14 explicitly ships ontology loading from mapping documents and Python Engine.describe/paths/concept-path querying, marked experimental. 0.2.0 ships experimental derived subtypes and ontology-aware MCP reload."
+        },
+        {
+          "url": "https://pypi.org/project/dosi-engine/0.2.0/",
+          "detail": "Datus_ai-owned public package records October 28, 2026 release and downloadable Linux x86_64/ARM64 and macOS ARM64 wheels. Release history also lists 0.1.14 on October 23 and 0.2.2 on November 18."
+        },
+        {
+          "url": "https://dosi.datus.ai/reference/ontology/",
+          "detail": "Current reference is explicitly experimental, documents concept mappings, role-aware paths, value domains, derived subtypes and concept-path SQL queries, and lists selectively lowered constructs and limitations."
+        }
+      ],
+      "release": {
+        "status": "experimental",
+        "sourceUrl": "https://dosi.datus.ai/release-notes/#0114",
+        "note": "DOSI 0.1.14 publicly published October 23, 2026 includes mapping-document loading and Python concept browsing/path queries; 0.2.0 publicly published October 28 adds derived ontology subtypes; current public wheel 0.2.2 dated November 18."
+      },
+      "status": "experimental"
+    },
+    {
+      "id": "semantic-layer/honeydew",
+      "decision": "not_verified",
+      "reason": "No qualifying ontology-specific evidence found beyond its documented semantic entity, granularity, source and join models.",
+      "sources": [
+        {
+          "url": "https://honeydew.ai/modeling/",
+          "detail": "Models business objects such as Customer/Transaction and their connections, together with metrics."
+        },
+        {
+          "url": "https://honeydew.ai/docs/modeling/entities",
+          "detail": "Defines an entity by shared granularity/key and source data, including virtual entities derived from another semantic entity."
+        },
+        {
+          "url": "https://honeydew.ai/docs/modeling/relations",
+          "detail": "Relations specify source/destination fields or SQL expressions and control joins, filters and aggregation."
+        }
+      ]
+    },
+    {
+      "id": "semantic-layer/relationalai",
+      "decision": "include",
+      "reason": "Native executable ontology explicitly models domain concepts, typed properties, relationships, hierarchy and logical rules over data.",
+      "sources": [
+        {
+          "url": "https://docs.relational.ai/build/modeling/declare-concepts/",
+          "detail": "Model.Concept declares domain types such as Customer, Order and Shipment, with identity schemes, inheritance and model inspection."
+        },
+        {
+          "url": "https://docs.relational.ai/build/agents/start-with-a-coding-agent/",
+          "detail": "The official /rai-ontology workflow defines concepts and relationships in model/schema.py, maps Snowflake source tables in model/sources.py, deploys and queries the model."
+        },
+        {
+          "url": "https://www.relational.ai/post/relationalai-decision-intelligence-in-any-agent",
+          "detail": "November 23, 2026 release explicitly exposes the ontological model and its reasoning tools through the app MCP server."
+        },
+        {
+          "url": "https://www.relational.ai/",
+          "detail": "Shows rules-based reasoning as Full access and graph, predictive and prescriptive reasoning as In preview."
+        }
+      ],
+      "scope": "Keep the advanced reasoners preview distinction if descriptions mention their availability. The proposed concise description avoids implying all reasoners are generally available.",
+      "mode": "native",
+      "description": {
+        "en": "Builds executable business ontologies with concepts, typed properties, relationships and logical rules mapped to Snowflake data through the released PyRel and Native App.",
+        "zh": "通过已发布的 PyRel 与 Snowflake Native App 构建可执行业务本体，以概念、类型属性、关系及逻辑规则映射 Snowflake 数据。"
+      },
+      "releaseSources": [
+        {
+          "url": "https://docs.relational.ai/build/modeling/declare-concepts/",
+          "detail": "Documents executable domain concepts, concept hierarchy/inheritance, consistent type semantics and model inspection; linked guides cover properties, relationships and logical derivation."
+        },
+        {
+          "url": "https://pypi.org/project/relationalai/2.4.0/",
+          "detail": "RelationalAI-owned public package includes a source distribution and wheel released December 1, 2026."
+        },
+        {
+          "url": "https://docs.relational.ai/release-notes/python/2.4.0/",
+          "detail": "December 1 version-specific release provides the exact PyRel install command, native deployment changes, and explicitly labels predictive reasoning Public Preview."
+        },
+        {
+          "url": "https://docs.relational.ai/get-started/set-up-relationalai-in-snowflake",
+          "detail": "Public setup guide installs the RelationalAI Native App from Snowflake Marketplace after requesting commercial app access; covers activation, roles, deployment schemas and ordinary account prerequisites."
+        },
+        {
+          "url": "https://www.relational.ai/post/relationalai-decision-intelligence-in-any-agent",
+          "detail": "November 23, 2026 feature release announces the app MCP server exposing its governed ontological model to MCP agents."
+        }
+      ],
+      "release": {
+        "status": "released",
+        "sourceUrl": "https://pypi.org/project/relationalai/2.4.0/",
+        "note": "Published PyRel and native-app releases; current PyRel 2.4.0 released December 1, 2026."
+      },
+      "status": "released"
+    },
+    {
+      "id": "sql-engine/apache-spark",
+      "decision": "not_verified",
+      "reason": "GraphX 提供属性图及图算法，并未在所查官方资料中提供业务本体定义、语义推理或专用本体集成。",
+      "sources": [
+        {
+          "url": "https://spark.apache.org/docs/latest/",
+          "detail": "已查官方核心文档与 GraphX 图计算功能，并搜索 RDF/OWL/本体；未核实符合标准的直接能力。"
+        },
+        {
+          "url": "https://spark.apache.org/graphx/",
+          "detail": "已查官方核心文档与 GraphX 图计算功能，并搜索 RDF/OWL/本体；未核实符合标准的直接能力。"
+        }
+      ]
+    },
+    {
+      "id": "sql-engine/clickhouse",
+      "decision": "include",
+      "reason": "ClickHouse Loom 明确可连接已有 ClickHouse/ClickHouse Cloud，并提供注册与列举本体实体类型、关系词与属性的专用 API。",
+      "sources": [
+        {
+          "url": "https://loom.clickhouse.com/docs/getting-started/quickstart",
+          "detail": "Loom quickstart 明确支持自管或 Cloud 的 ClickHouse 26.4+ 且具备 Keeper；namespace.register_ontology/list_ontology 管理 entity_type、relation_verb、attribute、描述、状态与基数；accepted 术语供提取器使用。"
+        },
+        {
+          "url": "https://loom.clickhouse.com/docs/reference/operations/namespace",
+          "detail": "Loom quickstart 明确支持自管或 Cloud 的 ClickHouse 26.4+ 且具备 Keeper；namespace.register_ontology/list_ontology 管理 entity_type、relation_verb、attribute、描述、状态与基数；accepted 术语供提取器使用。"
+        },
+        {
+          "url": "https://loom.clickhouse.com/docs/architecture/system-overview",
+          "detail": "Loom quickstart 明确支持自管或 Cloud 的 ClickHouse 26.4+ 且具备 Keeper；namespace.register_ontology/list_ontology 管理 entity_type、relation_verb、attribute、描述、状态与基数；accepted 术语供提取器使用。"
+        }
+      ],
+      "scope": "通过独立 Loom 应用层提供集成能力，非 ClickHouse SQL 引擎原生本体功能；Loom 可接现有 ClickHouse 26.4+（Keeper）。",
+      "mode": "integration",
+      "description": {
+        "en": "Via ClickHouse Loom, register ontology entity types, relation verbs and attributes, including descriptions and cardinality, for structured agent memory extraction.",
+        "zh": "通过 ClickHouse Loom 注册本体中的实体类型、关系词与属性，维护描述及基数，供结构化 Agent 记忆提取使用。"
+      },
+      "releaseSources": [
+        {
+          "url": "https://github.com/ClickHouse/loom/releases/tag/v1.2.0",
+          "detail": "Published v1.2.0 notes explicitly describe the Settings Structure tab for a namespace's graph ontology, which an administrator registers, approves and edits. Release includes 11 assets."
+        },
+        {
+          "url": "https://github.com/ClickHouse/loom/releases/tag/v1.4.2",
+          "detail": "Public latest v1.4.2 release, dated December 3, 2026, corroborates an ongoing publicly distributed Loom product."
+        },
+        {
+          "url": "https://loom.clickhouse.com/docs/getting-started/quickstart",
+          "detail": "The released-image quickstart downloads install.sh and loom-stack.tar.gz from GitHub Releases, verifies SHA-256, and pulls matching versioned GHCR images. Local localhost use needs no API key or waitlist. Existing ClickHouse/Cloud connections require 26.4+ with Keeper."
+        },
+        {
+          "url": "https://loom.clickhouse.com/docs/reference/operations/namespace",
+          "detail": "Dedicated HTTP/MCP operations namespace.register_ontology and namespace.list_ontology manage entity types, relation verbs and attributes, with descriptions, accepted/pending/tombstoned status and cardinality. Registration needs an administrator role."
+        },
+        {
+          "url": "https://loom.clickhouse.com/docs/reference/status",
+          "detail": "The generated maturity table labels namespace.list_ontology experimental. The page states experimental operations remain callable by name; experimental maturity is not private-preview or unreleased status."
+        }
+      ],
+      "release": {
+        "status": "released",
+        "sourceUrl": "https://github.com/ClickHouse/loom/releases/tag/v1.2.0",
+        "note": "ClickHouse Loom v1.4.2 latest release (2026-12-03); v1.2.0 (2026-11-12) release notes already explicitly include graph-ontology administration"
+      },
+      "status": "released"
+    },
+    {
+      "id": "sql-engine/duckdb",
+      "decision": "include",
+      "reason": "官方 Community Extensions 目录明确提供 rdf 扩展，直接支持 RDF 读写、SPARQL 与 R2RML 映射，符合语义映射/专用集成标准。",
+      "sources": [
+        {
+          "url": "https://duckdb.org/community_extensions/extensions/rdf",
+          "detail": "官方目录展示 INSTALL rdf FROM community；RDF/Turtle/N-Triples/RDF/XML 读写；R2RML 关系数据映射与校验；将 SPARQL 转成 SQL 并访问映射后的 DuckDB 表。"
+        }
+      ],
+      "scope": "社区扩展，非 DuckDB 核心内置；官方目录提供维护者与版本/平台兼容矩阵。未声称 OWL 推理或完整本体编辑。",
+      "mode": "extension",
+      "description": {
+        "en": "Use the community-maintained rdf extension to map relational data to RDF with R2RML and query mapped DuckDB tables with SPARQL.",
+        "zh": "通过社区维护的 rdf 扩展，以 R2RML 将关系数据映射为 RDF，并用 SPARQL 查询映射后的 DuckDB 表。"
+      },
+      "releaseSources": [
+        {
+          "url": "https://duckdb.org/community_extensions/extensions/rdf",
+          "detail": "Official directory provides INSTALL rdf FROM community and LOAD rdf, plus R2RML output/mapping validation and SPARQL-over-mapped-DuckDB examples. It lists version/platform compatibility and community maintenance."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/duckdb/community-extensions/main/extensions/rdf/description.yml",
+          "detail": "Distribution descriptor records extension version 2.8.3 and pins source ref de345a85c40ccb023d09509181a597ba99c28ffe, distinct from ref_next. It documents execute_sparql with an R2RML mapping and RDF I/O."
+        },
+        {
+          "url": "https://github.com/nonodename/duck_rdf/releases/tag/v2.8.3",
+          "detail": "Public immutable v2.8.3 release at de345a8 includes SPARQL enhancements, SQL2RDF integration and a DuckDB 1.5.6 update. This corroborates the distributed descriptor's pinned code."
+        }
+      ],
+      "release": {
+        "status": "released",
+        "sourceUrl": "https://github.com/nonodename/duck_rdf/releases/tag/v2.8.3",
+        "note": "rdf / duck_rdf v2.8.3; official community descriptor pins de345a85c40ccb023d09509181a597ba99c28ffe; release targets DuckDB 1.5.6"
+      },
+      "status": "released"
+    },
+    {
+      "id": "sql-engine/starrocks",
+      "decision": "not_verified",
+      "reason": "官方功能为 SQL 分析、查询加速与数据源访问；物化视图建模和外部 Catalog 未证明本体能力。",
+      "sources": [
+        {
+          "url": "https://docs.starrocks.io/docs/introduction/Features",
+          "detail": "已查官方 MPP、物化视图、湖查询、外部 Catalog 与 dbt 集成；未核实明确本体能力。"
+        },
+        {
+          "url": "https://docs.starrocks.io/docs/integrations/dbt/",
+          "detail": "已查官方 MPP、物化视图、湖查询、外部 Catalog 与 dbt 集成；未核实明确本体能力。"
+        }
+      ]
+    },
+    {
+      "id": "sql-engine/trino",
+      "decision": "not_verified",
+      "reason": "查询联邦及一般连接器不等于本体建模；本轮未发现明确专用本体功能或集成证据。",
+      "sources": [
+        {
+          "url": "https://trino.io/docs/current/overview.html",
+          "detail": "已查官方分布式 SQL、异构数据源查询、Catalog 与 Connector 文档，并定向搜索 RDF/SPARQL/本体；未核实直接能力。"
+        },
+        {
+          "url": "https://trino.io/docs/current/index.html",
+          "detail": "已查官方分布式 SQL、异构数据源查询、Catalog 与 Connector 文档，并定向搜索 RDF/SPARQL/本体；未核实直接能力。"
+        }
+      ]
+    },
+    {
+      "id": "tool-integrations/arcade",
+      "decision": "not_verified",
+      "reason": "已核实通用工具网关与应用访问；本轮未发现明确的本体操作或本体平台专用集成，不能由任意 MCP 扩展推断。",
+      "sources": [
+        {
+          "url": "https://docs.arcade.dev/en/home",
+          "detail": "已查官方执行、授权、MCP、工具目录与 Microsoft 集成，并定向搜索本体/Fabric；未核实专用本体工具。"
+        },
+        {
+          "url": "https://docs.arcade.dev/en/references/auth-providers/microsoft-powerbi",
+          "detail": "已查官方执行、授权、MCP、工具目录与 Microsoft 集成，并定向搜索本体/Fabric；未核实专用本体工具。"
+        }
+      ]
+    },
+    {
+      "id": "tool-integrations/composio",
+      "decision": "include",
+      "reason": "官方 Microsoft Fabric toolkit 明确暴露本体创建、列举、读取、删除及定义更新操作，属于专用本体平台集成。",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/microsoft_fabric",
+          "detail": "Microsoft Fabric toolkit 列出 CREATE_ONTOLOGY、GET_ONTOLOGY_DEFINITION、UPDATE_ONTOLOGY_DEFINITION、LIST_ONTOLOGIES 与 DELETE_ONTOLOGY；官方记录 OAuth2 认证及工具版本。"
+        }
+      ],
+      "scope": "专用 Microsoft Fabric 本体集成；Composio 自身不是本体建模或 OWL 推理引擎。",
+      "mode": "integration",
+      "description": {
+        "en": "Use the published Microsoft Fabric toolkit to manage ontology definitions against Fabric’s public-preview backend; capacity, tenant enablement and permissions are required.",
+        "zh": "通过已发布的 Microsoft Fabric Toolkit 管理本体定义；Fabric 后端为公开预览，需相应容量、租户开通与权限。"
+      },
+      "releaseSources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/microsoft_fabric",
+          "detail": "Public toolkit version 20261118_00 lists CREATE_ONTOLOGY, LIST_ONTOLOGIES, GET_ONTOLOGY_DEFINITION, UPDATE_ONTOLOGY_DEFINITION and DELETE_ONTOLOGY tools; OAuth2 and S2S_OAUTH2 authentication are documented."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/rest/api/fabric/ontology/items/create-ontology",
+          "detail": "Preview API v1 exposes POST /workspaces/{workspaceId}/ontologies with public-definition examples. Caller needs contributor role, Item.ReadWrite.All and supported Fabric capacity; users and service principals/managed identities are listed as supported."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/rest/api/fabric/ontology/items/list-ontologies",
+          "detail": "Documents the preview GET endpoint for listing ontologies, viewer workspace role and Workspace.Read.All/ReadWrite.All scopes."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/rest/api/fabric/ontology/items/get-ontology-definition",
+          "detail": "Documents the preview getDefinition endpoint returning the ontology public definition, with read/write permission and Item.ReadWrite.All."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/rest/api/fabric/ontology/items/update-ontology-definition",
+          "detail": "Documents preview updateDefinition and its overwrite semantics, request definition object, read/write permission and Item.ReadWrite.All."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/fabric/iq/ontology/tutorial-0-introduction",
+          "detail": "Runnable preview tutorial requires a Fabric-capacity workspace and tenant administrator enabling Users can create ontology (preview) items / Fabric items. It gives ordinary tenant enablement instructions rather than requesting private-preview enrollment."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-fabric-iq-ontology",
+          "detail": "Microsoft explicitly describes Fabric Ontology's public-preview server endpoints. This is supporting evidence that the ontology backend is public preview; Composio uses Fabric REST APIs, not this MCP endpoint."
+        }
+      ],
+      "release": {
+        "status": "public-preview",
+        "sourceUrl": "https://learn.microsoft.com/en-us/fabric/iq/ontology/tutorial-0-introduction",
+        "note": "Microsoft Fabric toolkit 20261118_00; Fabric Ontology REST API v1 (preview)"
+      },
+      "status": "public-preview"
+    },
+    {
+      "id": "vector-databases/pgvector",
+      "decision": "not_verified",
+      "reason": "PostgreSQL 向量存储与相似性检索扩展不直接定义本体；第三方把它作为嵌入后端不能证明 pgvector 本身具备本体能力。",
+      "sources": [
+        {
+          "url": "https://github.com/pgvector/pgvector",
+          "detail": "已查官方 README 中向量类型、距离运算、HNSW/IVFFlat、SQL 与混合检索；未核实本体能力。"
+        }
+      ]
+    },
+    {
+      "id": "vector-databases/pinecone",
+      "decision": "not_verified",
+      "reason": "当前条目为向量数据库；不能把独立 Pinecone Nexus 的知识编译或 Manifest 功能归为 Database 的本体能力。",
+      "sources": [
+        {
+          "url": "https://docs.pinecone.io/home",
+          "detail": "已查官方产品分界与 Database 检索能力，并检索本体；Nexus 是另一个知识引擎产品。"
+        },
+        {
+          "url": "https://www.pinecone.io/business/",
+          "detail": "已查官方产品分界与 Database 检索能力，并检索本体；Nexus 是另一个知识引擎产品。"
+        }
+      ]
+    },
+    {
+      "id": "vector-databases/qdrant",
+      "decision": "not_verified",
+      "reason": "本轮未核实专用本体集成；官方 FAQ 明确区分向量引擎与内置本体/知识图，任意组合第三方工具不足以单独收录。",
+      "sources": [
+        {
+          "url": "https://qdrant.tech/documentation/",
+          "detail": "已查官方向量/混合检索、Payload 与 Fundamentals；官方明确说明不规划内置本体或知识图。"
+        },
+        {
+          "url": "https://qdrant.tech/documentation/faq/qdrant-fundamentals/",
+          "detail": "已查官方向量/混合检索、Payload 与 Fundamentals；官方明确说明不规划内置本体或知识图。"
+        }
+      ]
+    },
+    {
+      "id": "vector-databases/weaviate",
+      "decision": "not_verified",
+      "reason": "The FAQ says a schema can express an ontology and uses semantic schema interpretation, but reviewed evidence establishes collection properties/cross-references and concept-oriented vector search rather than a distinct ontology contract, semantic rules or ontology integration beyond generic schemas.",
+      "sources": [
+        {
+          "url": "https://docs.weaviate.io/weaviate/more-resources/faq",
+          "detail": "FAQ explicitly contrasts its schema with an ontology, permits expressing an ontology in the schema, and explains vector/concept search and cross-references. This weaker claim is retained but does not cross the requested threshold alone."
+        }
+      ]
+    }
+  ],
+  "releasePolicy": {
+    "en": "Include documented ontology capabilities across maturity stages. Display their verified feature-specific status on cards and profiles: GA, released, experimental, public/private preview, early access, development or unconfirmed. Private-preview and development capabilities are included with explicit non-GA labels, not hidden; do not infer GA from a product release or adjacent capability.",
+    "zh": "本体类目可收录有明确依据的不同成熟度能力，并在卡片与工具页标注具体功能的 GA、已发布、实验性、公开/私有预览、早期试用、开发中或待核实状态。私有预览和开发中能力保留并标注非 GA，不再以公开发布作为收录门槛；不能由产品发行或相邻功能推断本体能力已 GA。"
+  }
+}

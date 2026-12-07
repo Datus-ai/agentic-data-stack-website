@@ -1,0 +1,16 @@
+---
+title: "Docling 新增 Granite Docling V2 预设"
+summary: "Docling 2.155.0 新增 Granite Docling V2 的 500M 和 2B 模型预设，包括 MLX 支持。"
+legacyAnchor: "docling-新增-granite-docling-v2-预设"
+---
+
+[Docling](https://github.com/docling-project/docling) 2.155.0 新增了 Granite Docling V2 的 500M 和 2B 模型预设，包括 MLX 支持。IBM 的模型文档介绍了如何将页面图像转换为 DocLang；这种表示方式将内容与版面、阅读顺序，以及表格和公式等结构化元素结合起来。2B 模型卡列明采用 Apache 2.0 许可证。[阅读 Docling 发布说明](https://github.com/docling-project/docling/releases/tag/v2.155.0)和 [IBM 模型文档](https://huggingface.co/ibm-granite/granite-docling-v2-2b)。
+
+<figure>
+  <a href="/images/blog/biweekly-digest/ibm-doclang-document-structure.png" target="_blank" rel="noopener noreferrer" aria-label="查看原图：IBM DocLang 将文档版面、阅读顺序、表格、图注与公式映射为结构化标记。">
+    <img src="/images/blog/biweekly-digest/ibm-doclang-document-structure.png" alt="IBM DocLang 示例：将文档版面、阅读顺序、表格、图注与公式映射为结构化标记。" width="2400" height="1524" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>原始页面与结构化 DocLang 表示的并排对照。来源：<a href="https://huggingface.co/ibm-granite/granite-docling-v2-2b" target="_blank" rel="noopener noreferrer">IBM Granite</a>。点击图片查看原图。</figcaption>
+</figure>
+
+对于基于文档开展工作的 Data Agent，结构本身就是证据的一部分。表头决定数值的含义，图注或脚注可能限定某个结论。因此，评估时除了检查文字识别准确性，还应测试这些关系能否在转换后保留下来。

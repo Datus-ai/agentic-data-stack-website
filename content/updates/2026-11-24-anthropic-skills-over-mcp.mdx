@@ -1,0 +1,26 @@
+---
+title: "Anthropic adds Skills over MCP and support for longer, interactive work"
+summary: "Skills over MCP entered public beta alongside general availability of Tasks and Elicitation, subject to rollout qualifications."
+date: "2026-11-24"
+kind: "product-update"
+organizations: [{"id": "anthropic", "name": "Anthropic"}]
+projectIds: []
+stackBlocks: ["agent-sandbox"]
+sourceUrl: "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more"
+digestSlug: "data-agent-workflows-mcp-observability-digest-november-2026-part-2"
+draft: false
+legacyAnchor: "anthropic-adds-skills-over-mcp-and-support-for-longer-interactive-work"
+---
+
+Anthropic announced [Skills over MCP](https://code.claude.com/docs/en/mcp) in public beta, allowing servers to distribute workflow guidance alongside tools. It also announced general availability of Tasks and Elicitation in Claude and Claude Code, with organizational rollout qualifications. File Uploads was described as coming soon. Tasks support background operations; Elicitation lets a server request input during an operation. [Read Anthropic’s announcement](https://claude.com/resources/articles/skills-over-mcp-tasks-and-more).
+
+
+
+<figure>
+  <a href="/images/blog/biweekly-digest/claude-skills-over-mcp.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size Anthropic diagram showing Skills, tools and resources delivered together through an MCP server.">
+    <img src="/images/blog/biweekly-digest/claude-skills-over-mcp.png" alt="Anthropic diagram showing Skills, tools and resources delivered together through an MCP server." width="3840" height="2160" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Skills over MCP combines workflow guidance with tools and resources. Source: <a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more" target="_blank" rel="noopener noreferrer">Anthropic</a>. Open the image for full size.</figcaption>
+</figure>
+
+This matters when a data tool needs to explain how it should be used. A workflow can include selecting an approved metric, checking prerequisites, and requesting confirmation before a consequential action. Builders should evaluate guidance, authentication, and enforced permissions separately: instructions can help an agent follow a process, while access controls determine what it can actually do.

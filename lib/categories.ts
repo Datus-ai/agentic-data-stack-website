@@ -1,4 +1,5 @@
 import projectEnrichment from '../content/project-enrichment.json';
+import {isOntologyMaturity,type OntologyMaturity} from './ontology-status';
 import {additionalCategories, additionalProjects} from './ecosystem-additions';
 
 export interface ExternalLink {
@@ -13,6 +14,21 @@ export interface AgentSkill {
 }
 
 export interface ComponentInfo {
+  // Secondary capability categories; the owning category keeps the canonical URL.
+  categorySlugs?: string[];
+  categoryDescriptions?: Record<string, {en: string; zh: string}>;
+  ontologyEvidence?: {
+    reviewedAt: string;
+    mode: 'native' | 'extension' | 'integration';
+    status: OntologyMaturity;
+    availability?: 'preview' | 'experimental' | 'development';
+    release?: {
+      status: 'released' | 'public-preview' | 'experimental';
+      sourceUrl: string;
+      note: string;
+    };
+    sources: {url: string; title: {en: string; zh: string}; description: {en: string; zh: string}}[];
+  };
   logo?: string;
   seoTitle?: {en:string;zh:string};
   relatedResources?: {title:{en:string;zh:string};description:{en:string;zh:string};href:string}[];
@@ -2369,4 +2385,40 @@ export function getCategoryBySlug(slug: string): Category | undefined {
 
 export function getAllCategorySlugs(): string[] {
   return categories.map((c) => c.slug);
+}
+
+export interface ProjectEntry {
+  component: ComponentInfo;
+  category: Category;
+}
+
+// Memberships change where a project is discovered, never its canonical identity.
+export function projectCategorySlugs(category: Category, component: ComponentInfo): string[] {
+  const slugs = Array.from(new Set([category.slug, ...(component.categorySlugs || [])]));
+  for (const slug of slugs) {
+    if (!getCategoryBySlug(slug)) throw new Error(`Unknown capability category ${slug} on ${category.slug}/${component.slug}`);
+    if (slug === 'ontology') {
+      const evidence = component.ontologyEvidence;
+      if (!evidence || !isOntologyMaturity(evidence.status) || !evidence.sources.length) {
+        throw new Error(`Ontology membership requires an explicit maturity status and evidence: ${category.slug}/${component.slug}`);
+      }
+      for (const reference of evidence.sources) {
+        const source = new URL(reference.url);
+        if (source.protocol !== 'https:' || source.username || source.password) {
+          throw new Error(`Ontology evidence requires a public HTTPS source: ${category.slug}/${component.slug}`);
+        }
+      }
+    }
+  }
+  return slugs;
+}
+
+export function getCategoryProjects(category: Category | string): ProjectEntry[] {
+  const selected = typeof category === 'string' ? getCategoryBySlug(category) : category;
+  if (!selected) return [];
+  const primary = selected.components.map(component => ({component, category: selected}));
+  const secondary = categories.filter(candidate => candidate.slug !== selected.slug).flatMap(candidate =>
+    candidate.components.filter(component => projectCategorySlugs(candidate, component).includes(selected.slug))
+      .map(component => ({component, category: candidate})));
+  return [...primary, ...secondary];
 }

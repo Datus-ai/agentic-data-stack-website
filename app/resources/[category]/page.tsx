@@ -7,7 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ResourceBreadcrumb from "@/components/resources/ResourceBreadcrumb";
 import ComponentCard from "@/components/resources/ComponentCard";
-import { getCategoryBySlug, getAllCategorySlugs } from "@/lib/categories";
+import { getCategoryBySlug, getAllCategorySlugs, getCategoryProjects } from "@/lib/categories";
 import { getResourcesByCategory, getCategoryOverview } from "@/lib/resources";
 
 interface Props {
@@ -42,6 +42,7 @@ export default async function CategoryPage({ params }: Props) {
   const category = getCategoryBySlug(slug);
   if (!category) notFound();
 
+  const projects = getCategoryProjects(category);
   const overview = getCategoryOverview(slug);
   const resources = getResourcesByCategory(slug);
   const guideMeta = slug === 'bi-tools' ? biGuideMeta.en : slug === 'catalog-service' ? catalogGuideMeta.en : slug === 'semantic-layer' ? semanticGuideMeta.en : undefined;
@@ -98,23 +99,24 @@ export default async function CategoryPage({ params }: Props) {
             <h2 className="mb-6 text-xl font-semibold">
               Components & Frameworks
               <span className="ml-2 text-sm font-normal text-muted">
-                ({category.components.length})
+                ({projects.length})
               </span>
             </h2>
             <div className="grid gap-6 sm:grid-cols-2">
-              {category.components.map((comp) => (
+              {projects.map(({component:comp,category:canonicalCategory}) => (
                 <ComponentCard
                   key={comp.slug}
                   name={comp.name}
                   slug={comp.slug}
-                  description={comp.description}
+                  description={comp.categoryDescriptions?.[slug]?.en||comp.description}
                   website={comp.website}
                   github={comp.github}
                   license={comp.license}
                   mcpSupport={comp.mcpSupport}
                   cliSupport={comp.cliSupport}
                   agentSkills={comp.agentSkills}
-                  categorySlug={slug}
+                  categorySlug={canonicalCategory.slug}
+                  ontologyStatus={comp.ontologyEvidence?.status}
                 />
               ))}
             </div>
@@ -162,7 +164,7 @@ export default async function CategoryPage({ params }: Props) {
           )}
 
           {/* Placeholder for future content */}
-          {resources.length === 0 && !['semantic-layer','bi-tools','catalog-service'].includes(slug) && (
+          {resources.length === 0 && !['semantic-layer','bi-tools','catalog-service','ontology'].includes(slug) && (
             <section className="mt-16 rounded-xl border border-dashed border-card-border p-8 text-center">
               <p className="text-muted">
                 Articles and case studies for {category.title} are coming soon.

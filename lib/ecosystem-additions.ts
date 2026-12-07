@@ -453,6 +453,13 @@ export const additionalCategories: Category[] = [
     ]
   },
   {
+    "title": "Ontology",
+    "slug": "ontology",
+    "description": "Business concepts, entities and relationships that connect data to shared meaning for people and agents.",
+    "icon": "ontology",
+    "components": []
+  },
+  {
     "title": "Vector Databases",
     "slug": "vector-databases",
     "description": "Vector storage and similarity retrieval for AI applications.",
@@ -616,6 +623,10 @@ export const additionalCategories: Category[] = [
 ];
 
 export const additionalCategoryZh = {
+  "ontology": {
+    "title": "本体 Ontology",
+    "description": "通过业务概念、实体与关系连接数据与业务含义，为人和 Agent 提供共享上下文。"
+  },
   "data-platforms": {
     "title": "数据平台",
     "description": "面向数据、分析与 AI 工作负载的托管数仓和湖仓平台。"

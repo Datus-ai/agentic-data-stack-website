@@ -1,0 +1,560 @@
+{
+  "description": "Frozen migration evidence from the four original November 2026 digests. Body hashes include complete prose, links and figure markup, before the shared-record extraction.",
+  "records": [
+    {
+      "id": "2026-11-03-snowflake-business-ontology",
+      "date": "2026-11-03",
+      "kind": "product-announcement",
+      "organizations": [
+        {
+          "id": "snowflake",
+          "name": "Snowflake"
+        }
+      ],
+      "projectIds": [
+        "data-platforms/snowflake"
+      ],
+      "stackBlocks": [
+        "semantic-layer",
+        "data-context-store"
+      ],
+      "sourceUrl": "https://www.snowflake.com/en/blog/business-ontology-context/",
+      "digestSlug": "data-agent-ontology-memory-digest-november-2026-part-1",
+      "locales": {
+        "en": {
+          "title": "Snowflake introduces Business Ontology",
+          "legacyAnchor": "snowflake-introduces-business-ontology",
+          "bodySha256": "b8733840d30bc5e7d97bed35e8e1a808230db443ab55537284cb086838475497"
+        },
+        "zh": {
+          "title": "Snowflake 推出 Business Ontology",
+          "legacyAnchor": "snowflake-推出-business-ontology",
+          "bodySha256": "a4fc65bb7833164b0f467ad24ba47ccc34de4851e6c9a8eea1c5030d2fa7dd5b"
+        }
+      }
+    },
+    {
+      "id": "2026-11-11-databricks-genie-ontology",
+      "date": "2026-11-11",
+      "kind": "product-release",
+      "organizations": [
+        {
+          "id": "databricks",
+          "name": "Databricks"
+        }
+      ],
+      "projectIds": [
+        "data-platforms/databricks"
+      ],
+      "stackBlocks": [
+        "semantic-layer",
+        "data-context-store"
+      ],
+      "sourceUrl": "https://www.databricks.com/blog/announcing-ga-genie-ontology",
+      "digestSlug": "data-agent-ontology-memory-digest-november-2026-part-1",
+      "locales": {
+        "en": {
+          "title": "Databricks announces general availability of Genie Ontology",
+          "legacyAnchor": "databricks-announces-general-availability-of-genie-ontology",
+          "bodySha256": "eeccd2feeb920ec9c2f26a0304763d8320f2c3fea83e9c9a041778850b1e848d"
+        },
+        "zh": {
+          "title": "Databricks 宣布 Genie Ontology 正式可用",
+          "legacyAnchor": "databricks-宣布-genie-ontology-正式可用",
+          "bodySha256": "4a0de5a2b2206795ea608f86833a41cde1be8e256d5f4edf348397accb1f8b39"
+        }
+      }
+    },
+    {
+      "id": "2026-11-05-langchain-async-subagents",
+      "date": "2026-11-05",
+      "kind": "framework-update",
+      "organizations": [
+        {
+          "id": "langchain",
+          "name": "LangChain"
+        }
+      ],
+      "projectIds": [],
+      "stackBlocks": [
+        "agent-sandbox"
+      ],
+      "sourceUrl": "https://www.langchain.com/blog/agents-are-going-async",
+      "digestSlug": "data-agent-ontology-memory-digest-november-2026-part-1",
+      "locales": {
+        "en": {
+          "title": "LangChain brings asynchronous subagents to Deep Agents",
+          "legacyAnchor": "langchain-brings-asynchronous-subagents-to-deep-agents",
+          "bodySha256": "5b765b16aad0de026acd14985b7937dbbd31c19e2e950b1dcfe00fa6b45fa742"
+        },
+        "zh": {
+          "title": "LangChain 为 Deep Agents 引入异步子 Agent",
+          "legacyAnchor": "langchain-为-deep-agents-引入异步子-agent",
+          "bodySha256": "e611f47c758f153ba107ec593777260413dc67d530d4d2c5e6b5ab9bcccd180c"
+        }
+      }
+    },
+    {
+      "id": "2026-11-05-mistral-studio",
+      "date": "2026-11-05",
+      "kind": "platform-announcement",
+      "organizations": [
+        {
+          "id": "mistral",
+          "name": "Mistral"
+        }
+      ],
+      "projectIds": [],
+      "stackBlocks": [
+        "agent-sandbox",
+        "agent-observability"
+      ],
+      "sourceUrl": "https://mistral.ai/news/build-with-studio/",
+      "digestSlug": "data-agent-ontology-memory-digest-november-2026-part-1",
+      "locales": {
+        "en": {
+          "title": "Mistral expands Studio around agents, workflows, and applications",
+          "legacyAnchor": "mistral-expands-studio-around-agents-workflows-and-applications",
+          "bodySha256": "8a62cc13ca4afe82e82d3b395f6345013deaa2fc3e69f25ce1a4b706c5e40d34"
+        },
+        "zh": {
+          "title": "Mistral 扩展 Studio 的 Agent、工作流与应用能力",
+          "legacyAnchor": "mistral-扩展-studio-的-agent工作流与应用能力",
+          "bodySha256": "4263d5623ee7d6c1b4bd6e8d36549564ca9bcd3bdf63d8a54522d2afb826b8e4"
+        }
+      }
+    },
+    {
+      "id": "2026-11-06-anthropic-agent-memory",
+      "date": "2026-11-06",
+      "kind": "research",
+      "organizations": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic"
+        }
+      ],
+      "projectIds": [],
+      "stackBlocks": [
+        "agent-memory"
+      ],
+      "sourceUrl": "https://www.anthropic.com/research/components-of-agent-memory",
+      "digestSlug": "data-agent-ontology-memory-digest-november-2026-part-1",
+      "locales": {
+        "en": {
+          "title": "Anthropic examines how agent memory is constructed and maintained",
+          "legacyAnchor": "anthropic-examines-how-agent-memory-is-constructed-and-maintained",
+          "bodySha256": "6c5dac47332e80dea1820da41a7f90a13a6ecbcf1f41aba97480df23c128f9ec"
+        },
+        "zh": {
+          "title": "Anthropic 探讨 Agent 记忆的构建与维护",
+          "legacyAnchor": "anthropic-探讨-agent-记忆的构建与维护",
+          "bodySha256": "9e65ca80a85ac8f2cf64e80254be711df756a180a8dd3717e35ea27ffe9fe4e1"
+        }
+      }
+    },
+    {
+      "id": "2026-11-20-openai-data-agent",
+      "date": "2026-11-20",
+      "kind": "demonstration",
+      "organizations": [
+        {
+          "id": "openai",
+          "name": "OpenAI"
+        }
+      ],
+      "projectIds": [],
+      "stackBlocks": [
+        "data-analytic-agents"
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=KrlfehIapEA",
+      "digestSlug": "data-agent-workflows-mcp-observability-digest-november-2026-part-2",
+      "locales": {
+        "en": {
+          "title": "OpenAI demonstrates the Data Agent in ChatGPT",
+          "legacyAnchor": "openai-demonstrates-the-data-agent-in-chatgpt",
+          "bodySha256": "38adf9de1c7fc9394738333987a1f351017a4743f7f5f63ad41b18861cf0b844"
+        },
+        "zh": {
+          "title": "OpenAI 演示 ChatGPT 中的 Data Agent",
+          "legacyAnchor": "openai-演示-chatgpt-中的-data-agent",
+          "bodySha256": "d763fbc70a79f3b5be592f8269342535a73a865c0807334117e7224211c69134"
+        }
+      }
+    },
+    {
+      "id": "2026-11-17-collate-2-1",
+      "date": "2026-11-17",
+      "kind": "product-release",
+      "organizations": [
+        {
+          "id": "collate",
+          "name": "Collate"
+        }
+      ],
+      "projectIds": [],
+      "stackBlocks": [
+        "metadata",
+        "semantic-layer",
+        "data-context-store"
+      ],
+      "sourceUrl": "https://www.getcollate.io/blog/announcing-collate-21",
+      "digestSlug": "data-agent-workflows-mcp-observability-digest-november-2026-part-2",
+      "locales": {
+        "en": {
+          "title": "Collate 2.1 connects ontology modeling with agent access and approval workflows",
+          "legacyAnchor": "collate-21-connects-ontology-modeling-with-agent-access-and-approval-workflows",
+          "bodySha256": "fe6de80277c19c996595466f65c122ff0841d3e46b89e45f692d9242e4854f86"
+        },
+        "zh": {
+          "title": "Collate 2.1 将本体建模与 Agent 访问、审批工作流连接起来",
+          "legacyAnchor": "collate-21-将本体建模与-agent-访问审批工作流连接起来",
+          "bodySha256": "95abcac4a7906f1355d61670adf1d79b1d776b975c6194d305cb4d6f1f0d4299"
+        }
+      }
+    },
+    {
+      "id": "2026-11-24-anthropic-skills-over-mcp",
+      "date": "2026-11-24",
+      "kind": "product-update",
+      "organizations": [
+        {
+          "id": "anthropic",
+          "name": "Anthropic"
+        }
+      ],
+      "projectIds": [],
+      "stackBlocks": [
+        "agent-sandbox"
+      ],
+      "sourceUrl": "https://claude.com/resources/articles/skills-over-mcp-tasks-and-more",
+      "digestSlug": "data-agent-workflows-mcp-observability-digest-november-2026-part-2",
+      "locales": {
+        "en": {
+          "title": "Anthropic adds Skills over MCP and support for longer, interactive work",
+          "legacyAnchor": "anthropic-adds-skills-over-mcp-and-support-for-longer-interactive-work",
+          "bodySha256": "8f19e64321f30bbc804a188034b58e3525c5c87d7d910efa2e07f912abee3468"
+        },
+        "zh": {
+          "title": "Anthropic 新增 Skills over MCP，并支持更长时间、可交互的任务",
+          "legacyAnchor": "anthropic-新增-skills-over-mcp并支持更长时间可交互的任务",
+          "bodySha256": "5ae971047b299d3a55a9177615b9f49c1933af92d2167e0ed9fddbcebd853478"
+        }
+      }
+    },
+    {
+      "id": "2026-11-30-docling-granite-v2",
+      "date": "2026-11-30",
+      "kind": "open-source-update",
+      "organizations": [
+        {
+          "id": "docling",
+          "name": "Docling"
+        },
+        {
+          "id": "ibm",
+          "name": "IBM"
+        }
+      ],
+      "projectIds": [],
+      "stackBlocks": [
+        "etl-tools"
+      ],
+      "sourceUrl": "https://github.com/docling-project/docling/releases/tag/v2.155.0",
+      "digestSlug": "data-agent-workflows-mcp-observability-digest-november-2026-part-2",
+      "locales": {
+        "en": {
+          "title": "Docling adds Granite Docling V2 presets",
+          "legacyAnchor": "docling-adds-granite-docling-v2-presets",
+          "bodySha256": "018b3bf846d77b2b841b9501b2cbff4ac2c4aa570d02203c72ffb8b86d354d4e"
+        },
+        "zh": {
+          "title": "Docling 新增 Granite Docling V2 预设",
+          "legacyAnchor": "docling-新增-granite-docling-v2-预设",
+          "bodySha256": "b6b3b8e1ab7bd819d6adb3d6e4de30c3811d2a26019be2ec9a1f1965b0bb3dbc"
+        }
+      }
+    },
+    {
+      "id": "2026-11-24-langsmith-agent-lake",
+      "date": "2026-11-24",
+      "kind": "architecture",
+      "organizations": [
+        {
+          "id": "langchain",
+          "name": "LangChain"
+        }
+      ],
+      "projectIds": [
+        "agent-observability/langsmith"
+      ],
+      "stackBlocks": [
+        "agent-observability"
+      ],
+      "sourceUrl": "https://www.langchain.com/blog/the-agent-lake",
+      "digestSlug": "data-agent-workflows-mcp-observability-digest-november-2026-part-2",
+      "locales": {
+        "en": {
+          "title": "LangChain describes an “Agent Lake” for traces and outcomes",
+          "legacyAnchor": "langchain-describes-an-agent-lake-for-traces-and-outcomes",
+          "bodySha256": "a676cbe4d25fb71f87964a14369a05d0ae1b5b0b72066c55b2c7faeb2899b712"
+        },
+        "zh": {
+          "title": "LangChain 介绍面向执行追踪与结果的 Agent Lake",
+          "legacyAnchor": "langchain-介绍面向执行追踪与结果的-agent-lake",
+          "bodySha256": "59073d56dfb0c57ac2fb0a378d3616c83cfed688cb5939ea6e13773e9c97fa03"
+        }
+      }
+    }
+  ],
+  "digests": [
+    {
+      "path": "content/blog/data-agent-ontology-memory-digest-november-2026-part-1.mdx",
+      "locale": "en",
+      "slug": "data-agent-ontology-memory-digest-november-2026-part-1",
+      "frontmatter": {
+        "contentType": "industry",
+        "series": "biweekly-digest",
+        "coverageStart": "2026-11-01",
+        "coverageEnd": "2026-11-15",
+        "title": "Data Agent Trends: Ontology, Memory & Long-Running Agents | November 1–15, 2026",
+        "description": "A biweekly digest of data agent market trends: Snowflake and Databricks ontology, Anthropic agent memory, and execution updates from LangChain and Mistral.",
+        "date": "2026-12-03",
+        "author": "Agentic Data Stack Community",
+        "keywords": [
+          "data agent trends",
+          "agentic data stack",
+          "business ontology",
+          "semantic layer",
+          "agent memory",
+          "asynchronous agents",
+          "biweekly AI digest"
+        ],
+        "tags": [
+          "Biweekly Digest",
+          "Ontology",
+          "Semantic Layer",
+          "Agent Memory",
+          "Agent Orchestration"
+        ],
+        "stackBlocks": [
+          "data-analytic-agents",
+          "semantic-layer",
+          "data-context-store",
+          "agent-memory",
+          "agent-sandbox",
+          "agent-observability"
+        ],
+        "image": "/images/og-image.png"
+      },
+      "headings": [
+        "## Business context and semantic layers",
+        "### Snowflake introduces Business Ontology",
+        "### Databricks announces general availability of Genie Ontology",
+        "## Agent execution and orchestration",
+        "### LangChain brings asynchronous subagents to Deep Agents",
+        "### Mistral expands Studio around agents, workflows, and applications",
+        "## Agent memory",
+        "### Anthropic examines how agent memory is constructed and maintained",
+        "## A question for builders"
+      ],
+      "readingTime": 5,
+      "editorialSourceSha256": "da3adf9d3de0a5d588170b2a330c1d7dfb52412d77fe225709277eae664c1495",
+      "updateIds": [
+        "2026-11-03-snowflake-business-ontology",
+        "2026-11-11-databricks-genie-ontology",
+        "2026-11-05-langchain-async-subagents",
+        "2026-11-05-mistral-studio",
+        "2026-11-06-anthropic-agent-memory"
+      ]
+    },
+    {
+      "path": "content/zh/blog/data-agent-ontology-memory-digest-november-2026-part-1.mdx",
+      "locale": "zh",
+      "slug": "data-agent-ontology-memory-digest-november-2026-part-1",
+      "frontmatter": {
+        "contentType": "industry",
+        "series": "biweekly-digest",
+        "coverageStart": "2026-11-01",
+        "coverageEnd": "2026-11-15",
+        "title": "Data Agent 双周简报：本体、记忆与长时任务 | 2026 年 11 月 1–15 日",
+        "description": "回顾 Data Agent 行业进展：Snowflake 与 Databricks 的业务本体、Anthropic 的 Agent 记忆，以及 LangChain 和 Mistral 在异步执行与工作流上的更新。",
+        "date": "2026-12-03",
+        "author": "Agentic Data Stack Community",
+        "keywords": [
+          "Data Agent 行业趋势",
+          "Agentic Data Stack",
+          "业务本体",
+          "语义层",
+          "Agent 记忆",
+          "异步 Agent",
+          "AI 双周简报"
+        ],
+        "tags": [
+          "Biweekly Digest",
+          "Ontology",
+          "Semantic Layer",
+          "Agent Memory",
+          "Agent Orchestration"
+        ],
+        "stackBlocks": [
+          "data-analytic-agents",
+          "semantic-layer",
+          "data-context-store",
+          "agent-memory",
+          "agent-sandbox",
+          "agent-observability"
+        ],
+        "image": "/images/og-image.png"
+      },
+      "headings": [
+        "## 业务上下文与语义层",
+        "### Snowflake 推出 Business Ontology",
+        "### Databricks 宣布 Genie Ontology 正式可用",
+        "## Agent 执行与编排",
+        "### LangChain 为 Deep Agents 引入异步子 Agent",
+        "### Mistral 扩展 Studio 的 Agent、工作流与应用能力",
+        "## Agent 记忆",
+        "### Anthropic 探讨 Agent 记忆的构建与维护",
+        "## 留给开发者的问题"
+      ],
+      "readingTime": 1,
+      "editorialSourceSha256": "189f0376cf4c96508c4dee15ecf6295228ff9eb1dc06106aab1e732bb3bcf9a4",
+      "updateIds": [
+        "2026-11-03-snowflake-business-ontology",
+        "2026-11-11-databricks-genie-ontology",
+        "2026-11-05-langchain-async-subagents",
+        "2026-11-05-mistral-studio",
+        "2026-11-06-anthropic-agent-memory"
+      ]
+    },
+    {
+      "path": "content/blog/data-agent-workflows-mcp-observability-digest-november-2026-part-2.mdx",
+      "locale": "en",
+      "slug": "data-agent-workflows-mcp-observability-digest-november-2026-part-2",
+      "frontmatter": {
+        "contentType": "industry",
+        "series": "biweekly-digest",
+        "coverageStart": "2026-11-16",
+        "coverageEnd": "2026-11-30",
+        "title": "Data Agent Trends: MCP Skills, Data Workflows & Observability | November 16–30, 2026",
+        "description": "A biweekly digest of data agent market trends covering OpenAI Data Agent, Collate ontology, Claude MCP Skills, Docling document parsing, and LangSmith observability.",
+        "date": "2026-12-03",
+        "author": "Agentic Data Stack Community",
+        "keywords": [
+          "data agent trends",
+          "agentic data stack",
+          "MCP skills",
+          "data workflows",
+          "ontology",
+          "document parsing",
+          "agent observability",
+          "biweekly AI digest"
+        ],
+        "tags": [
+          "Biweekly Digest",
+          "Data Agents",
+          "Ontology",
+          "MCP",
+          "Document Processing",
+          "Agent Observability"
+        ],
+        "stackBlocks": [
+          "data-analytic-agents",
+          "semantic-layer",
+          "metadata",
+          "data-context-store",
+          "etl-tools",
+          "agent-observability"
+        ],
+        "image": "/images/og-image.png"
+      },
+      "headings": [
+        "## Data agents and analytical interfaces",
+        "### OpenAI demonstrates the Data Agent in ChatGPT",
+        "## Metadata, ontology, and business context",
+        "### Collate 2.1 connects ontology modeling with agent access and approval workflows",
+        "## Tool access and agent execution",
+        "### Anthropic adds Skills over MCP and support for longer, interactive work",
+        "## Ingestion and document processing",
+        "### Docling adds Granite Docling V2 presets",
+        "## Agent observability and evaluation",
+        "### LangChain describes an “Agent Lake” for traces and outcomes",
+        "## A question for builders"
+      ],
+      "readingTime": 6,
+      "editorialSourceSha256": "64bd05c1af8fbccfb3eb6e5a1d799900cfadca2bf3beeecd94c45bb8a10b6864",
+      "updateIds": [
+        "2026-11-20-openai-data-agent",
+        "2026-11-17-collate-2-1",
+        "2026-11-24-anthropic-skills-over-mcp",
+        "2026-11-30-docling-granite-v2",
+        "2026-11-24-langsmith-agent-lake"
+      ]
+    },
+    {
+      "path": "content/zh/blog/data-agent-workflows-mcp-observability-digest-november-2026-part-2.mdx",
+      "locale": "zh",
+      "slug": "data-agent-workflows-mcp-observability-digest-november-2026-part-2",
+      "frontmatter": {
+        "contentType": "industry",
+        "series": "biweekly-digest",
+        "coverageStart": "2026-11-16",
+        "coverageEnd": "2026-11-30",
+        "title": "Data Agent 双周简报：MCP Skills、数据工作流与可观测性 | 2026 年 11 月 16–30 日",
+        "description": "回顾 Data Agent 行业进展：OpenAI Data Agent、Collate 业务本体、Claude MCP Skills、Docling 文档解析，以及 LangSmith 的 Agent 可观测性架构。",
+        "date": "2026-12-03",
+        "author": "Agentic Data Stack Community",
+        "keywords": [
+          "Data Agent 行业趋势",
+          "Agentic Data Stack",
+          "MCP Skills",
+          "数据工作流",
+          "业务本体",
+          "文档解析",
+          "Agent 可观测性",
+          "AI 双周简报"
+        ],
+        "tags": [
+          "Biweekly Digest",
+          "Data Agents",
+          "Ontology",
+          "MCP",
+          "Document Processing",
+          "Agent Observability"
+        ],
+        "stackBlocks": [
+          "data-analytic-agents",
+          "semantic-layer",
+          "metadata",
+          "data-context-store",
+          "etl-tools",
+          "agent-observability"
+        ],
+        "image": "/images/og-image.png"
+      },
+      "headings": [
+        "## Data Agent 与分析界面",
+        "### OpenAI 演示 ChatGPT 中的 Data Agent",
+        "## 元数据、本体与业务上下文",
+        "### Collate 2.1 将本体建模与 Agent 访问、审批工作流连接起来",
+        "## 工具访问与 Agent 执行",
+        "### Anthropic 新增 Skills over MCP，并支持更长时间、可交互的任务",
+        "## 数据接入与文档处理",
+        "### Docling 新增 Granite Docling V2 预设",
+        "## Agent 可观测性与评估",
+        "### LangChain 介绍面向执行追踪与结果的 Agent Lake",
+        "## 留给开发者的问题"
+      ],
+      "readingTime": 2,
+      "editorialSourceSha256": "52eec162bc10c692ff4ed9d6c8f591c5a2682bef9293218532ee78df70582c82",
+      "updateIds": [
+        "2026-11-20-openai-data-agent",
+        "2026-11-17-collate-2-1",
+        "2026-11-24-anthropic-skills-over-mcp",
+        "2026-11-30-docling-granite-v2",
+        "2026-11-24-langsmith-agent-lake"
+      ]
+    }
+  ]
+}

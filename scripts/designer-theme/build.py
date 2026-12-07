@@ -382,7 +382,15 @@ def transform(main, rel):
     return main
 
 TOPIC_ICONS = ['agent', 'book', 'graph', 'lakehouse', 'shield', 'users']
-CAT_ICONS = {'data-platforms':'database', 'vector-databases':'database', 'agent-frameworks':'agent', 'tool-integrations':'brackets', 'agent-memory':'agent', 'agent-sandbox':'brackets', 'agent-observability':'graph', 'catalog-service': 'book', 'lake-format': 'lakehouse', 'sql-engine': 'database', 'semantic-layer': 'brackets', 'etl-elt-tools': 'bolt', 'bi-tools': 'slides', 'data-agents': 'agent', 'scheduler': 'clock', 'graph-database': 'graph'}
+CAT_ICONS = {
+    'data-platforms': 'data-platform', 'vector-databases': 'vector-search',
+    'agent-frameworks': 'agent-workflow', 'tool-integrations': 'tool-plug',
+    'agent-memory': 'memory', 'agent-sandbox': 'sandbox',
+    'agent-observability': 'observability', 'ontology': 'ontology',
+    'catalog-service': 'book', 'lake-format': 'lakehouse', 'sql-engine': 'database',
+    'semantic-layer': 'brackets', 'etl-elt-tools': 'bolt', 'bi-tools': 'slides',
+    'data-agents': 'data-agent', 'scheduler': 'clock', 'graph-database': 'graph',
+}
 PHRASES = {'当 Agent 成为数据系统的使用者与建设者。': ['当 Agent 成为', '数据系统的', '使用者与建设者。'],
            'Agentic Data Stack 杭州 Meetup': ['Agentic Data Stack ', '杭州 Meetup']}
 # ---- label governance (2026-11-12): let the layout speak. A secondary label stays only when it carries information
@@ -437,6 +445,8 @@ def decorate(main, rel):
             name = None; href = c.attrs.get('href') or ''
             if kind in ('resources', 'stack'):
                 name = CAT_ICONS.get(href.rstrip('/').split('/')[-1])
+                if kind == 'stack' and not name:
+                    raise ValueError(f'Missing category icon: {href}')
             elif kind in ('home', 'about', 'cfp') and len(cards) in (3, 6):
                 name = TOPIC_ICONS[i]
             if name: c.children.insert(0, Raw(G.icon(name, 28, 'icon card-icon')))
@@ -500,9 +510,13 @@ def inline_html(node):
     return re.sub(r'\s+', ' ', ''.join(out)).strip()
 def prose_html(node):
     """Article body passthrough: keep structure, drop presentational classes."""
+    semantic_classes = {'digest-update', 'digest-update-meta', 'digest-update-projects', 'digest-update-body'}
     for n in node.iter():
         for k in list(n.attrs):
             if k in ('class', 'style') or k.startswith('data-'):
+                if k == 'class' and semantic_classes.intersection((n.attrs.get(k) or '').split()):
+                    n.attrs[k] = ' '.join(c for c in n.attrs[k].split() if c in semantic_classes)
+                    continue
                 if not (k == 'class' and n.tag == 'code'): n.attrs.pop(k)
         if n.tag == 'a' and (n.attrs.get('href') or '').startswith('http'): n.attrs.update({'target': '_blank', 'rel': 'noopener'})
         if n.tag == 'img': n.attrs.update({'loading': 'lazy', 'decoding': 'async'})
@@ -556,6 +570,7 @@ def en_category(rel, root):
     out.append(f'<section class="site-section"><div class="site-width"><div class="section-heading"><h2>{E(h2t[0])} <span class="count">{E(cnt)}</span></h2></div><div class="tool-grid">')
     for a in main.find_all('a', pred=lambda n: n.has('text-lg') and re.match(r'^/resources/[^/]+/[^/]+$', n.attrs.get('href') or '')):
         box = a.parent.parent; lic = a.parent.find('span'); p = box.find('p')
+        ontology_status = box.find(cls='ontology-status')
         bd = box.find('div', 'mb-4'); btx = texts(bd) if bd else []; badges = []; i = 0
         while i < len(btx):
             if btx[i].isdigit() and i + 1 < len(btx): badges.append(btx[i] + ' ' + btx[i + 1]); i += 2
@@ -563,7 +578,7 @@ def en_category(rel, root):
         det = box.find('a', pred=lambda n: n.t().startswith('Details'))
         ext = [(x.attrs.get('aria-label') or '', x.attrs.get('href')) for x in box.find_all('a') if x.attrs.get('aria-label')]
         extl = ''.join(f'<a href="{E(h)}" target="_blank" rel="noopener" aria-label="{E(l)}">{E(l.split()[-1].capitalize())}<span class="arr" aria-hidden="true">↗</span></a>' for l, h in ext)
-        out.append(f'''<article class="tool-card"><header><h3><a href="{E(a.attrs['href'])}">{E(a.t())}</a></h3>{f'<span class="chip">{E(lic.t())}</span>' if lic else ''}</header><p>{E(p.t() if p else '')}</p>{('<ul class="badges">' + ''.join(f'<li>{E(b)}</li>' for b in badges) + '</ul>') if badges else ''}<footer><a class="text-link" href="{E(a.attrs['href'])}">{E(det.t() if det else 'Details →')}</a><span class="tool-ext">{extl}</span></footer></article>''')
+        out.append(f'''<article class="tool-card"><header><h3><a href="{E(a.attrs['href'])}">{E(a.t())}</a></h3>{f'<span class="chip">{E(lic.t())}</span>' if lic else ''}</header><p>{E(p.t() if p else '')}</p>{ontology_status.outer_html() if ontology_status else ''}{('<ul class="badges">' + ''.join(f'<li>{E(b)}</li>' for b in badges) + '</ul>') if badges else ''}<footer><a class="text-link" href="{E(a.attrs['href'])}">{E(det.t() if det else 'Details →')}</a><span class="tool-ext">{extl}</span></footer></article>''')
     out.append('</div>')
     soon = main.find('section', pred=lambda n: n.has('border-dashed'))
     if soon and soon.find('p'): out.append(f'<div class="empty-note"><p>{inline_html(soon.find("p"))}</p></div>')

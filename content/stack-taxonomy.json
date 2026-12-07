@@ -160,6 +160,14 @@
       }
     },
     {
+      "id": "ontology",
+      "layer": "modern-data-stack",
+      "label": {
+        "en": "Ontology",
+        "zh": "本体 Ontology"
+      }
+    },
+    {
       "id": "metadata",
       "layer": "modern-data-stack",
       "label": {
