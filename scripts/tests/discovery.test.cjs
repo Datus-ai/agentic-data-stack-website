@@ -1,12 +1,20 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+const path=require('node:path');
+const ts=require('typescript');
 const vm=require('node:vm');
 const taxonomy=JSON.parse(fs.readFileSync('content/stack-taxonomy.json'));
+const modules={};
+function load(file){file=path.resolve(file);if(modules[file])return modules[file].exports;const module={exports:{}};modules[file]=module;new Function('require','exports','module',ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText)(name=>{const target=name.startsWith('@/')?path.resolve(name.slice(2)):name.startsWith('.')?path.resolve(path.dirname(file),name):null;return !target?require(name):target.endsWith('.json')?require(target):load(target+'.ts');},module.exports,module);return module.exports;}
+const {categories,getCategoryProjects,projectCategorySlugs}=load('lib/categories.ts');
 test('taxonomy has stable unique homepage layers and blocks',()=>{
- assert.equal(taxonomy.layers.length,3);assert.equal(taxonomy.blocks.length,26);
- assert.equal(new Set(taxonomy.blocks.map(b=>b.id)).size,26);
+ assert.equal(taxonomy.layers.length,3);assert(taxonomy.blocks.length>=27);
+ assert.equal(new Set(taxonomy.blocks.map(b=>b.id)).size,taxonomy.blocks.length);
  for(const b of taxonomy.blocks){assert(taxonomy.layers.some(l=>l.id===b.layer));assert(b.label.en&&b.label.zh);}
+ const ontology=taxonomy.blocks.find(block=>block.id==='ontology');
+ assert(ontology,'Ontology is an explicit capability, distinct from semantic-layer');
+ assert.equal(ontology.layer,'modern-data-stack');assert(ontology.label.en&&ontology.label.zh);
 });
 test('exported hubs preserve filters and navigation in both languages',()=>{
  for(const prefix of ['','zh/'])for(const kind of ['agentic-data-tools','insights','resources']){
@@ -15,10 +23,11 @@ test('exported hubs preserve filters and navigation in both languages',()=>{
   assert(!form.includes('embed-subscribe'));for(const field of ['category','layer','block','type','tag','q'])assert(form.includes(`name="${field}"`));
  }
 });
-function filtered(search=''){
+function filtered(search='',specifications){
  const fields=Object.fromEntries(['category','layer','block','type','tag','q'].map(n=>[n,{value:''}]));fields.namedItem=n=>fields[n];
  const events={};const form={elements:fields,addEventListener:(n,f)=>events[n]=f};
- const cards=[['category-semantic-layer','layer-modern-data-stack','block-semantic-layer','tag-semantic-layer','tag-architecture','kind-practice'],['category-agent-memory','layer-agent-infra','block-agent-memory','tag-agent-memory','kind-industry']].map((classes,i)=>({classList:{contains:v=>classes.includes(v)},textContent:i?'Memory update':'Semantic practice',hidden:false}));
+ const defaults=[{classes:['category-semantic-layer','layer-modern-data-stack','block-semantic-layer','tag-semantic-layer','tag-architecture','kind-practice'],textContent:'Semantic practice'},{classes:['category-agent-memory','layer-agent-infra','block-agent-memory','tag-agent-memory','kind-industry'],textContent:'Memory update'}];
+ const cards=(specifications||defaults).map(specification=>({...specification,classList:{contains:value=>specification.classes.includes(value)},hidden:false}));
  const count={},empty={};let changed;
  const hub={querySelector:s=>s==='.discovery-filters'?form:s==='.discovery-count'?count:s==='.discovery-empty'?empty:null,querySelectorAll:()=>cards};
  const script=fs.readFileSync('scripts/designer-theme/assets/site.js','utf8').split('// Shared Stack filters:')[1];
@@ -110,5 +119,96 @@ test('content topics filter independently of broad Stack layers and combine with
   assert(html.includes('tag-evaluation'));
   assert(html.includes('name="tag"'));
   assert(html.includes('Data Agent'));
+ }
+});
+
+test('capability membership lists a platform in multiple categories without creating another project identity',()=>{
+ const canonical=categories.flatMap(category=>category.components.map(component=>({category,component})));
+ const ids=canonical.map(({category,component})=>category.slug+'/'+component.slug);
+ assert.equal(new Set(ids).size,ids.length,'canonical project IDs remain unique');
+ const platforms=categories.find(category=>category.slug==='data-platforms');
+ const ontology=categories.find(category=>category.slug==='ontology');assert(ontology);
+ for(const slug of ['snowflake','databricks']){
+  const component=platforms.components.find(project=>project.slug===slug);assert(component,slug+' canonical platform');
+  assert.equal(canonical.filter(entry=>entry.component.slug===slug).length,1,slug+' has only one profile record');
+  const memberships=projectCategorySlugs(platforms,component);
+  for(const category of ['data-platforms','ontology'])assert(memberships.includes(category),slug+' '+category);
+  for(const category of memberships){
+   const found=getCategoryProjects(category).filter(entry=>entry.component.slug===slug);
+   assert.equal(found.length,1,slug+' once in '+category);
+   assert.equal(found[0].category.slug,'data-platforms',slug+' keeps its canonical route from '+category);
+  }
+ }
+ for(const category of categories){
+  const members=getCategoryProjects(category).map(({category,component})=>category.slug+'/'+component.slug);
+  assert.equal(new Set(members).size,members.length,category.slug+' no duplicated membership');
+  assert.deepEqual(getCategoryProjects(category.slug).map(({category,component})=>category.slug+'/'+component.slug),members);
+ }
+ const snowflake=platforms.components.find(project=>project.slug==='snowflake');
+ assert.deepEqual(projectCategorySlugs(platforms,{...snowflake,categorySlugs:['ontology','ontology','data-platforms']}),['data-platforms','ontology']);
+ assert.throws(()=>projectCategorySlugs(platforms,{...snowflake,categorySlugs:['unknown-capability']}),/Unknown capability category/);
+ assert.deepEqual(getCategoryProjects('unknown-capability'),[]);
+});
+
+const plainMarkup=value=>value.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&#x27;|&#39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
+function renderedToolCards(prefix){
+ const html=fs.readFileSync(`out/${prefix}agentic-data-tools.html`,'utf8');
+ return {html,cards:(html.match(/<article class="discovery-card[\s\S]*?<\/article>/g)||[]).map(html=>({
+  html,classes:html.match(/^<article class="([^"]+)"/)[1].split(/\s+/),
+  href:html.match(/<h[23]><a href="([^"]+)"/)[1],textContent:plainMarkup(html),
+ }))};
+}
+test('rendered capability filters reuse single tool cards and combine ontology with Stack filters in both languages',()=>{
+ for(const prefix of ['','zh/']){
+  const {html,cards}=renderedToolCards(prefix);
+  const expected=categories.flatMap(category=>category.components.map(component=>'/'+prefix+'resources/'+category.slug+'/'+component.slug)).sort();
+  assert.deepEqual(cards.map(card=>card.href).sort(),expected,'one directory card per canonical project');
+  for(const slug of ['snowflake','databricks']){
+   const card=cards.find(card=>card.href==='/'+prefix+'resources/data-platforms/'+slug);assert(card);
+   for(const category of ['data-platforms','ontology']){
+    assert(card.classes.includes('category-'+category),slug+' selectable as '+category);
+    assert(card.html.includes('href="/'+prefix+'agentic-data-tools?category='+category+'"'),slug+' clickable '+category+' membership');
+   }
+   assert(card.classes.includes('block-ontology'),slug+' belongs to ontology capability');
+   assert(card.html.includes('?block=ontology'),slug+' ontology tag is navigable');
+  }
+  for(const query of ['?category=ontology','?category=ontology&block=ontology&layer=modern-data-stack','?category=data-platforms&block=ontology']){
+   const result=filtered(query,cards);
+   const visible=result.cards.filter(card=>!card.hidden).map(card=>card.href);
+   for(const slug of ['snowflake','databricks'])assert(visible.includes('/'+prefix+'resources/data-platforms/'+slug),query+' includes '+slug);
+   assert(!visible.some(href=>href.endsWith('/cube')),query+' does not infer ontology from semantic-layer');
+  }
+  const wrongLayer=filtered('?category=ontology&layer=agent-infra',cards);
+  assert(wrongLayer.cards.every(card=>card.hidden),'ontology does not cross into Agent Infra through vendor ownership');
+  assert(html.includes('value="ontology"'),'Ontology available in actual filter fields');
+ }
+});
+
+test('Ontology category pages and hero capability links keep existing canonical tool URLs',()=>{
+ for(const prefix of ['','zh/']){
+  const ontology=fs.readFileSync(`out/${prefix}resources/ontology.html`,'utf8');
+  assert(ontology.includes(`rel="canonical" href="https://agenticdatastack.org/${prefix}resources/ontology"`));
+  const stack=fs.readFileSync(`out/${prefix}stack.html`,'utf8');
+  const card=stack.match(new RegExp('<a class="topic-card" href="/'+prefix+'resources/ontology"[\\s\\S]*?</a>'))?.[0];
+  assert(card,'Ontology appears in By category');
+  const source=fs.readFileSync(`.designer-source/${prefix}stack.html`,'utf8');
+  const sourceCard=source.match(new RegExp('<a class="topic-card" href="/'+prefix+'resources/ontology"[\\s\\S]*?</a>'))?.[0];
+  assert(plainMarkup(sourceCard).includes(getCategoryProjects('ontology').length+(prefix?' 个项目':' projects')),
+   'category count includes secondary memberships before the designer omits all count labels');
+  for(const {component,category} of getCategoryProjects('ontology')){
+   const href='/'+prefix+'resources/'+category.slug+'/'+component.slug;
+   assert(ontology.includes('href="'+href+'"'),component.slug+' category card opens existing canonical profile');
+   const contextual=component.categoryDescriptions?.ontology?.[prefix?'zh':'en'];
+   if(contextual)assert(plainMarkup(ontology).includes(contextual),component.slug+' description explains ontology-specific capability');
+  }
+  for(const slug of ['snowflake','databricks']){
+   const path='/'+prefix+'resources/data-platforms/'+slug;
+   const detail=fs.readFileSync('out'+path+'.html','utf8');
+   assert(detail.includes(`rel="canonical" href="https://agenticdatastack.org${path}"`));
+   const capabilities=detail.match(/<nav class="project-capabilities"[\s\S]*?<\/nav>/)?.[0];assert(capabilities);
+   for(const category of ['data-platforms','ontology'])assert(capabilities.includes('href="/'+prefix+'resources/'+category+'"'));
+   assert(!ontology.includes('href="/'+prefix+'resources/ontology/'+slug+'"'),'category does not create duplicate profile URL');
+   assert(!fs.existsSync(`out/${prefix}resources/ontology/${slug}.html`),'no duplicate Ontology profile export');
+  }
  }
 });

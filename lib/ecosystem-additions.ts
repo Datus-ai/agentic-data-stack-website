@@ -388,10 +388,18 @@ export const additionalCategories: Category[] = [
       {
         "name": "Snowflake",
         "slug": "snowflake",
+        "categorySlugs": ["ontology"],
+        "categoryDescriptions": {
+          "ontology": {
+            "en": "Snowflake Business Ontology connects governed business terms, entities, relationships and metrics with data assets.",
+            "zh": "Snowflake Business Ontology 将受治理的业务术语、实体、关系与指标连接到数据资产。"
+          }
+        },
         "description": "Managed data platform combining governed storage, SQL analytics and AI services.",
         "website": "https://www.snowflake.com/en/",
         "stackBlocks": [
-          "data-warehouse"
+          "data-warehouse",
+          "ontology"
         ],
         "externalLinks": [
           {
@@ -409,11 +417,19 @@ export const additionalCategories: Category[] = [
       {
         "name": "Databricks",
         "slug": "databricks",
+        "categorySlugs": ["ontology"],
+        "categoryDescriptions": {
+          "ontology": {
+            "en": "Databricks Genie Ontology combines learned and modeled business context to help agents understand data and business meaning.",
+            "zh": "Databricks Genie Ontology 结合学习得到与显式建模的业务上下文，帮助 Agent 理解数据与业务含义。"
+          }
+        },
         "description": "Lakehouse platform bringing data engineering, analytics, governance and AI workloads together.",
         "website": "https://www.databricks.com/",
         "stackBlocks": [
           "data-lake",
-          "data-warehouse"
+          "data-warehouse",
+          "ontology"
         ],
         "externalLinks": [
           {
@@ -451,6 +467,13 @@ export const additionalCategories: Category[] = [
         ]
       }
     ]
+  },
+  {
+    "title": "Ontology",
+    "slug": "ontology",
+    "description": "Business concepts, entities and relationships that connect data to shared meaning for people and agents.",
+    "icon": "ontology",
+    "components": []
   },
   {
     "title": "Vector Databases",
@@ -616,6 +639,10 @@ export const additionalCategories: Category[] = [
 ];
 
 export const additionalCategoryZh = {
+  "ontology": {
+    "title": "本体 Ontology",
+    "description": "通过业务概念、实体与关系连接数据与业务含义，为人和 Agent 提供共享上下文。"
+  },
   "data-platforms": {
     "title": "数据平台",
     "description": "面向数据、分析与 AI 工作负载的托管数仓和湖仓平台。"

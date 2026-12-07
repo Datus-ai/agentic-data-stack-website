@@ -13,6 +13,9 @@ export interface AgentSkill {
 }
 
 export interface ComponentInfo {
+  // Secondary capability categories; the owning category keeps the canonical URL.
+  categorySlugs?: string[];
+  categoryDescriptions?: Record<string, {en: string; zh: string}>;
   logo?: string;
   seoTitle?: {en:string;zh:string};
   relatedResources?: {title:{en:string;zh:string};description:{en:string;zh:string};href:string}[];
@@ -2369,4 +2372,28 @@ export function getCategoryBySlug(slug: string): Category | undefined {
 
 export function getAllCategorySlugs(): string[] {
   return categories.map((c) => c.slug);
+}
+
+export interface ProjectEntry {
+  component: ComponentInfo;
+  category: Category;
+}
+
+// Memberships change where a project is discovered, never its canonical identity.
+export function projectCategorySlugs(category: Category, component: ComponentInfo): string[] {
+  const slugs = Array.from(new Set([category.slug, ...(component.categorySlugs || [])]));
+  for (const slug of slugs) {
+    if (!getCategoryBySlug(slug)) throw new Error(`Unknown capability category ${slug} on ${category.slug}/${component.slug}`);
+  }
+  return slugs;
+}
+
+export function getCategoryProjects(category: Category | string): ProjectEntry[] {
+  const selected = typeof category === 'string' ? getCategoryBySlug(category) : category;
+  if (!selected) return [];
+  const primary = selected.components.map(component => ({component, category: selected}));
+  const secondary = categories.filter(candidate => candidate.slug !== selected.slug).flatMap(candidate =>
+    candidate.components.filter(component => projectCategorySlugs(candidate, component).includes(selected.slug))
+      .map(component => ({component, category: candidate})));
+  return [...primary, ...secondary];
 }

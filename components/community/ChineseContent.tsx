@@ -12,7 +12,7 @@ import rehypeSlug from "rehype-slug";
 import { Shell } from "./Pages";
 import { getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog";
 import { getAllNewsletterIssues, getNewsletterBySlug } from "@/lib/newsletter";
-import { categories } from "@/lib/categories";
+import { categories, getCategoryProjects } from "@/lib/categories";
 import { categoryZh, componentZh } from "@/lib/zh-resources";
 import { getTranslation } from "@/lib/translated-content";
 import SubscribeForm from "@/components/newsletter/SubscribeForm";
@@ -145,14 +145,14 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
       <section className="site-section">
         <div className="site-width topic-grid">
           {category
-            ? category.components.map((c) => (
+            ? getCategoryProjects(category).map(({component:c,category:canonicalCategory}) => (
                 <Link
                   className="topic-card"
                   key={c.slug}
-                  href={`/zh/resources/${category.slug}/${c.slug}`}
+                  href={`/zh/resources/${canonicalCategory.slug}/${c.slug}`}
                 >
                   <h3>{c.name}</h3>
-                  <p>{componentZh[c.slug]}</p>
+                  <p>{c.categoryDescriptions?.[category.slug]?.zh||componentZh[c.slug]}</p>
                   <span className="text-link">查看组件 →</span>
                 </Link>
               ))
@@ -163,7 +163,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
                   href={`/zh/resources/${c.slug}`}
                 >
                   <span className="topic-index">
-                    {c.components.length} 个组件
+                    {getCategoryProjects(c).length} 个组件
                   </span>
                   <h3>{categoryZh[c.slug].title}</h3>
                   <p>{categoryZh[c.slug].description}</p>

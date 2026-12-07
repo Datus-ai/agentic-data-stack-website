@@ -1,6 +1,6 @@
 import {Shell} from '@/components/community/Pages';
 import {localPath,type Locale} from '@/lib/community';
-import type {Category,ComponentInfo} from '@/lib/categories';
+import {categories,projectCategorySlugs,type Category,type ComponentInfo} from '@/lib/categories';
 import {categoryZh,componentZh} from '@/lib/zh-resources';
 import {projectDetails,cliSetup} from '@/lib/project-details';
 import {getToolLearningLinks} from '@/lib/tool-learning-paths';
@@ -11,6 +11,7 @@ export default function ProjectDetail({component,category,locale}:{component:Com
  const zh=locale==='zh';const {features,links}=projectDetails(component,locale);const setup=cliSetup(component,locale);
  const description=zh?componentZh[component.slug]:component.description;
  const overview=component.overview?.[locale]||description;
+ const memberships=projectCategorySlugs(category,component);
  const updates=getProjectUpdates(`${category.slug}/${component.slug}`,locale);
  const learningLinks=getToolLearningLinks(category.slug,component.relatedResources);
  const navigation=[
@@ -23,7 +24,7 @@ export default function ProjectDetail({component,category,locale}:{component:Com
  ].filter(section=>section.show);
  const primary=[[component.website?shortUrl(component.website):'',component.website],[component.github?shortUrl(component.github):'',component.github],[zh?'文档':'Documentation',component.docsUrl],[zh?'API 参考':'API Reference',component.apiDocsUrl]].filter((x):x is [string,string]=>!!x[1]);
  return <Shell locale={locale}>
-  <section className="page-hero site-width project-detail-hero"><nav className="breadcrumb" aria-label={zh?'面包屑':'Breadcrumb'}><ol><li><a href={localPath('/stack',locale)}>{zh?'The Stack · 按分类':'The Stack · By category'}</a></li><li><a href={localPath(`/resources/${category.slug}`,locale)}>{zh?categoryZh[category.slug].title:category.title}</a></li><li aria-current="page">{component.name}</li></ol></nav><h1>{component.name}</h1><p className="hero-copy">{overview}</p><ul className="badges">{component.mcpSupport&&<li>MCP</li>}{component.cliSupport&&<li>CLI</li>}{!!component.agentSkills?.length&&<li>{component.agentSkills.length} Skills</li>}</ul></section>
+  <section className="page-hero site-width project-detail-hero"><nav className="breadcrumb" aria-label={zh?'面包屑':'Breadcrumb'}><ol><li><a href={localPath('/stack',locale)}>{zh?'The Stack · 按分类':'The Stack · By category'}</a></li><li><a href={localPath(`/resources/${category.slug}`,locale)}>{zh?categoryZh[category.slug].title:category.title}</a></li><li aria-current="page">{component.name}</li></ol></nav><h1>{component.name}</h1><p className="hero-copy">{overview}</p>{memberships.length>1&&<nav className="project-capabilities" aria-label={zh?'能力分类':'Capability categories'}><span>{zh?'能力分类：':'Capabilities: '}</span>{memberships.map(id=><a key={id} href={localPath(`/resources/${id}`,locale)}>{zh?categoryZh[id].title:categories.find(category=>category.slug===id)!.title}</a>)}</nav>}<ul className="badges">{component.mcpSupport&&<li>MCP</li>}{component.cliSupport&&<li>CLI</li>}{!!component.agentSkills?.length&&<li>{component.agentSkills.length} Skills</li>}</ul></section>
   <nav className="project-page-nav site-width" aria-label={zh?'本页导航':'On this page'}><ul>{navigation.map(section=><li key={section.id}><a href={`#${section.id}`}>{section.label}</a></li>)}</ul></nav>
   <section className="site-section project-content-section"><div className="site-width tool-layout project-detail-body"><div className="tool-main">
    {features.length>0&&<section className="project-features" id="tool-features"><h2 className="subheading">{zh?'技术特性':'Key Features'}</h2><ul className="guidelines">{features.map(feature=><li key={feature}>{feature}</li>)}</ul></section>}

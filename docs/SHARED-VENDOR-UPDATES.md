@@ -37,6 +37,14 @@ Chinese frontmatter supplies `title` and `summary`; the remaining canonical meta
 - Use existing Stack block IDs. Keep the primary source a public HTTPS URL, and retain additional evidence in the body.
 - Reference an update once in its primary digest. A later mention can link to the existing update anchor. A genuinely new development receives a new ID, preventing old announcements from appearing repeatedly as fresh news.
 
+## Project capabilities and update topics
+
+A project has one canonical entry in `Category.components`, which defines its existing detail URL. Optional `categorySlugs` adds secondary capability categories without copying the project or creating extra detail pages. `getCategoryProjects(category)` composes a category's members and returns each project's canonical owning category for links; `projectCategorySlugs(category, component)` supplies all directory filters and capability labels. Optional bilingual `categoryDescriptions` explains the capability within a secondary category.
+
+Snowflake and Databricks remain canonical Data Platforms entries and are also discoverable under Ontology. Ontology descriptions name Business Ontology and Genie Ontology respectively. Additional memberships should have evidence for a specific capability; company ownership alone is insufficient.
+
+An update's `stackBlocks` describe that development rather than every capability of its vendor. The Snowflake Business Ontology, Databricks Genie Ontology and Collate Ontology Studio records include `ontology`; they retain their original canonical `projectIds`. Their tool-page labels link to the matching Insights topic. Do not inherit warehouse, catalog or other platform topics into an unrelated announcement.
+
 ## Tool-page behavior
 
 Only explicitly associated updates referenced by a published, non-future digest are eligible. Draft or future-dated records are excluded. Chinese tool pages also require the update's actual reference in the Chinese digest. Both language versions validate duplicate references, primary-digest ownership and draft status. Entries are ordered by announcement date, falling back to a clearly labeled inclusion date, with a stable ID tie-breaker. The default limit is three.

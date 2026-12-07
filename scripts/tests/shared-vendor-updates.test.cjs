@@ -309,6 +309,8 @@ test('real record targets resolve to existing qualified projects and Stack block
 
 const migration = require('./fixtures/november-2026-update-migration.json');
 const projectIds = ['data-platforms/snowflake','data-platforms/databricks','agent-observability/langsmith'];
+const ontologyUpdateIds = new Set(['2026-11-03-snowflake-business-ontology',
+  '2026-11-11-databricks-genie-ontology','2026-11-17-collate-2-1']);
 
 test('the ten November records have one canonical metadata definition and complete original bilingual bodies', () => {
   const records = getAllUpdateRecords();
@@ -321,8 +323,11 @@ test('the ten November records have one canonical metadata definition and comple
     'all current files are parsed, including later publications');
   for (const expected of migration.records) {
     const record = getUpdateRecord(expected.id);
-    for (const field of ['date','kind','organizations','projectIds','stackBlocks','sourceUrl','digestSlug'])
+    for (const field of ['date','kind','organizations','projectIds','sourceUrl','digestSlug'])
       assert.deepEqual(record[field], expected[field], expected.id+' canonical '+field);
+    assert.deepEqual(record.stackBlocks,ontologyUpdateIds.has(expected.id)
+      ?['ontology',...expected.stackBlocks]:expected.stackBlocks,
+      expected.id+' retains original capabilities with explicit Ontology enrichment only where covered');
     assert.equal(record.draft, false);
     assert.equal(updateAnchor(record.id), 'update-'+record.id);
     assert(updateKinds[record.kind].en && updateKinds[record.kind].zh, record.id+' localized content type');
@@ -363,14 +368,18 @@ test('the ten November records have one canonical metadata definition and comple
       id+' no inferred company/category association from the archived Collate or Deep Agents updates');
 });
 
-test('the four digest sources preserve all editorial content and reference the same five records in language order', () => {
+test('the four digest sources preserve all editorial content and reference order while adding the Ontology capability tag', () => {
   const referenced = new Set();
   for (const expected of migration.digests) {
     const source = fs.readFileSync(expected.path,'utf8');
     const parsed = matter(source);
-    assert.equal(sha(source), expected.editorialSourceSha256,
+    // Retain frozen pre-migration evidence; only the requested capability taxonomy is enriched.
+    const originalMetadataSource=source.replace(/^stackBlocks:.*$/m,
+      'stackBlocks: '+JSON.stringify(expected.frontmatter.stackBlocks).replaceAll(',',', '));
+    assert.equal(sha(originalMetadataSource), expected.editorialSourceSha256,
       expected.path+' original metadata, introduction, category headings, closing analysis and links');
-    assert.deepEqual(parsed.data, expected.frontmatter, expected.path+' unchanged frontmatter');
+    assert.deepEqual(parsed.data, {...expected.frontmatter,stackBlocks:['ontology',...expected.frontmatter.stackBlocks]},
+      expected.path+' only Ontology capability is added to original frontmatter');
     const ids = extractUpdateReferences(parsed.content);
     assert.equal(ids.length, 5);
     assert.equal(new Set(ids).size, 5, expected.path+' no repeated vendor sections');
@@ -483,6 +492,10 @@ test('only explicitly associated tool exports show updates after technical featu
       assert(plainHtml(panel).includes(update.title), locale+' '+id+' localized shared title');
       assert(plainHtml(panel).includes(update.summary), locale+' '+id+' localized shared summary');
       assert(panel.includes(`href="${update.href}"`), locale+' '+id+' stable localized digest destination');
+      const topics=panel.match(/<div class="project-update-topics"[^>]*>[\s\S]*?<\/div>/)?.[0];
+      assert(topics,locale+' '+id+' development-specific capability labels');
+      for(const block of update.record.stackBlocks)
+        assert(topics.includes(`href="${prefix}/insights?tag=${block}"`),locale+' '+id+' precise '+block+' insight topic');
       const sourceUrl = update.record.sourceUrl.replaceAll('&','&amp;').replaceAll('"','&quot;');
       assert(panel.includes(`href="${sourceUrl}"`), locale+' '+id+' original official source');
       const displayedDate = update.record.date || update.digest.date;
