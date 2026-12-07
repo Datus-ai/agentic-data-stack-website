@@ -382,7 +382,15 @@ def transform(main, rel):
     return main
 
 TOPIC_ICONS = ['agent', 'book', 'graph', 'lakehouse', 'shield', 'users']
-CAT_ICONS = {'data-platforms':'database', 'vector-databases':'database', 'agent-frameworks':'agent', 'tool-integrations':'brackets', 'agent-memory':'agent', 'agent-sandbox':'brackets', 'agent-observability':'graph', 'catalog-service': 'book', 'lake-format': 'lakehouse', 'sql-engine': 'database', 'semantic-layer': 'brackets', 'etl-elt-tools': 'bolt', 'bi-tools': 'slides', 'data-agents': 'agent', 'scheduler': 'clock', 'graph-database': 'graph'}
+CAT_ICONS = {
+    'data-platforms': 'data-platform', 'vector-databases': 'vector-search',
+    'agent-frameworks': 'agent-workflow', 'tool-integrations': 'tool-plug',
+    'agent-memory': 'memory', 'agent-sandbox': 'sandbox',
+    'agent-observability': 'observability', 'ontology': 'ontology',
+    'catalog-service': 'book', 'lake-format': 'lakehouse', 'sql-engine': 'database',
+    'semantic-layer': 'brackets', 'etl-elt-tools': 'bolt', 'bi-tools': 'slides',
+    'data-agents': 'data-agent', 'scheduler': 'clock', 'graph-database': 'graph',
+}
 PHRASES = {'当 Agent 成为数据系统的使用者与建设者。': ['当 Agent 成为', '数据系统的', '使用者与建设者。'],
            'Agentic Data Stack 杭州 Meetup': ['Agentic Data Stack ', '杭州 Meetup']}
 # ---- label governance (2026-11-12): let the layout speak. A secondary label stays only when it carries information
@@ -437,6 +445,8 @@ def decorate(main, rel):
             name = None; href = c.attrs.get('href') or ''
             if kind in ('resources', 'stack'):
                 name = CAT_ICONS.get(href.rstrip('/').split('/')[-1])
+                if kind == 'stack' and not name:
+                    raise ValueError(f'Missing category icon: {href}')
             elif kind in ('home', 'about', 'cfp') and len(cards) in (3, 6):
                 name = TOPIC_ICONS[i]
             if name: c.children.insert(0, Raw(G.icon(name, 28, 'icon card-icon')))
