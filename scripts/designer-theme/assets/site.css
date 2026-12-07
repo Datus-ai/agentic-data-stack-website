@@ -889,3 +889,27 @@ ul.guidelines li::before{content:"";top:29px;width:10px;height:2px;background:va
 .prose figure img{display:block;width:100%;height:auto;margin:0;background:#fff}
 .prose figure figcaption{margin-top:10px;font-size:13px;line-height:1.65;color:var(--muted);text-align:left}
 .prose figure figcaption a{text-underline-offset:3px}
+
+/* Community tool submissions follow the shared paper, ink and ruled-panel style. */
+.tool-submission{scroll-margin-top:calc(var(--header-h) + 24px);border-top:1px solid var(--line);padding-top:56px}
+.tool-submission-intro{max-width:760px;margin-bottom:32px}
+.tool-submission-intro h2{margin-bottom:16px}
+.tool-submission-intro>p,.tool-submission-option>p,.tool-submission-checklist>p{color:var(--muted);line-height:1.75}
+.tool-submission-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line)}
+.tool-submission-option{min-width:0;padding:28px 32px 28px 0}
+.tool-submission-option+.tool-submission-option{border-left:1px solid var(--line);padding-left:32px;padding-right:0}
+.tool-submission-option h3,.tool-submission-checklist h3{font-size:var(--fs-22);line-height:1.35;margin:0 0 16px}
+.tool-submission-option>p{margin-bottom:24px}
+.tool-submission-option .tool-submission-note{font-size:var(--fs-12);margin:16px 0 0}
+.tool-submission-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.tool-submission-actions .button{white-space:normal}
+.tool-submission-actions>.text-link{font-size:var(--fs-14)}
+.tool-submission-option .tool-prompt-status{font-size:var(--fs-14);margin:12px 0;min-height:1.5em;color:var(--ink)}
+.tool-prompt-preview summary{cursor:pointer;font-size:var(--fs-14);text-underline-offset:4px}
+.tool-prompt-preview summary:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+.tool-prompt-text{display:block;box-sizing:border-box;max-width:100%;width:100%;min-height:280px;margin-top:16px;padding:16px;border:1px solid var(--line-strong);border-radius:var(--r-control);background:var(--paper);color:var(--ink);font:13px/1.7 var(--font-mono);resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
+.tool-submission-checklist{margin-top:32px;max-width:900px}
+.tool-submission-checklist h3{font-size:var(--fs-18)}
+.tool-submission-checklist ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 32px;padding-left:20px;color:var(--muted);font-size:var(--fs-14);line-height:1.7}
+.tool-submission-checklist>p{font-size:var(--fs-14);margin-top:20px}
+@media(max-width:760px){.tool-submission{padding-top:36px}.tool-submission-options,.tool-submission-checklist ul{grid-template-columns:minmax(0,1fr)}.tool-submission-option,.tool-submission-option+.tool-submission-option{padding:24px 0;border-left:0}.tool-submission-option+.tool-submission-option{border-top:1px solid var(--line)}.tool-submission-actions{gap:14px}}
