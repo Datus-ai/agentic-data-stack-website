@@ -4,14 +4,16 @@ const fs=require('node:fs'),path=require('node:path'),ts=require('typescript');
 const cache={};
 function load(file){file=path.resolve(file);if(cache[file])return cache[file].exports;const m={exports:{}};cache[file]=m;new Function('require','exports','module',ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText)(name=>name.endsWith('.json')?require(path.resolve(path.dirname(file),name)):name.startsWith('.')?load(path.resolve(path.dirname(file),name+'.ts')):require(name),m.exports,m);return m.exports;}
 const {categories}=load('lib/categories.ts');
+const {componentZh}=load('lib/zh-resources.ts');
 const translated=JSON.parse(fs.readFileSync('content/zh/project-details.json','utf8'));
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll("'",'&#x27;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const plain=s=>s.replace(/<[^>]*>/g,'').replace(/&#x([\da-f]+);/gi,(_,hex)=>String.fromCodePoint(parseInt(hex,16))).replace(/&#(\d+);/g,(_,number)=>String.fromCodePoint(Number(number))).replace(/&(amp|quot|apos|lt|gt|nbsp);/g,(_,name)=>({amp:'&',quot:'"',apos:"'",lt:'<',gt:'>',nbsp:' '})[name]).replace(/\s+/g,' ').trim();
 test('every project exposes the same features and reference destinations in both languages',()=>{
  for(const category of categories)for(const project of category.components){
   const en=fs.readFileSync(`out/resources/${category.slug}/${project.slug}.html`,'utf8');
   const zh=fs.readFileSync(`out/zh/resources/${category.slug}/${project.slug}.html`,'utf8');
   assert(!zh.includes('完整技术特性和第三方资料保留在英文资源页'));
-  const counts=html=>(html.match(/<section class="project-features">[\s\S]*?<\/section>/)?.[0].match(/<li>/g)||[]).length;
+  const counts=html=>(html.match(/<section class="project-features"[^>]*>[\s\S]*?<\/section>/)?.[0].match(/<li>/g)||[]).length;
   assert.equal(counts(en),project.mainFeatures?.length||0,project.slug+' English features');
   assert.equal(counts(zh),counts(en),project.slug+' Chinese features');
   for(const feature of translated[project.slug]?.mainFeatures||[])assert(zh.includes(esc(feature)),project.slug+' translated feature');
@@ -45,13 +47,20 @@ test('category and tool views coexist, use shared designer cards and remove the 
  }
 });
 
-test('all project pages retain the designer main column and information sidebar',()=>{
+test('all project pages merge the overview into a compact hero while retaining the designer main column and information sidebar',()=>{
  for(const category of categories)for(const project of category.components)for(const prefix of ['','zh/']){
   const html=fs.readFileSync(`out/${prefix}resources/${category.slug}/${project.slug}.html`,'utf8');
   assert(html.includes('site-width tool-layout project-detail-body'),project.slug+' layout');
   assert(html.includes('class="tool-main"'),project.slug+' main content');
   assert(html.includes('class="tool-aside"'),project.slug+' sidebar');
-  assert(html.includes('class="project-about"'),project.slug+' overview');
+  const hero=html.match(/<section class="[^"]*\bproject-detail-hero\b[^"]*"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert(hero,project.slug+' compact hero');
+  const overview=project.overview?.[prefix?'zh':'en']||(prefix?componentZh[project.slug]:project.description);
+  const lead=hero.match(/<p class="hero-copy">([\s\S]*?)<\/p>/)?.[1];
+  assert(lead,project.slug+' localized hero description');
+  assert.equal(plain(lead),overview.replace(/\s+/g,' ').trim(),project.slug+' complete localized overview in hero');
+  assert(!html.includes('class="project-about"'),project.slug+' no duplicate overview section');
+  assert.equal((hero.match(/class="hero-copy"/g)||[]).length,1,project.slug+' one description in hero');
   const aside=html.slice(html.indexOf('<aside class="tool-aside"'));
   assert(aside.includes('class="aside-card"'),project.slug+' sidebar cards');
   if(project.cliSupport)assert(aside.includes('<h3>CLI</h3>'),project.slug+' CLI card');
@@ -59,7 +68,34 @@ test('all project pages retain the designer main column and information sidebar'
   if(project.agentSkills?.length)assert(aside.includes('Agent Skills'),project.slug+' skills');
  }
  const cube=fs.readFileSync('out/resources/semantic-layer/cube.html','utf8');
- for(const title of ['About Cube','Key Features','External Links','Links','MCP Server','CLI','Continue learning'])assert(cube.includes('>'+title+'</h'),title);
+ for(const title of ['Key Features','External Links','Links','MCP Server','CLI','Continue learning'])assert(cube.includes('>'+title+'</h'),title);
+});
+
+test('every bilingual tool page offers only working page anchors for its actual content sections',()=>{
+ for(const category of categories)for(const project of category.components)for(const prefix of ['','zh/']){
+  const label=prefix+category.slug+'/'+project.slug;
+  const html=fs.readFileSync(`out/${prefix}resources/${category.slug}/${project.slug}.html`,'utf8');
+  const hero=html.match(/<section class="[^"]*\bproject-detail-hero\b[^"]*"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  const nav=html.match(/<nav class="[^"]*\bproject-page-nav\b[^"]*"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+  assert(hero&&nav,label+' hero and page navigation');
+  assert(nav.includes('aria-label='),label+' labeled page navigation');
+  assert(html.indexOf(nav)>=html.indexOf(hero)+hero.length,label+' navigation follows the hero');
+  assert(html.indexOf(nav)<html.indexOf('class="tool-main"'),label+' navigation precedes detailed content');
+  const expected=[
+   project.mainFeatures?.length?'tool-features':null,
+   project.commandExamples?.length?'tool-commands':null,
+   project.externalLinks?.length?'tool-references':null,
+   html.includes('class="project-updates"')?'tool-updates':null,
+   project.relatedResources?.length?'tool-related':null,
+   'tool-integrations',
+  ].filter(Boolean);
+  const targets=[...nav.matchAll(/href="#([^"]+)"/g)].map(match=>match[1]);
+  assert.deepEqual(targets,expected,label+' navigation matches existing sections in reading order');
+  assert.equal((nav.match(/<a\b/g)||[]).length,targets.length,label+' all navigation links stay on this page');
+  for(const id of targets){
+   assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,label+' one target for '+id);
+  }
+ }
 });
 
 test('all 38 additions contain researched bilingual content and explicit integration evidence',()=>{
@@ -106,7 +142,7 @@ test('Metabase separates its native MCP, versioned Agent API and client CLI in b
 test('Metabase provides localized follow-up guides and email signup while retaining the designer layout',()=>{
  for(const prefix of ['','zh/']){
   const html=fs.readFileSync(`out/${prefix}resources/bi-tools/metabase.html`,'utf8');
-  const related=html.match(/<section class="project-related">[\s\S]*?<\/section>/)?.[0];
+  const related=html.match(/<section class="project-related"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert(related);
   for(const route of ['resources/semantic-layer','blog/agentic-data-stack-evaluation-framework','newsletter']){
    assert(related.includes('href="/'+prefix+route+'"'));
@@ -141,9 +177,9 @@ test('Dagster keeps validation, scheduling and deployment prerequisites visible 
   const html=fs.readFileSync(`out/${prefix}resources/scheduler/dagster.html`,'utf8');
   const main=html.match(/<div class="tool-main">[\s\S]*?<aside class="tool-aside"/)[0];
   for(const text of texts)assert(main.includes(text),prefix+text);
-  const commands=main.match(/<section class="project-commands">[\s\S]*?<section class="project-references">/)[0];
+  const commands=main.match(/<section class="project-commands"[^>]*>[\s\S]*?<section class="project-references"[^>]*>/)[0];
   for(const command of ['dg --version','dg list defs','dg check defs','dg dev'])assert(commands.includes(command),prefix+command);
-  const related=main.match(/<section class="project-related">[\s\S]*?<\/section>/)[0];
+  const related=main.match(/<section class="project-related"[^>]*>[\s\S]*?<\/section>/)[0];
   for(const route of ['resources/scheduler','blog/agentic-data-stack-evaluation-framework','newsletter']){
    assert(related.includes('href="/'+prefix+route+'"'));
    assert(fs.existsSync('out/'+prefix+route+'.html'));

@@ -41,6 +41,6 @@ Chinese frontmatter supplies `title` and `summary`; the remaining canonical meta
 
 Only explicitly associated updates referenced by a published, non-future digest are eligible. Draft or future-dated records are excluded. Chinese tool pages also require the update's actual reference in the Chinese digest. Both language versions validate duplicate references, primary-digest ownership and draft status. Entries are ordered by announcement date, falling back to a clearly labeled inclusion date, with a stable ID tie-breaker. The default limit is three.
 
-Each entry shows its date/type, title, summary, source and digest coverage. The digest link lands on that update's stable section anchor. The panel is omitted when no eligible updates exist. The original technical details, references and Continue learning panel remain intact.
+Each entry shows its date/type, title, summary, source and digest coverage. The digest link lands on that update's stable section anchor. The panel follows the technical features and reference resources, and is omitted when no eligible updates exist. The tool's page navigation includes a Latest updates link only when the panel is present. The original technical details, references and Continue learning panel remain intact.
 
 The November backfill has ten records. Exact current tool associations are Snowflake, Databricks and LangSmith; the other announcements remain available in the digests without being attached to neighboring tools.

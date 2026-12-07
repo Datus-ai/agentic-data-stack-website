@@ -1,11 +1,11 @@
-import {getProjectUpdates} from '@/lib/project-updates';
+import type {ProjectUpdate} from '@/lib/project-updates';
 import {formatUpdateDate,updateKinds} from '@/lib/update-records';
 import type {Locale} from '@/lib/community';
 
-export default function ToolUpdates({projectId,locale}:{projectId:string;locale:Locale}) {
-  const updates=getProjectUpdates(projectId,locale),zh=locale==='zh';
+export default function ToolUpdates({updates,locale}:{updates:ProjectUpdate[];locale:Locale}) {
+  const zh=locale==='zh';
   if(!updates.length)return null;
-  return <section className="project-updates" aria-labelledby="project-updates-title">
+  return <section className="project-updates" id="tool-updates" aria-labelledby="project-updates-title">
     <h2 className="subheading" id="project-updates-title">{zh?'最新动态':'Latest updates'}</h2>
     <ol className="project-update-list">{updates.map(({record,title,summary,href,digest})=><li key={record.id}>
       <p className="project-update-meta">{record.date?<time dateTime={record.date}>{formatUpdateDate(record.date,locale)}</time>:<span>{zh?'收录日期：':'Included on: '}<time dateTime={digest.date}>{formatUpdateDate(digest.date,locale)}</time></span>}{' · '}{updateKinds[record.kind][locale]}</p>

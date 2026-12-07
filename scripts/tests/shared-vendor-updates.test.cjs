@@ -456,7 +456,7 @@ test('all twenty rendered update sections retain full prose, original anchors, o
   assert.deepEqual(figures, {en:7,zh:7});
 });
 
-test('only explicitly associated tool exports show updates below the overview and preserve their information and learning paths', () => {
+test('only explicitly associated tool exports show updates after technical features and references and preserve their information and learning paths', () => {
   let panels = 0, expectedPanels = 0;
   const renderedAt = Date.now();
   for (const category of categories) for (const project of category.components) for (const locale of ['en','zh']) {
@@ -466,11 +466,16 @@ test('only explicitly associated tool exports show updates below the overview an
     const updates = getProjectUpdates(id,locale,renderedAt);
     if (updates.length) expectedPanels++;
     assert.equal(Boolean(panel), updates.length > 0, locale+' '+id+' published explicit update scope');
-    assert(html.includes('class="project-about"'), locale+' '+id+' overview retained');
+    assert(html.includes('project-detail-hero'), locale+' '+id+' overview merged into hero');
+    assert(!html.includes('class="project-about"'), locale+' '+id+' no duplicate overview section');
     assert(html.includes('class="tool-aside"'), locale+' '+id+' product information retained');
     assert(html.includes('class="aside-card tool-learning"'), locale+' '+id+' Continue learning retained');
     if (!panel) continue;
-    assert(html.indexOf('class="project-about"') < html.indexOf('class="project-updates"'), locale+' '+id+' updates follow overview');
+    for (const section of ['project-features','project-references']) {
+      const index=html.indexOf('class="'+section+'"');
+      if (index!==-1) assert(index<html.indexOf('class="project-updates"'), locale+' '+id+' updates follow '+section);
+    }
+    assert(panel.includes('id="tool-updates"'), locale+' '+id+' latest updates expose a page-navigation target');
     assert(plainHtml(panel).includes(locale === 'zh' ? '最新动态' : 'Latest updates'));
     assert.equal((panel.match(/<li>/g) || []).length, updates.length);
     assert(updates.length <= 3, locale+' '+id+' bounded latest list');

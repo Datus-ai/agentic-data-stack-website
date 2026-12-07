@@ -335,6 +335,25 @@ a, button, input, summary { -webkit-tap-highlight-color: transparent; }
 .live-dot { background:#8d70cf; box-shadow:0 0 10px #8d70cf30; }
 
 /* Community introduction and configurable photo layouts. */
+.project-detail-hero{padding-top:36px;padding-bottom:24px}
+.project-detail-hero .breadcrumb{margin-bottom:16px}
+.project-detail-hero h1{font-size:clamp(32px,4vw,48px);line-height:1.15}
+.project-detail-hero>.hero-copy{max-width:80ch;margin-top:14px;font-size:18px;line-height:1.65}
+.project-detail-hero .badges{margin-top:16px}.project-detail-hero .badges:empty{display:none}
+.project-page-nav{padding:6px 0;border-top:1px solid var(--line,#cad7dc);border-bottom:1px solid var(--line,#cad7dc)}
+.project-page-nav ul{display:flex;flex-wrap:wrap;gap:0 24px;padding:0;margin:0;list-style:none}
+.project-page-nav a{display:inline-flex;align-items:center;min-height:40px;font-size:14px;font-weight:500;line-height:1.5;text-decoration:none}
+.project-page-nav a:hover{text-decoration:underline;text-decoration-color:var(--signal,#ff6234);text-underline-offset:5px}
+.project-content-section{padding-top:28px;padding-bottom:56px;border-top:0}
+.project-content-section .tool-layout{gap:48px}
+.project-content-section .tool-main>section+section{margin-top:32px}
+.project-content-section .tool-main>section>.subheading{margin-top:0;margin-bottom:14px}
+.project-content-section .guidelines li{padding-top:13px;padding-bottom:13px}
+.project-content-section .guidelines li::before{top:24px}
+.project-content-section .link-card{padding:18px 20px}
+.project-content-section .project-command{margin-top:22px}
+.project-content-section .tool-main>section,.project-content-section .tool-aside{scroll-margin-top:16px}
+@media(max-width:760px){.project-detail-hero{padding-top:24px;padding-bottom:20px}.project-detail-hero>.hero-copy{font-size:16px;line-height:1.7}.project-page-nav ul{gap:0 16px}.project-content-section{padding-top:24px;padding-bottom:40px}.project-content-section .tool-layout{gap:32px}.project-content-section .tool-main>section+section{margin-top:28px}}
 .project-update-list{list-style:none;padding:0;margin:1.3rem 0 2rem;border-top:1px solid var(--line,#cad7dc)}
 .project-update-list>li{padding:22px 0;border-bottom:1px solid var(--line,#cad7dc)}
 .project-update-list h3{font-size:1.25rem;line-height:1.4;margin:.5rem 0 .65rem}
