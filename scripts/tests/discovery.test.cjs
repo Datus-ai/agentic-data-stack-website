@@ -8,6 +8,7 @@ const taxonomy=JSON.parse(fs.readFileSync('content/stack-taxonomy.json'));
 const modules={};
 function load(file){file=path.resolve(file);if(modules[file])return modules[file].exports;const module={exports:{}};modules[file]=module;new Function('require','exports','module',ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText)(name=>{const target=name.startsWith('@/')?path.resolve(name.slice(2)):name.startsWith('.')?path.resolve(path.dirname(file),name):null;return !target?require(name):target.endsWith('.json')?require(target):load(target+'.ts');},module.exports,module);return module.exports;}
 const {categories,getCategoryProjects,projectCategorySlugs}=load('lib/categories.ts');
+const maturityStatuses=['ga','released','public-preview','private-preview','early-access','experimental','development','unconfirmed','archived'];
 test('taxonomy has stable unique homepage layers and blocks',()=>{
  assert.equal(taxonomy.layers.length,3);assert(taxonomy.blocks.length>=27);
  assert.equal(new Set(taxonomy.blocks.map(b=>b.id)).size,taxonomy.blocks.length);
@@ -150,6 +151,36 @@ test('capability membership lists a platform in multiple categories without crea
  assert.deepEqual(getCategoryProjects('unknown-capability'),[]);
 });
 
+test('Ontology membership allows evidenced GA and non-GA capabilities with an explicit known maturity status',()=>{
+ const {ontologyStatusLabel}=load('lib/ontology-status.ts');
+ const category=categories.find(category=>category.slug==='data-platforms');
+ const base={name:'Example',slug:'maturity-example',description:'Example capability',categorySlugs:['ontology']};
+ const sources=[{url:'https://example.org/ontology',title:{en:'Ontology documentation',zh:'本体文档'},description:{en:'Documented ontology capability and maturity.',zh:'已说明本体能力及其成熟度。'}}];
+ // A public-release assertion is intentionally absent: private previews and
+ // development capabilities are discoverable when their maturity is explicit.
+ for(const status of maturityStatuses){
+  const component={...base,ontologyEvidence:{status,mode:'native',reviewedAt:'2026-12-07',sources}};
+  assert.deepEqual(projectCategorySlugs(category,component),['data-platforms','ontology'],status+' remains discoverable');
+  for(const locale of ['en','zh']){
+   const label=ontologyStatusLabel(status,locale);assert.equal(typeof label,'string');assert(label.trim(),status+' localized maturity');
+   if(status!=='ga')assert.notEqual(label,ontologyStatusLabel('ga',locale),status+' is not presented as GA');
+   if(['public-preview','private-preview','early-access','experimental','development'].includes(status))
+    assert(label.includes(locale==='en'?'not GA':'非 GA'),status+' explicitly states it is not GA');
+   if(status==='unconfirmed')assert(/unconfirmed|待核实/.test(label),'unconfirmed maturity never becomes a GA assertion');
+   if(status==='released')assert(!label.includes('GA'),'a public release alone does not assert GA');
+   if(status==='archived')assert(/archived|归档/.test(label),'archived integration status remains visible');
+  }
+ }
+ for(const status of [undefined,'','beta','not-a-status']){
+  const component={...base,ontologyEvidence:{status,mode:'native',reviewedAt:'2026-12-07',sources}};
+  assert.throws(()=>projectCategorySlugs(category,component),/status|maturity/i,'missing or unknown maturity must not silently become GA');
+ }
+ assert.throws(()=>projectCategorySlugs(category,base),/status|maturity/i,'membership requires maturity metadata');
+ for(const invalidSources of [[],[{...sources[0],url:'http://example.org/ontology'}],[{...sources[0],url:'https://user:secret@example.org/ontology'}]])
+  assert.throws(()=>projectCategorySlugs(category,{...base,ontologyEvidence:{status:'development',mode:'native',reviewedAt:'2026-12-07',sources:invalidSources}}),/source|evidence/i,
+   'including unreleased work still requires explicit public documentary evidence');
+});
+
 const plainMarkup=value=>value.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&#x27;|&#39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
 function renderedToolCards(prefix){
  const html=fs.readFileSync(`out/${prefix}agentic-data-tools.html`,'utf8');
@@ -247,12 +278,51 @@ test('Ontology membership has current primary evidence and preserves the review 
   }
   const evidence=component.ontologyEvidence;assert(evidence,id+' evidence accompanies its membership');
   assert.equal(evidence.reviewedAt,review.reviewedAt);assert(['native','extension','integration'].includes(evidence.mode));
+  assert(maturityStatuses.includes(evidence.status),id+' explicit maturity distinguishes GA from non-GA capabilities');
   if(evidence.availability)assert(['experimental','preview','development'].includes(evidence.availability));
   assert(evidence.sources.length,id+' at least one capability-specific official reference');
   assert(component.stackBlocks.includes('ontology'),id+' ontology filter matches category membership');
   for(const locale of ['en','zh']){
    assert(component.categoryDescriptions.ontology[locale].length>25,id+' clear localized capability scope');
    for(const source of evidence.sources)assert(source.title[locale]&&source.description[locale],id+' localized evidence');
+  }
+ }
+});
+
+test('Ontology maturity stays explicit on category cards, directory cards and canonical profile heroes in both languages',()=>{
+ const {ontologyStatusLabel}=load('lib/ontology-status.ts');
+ const members=getCategoryProjects('ontology');
+ const expected={
+  'catalog-service/gravitino':'development','data-platforms/snowflake':'private-preview',
+  'catalog-service/alation':'early-access','catalog-service/atlan':'unconfirmed',
+  'semantic-layer/dosi':'experimental','data-agents/datusai':'experimental',
+  'tool-integrations/composio':'public-preview','data-agents/langchain':'archived',
+  'semantic-layer/dbt-semantic-layer':'ga','data-platforms/databricks':'ga',
+  'agent-memory/zep':'ga','data-agents/textql':'ga',
+ };
+ for(const [id,status] of Object.entries(expected)){
+  const member=members.find(({category,component})=>category.slug+'/'+component.slug===id);assert(member,id+' remains included');
+  assert.equal(member.component.ontologyEvidence.status,status,id+' evidence-specific maturity, not parent-product GA');
+ }
+ for(const prefix of ['','zh/']){
+  const locale=prefix?'zh':'en';
+  const ontology=fs.readFileSync(`out/${prefix}resources/ontology.html`,'utf8');
+  const categoryCards=prefix?(ontology.match(/<a class="topic-card"[\s\S]*?<\/a>/g)||[]):
+   (ontology.match(/<article class="tool-card"[\s\S]*?<\/article>/g)||[]);
+  const {cards:directoryCards}=renderedToolCards(prefix);
+  for(const {category,component} of members){
+   const route='/'+prefix+'resources/'+category.slug+'/'+component.slug,status=component.ontologyEvidence.status;
+   const card=categoryCards.find(card=>card.includes('href="'+route+'"'));assert(card,route+' category card');
+   const directory=directoryCards.find(card=>card.href===route);assert(directory,route+' directory card');
+   const detail=fs.readFileSync('out'+route+'.html','utf8');
+   const hero=detail.match(/<section class="[^"]*\bproject-detail-hero\b[^"]*"[^>]*>[\s\S]*?<\/section>/)?.[0];assert(hero,route+' profile hero');
+   for(const [surface,html] of [['category',card],['directory',directory.html],['profile',hero]]){
+    const badges=html.match(/<span class="ontology-status[^\"]*"[^>]*>[\s\S]*?<\/span>/g)||[];
+    assert.equal(badges.length,1,route+' '+surface+' one scoped ontology maturity badge');
+    assert(badges[0].includes('status-'+status),route+' '+surface+' correct maturity state');
+    assert(plainMarkup(badges[0]).includes(ontologyStatusLabel(status,locale)),route+' '+surface+' localized status label');
+    assert(plainMarkup(badges[0]).includes(locale==='zh'?'本体能力':'Ontology'),route+' '+surface+' maturity scoped to this capability');
+   }
   }
  }
 });

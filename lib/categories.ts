@@ -1,4 +1,5 @@
 import projectEnrichment from '../content/project-enrichment.json';
+import {isOntologyMaturity,type OntologyMaturity} from './ontology-status';
 import {additionalCategories, additionalProjects} from './ecosystem-additions';
 
 export interface ExternalLink {
@@ -19,7 +20,13 @@ export interface ComponentInfo {
   ontologyEvidence?: {
     reviewedAt: string;
     mode: 'native' | 'extension' | 'integration';
+    status: OntologyMaturity;
     availability?: 'preview' | 'experimental' | 'development';
+    release?: {
+      status: 'released' | 'public-preview' | 'experimental';
+      sourceUrl: string;
+      note: string;
+    };
     sources: {url: string; title: {en: string; zh: string}; description: {en: string; zh: string}}[];
   };
   logo?: string;
@@ -2390,6 +2397,18 @@ export function projectCategorySlugs(category: Category, component: ComponentInf
   const slugs = Array.from(new Set([category.slug, ...(component.categorySlugs || [])]));
   for (const slug of slugs) {
     if (!getCategoryBySlug(slug)) throw new Error(`Unknown capability category ${slug} on ${category.slug}/${component.slug}`);
+    if (slug === 'ontology') {
+      const evidence = component.ontologyEvidence;
+      if (!evidence || !isOntologyMaturity(evidence.status) || !evidence.sources.length) {
+        throw new Error(`Ontology membership requires an explicit maturity status and evidence: ${category.slug}/${component.slug}`);
+      }
+      for (const reference of evidence.sources) {
+        const source = new URL(reference.url);
+        if (source.protocol !== 'https:' || source.username || source.password) {
+          throw new Error(`Ontology evidence requires a public HTTPS source: ${category.slug}/${component.slug}`);
+        }
+      }
+    }
   }
   return slugs;
 }

@@ -220,7 +220,7 @@ test('capability references merge without duplicating existing URLs or losing or
  const existing={title:'Official product or project reference',description:'Existing general overview.',url:'https://example.org/reference'};
  const added={url:'https://example.org/ontology',title:{en:'Ontology extension reference',zh:'本体扩展资料'},description:{en:'An experimental extension with explicit ontology mappings.',zh:'提供明确本体映射的实验性扩展。'}};
  const component={slug:'test-capability-reference',name:'Example',description:'Example project',externalLinks:[existing],
-  ontologyEvidence:{mode:'extension',availability:'experimental',reviewedAt:'2026-12-07',sources:[
+  ontologyEvidence:{mode:'extension',status:'experimental',availability:'experimental',reviewedAt:'2026-12-07',sources:[
    {url:existing.url,title:{en:'A second label for the same URL',zh:'同一链接的另一标签'},description:{en:'Duplicate source entry.',zh:'重复来源条目。'}},added,
   ]}};
  for(const locale of ['en','zh']){

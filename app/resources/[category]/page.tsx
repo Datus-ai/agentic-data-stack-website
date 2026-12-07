@@ -116,6 +116,7 @@ export default async function CategoryPage({ params }: Props) {
                   cliSupport={comp.cliSupport}
                   agentSkills={comp.agentSkills}
                   categorySlug={canonicalCategory.slug}
+                  ontologyStatus={comp.ontologyEvidence?.status}
                 />
               ))}
             </div>

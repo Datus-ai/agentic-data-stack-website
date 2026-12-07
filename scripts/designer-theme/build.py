@@ -560,6 +560,7 @@ def en_category(rel, root):
     out.append(f'<section class="site-section"><div class="site-width"><div class="section-heading"><h2>{E(h2t[0])} <span class="count">{E(cnt)}</span></h2></div><div class="tool-grid">')
     for a in main.find_all('a', pred=lambda n: n.has('text-lg') and re.match(r'^/resources/[^/]+/[^/]+$', n.attrs.get('href') or '')):
         box = a.parent.parent; lic = a.parent.find('span'); p = box.find('p')
+        ontology_status = box.find(cls='ontology-status')
         bd = box.find('div', 'mb-4'); btx = texts(bd) if bd else []; badges = []; i = 0
         while i < len(btx):
             if btx[i].isdigit() and i + 1 < len(btx): badges.append(btx[i] + ' ' + btx[i + 1]); i += 2
@@ -567,7 +568,7 @@ def en_category(rel, root):
         det = box.find('a', pred=lambda n: n.t().startswith('Details'))
         ext = [(x.attrs.get('aria-label') or '', x.attrs.get('href')) for x in box.find_all('a') if x.attrs.get('aria-label')]
         extl = ''.join(f'<a href="{E(h)}" target="_blank" rel="noopener" aria-label="{E(l)}">{E(l.split()[-1].capitalize())}<span class="arr" aria-hidden="true">↗</span></a>' for l, h in ext)
-        out.append(f'''<article class="tool-card"><header><h3><a href="{E(a.attrs['href'])}">{E(a.t())}</a></h3>{f'<span class="chip">{E(lic.t())}</span>' if lic else ''}</header><p>{E(p.t() if p else '')}</p>{('<ul class="badges">' + ''.join(f'<li>{E(b)}</li>' for b in badges) + '</ul>') if badges else ''}<footer><a class="text-link" href="{E(a.attrs['href'])}">{E(det.t() if det else 'Details →')}</a><span class="tool-ext">{extl}</span></footer></article>''')
+        out.append(f'''<article class="tool-card"><header><h3><a href="{E(a.attrs['href'])}">{E(a.t())}</a></h3>{f'<span class="chip">{E(lic.t())}</span>' if lic else ''}</header><p>{E(p.t() if p else '')}</p>{ontology_status.outer_html() if ontology_status else ''}{('<ul class="badges">' + ''.join(f'<li>{E(b)}</li>' for b in badges) + '</ul>') if badges else ''}<footer><a class="text-link" href="{E(a.attrs['href'])}">{E(det.t() if det else 'Details →')}</a><span class="tool-ext">{extl}</span></footer></article>''')
     out.append('</div>')
     soon = main.find('section', pred=lambda n: n.has('border-dashed'))
     if soon and soon.find('p'): out.append(f'<div class="empty-note"><p>{inline_html(soon.find("p"))}</p></div>')
