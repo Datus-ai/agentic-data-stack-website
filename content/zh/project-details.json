@@ -812,7 +812,10 @@
       "从用户反馈与成功案例中持续学习，改善准确性",
       "通过 MCP 扩展连接外部工具与服务",
       "通过适配器连接 PostgreSQL、MySQL、Snowflake、DuckDB、StarRocks 和 ClickZetta",
-      "提供 Datus-CLI、Datus-Chat Web UI 和 Datus-API 三种入口"
+      "提供 Datus-CLI、Datus-Chat Web UI 和 Datus-API 三种入口",
+      "通过内置语义建模 Agent 与 DOSI 引擎编写和校验语义数据集、关系与指标",
+      "生成静态 HTML 报告及支持交互筛选、实时查询的 HTML 仪表盘",
+      "执行单库 SQL ETL，并通过适配器支持跨库迁移与结果校验"
     ],
     "externalLinks": [
       {
@@ -834,6 +837,26 @@
       {
         "title": "Datus-agent 版本发布",
         "description": "查看 MCP 集成与功能演进的发布记录。"
+      },
+      {
+        "title": "语义建模指南",
+        "description": "定义并校验语义数据集、关系和指标。"
+      },
+      {
+        "title": "HTML 报告生成",
+        "description": "生成包含图表、表格和说明的独立报告。"
+      },
+      {
+        "title": "实时 HTML 仪表盘生成",
+        "description": "通过本地 Datus Web 服务构建支持参数筛选的仪表盘。"
+      },
+      {
+        "title": "ETL 与迁移指南",
+        "description": "SQL 转换、跨库迁移的前置条件与结果校验。"
+      },
+      {
+        "title": "Datus Agent 0.4.6 发行版",
+        "description": "包含语义、报告、仪表盘与流水线子 Agent 的公开发行版。"
       }
     ]
   },
@@ -846,7 +869,9 @@
       "通过可嵌入 API 在应用中生成查询和图表",
       "支持 OpenAI、Anthropic、Google Vertex AI 以及通过 Ollama 运行的本地模型",
       "通过 MCP 连接外部工具",
-      "通过 Docker 与启动器简化自托管部署"
+      "通过 Docker 与启动器简化自托管部署",
+      "通过语义查询与浏览器筛选构建并发布 GenBI 仪表盘",
+      "通过 wren memory 保存、召回和读取项目记忆，使用审核后的 Markdown 知识与可选 LanceDB 索引"
     ],
     "externalLinks": [
       {
@@ -868,6 +893,18 @@
       {
         "title": "Wren Engine API 文档",
         "description": "直接集成语义引擎的接口参考。"
+      },
+      {
+        "title": "MDL 参考",
+        "description": "模型、关系、计算字段与 Cube 定义。"
+      },
+      {
+        "title": "GenBI 仪表盘指南",
+        "description": "通过 GenBI CLI 构建、预览和发布仪表盘。"
+      },
+      {
+        "title": "项目记忆系统",
+        "description": "保存、召回和读取审核后的知识；Markdown 作为持久存储，检索索引为可选项。"
       }
     ]
   },
@@ -902,6 +939,10 @@
       {
         "title": "LangChain Deep Agents",
         "description": "提供规划、文件系统后端与子 Agent 的复杂任务执行框架。"
+      },
+      {
+        "title": "LangChain Agent 框架概览",
+        "description": "Agent 构建、工具和中间件，以及 LangGraph 与 LangSmith 的职责。"
       }
     ]
   },
@@ -910,7 +951,7 @@
       "通过角色、目标与背景设定设计多 Agent 协作系统",
       "支持自主任务委派与 Agent 之间的协作",
       "支持顺序、并行与条件式任务执行",
-      "管理共享的短期、长期、实体和上下文记忆",
+      "通过统一 Memory API 保存、召回和限定记忆范围，可在 Crew 中使用，也可独立用于脚本与 Notebook",
       "内置网页搜索、网站交互和向量数据库查询等工具",
       "通过 Flow 精确控制工作流，通过 Crew 组织自主协作",
       "企业版本提供追踪、可观测性、实时监控与统一控制平面",
@@ -936,6 +977,14 @@
       {
         "title": "社区 MCP-CrewAI 服务",
         "description": "从 Claude Desktop 或 Cursor 运行与管理 CrewAI 工作流。"
+      },
+      {
+        "title": "Crew 与 Flow 介绍",
+        "description": "用于协作 Agent 与事件驱动工作流的开源框架。"
+      },
+      {
+        "title": "统一 Memory API",
+        "description": "独立或在 Crew 中使用的记忆接口，支持范围、切片、保存与召回。"
       }
     ]
   },
@@ -1475,7 +1524,10 @@
       "通过对话分析界面提出数据问题",
       "基于已连接的数据源构建仪表盘与图表",
       "使用模型与 AI 上下文指导分析",
-      "通过官方 MCP 服务连接外部 AI 助手"
+      "通过官方 MCP 服务连接外部 AI 助手",
+      "定义可复用 SQL Model、度量、分群与关系，供仪表盘和分析使用",
+      "在 Basedash Cloud 中开通基于 MotherDuck／DuckDB 的托管仓库",
+      "通过仅限 Cloud 的 Fivetran 数据接入，将 SaaS 数据同步至 Basedash Warehouse；不支持自定义仓库目标"
     ],
     "externalLinks": [
       {
@@ -1493,6 +1545,22 @@
       {
         "title": "a16z：数据 Agent 需要上下文",
         "description": "用户提供的市场图与行业背景资料。"
+      },
+      {
+        "title": "语义 Model",
+        "description": "可复用数据集、度量、分群与关系。"
+      },
+      {
+        "title": "仪表盘指南",
+        "description": "共享、筛选、自动刷新与嵌入。"
+      },
+      {
+        "title": "Cloud 托管仓库",
+        "description": "基于 MotherDuck 和 DuckDB、由 Basedash 管理的仓库。"
+      },
+      {
+        "title": "Cloud 数据接入",
+        "description": "通过 Fivetran 同步至 Basedash Warehouse，并说明 Cloud 可用范围和目标限制。"
       }
     ]
   },
@@ -1519,6 +1587,14 @@
       {
         "title": "a16z：数据 Agent 需要上下文",
         "description": "用户提供的市场图与行业背景资料。"
+      },
+      {
+        "title": "定期分析报告",
+        "description": "重复执行分析工作流，并通过邮件或 Slack 发送结果。"
+      },
+      {
+        "title": "仪表盘与报告",
+        "description": "可视化分析与可分享报告工作流。"
       }
     ]
   },
@@ -1527,7 +1603,11 @@
       "使用明确的业务上下文支撑数据分析",
       "将结构化数据源连接到 Ana 分析 Agent",
       "通过会话、仪表盘与可复用产物组织分析",
-      "通过官方 MCP 与 CLI 接口访问 Ana"
+      "通过官方 MCP 与 CLI 接口访问 Ana",
+      "通过语义层将版本化的 .tql 指标、实体与连接定义编译为受控 SQL",
+      "发布交互式 Streamlit Data App 与仪表盘，持久保存并刷新分析结果",
+      "通过 Sandcastle API 会话运行自己的 Agent 循环，使用有状态 Python／Bash 执行与限定范围的连接器访问",
+      "跨会话复用 Git 管理的业务记忆，并在写回前审核业务定义的修改建议"
     ],
     "externalLinks": [
       {
@@ -1553,6 +1633,18 @@
       {
         "title": "a16z：数据 Agent 需要上下文",
         "description": "用户提供的市场图与行业背景资料。"
+      },
+      {
+        "title": "语义定义与业务记忆",
+        "description": "版本化指标、实体、连接路径与经过审核的业务上下文写回。"
+      },
+      {
+        "title": "Data App 与仪表盘",
+        "description": "持久化的交互式 Streamlit 应用与仪表盘。"
+      },
+      {
+        "title": "Agent 循环的 Sandcastle API",
+        "description": "通过有状态执行和限定权限的业务记忆运行外部 Agent 循环；沙箱内循环尚非封装好的托管模板。"
       }
     ]
   },

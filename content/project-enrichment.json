@@ -925,7 +925,7 @@
     }
   },
   "basedash": {
-    "reviewedAt": "2026-12-03",
+    "reviewedAt": "2026-12-07",
     "docsUrl": "https://www.basedash.com/docs/getting-started/welcome",
     "apiDocsUrl": "https://www.basedash.com/docs/features/mcp-server",
     "mcpSupport": true,
@@ -950,7 +950,10 @@
       "Ask data questions through a conversational analytics interface",
       "Create dashboards and charts over connected sources",
       "Provide models and AI context to guide analysis",
-      "Connect external assistants through the official MCP service"
+      "Connect external assistants through the official MCP service",
+      "Define reusable SQL Models, measures, segments and relationships for dashboards and analysis",
+      "Provision a managed MotherDuck/DuckDB warehouse in Basedash Cloud",
+      "Sync SaaS sources into Basedash Warehouse through Cloud-only, Fivetran-powered ingestion; custom warehouse destinations are not supported"
     ],
     "externalLinks": [
       {
@@ -972,15 +975,66 @@
         "title": "a16z: Your Data Agents Need Context",
         "url": "https://a16z.com/your-data-agents-need-context/",
         "description": "Industry context from the supplied market map."
+      },
+      {
+        "title": "Semantic Models",
+        "url": "https://www.basedash.com/features/models",
+        "description": "Reusable datasets, measures, segments and relationships."
+      },
+      {
+        "title": "Dashboards guide",
+        "url": "https://www.basedash.com/docs/features/dashboards",
+        "description": "Sharing, filters, automatic refresh and embedding."
+      },
+      {
+        "title": "Managed Cloud warehouse",
+        "url": "https://www.basedash.com/features/warehouse",
+        "description": "Basedash-managed warehouse powered by MotherDuck and DuckDB."
+      },
+      {
+        "title": "Cloud data ingestion",
+        "url": "https://www.basedash.com/features/data-ingestion",
+        "description": "Fivetran-powered sync into Basedash Warehouse, with Cloud availability and destination limits."
       }
     ],
     "overview": {
       "en": "AI analytics platform combining conversational analysis, dashboards and a shared semantic context. Ask data questions through a conversational analytics interface. Provide models and AI context to guide analysis.",
       "zh": "通过对话分析界面提出数据问题，基于已连接的数据源构建仪表盘与图表。使用模型与 AI 上下文指导分析。"
-    }
+    },
+    "categorySlugs": [
+      "bi-tools",
+      "semantic-layer",
+      "data-platforms",
+      "etl-elt-tools"
+    ],
+    "categoryDescriptions": {
+      "bi-tools": {
+        "en": "Create shared, automatically refreshed dashboards with filters, tabs and embedded charts over connected data.",
+        "zh": "基于已连接的数据构建共享仪表盘，支持自动刷新、筛选、标签页与嵌入图表。"
+      },
+      "semantic-layer": {
+        "en": "Define SQL-backed Models with reusable measures, segments and relationships for dashboards and AI analysis.",
+        "zh": "通过基于 SQL 的 Model 定义可复用度量、分群与关系，供仪表盘和 AI 分析使用。"
+      },
+      "data-platforms": {
+        "en": "Basedash Cloud provides a managed warehouse powered by MotherDuck and DuckDB, with provisioning, scaling and backups.",
+        "zh": "Basedash Cloud 提供基于 MotherDuck 与 DuckDB 的托管仓库，管理开通、扩容与备份。"
+      },
+      "etl-elt-tools": {
+        "en": "Basedash Cloud manages Fivetran-powered SaaS ingestion into its own warehouse; this service is unavailable in self-hosted deployments.",
+        "zh": "Basedash Cloud 管理基于 Fivetran 的 SaaS 数据接入，目标为自身仓库；自托管部署不提供此服务。"
+      }
+    },
+    "stackBlocks": [
+      "data-analytic-agents",
+      "bi",
+      "semantic-layer",
+      "data-warehouse",
+      "etl-tools"
+    ]
   },
   "julius-ai": {
-    "reviewedAt": "2026-12-03",
+    "reviewedAt": "2026-12-07",
     "docsUrl": "https://julius.ai/docs/get-started/welcome",
     "mcpSupport": true,
     "mcpRole": "client",
@@ -1026,15 +1080,38 @@
         "title": "a16z: Your Data Agents Need Context",
         "url": "https://a16z.com/your-data-agents-need-context/",
         "description": "Industry context from the supplied market map."
+      },
+      {
+        "title": "Scheduled analytical reports",
+        "url": "https://julius.ai/product/scheduled-runs",
+        "description": "Repeat analytical workflows and deliver their results by email or Slack."
+      },
+      {
+        "title": "Dashboards and reporting",
+        "url": "https://julius.ai/use-case/marketing",
+        "description": "Visual analysis and shareable reporting workflows."
       }
     ],
     "overview": {
       "en": "AI assistant for exploring datasets, analyzing spreadsheets and producing visual reports. Analyze uploaded files and connected data in conversation. Create charts and reports from analysis results.",
       "zh": "在对话中分析上传文件及已连接的数据，使用自然语言探索数据集与电子表格问题。根据分析结果生成图表与报告。"
-    }
+    },
+    "categorySlugs": [
+      "bi-tools"
+    ],
+    "categoryDescriptions": {
+      "bi-tools": {
+        "en": "Produce visual reports and shareable analysis artifacts, with Scheduled Runs delivering recurring analytical results.",
+        "zh": "生成可视化报告与可分享分析产物，并通过 Scheduled Runs 定期发送分析结果。"
+      }
+    },
+    "stackBlocks": [
+      "data-analytic-agents",
+      "bi"
+    ]
   },
   "textql": {
-    "reviewedAt": "2026-12-03",
+    "reviewedAt": "2026-12-07",
     "docsUrl": "https://docs.textql.com/core/get-started/quickstart",
     "apiDocsUrl": "https://docs.textql.com/",
     "cliSupport": true,
@@ -1061,7 +1138,11 @@
       "Ground data analysis in documented business context",
       "Connect structured data sources to the Ana analysis agent",
       "Organize analysis in threads, dashboards and reusable artifacts",
-      "Access Ana through official MCP and CLI interfaces"
+      "Access Ana through official MCP and CLI interfaces",
+      "Compile versioned .tql metric, entity and join definitions into governed SQL through the semantic layer",
+      "Publish interactive Streamlit Data Apps and dashboards with persistent, refreshable results",
+      "Use Sandcastle API sessions for your own agent loops with stateful Python/Bash execution and scoped connector access",
+      "Reuse Git-backed business memory across sessions and review proposed definition changes before writeback"
     ],
     "externalLinks": [
       {
@@ -1093,6 +1174,21 @@
         "title": "a16z: Your Data Agents Need Context",
         "url": "https://a16z.com/your-data-agents-need-context/",
         "description": "Industry context from the supplied market map."
+      },
+      {
+        "title": "Semantic definitions and business memory",
+        "url": "https://docs.textql.com/core/ontology/overview",
+        "description": "Versioned metrics, entities, join paths and reviewed business-context writeback."
+      },
+      {
+        "title": "Data Apps and dashboards",
+        "url": "https://docs.textql.com/core/how-it-works/dashboards",
+        "description": "Persistent interactive Streamlit applications and dashboards."
+      },
+      {
+        "title": "Sandcastle API for agent loops",
+        "url": "https://docs.textql.com/core/guides/agent-loop-sandcastles",
+        "description": "Run an external agent loop using stateful execution and permissioned business memory; an in-sandbox loop is not a packaged managed template."
       }
     ],
     "overview": {
@@ -1100,18 +1196,41 @@
       "zh": "使用明确的业务上下文支撑数据分析，将结构化数据源连接到 Ana 分析 Agent。通过会话、仪表盘与可复用产物组织分析。"
     },
     "categorySlugs": [
-      "ontology"
+      "ontology",
+      "semantic-layer",
+      "bi-tools",
+      "agent-sandbox",
+      "agent-memory"
     ],
     "categoryDescriptions": {
       "ontology": {
         "en": "Generally available TextQL Ontology maintains Git-backed business definitions, entity relationships and executable .tql queries for Ana to inspect and reuse.",
         "zh": "已正式发布的 TextQL Ontology 以 Git 管理业务定义、实体关系及可执行 .tql 查询，供 Ana 检查与复用。"
+      },
+      "semantic-layer": {
+        "en": "Define metrics, entities and join paths in Git-backed .tql business definitions that compile into governed SQL.",
+        "zh": "通过 Git 管理的 .tql 业务定义描述指标、实体与连接路径，并编译为受控 SQL。"
+      },
+      "bi-tools": {
+        "en": "Publish persistent Streamlit Data Apps and dashboards with interactive filters and refreshable analytical results.",
+        "zh": "发布持久化的 Streamlit Data App 与仪表盘，支持交互筛选和可刷新分析结果。"
+      },
+      "agent-sandbox": {
+        "en": "Run your own agent loop against the Sandcastle API, with stateful Python, Bash, files and permission-scoped data access.",
+        "zh": "通过 Sandcastle API 运行自己的 Agent 循环，使用有状态 Python、Bash、文件和限定权限的数据访问。"
+      },
+      "agent-memory": {
+        "en": "Reuse permission-scoped, Git-backed business memory across Threads and agent loops, with reviewed writeback to canonical definitions.",
+        "zh": "在 Thread 和 Agent 循环间复用限定权限、由 Git 管理的业务记忆，经审核后将修改写回正式定义。"
       }
     },
     "stackBlocks": [
       "data-analytic-agents",
       "semantic-layer",
-      "ontology"
+      "ontology",
+      "bi",
+      "agent-sandbox",
+      "agent-memory"
     ],
     "ontologyEvidence": {
       "reviewedAt": "2026-12-07",
@@ -2830,17 +2949,35 @@
   },
   "datusai": {
     "categorySlugs": [
-      "ontology"
+      "ontology",
+      "semantic-layer",
+      "bi-tools",
+      "etl-elt-tools"
     ],
     "categoryDescriptions": {
       "ontology": {
         "en": "Released in Datus Agent 0.4.4, OntologyAnalyst explores Apache Ossie concepts and relationship roles, then queries mapped data through DOSI’s experimental ontology runtime.",
         "zh": "Datus Agent 0.4.4 已发布 OntologyAnalyst，可探索 Apache Ossie 概念与关系角色，并通过 DOSI 的实验性本体运行时查询映射数据。"
+      },
+      "semantic-layer": {
+        "en": "Author semantic datasets, relationships and metrics, then validate and query them through the DOSI engine.",
+        "zh": "编写语义数据集、关系与指标，并通过 DOSI 引擎验证和查询。"
+      },
+      "bi-tools": {
+        "en": "Generate self-contained HTML reports or live HTML dashboards with query-backed filters through built-in subagents.",
+        "zh": "通过内置子 Agent 生成独立 HTML 报告，或带查询筛选器的实时 HTML 仪表盘。"
+      },
+      "etl-elt-tools": {
+        "en": "Use the built-in gen_job agent for SQL transformations and cross-database transfers, with adapter-dependent migration checks.",
+        "zh": "通过内置 gen_job Agent 执行 SQL 转换与跨库迁移，并根据适配器能力校验迁移结果。"
       }
     },
     "stackBlocks": [
       "data-analytic-agents",
-      "ontology"
+      "ontology",
+      "semantic-layer",
+      "bi",
+      "etl-tools"
     ],
     "ontologyEvidence": {
       "reviewedAt": "2026-12-07",
@@ -2876,16 +3013,87 @@
         "note": "Datus Agent 0.4.4, publicly released October 28, 2026."
       },
       "status": "experimental"
-    }
+    },
+    "reviewedAt": "2026-12-07",
+    "mainFeatures": [
+      "AI-native SQL client ('Claude Code for data engineers') with natural language to SQL generation",
+      "Evolvable context engine capturing metadata, semantic models, metrics, and reference SQL",
+      "Two execution modes: Agentic Mode for exploratory workflows, Workflow Mode for production stability",
+      "Subagent system to convert data domains into domain-aware chatbots with scoped context",
+      "Continuous learning from user feedback and success stories to improve accuracy",
+      "MCP extensions for integrating external tools and servers",
+      "Database adapter support for PostgreSQL, MySQL, Snowflake, DuckDB, StarRocks, ClickZetta",
+      "Three entry points: Datus-CLI (engineers), Datus-Chat (web UI), Datus-API (programmatic access)",
+      "Author and validate semantic datasets, relationships and metrics with the built-in semantic modeling agent and DOSI engine",
+      "Generate static HTML reports and query-backed HTML dashboards with interactive filters",
+      "Execute single-database SQL ETL and adapter-supported cross-database transfers with reconciliation checks"
+    ],
+    "externalLinks": [
+      {
+        "title": "Datus-agent GitHub Repository",
+        "url": "https://github.com/Datus-ai/Datus-agent",
+        "description": "Main open-source repo: CLI SQL client with AI-native context engineering for data"
+      },
+      {
+        "title": "Datus Official Documentation",
+        "url": "https://docs.datus.ai/",
+        "description": "Full docs covering CLI, Chat, API components and agent workflow configuration"
+      },
+      {
+        "title": "Datus-ai GitHub Organization",
+        "url": "https://github.com/Datus-ai",
+        "description": "Organization page listing all DatusAI repositories and releases"
+      },
+      {
+        "title": "Datus Blog",
+        "url": "https://datus.ai/blog/",
+        "description": "Technical blog with posts on AI-native data engineering patterns and case studies"
+      },
+      {
+        "title": "Datus-agent Releases",
+        "url": "https://github.com/Datus-ai/Datus-agent/releases",
+        "description": "Release notes showing MCP integration and feature history"
+      },
+      {
+        "title": "Semantic modeling guide",
+        "url": "https://docs.datus.ai/dev/subagent/semantic_modeling/",
+        "description": "Define and validate semantic datasets, relationships and metrics."
+      },
+      {
+        "title": "HTML report generation",
+        "url": "https://docs.datus.ai/dev/subagent/gen_visual_report/",
+        "description": "Create standalone reports with charts, tables and explanatory text."
+      },
+      {
+        "title": "Live HTML dashboard generation",
+        "url": "https://docs.datus.ai/dev/subagent/gen_visual_dashboard/",
+        "description": "Build parameterized dashboards backed by the local Datus web service."
+      },
+      {
+        "title": "ETL and migration guide",
+        "url": "https://docs.datus.ai/dev/subagent/gen_job/",
+        "description": "SQL transformations, cross-database transfer prerequisites and reconciliation."
+      },
+      {
+        "title": "Datus Agent 0.4.6 release",
+        "url": "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.6",
+        "description": "Published release containing semantic, report, dashboard and pipeline subagents."
+      }
+    ]
   },
   "langchain": {
     "categorySlugs": [
-      "ontology"
+      "ontology",
+      "agent-frameworks"
     ],
     "categoryDescriptions": {
       "ontology": {
         "en": "Use released, now-archived langchain-community components to connect RDF/OWL ontologies and Ontotext GraphDB to SPARQL question-answering workflows.",
         "zh": "通过已发布、现已归档的 langchain-community 组件，将 RDF/OWL 本体及 Ontotext GraphDB 接入 SPARQL 问答工作流。"
+      },
+      "agent-frameworks": {
+        "en": "Build agents with create_agent, configurable models, tools and middleware, with LangGraph providing the underlying execution runtime.",
+        "zh": "通过 create_agent、可配置模型、工具与中间件构建 Agent，由 LangGraph 提供底层执行运行时。"
       }
     },
     "stackBlocks": [
@@ -2925,21 +3133,87 @@
         "note": "langchain-community 0.4.2 (PyPI wheel/sdist published May 22, 2026; archived June 24, 2026); API references mark ontology wrapper since v0.3"
       },
       "status": "archived"
-    }
+    },
+    "stackLayers": [
+      "data-agents",
+      "modern-data-stack",
+      "agent-infra"
+    ],
+    "reviewedAt": "2026-12-07",
+    "mainFeatures": [
+      "Open-source agent engineering platform with pre-built agent architecture and 1000+ integrations",
+      "Modular building blocks: chains, agents, memory, tools, and indexes for complex AI workflows",
+      "Retrieval-Augmented Generation (RAG) with vector database integrations for grounding LLM responses",
+      "Dynamic agent reasoning: analyze context, decide actions, invoke tools, and iterate",
+      "LangServe for exposing chains and agents as REST APIs with a single command",
+      "LangSmith integration for observability, evaluation, tracing, and deployment",
+      "LangGraph for building stateful, multi-actor applications with cycles and branching",
+      "Vendor-agnostic: swap models, tools, and databases without rewriting application code"
+    ],
+    "externalLinks": [
+      {
+        "title": "LangChain MCP Adapters",
+        "url": "https://github.com/langchain-ai/langchain-mcp-adapters",
+        "description": "Official library converting MCP tools into LangChain/LangGraph-compatible tools, supports stdio and HTTP"
+      },
+      {
+        "title": "MCP Documentation",
+        "url": "https://docs.langchain.com/oss/python/langchain/mcp",
+        "description": "Official MCP integration guide in LangChain docs"
+      },
+      {
+        "title": "LangGraph Agent Framework",
+        "url": "https://github.com/langchain-ai/langgraph",
+        "description": "Graph-based agent orchestration framework recommended for production agents with MCP"
+      },
+      {
+        "title": "Python API Reference",
+        "url": "https://reference.langchain.com/python",
+        "description": "Comprehensive API reference for all langchain-* packages"
+      },
+      {
+        "title": "LangChain Deep Agents",
+        "url": "https://github.com/langchain-ai/deepagents",
+        "description": "Agent harness with planning, filesystem backend, and subagent spawning for complex tasks"
+      },
+      {
+        "title": "LangChain agent framework overview",
+        "url": "https://docs.langchain.com/oss/python/langchain/overview",
+        "description": "Agent construction, tools and middleware, with the boundaries of LangGraph and LangSmith."
+      }
+    ]
   },
   "wrenai": {
     "categorySlugs": [
-      "ontology"
+      "ontology",
+      "semantic-layer",
+      "bi-tools",
+      "agent-memory"
     ],
     "categoryDescriptions": {
       "ontology": {
         "en": "Released MDL models business entities, semantic relationships, calculations and source mappings that guide agent SQL generation.",
         "zh": "已发布的 MDL 通过业务实体、语义关系、计算与数据源映射，为 Agent 生成 SQL 提供语义约束。"
+      },
+      "semantic-layer": {
+        "en": "Use MDL models, relationships, calculated fields and cubes to compile reusable measures and dimensions into SQL.",
+        "zh": "通过 MDL 模型、关系、计算字段与 Cube，将可复用的度量和维度编译为 SQL。"
+      },
+      "bi-tools": {
+        "en": "Build and publish browser dashboards with the GenBI CLI, semantic queries and interactive filters.",
+        "zh": "通过 GenBI CLI、语义查询和交互筛选构建并发布浏览器仪表盘。"
+      },
+      "agent-memory": {
+        "en": "Store and recall reviewed SQL examples and business rules as project memory, with Markdown files and optional LanceDB retrieval.",
+        "zh": "将审核后的 SQL 示例与业务规则保存为项目记忆，通过 Markdown 文件及可选 LanceDB 检索召回。"
       }
     },
     "stackBlocks": [
       "data-analytic-agents",
-      "ontology"
+      "ontology",
+      "semantic-layer",
+      "bi",
+      "agent-memory"
     ],
     "ontologyEvidence": {
       "reviewedAt": "2026-12-07",
@@ -2974,7 +3248,62 @@
         "note": "Released open-source MDL/semantic engine; public wren-v0.18.0 release dated November 10, 2026."
       },
       "status": "released"
-    }
+    },
+    "reviewedAt": "2026-12-07",
+    "mainFeatures": [
+      "GenBI platform: natural language queries producing accurate SQL (Text-to-SQL) and charts (Text-to-Chart)",
+      "Semantic modeling layer using MDL to encode schema, metrics, joins, and business logic",
+      "Support for 12+ databases: BigQuery, DuckDB, PostgreSQL, MySQL, Snowflake, Databricks, Trino",
+      "AI-generated summaries, charts, and reports for decision-ready business intelligence",
+      "Embeddable API for generating queries and charts inside your own applications",
+      "Multiple LLM provider support: OpenAI, Anthropic, Google Vertex AI, and local LLMs via Ollama",
+      "MCP integration for connecting to external tools",
+      "Docker-based deployment with a user-friendly launcher for easy local installation",
+      "Build and publish GenBI dashboards with semantic queries and browser-based filters",
+      "Store, recall and fetch project memory through wren memory, backed by reviewed Markdown knowledge and an optional LanceDB index"
+    ],
+    "externalLinks": [
+      {
+        "title": "WrenAI GitHub",
+        "url": "https://github.com/Canner/WrenAI",
+        "description": "Core GenBI platform: text-to-SQL, text-to-chart, semantic modeling (6k+ stars)"
+      },
+      {
+        "title": "Wren Engine MCP Server",
+        "url": "https://github.com/Canner/wren-engine",
+        "description": "Dedicated MCP server providing semantic layer for AI agents and MCP clients"
+      },
+      {
+        "title": "API Reference",
+        "url": "https://wrenai.readme.io/reference/welcome",
+        "description": "Official REST API docs for text-to-SQL and chart generation endpoints"
+      },
+      {
+        "title": "OSS Documentation",
+        "url": "https://docs.getwren.ai/oss/engine/get_started/quickstart",
+        "description": "Quickstart guide for self-hosted WrenAI including MCP integration"
+      },
+      {
+        "title": "Wren Engine API Documentation",
+        "url": "https://docs.getwren.ai/oss/wren_engine_api",
+        "description": "Semantic engine API reference for direct engine integration"
+      },
+      {
+        "title": "MDL reference",
+        "url": "https://docs.getwren.ai/oss/reference/mdl",
+        "description": "Models, relationships, calculated fields and cube definitions."
+      },
+      {
+        "title": "GenBI dashboard guide",
+        "url": "https://docs.getwren.ai/oss/guides/genbi",
+        "description": "Build, preview and publish dashboards with the GenBI CLI."
+      },
+      {
+        "title": "Project memory system",
+        "url": "https://docs.getwren.ai/oss/concepts/memory_system",
+        "description": "Store, recall and fetch reviewed knowledge; Markdown is durable storage and the retrieval index is optional."
+      }
+    ]
   },
   "neo4j": {
     "categorySlugs": [
@@ -3266,5 +3595,73 @@
       },
       "status": "released"
     }
+  },
+  "crewai": {
+    "categorySlugs": [
+      "agent-frameworks",
+      "agent-memory"
+    ],
+    "categoryDescriptions": {
+      "agent-frameworks": {
+        "en": "Compose role-based Crews and event-driven Flows for multi-agent collaboration and controlled workflows.",
+        "zh": "通过基于角色的 Crew 与事件驱动 Flow，构建多 Agent 协作和可控工作流。"
+      },
+      "agent-memory": {
+        "en": "Use the unified Memory API independently or with Crews, with remember/recall operations and scoped memory views.",
+        "zh": "独立使用或在 Crew 中使用统一 Memory API，通过 remember／recall 及限定范围的记忆视图管理记忆。"
+      }
+    },
+    "stackBlocks": [
+      "data-analytic-agents",
+      "agent-memory"
+    ],
+    "reviewedAt": "2026-12-07",
+    "mainFeatures": [
+      "Multi-agent orchestration framework: role-based agent design with roles, goals, and backstories",
+      "Autonomous task delegation and inter-agent collaboration without human mediation",
+      "Flexible execution models: sequential, parallel, and conditional task processing",
+      "Unified Memory API with remember, recall and scoped views, usable in Crews or independently in scripts and notebooks",
+      "100+ built-in tools for web search, website interaction, vector database queries",
+      "Flows for precise workflow control alongside autonomous Crews for collaborative intelligence",
+      "Enterprise features: tracing, observability, real-time monitoring, and unified control plane",
+      "Fully independent framework (no LangChain dependency) with faster execution"
+    ],
+    "externalLinks": [
+      {
+        "title": "CrewAI Enterprise MCP Server",
+        "url": "https://github.com/crewAIInc/enterprise-mcp-server",
+        "description": "Official MCP server for kicking off and monitoring deployed crew workflows"
+      },
+      {
+        "title": "MCP Integration Docs",
+        "url": "https://docs.crewai.com/en/mcp/overview",
+        "description": "Official guide for using MCP servers as tools within CrewAI agents"
+      },
+      {
+        "title": "CrewAI Tools Repository",
+        "url": "https://github.com/crewAIInc/crewAI-tools",
+        "description": "Pre-built tool collection for CrewAI agents, supports MCP tool loading via ToolCollection"
+      },
+      {
+        "title": "CrewAI PyPI Package",
+        "url": "https://pypi.org/project/crewai/",
+        "description": "Python package with installation instructions and version history"
+      },
+      {
+        "title": "Community MCP-CrewAI Server",
+        "url": "https://github.com/adam-paterson/mcp-crew-ai",
+        "description": "Community MCP server for running and managing CrewAI workflows from Claude Desktop or Cursor"
+      },
+      {
+        "title": "Crews and Flows introduction",
+        "url": "https://docs.crewai.com/en/introduction",
+        "description": "The open-source framework for collaborative agents and event-driven workflows."
+      },
+      {
+        "title": "Unified Memory API",
+        "url": "https://docs.crewai.com/en/concepts/memory",
+        "description": "Standalone and Crew memory with scopes, slices, remember and recall."
+      }
+    ]
   }
 }
