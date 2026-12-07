@@ -1,0 +1,1435 @@
+{
+  "reviewedAt": "2026-12-07",
+  "scope": "2026-11-01/2026-11-30",
+  "sourcePolicy": "Primary sources; exact product identity; release, preview and development states remain explicit. No qualifying item confirmed does not mean no development occurred.",
+  "projects": [
+    {
+      "projectId": "catalog-service/apache-polaris",
+      "name": "Apache Polaris",
+      "status": "included",
+      "updateIds": [
+        "2026-11-29-apache-polaris-november-update",
+        "2026-11-14-apache-polaris-november-update"
+      ],
+      "sources": [
+        "https://github.com/apache/polaris/releases/tag/apache-polaris-1.9.1",
+        "https://github.com/apache/polaris/releases/tag/apache-polaris-1.9.0"
+      ]
+    },
+    {
+      "projectId": "catalog-service/unity-catalog",
+      "name": "Unity Catalog",
+      "status": "no-qualifying-item-confirmed",
+      "sources": [
+        "https://github.com/unitycatalog/unitycatalog/releases"
+      ],
+      "note": "Latest OSS release reviewed was 0.7.0 (October 13). November managed Databricks metric views and agent-skill announcements are not evidence of an OSS Unity Catalog release."
+    },
+    {
+      "projectId": "catalog-service/gravitino",
+      "name": "Apache Gravitino",
+      "status": "included",
+      "updateIds": [
+        "2026-11-30-gravitino-november-update"
+      ],
+      "sources": [
+        "https://github.com/apache/gravitino/pull/15435"
+      ]
+    },
+    {
+      "projectId": "catalog-service/hive-metastore",
+      "name": "Hive Metastore",
+      "status": "no-qualifying-item-confirmed",
+      "sources": [
+        "https://hive.apache.org/general/downloads/"
+      ],
+      "note": "Official downloads identify Hive 4.2.1 in August. No dated November Metastore release was confirmed."
+    },
+    {
+      "projectId": "catalog-service/atlan",
+      "name": "Atlan",
+      "status": "included",
+      "updateIds": [
+        "2026-11-22-atlan-november-update"
+      ],
+      "sources": [
+        "https://platform.atlan.com/changelog"
+      ]
+    },
+    {
+      "projectId": "catalog-service/alation",
+      "name": "Alation",
+      "status": "included",
+      "updateIds": [
+        "2026-11-16-alation-november-update"
+      ],
+      "sources": [
+        "https://docs.alation.com/en/latest/releases/releasenotes/2026AlationCustomerManagedReleaseNotes.html"
+      ]
+    },
+    {
+      "projectId": "lake-format/apache-iceberg",
+      "name": "Apache Iceberg",
+      "status": "no-qualifying-item-confirmed",
+      "sources": [
+        "https://github.com/apache/iceberg/releases"
+      ],
+      "note": "Iceberg 1.12.0 is a September release. Its current blog is not relabeled as November news."
+    },
+    {
+      "projectId": "lake-format/delta-lake",
+      "name": "Delta Lake",
+      "status": "included",
+      "updateIds": [
+        "2026-11-22-delta-lake-november-update"
+      ],
+      "sources": [
+        "https://github.com/delta-io/delta-rs/releases/tag/python-v1.7.0"
+      ]
+    },
+    {
+      "projectId": "lake-format/apache-hudi",
+      "name": "Apache Hudi",
+      "status": "no-qualifying-item-confirmed",
+      "sources": [
+        "https://github.com/apache/hudi/releases"
+      ],
+      "note": "The reviewed latest 1.1.2 release was October 17. No dated November item was confirmed."
+    },
+    {
+      "projectId": "lake-format/apache-paimon",
+      "name": "Apache Paimon",
+      "status": "included",
+      "updateIds": [
+        "2026-11-25-apache-paimon-november-update"
+      ],
+      "sources": [
+        "https://github.com/apache/paimon/releases/tag/release-2.1.1"
+      ]
+    },
+    {
+      "projectId": "sql-engine/trino",
+      "name": "Trino",
+      "status": "no-qualifying-item-confirmed",
+      "sources": [
+        "https://trino.io/docs/current/release/release-484.html"
+      ],
+      "note": "Trino 484 is dated October 15. No November release was confirmed."
+    },
+    {
+      "projectId": "sql-engine/duckdb",
+      "name": "DuckDB",
+      "status": "included",
+      "updateIds": [
+        "2026-11-20-duckdb-november-update"
+      ],
+      "sources": [
+        "https://github.com/duckdb/duckdb/releases/tag/v2.0.1"
+      ]
+    },
+    {
+      "projectId": "sql-engine/apache-spark",
+      "name": "Apache Spark",
+      "status": "included",
+      "updateIds": [
+        "2026-11-22-apache-spark-november-update"
+      ],
+      "sources": [
+        "https://spark.apache.org/releases/spark-release-3-5-10.html"
+      ]
+    },
+    {
+      "projectId": "sql-engine/starrocks",
+      "name": "StarRocks",
+      "status": "included",
+      "updateIds": [
+        "2026-11-18-starrocks-november-update"
+      ],
+      "sources": [
+        "https://github.com/StarRocks/starrocks/releases/tag/4.1.8"
+      ]
+    },
+    {
+      "projectId": "sql-engine/clickhouse",
+      "name": "ClickHouse",
+      "status": "included",
+      "updateIds": [
+        "2026-11-24-clickhouse-november-update"
+      ],
+      "sources": [
+        "https://presentations.clickhouse.com/2026-release-26.11/"
+      ]
+    },
+    {
+      "projectId": "semantic-layer/dosi",
+      "name": "DOSI",
+      "status": "included",
+      "updateIds": [
+        "2026-11-18-dosi-november-update",
+        "2026-11-07-dosi-november-update"
+      ],
+      "sources": [
+        "https://dosi.datus.ai/release-notes/"
+      ]
+    },
+    {
+      "projectId": "semantic-layer/cube",
+      "name": "Cube",
+      "status": "included",
+      "updateIds": [
+        "2026-11-27-cube-november-update",
+        "2026-11-15-cube-november-update"
+      ],
+      "sources": [
+        "https://github.com/cube-js/cube/releases/tag/v1.8.35",
+        "https://github.com/cube-js/cube/releases/tag/v1.8.26"
+      ]
+    },
+    {
+      "projectId": "semantic-layer/dbt-semantic-layer",
+      "name": "dbt Semantic Layer",
+      "status": "included",
+      "updateIds": [
+        "2026-11-23-dbt-semantic-layer-november-update"
+      ],
+      "sources": [
+        "https://github.com/dbt-labs/dbt-mcp/releases/tag/v2.10.3"
+      ]
+    },
+    {
+      "projectId": "semantic-layer/honeydew",
+      "name": "Honeydew",
+      "status": "included",
+      "updateIds": [
+        "2026-11-18-honeydew-november-update"
+      ],
+      "sources": [
+        "https://honeydew.ai/blog/honeydew-to-join-workday/"
+      ]
+    },
+    {
+      "projectId": "semantic-layer/relationalai",
+      "name": "RelationalAI",
+      "status": "included",
+      "updateIds": [
+        "2026-11-24-relationalai-november-update"
+      ],
+      "sources": [
+        "https://docs.relational.ai/release-notes/python/2.3.0"
+      ]
+    },
+    {
+      "projectId": "etl-elt-tools/airbyte",
+      "name": "Airbyte",
+      "status": "included",
+      "updateIds": [
+        "2026-11-25-airbyte-november-update"
+      ],
+      "sources": [
+        "https://docs.airbyte.com/release_notes/self-managed/v-2.6"
+      ]
+    },
+    {
+      "projectId": "etl-elt-tools/dbt",
+      "name": "dbt",
+      "status": "included",
+      "updateIds": [
+        "2026-11-12-dbt-november-update"
+      ],
+      "sources": [
+        "https://github.com/dbt-labs/dbt/releases/tag/v1.12.7"
+      ]
+    },
+    {
+      "projectId": "etl-elt-tools/apache-flink",
+      "name": "Apache Flink",
+      "status": "no-qualifying-item-confirmed",
+      "sources": [
+        "https://cwiki.apache.org/confluence/spaces/FLINK/pages/449286596/2.4+Release"
+      ],
+      "note": "The 2.4 planning page has a November target and edits, but a target or page modification alone does not establish a released feature. No dated qualifying item was confirmed."
+    },
+    {
+      "projectId": "etl-elt-tools/unstructured",
+      "name": "Unstructured",
+      "status": "included",
+      "updateIds": [
+        "2026-11-24-unstructured-november-update",
+        "2026-11-06-unstructured-november-update"
+      ],
+      "sources": [
+        "https://github.com/Unstructured-IO/unstructured/releases/tag/0.27.38",
+        "https://github.com/Unstructured-IO/unstructured/releases/tag/0.27.37"
+      ]
+    },
+    {
+      "projectId": "etl-elt-tools/fivetran",
+      "name": "Fivetran",
+      "status": "included",
+      "updateIds": [
+        "2026-11-30-fivetran-november-update",
+        "2026-11-03-fivetran-november-update"
+      ],
+      "sources": [
+        "https://fivetran.com/docs/changelog/2026/november-2026"
+      ]
+    },
+    {
+      "projectId": "etl-elt-tools/apache-kafka",
+      "name": "Apache Kafka",
+      "status": "included",
+      "updateIds": [
+        "2026-11-19-apache-kafka-november-update"
+      ],
+      "sources": [
+        "https://kafka.apache.org/blog/2026/11/19/mitigating-cve-2026-114938-java4shell-in-apache-kafka-deployments/"
+      ]
+    },
+    {
+      "projectId": "etl-elt-tools/llamaparse",
+      "name": "LlamaParse",
+      "status": "included",
+      "updateIds": [
+        "2026-11-18-llamaparse-november-update"
+      ],
+      "sources": [
+        "https://www.llamaindex.ai/blog/introducing-ocria-1-5"
+      ]
+    },
+    {
+      "projectId": "etl-elt-tools/sqlmesh",
+      "name": "SQLMesh",
+      "status": "no-qualifying-item-confirmed",
+      "sources": [
+        "https://github.com/SQLMesh/sqlmesh/releases"
+      ],
+      "note": "Latest reviewed release 0.236.4 is dated October 22. Do not use November crawler or repository-push dates as release dates."
+    },
+    {
+      "projectId": "bi-tools/apache-superset",
+      "name": "Apache Superset",
+      "status": "included",
+      "updateIds": [
+        "2026-11-19-apache-superset-november-update"
+      ],
+      "sources": [
+        "https://github.com/apache/superset/releases/tag/7.0.0rc3"
+      ]
+    },
+    {
+      "projectId": "bi-tools/metabase",
+      "name": "Metabase",
+      "status": "included",
+      "updateIds": [
+        "2026-11-29-metabase-november-update",
+        "2026-11-13-metabase-november-update"
+      ],
+      "sources": [
+        "https://github.com/metabase/metabase/releases/tag/v0.65.7",
+        "https://github.com/metabase/metabase/releases/tag/v0.65.4"
+      ]
+    },
+    {
+      "projectId": "bi-tools/redash",
+      "name": "Redash",
+      "status": "no-qualifying-item-confirmed",
+      "sources": [
+        "https://github.com/getredash/redash/pull/7825"
+      ],
+      "note": "The Databricks connector change remains in Unreleased, but its PR merged October 28. It is not a November development milestone."
+    },
+    {
+      "projectId": "bi-tools/lightdash",
+      "name": "Lightdash",
+      "status": "included",
+      "updateIds": [
+        "2026-11-16-lightdash-november-update",
+        "2026-11-10-lightdash-november-update"
+      ],
+      "sources": [
+        "https://changelog.lightdash.com/"
+      ]
+    },
+    {
+      "projectId": "bi-tools/hex",
+      "name": "Hex",
+      "status": "included",
+      "updateIds": [
+        "2026-11-10-hex-november-update"
+      ],
+      "sources": [
+        "https://learn.hex.tech/changelog/2026-11-10"
+      ]
+    },
+    {
+      "projectId": "bi-tools/deepnote",
+      "name": "Deepnote",
+      "status": "included",
+      "updateIds": [
+        "2026-11-19-deepnote-november-update"
+      ],
+      "sources": [
+        "https://deepnote.com/blog/apps"
+      ]
+    },
+    {
+      "projectId": "data-agents/datusai",
+      "name": "DatusAI",
+      "status": "included",
+      "updateIds": [
+        "2026-11-27-datusai-november-update",
+        "2026-11-13-datusai-november-update"
+      ],
+      "sources": [
+        "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.6",
+        "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.5"
+      ]
+    },
+    {
+      "projectId": "data-agents/wrenai",
+      "name": "WrenAI",
+      "status": "included",
+      "updateIds": [
+        "2026-11-30-wrenai-november-update",
+        "2026-11-10-wrenai-november-update"
+      ],
+      "sources": [
+        "https://github.com/Canner/WrenAI/releases/tag/wren-core-py-v0.8.3",
+        "https://github.com/Canner/WrenAI/releases/tag/wren-v0.18.0"
+      ]
+    },
+    {
+      "projectId": "data-agents/langchain",
+      "name": "LangChain",
+      "status": "included",
+      "updateIds": [
+        "2026-11-19-langchain-november-update"
+      ],
+      "sources": [
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.8.4"
+      ]
+    },
+    {
+      "projectId": "data-agents/crewai",
+      "name": "CrewAI",
+      "status": "included",
+      "updateIds": [
+        "2026-11-30-crewai-november-update",
+        "2026-11-12-crewai-november-update"
+      ],
+      "sources": [
+        "https://github.com/crewAIInc/crewAI/releases/tag/1.15.46",
+        "https://github.com/crewAIInc/crewAI/releases/tag/1.15.41"
+      ]
+    },
+    {
+      "projectId": "data-agents/basedash",
+      "name": "Basedash",
+      "status": "included",
+      "updateIds": [
+        "2026-11-27-basedash-november-update",
+        "2026-11-20-basedash-november-update"
+      ],
+      "sources": [
+        "https://www.basedash.com/changelog/2026-11-27",
+        "https://www.basedash.com/changelog/2026-11-20"
+      ]
+    },
+    {
+      "projectId": "data-agents/julius-ai",
+      "name": "Julius AI",
+      "status": "no-qualifying-item-confirmed",
+      "sources": [
+        "https://julius.ai/changelog"
+      ],
+      "note": "The official page did not expose readable dated entries through the available reader. Third-party model-change dates were not promoted to confirmed primary-source news."
+    },
+    {
+      "projectId": "data-agents/textql",
+      "name": "TextQL",
+      "status": "included",
+      "updateIds": [
+        "2026-11-textql-ontology-submodules"
+      ],
+      "sources": [
+        "https://docs.textql.com/product/changelog"
+      ]
+    },
+    {
+      "projectId": "scheduler/apache-airflow",
+      "name": "Apache Airflow",
+      "status": "included",
+      "updateIds": [
+        "2026-11-13-apache-airflow-november-update"
+      ],
+      "sources": [
+        "https://github.com/apache/airflow/releases/tag/ts-sdk/1.0.0"
+      ]
+    },
+    {
+      "projectId": "scheduler/dagster",
+      "name": "Dagster",
+      "status": "included",
+      "updateIds": [
+        "2026-11-19-dagster-november-update",
+        "2026-11-12-dagster-november-update"
+      ],
+      "sources": [
+        "https://github.com/dagster-io/dagster/releases/tag/1.13.31",
+        "https://github.com/dagster-io/dagster/releases/tag/1.13.30"
+      ]
+    },
+    {
+      "projectId": "scheduler/prefect",
+      "name": "Prefect",
+      "status": "included",
+      "updateIds": [
+        "2026-11-30-prefect-november-update",
+        "2026-11-13-prefect-november-update"
+      ],
+      "sources": [
+        "https://github.com/PrefectHQ/prefect/releases/tag/3.9.6",
+        "https://github.com/PrefectHQ/prefect/releases/tag/3.9.3"
+      ]
+    },
+    {
+      "projectId": "graph-database/neo4j",
+      "name": "Neo4j",
+      "status": "no-qualifying-item-confirmed",
+      "sources": [
+        "https://aura.feedback.neo4j.com/changelog/neo4j-aura-database-november-2026"
+      ],
+      "note": "Official November notes were found, but an exact date or a date range within one half-month was not confirmed. Retained for follow-up rather than assigning an invented day."
+    },
+    {
+      "projectId": "graph-database/tigergraph",
+      "name": "TigerGraph",
+      "status": "included",
+      "updateIds": [
+        "2026-11-11-tigergraph-november-update"
+      ],
+      "sources": [
+        "https://www.tigergraph.com/docs/tigergraph-server/4.2/release-notes/"
+      ]
+    },
+    {
+      "projectId": "graph-database/puppygraph",
+      "name": "PuppyGraph",
+      "status": "included",
+      "updateIds": [
+        "2026-11-25-puppygraph-november-update",
+        "2026-11-22-puppygraph-november-update",
+        "2026-11-11-puppygraph-november-update"
+      ],
+      "sources": [
+        "https://docs.puppygraph.com/releases/"
+      ]
+    },
+    {
+      "projectId": "graph-database/nebulagraph",
+      "name": "NebulaGraph",
+      "status": "included",
+      "updateIds": [
+        "2026-11-24-nebulagraph-november-update",
+        "2026-11-06-nebulagraph-november-update"
+      ],
+      "sources": [
+        "https://www.nebula-graph.com.cn/posts/ai-and-ontology",
+        "https://nebula-graph.io/posts/nebulagraph-database-developer-edition-is-now-available-built-for-development-and-testing"
+      ]
+    },
+    {
+      "projectId": "agent-memory/evermind",
+      "name": "EverMind",
+      "status": "included",
+      "updateIds": [
+        "2026-11-25-evermind-november-update",
+        "2026-11-13-evermind-november-update"
+      ],
+      "sources": [
+        "https://github.com/EverMind-AI/EverOS/releases/tag/v1.8.0",
+        "https://github.com/EverMind-AI/EverOS/releases/tag/v1.7.0"
+      ]
+    },
+    {
+      "projectId": "agent-memory/mem0",
+      "name": "Mem0",
+      "status": "no-qualifying-item-confirmed",
+      "sources": [
+        "https://docs.mem0.ai/changelog/sdk"
+      ],
+      "note": "Latest reviewed SDK release is September 25. November documentation observations from third-party trackers were not treated as primary release dates."
+    },
+    {
+      "projectId": "agent-memory/letta",
+      "name": "Letta",
+      "status": "no-qualifying-item-confirmed",
+      "sources": [
+        "https://github.com/letta-ai/letta/releases"
+      ],
+      "note": "No dated November release of the directory project was confirmed. Separate Letta Code releases were not automatically attributed to the memory-platform project."
+    },
+    {
+      "projectId": "agent-memory/zep",
+      "name": "Zep",
+      "status": "included",
+      "updateIds": [
+        "2026-11-30-zep-november-update",
+        "2026-11-13-zep-november-update"
+      ],
+      "sources": [
+        "https://help.getzep.com/v4/changelog"
+      ]
+    },
+    {
+      "projectId": "agent-sandbox/e2b",
+      "name": "E2B",
+      "status": "included",
+      "updateIds": [
+        "2026-11-30-e2b-november-update"
+      ],
+      "sources": [
+        "https://github.com/e2b-dev/E2B/releases/tag/e2b%402.67.0"
+      ]
+    },
+    {
+      "projectId": "agent-sandbox/modal",
+      "name": "Modal",
+      "status": "included",
+      "updateIds": [
+        "2026-11-12-modal-november-update"
+      ],
+      "sources": [
+        "https://modal.com/changelog/new-sandbox-events-ui-for-execs-tcp-tunnels-and-http-requests"
+      ]
+    },
+    {
+      "projectId": "agent-observability/langfuse",
+      "name": "Langfuse",
+      "status": "included",
+      "updateIds": [
+        "2026-11-30-langfuse-november-update",
+        "2026-11-13-langfuse-november-update"
+      ],
+      "sources": [
+        "https://github.com/langfuse/langfuse/releases/tag/v4.90.0",
+        "https://github.com/langfuse/langfuse/releases/tag/v4.80.0"
+      ]
+    },
+    {
+      "projectId": "agent-observability/arize-phoenix",
+      "name": "Arize Phoenix",
+      "status": "included",
+      "updateIds": [
+        "2026-11-26-arize-phoenix-november-update",
+        "2026-11-13-arize-phoenix-november-update"
+      ],
+      "sources": [
+        "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.1.0",
+        "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v21.1.0"
+      ]
+    },
+    {
+      "projectId": "agent-observability/braintrust",
+      "name": "Braintrust",
+      "status": "included",
+      "updateIds": [
+        "2026-11-11-braintrust-november-update"
+      ],
+      "sources": [
+        "https://github.com/braintrustdata/braintrust-sdk-python/releases/tag/py-sdk-v0.50.0"
+      ]
+    },
+    {
+      "projectId": "agent-observability/ragas",
+      "name": "Ragas",
+      "status": "included",
+      "updateIds": [
+        "2026-11-14-ragas-november-update"
+      ],
+      "sources": [
+        "https://github.com/vibrantlabsai/ragas/releases/tag/v0.4.4"
+      ]
+    },
+    {
+      "projectId": "agent-observability/langsmith",
+      "name": "LangSmith",
+      "status": "included",
+      "updateIds": [
+        "2026-11-24-langsmith-agent-lake"
+      ],
+      "sources": [
+        "https://www.langchain.com/blog/the-agent-lake"
+      ]
+    },
+    {
+      "projectId": "data-platforms/snowflake",
+      "name": "Snowflake",
+      "status": "included",
+      "updateIds": [
+        "2026-11-03-snowflake-business-ontology"
+      ],
+      "sources": [
+        "https://www.snowflake.com/en/blog/business-ontology-context/"
+      ]
+    },
+    {
+      "projectId": "data-platforms/databricks",
+      "name": "Databricks",
+      "status": "included",
+      "updateIds": [
+        "2026-11-30-databricks-november-update",
+        "2026-11-11-databricks-genie-ontology"
+      ],
+      "sources": [
+        "https://docs.databricks.com/aws/en/release-notes/product/2026/november",
+        "https://www.databricks.com/blog/announcing-ga-genie-ontology"
+      ]
+    },
+    {
+      "projectId": "data-platforms/motherduck",
+      "name": "MotherDuck",
+      "status": "included",
+      "updateIds": [
+        "2026-11-24-motherduck-november-update",
+        "2026-11-12-motherduck-november-update"
+      ],
+      "sources": [
+        "https://motherduck.com/docs/about-motherduck/release-notes/"
+      ]
+    },
+    {
+      "projectId": "vector-databases/qdrant",
+      "name": "Qdrant",
+      "status": "included",
+      "updateIds": [
+        "2026-11-16-qdrant-november-update",
+        "2026-11-13-qdrant-november-update"
+      ],
+      "sources": [
+        "https://github.com/qdrant/qdrant/releases/tag/v1.20.2",
+        "https://github.com/qdrant/qdrant/releases/tag/v1.20.1"
+      ]
+    },
+    {
+      "projectId": "vector-databases/pgvector",
+      "name": "pgvector",
+      "status": "no-qualifying-item-confirmed",
+      "sources": [
+        "https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md"
+      ],
+      "note": "Official changelog dates 0.8.7 to October 1 and marks 1.0.0 Unreleased. No November release or dated feature milestone was confirmed."
+    },
+    {
+      "projectId": "vector-databases/pinecone",
+      "name": "Pinecone",
+      "status": "included",
+      "updateIds": [
+        "2026-11-15-pinecone-november-update"
+      ],
+      "sources": [
+        "https://docs.pinecone.io/release-notes/2026"
+      ]
+    },
+    {
+      "projectId": "vector-databases/weaviate",
+      "name": "Weaviate",
+      "status": "included",
+      "updateIds": [
+        "2026-11-23-weaviate-november-update"
+      ],
+      "sources": [
+        "https://github.com/weaviate/weaviate/releases/tag/v1.41.0"
+      ]
+    },
+    {
+      "projectId": "agent-frameworks/langgraph",
+      "name": "LangGraph",
+      "status": "included",
+      "updateIds": [
+        "2026-11-20-langgraph-november-update",
+        "2026-11-14-langgraph-november-update"
+      ],
+      "sources": [
+        "https://github.com/langchain-ai/langgraph/releases/tag/1.2.24",
+        "https://github.com/langchain-ai/langgraph/releases/tag/1.2.22"
+      ]
+    },
+    {
+      "projectId": "agent-frameworks/pydanticai",
+      "name": "PydanticAI",
+      "status": "included",
+      "updateIds": [
+        "2026-11-27-pydanticai-november-update",
+        "2026-11-12-pydanticai-november-update"
+      ],
+      "sources": [
+        "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0",
+        "https://github.com/pydantic/pydantic-ai/releases/tag/v2.68.0"
+      ]
+    },
+    {
+      "projectId": "tool-integrations/composio",
+      "name": "Composio",
+      "status": "included",
+      "updateIds": [
+        "2026-11-25-composio-november-update"
+      ],
+      "sources": [
+        "https://github.com/ComposioHQ/composio/releases/tag/%40composio/cli%400.6.4"
+      ]
+    },
+    {
+      "projectId": "tool-integrations/arcade",
+      "name": "Arcade",
+      "status": "included",
+      "updateIds": [
+        "2026-11-19-arcade-november-update"
+      ],
+      "sources": [
+        "https://www.arcade.dev/blog/multi-profile/"
+      ]
+    }
+  ],
+  "newRecordEvidence": [
+    {
+      "id": "2026-11-13-datusai-november-update",
+      "projectId": "data-agents/datusai",
+      "date": "2026-11-13",
+      "categorySlug": "data-agents",
+      "sourceUrl": "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.5",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-27-datusai-november-update",
+      "projectId": "data-agents/datusai",
+      "date": "2026-11-27",
+      "categorySlug": "semantic-layer",
+      "sourceUrl": "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.6",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-10-wrenai-november-update",
+      "projectId": "data-agents/wrenai",
+      "date": "2026-11-10",
+      "categorySlug": "data-agents",
+      "sourceUrl": "https://github.com/Canner/WrenAI/releases/tag/wren-v0.18.0",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-30-wrenai-november-update",
+      "projectId": "data-agents/wrenai",
+      "date": "2026-11-30",
+      "categorySlug": "semantic-layer",
+      "sourceUrl": "https://github.com/Canner/WrenAI/releases/tag/wren-core-py-v0.8.3",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-15-cube-november-update",
+      "projectId": "semantic-layer/cube",
+      "date": "2026-11-15",
+      "categorySlug": "semantic-layer",
+      "sourceUrl": "https://github.com/cube-js/cube/releases/tag/v1.8.26",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-27-cube-november-update",
+      "projectId": "semantic-layer/cube",
+      "date": "2026-11-27",
+      "categorySlug": "semantic-layer",
+      "sourceUrl": "https://github.com/cube-js/cube/releases/tag/v1.8.35",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-12-dbt-november-update",
+      "projectId": "etl-elt-tools/dbt",
+      "date": "2026-11-12",
+      "categorySlug": "etl-elt-tools",
+      "sourceUrl": "https://github.com/dbt-labs/dbt/releases/tag/v1.12.7",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-23-dbt-semantic-layer-november-update",
+      "projectId": "semantic-layer/dbt-semantic-layer",
+      "date": "2026-11-23",
+      "categorySlug": "tool-integrations",
+      "sourceUrl": "https://github.com/dbt-labs/dbt-mcp/releases/tag/v2.10.3",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-12-dagster-november-update",
+      "projectId": "scheduler/dagster",
+      "date": "2026-11-12",
+      "categorySlug": "scheduler",
+      "sourceUrl": "https://github.com/dagster-io/dagster/releases/tag/1.13.30",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-19-dagster-november-update",
+      "projectId": "scheduler/dagster",
+      "date": "2026-11-19",
+      "categorySlug": "scheduler",
+      "sourceUrl": "https://github.com/dagster-io/dagster/releases/tag/1.13.31",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-13-prefect-november-update",
+      "projectId": "scheduler/prefect",
+      "date": "2026-11-13",
+      "categorySlug": "scheduler",
+      "sourceUrl": "https://github.com/PrefectHQ/prefect/releases/tag/3.9.3",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-30-prefect-november-update",
+      "projectId": "scheduler/prefect",
+      "date": "2026-11-30",
+      "categorySlug": "scheduler",
+      "sourceUrl": "https://github.com/PrefectHQ/prefect/releases/tag/3.9.6",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-13-apache-airflow-november-update",
+      "projectId": "scheduler/apache-airflow",
+      "date": "2026-11-13",
+      "categorySlug": "scheduler",
+      "sourceUrl": "https://github.com/apache/airflow/releases/tag/ts-sdk/1.0.0",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-06-unstructured-november-update",
+      "projectId": "etl-elt-tools/unstructured",
+      "date": "2026-11-06",
+      "categorySlug": "etl-elt-tools",
+      "sourceUrl": "https://github.com/Unstructured-IO/unstructured/releases/tag/0.27.37",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-24-unstructured-november-update",
+      "projectId": "etl-elt-tools/unstructured",
+      "date": "2026-11-24",
+      "categorySlug": "etl-elt-tools",
+      "sourceUrl": "https://github.com/Unstructured-IO/unstructured/releases/tag/0.27.38",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-13-evermind-november-update",
+      "projectId": "agent-memory/evermind",
+      "date": "2026-11-13",
+      "categorySlug": "agent-memory",
+      "sourceUrl": "https://github.com/EverMind-AI/EverOS/releases/tag/v1.7.0",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-25-evermind-november-update",
+      "projectId": "agent-memory/evermind",
+      "date": "2026-11-25",
+      "categorySlug": "agent-memory",
+      "sourceUrl": "https://github.com/EverMind-AI/EverOS/releases/tag/v1.8.0",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-13-qdrant-november-update",
+      "projectId": "vector-databases/qdrant",
+      "date": "2026-11-13",
+      "categorySlug": "vector-databases",
+      "sourceUrl": "https://github.com/qdrant/qdrant/releases/tag/v1.20.1",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-16-qdrant-november-update",
+      "projectId": "vector-databases/qdrant",
+      "date": "2026-11-16",
+      "categorySlug": "vector-databases",
+      "sourceUrl": "https://github.com/qdrant/qdrant/releases/tag/v1.20.2",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-23-weaviate-november-update",
+      "projectId": "vector-databases/weaviate",
+      "date": "2026-11-23",
+      "categorySlug": "vector-databases",
+      "sourceUrl": "https://github.com/weaviate/weaviate/releases/tag/v1.41.0",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-13-langfuse-november-update",
+      "projectId": "agent-observability/langfuse",
+      "date": "2026-11-13",
+      "categorySlug": "agent-observability",
+      "sourceUrl": "https://github.com/langfuse/langfuse/releases/tag/v4.80.0",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-30-langfuse-november-update",
+      "projectId": "agent-observability/langfuse",
+      "date": "2026-11-30",
+      "categorySlug": "agent-observability",
+      "sourceUrl": "https://github.com/langfuse/langfuse/releases/tag/v4.90.0",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-13-arize-phoenix-november-update",
+      "projectId": "agent-observability/arize-phoenix",
+      "date": "2026-11-13",
+      "categorySlug": "agent-observability",
+      "sourceUrl": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v21.1.0",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-26-arize-phoenix-november-update",
+      "projectId": "agent-observability/arize-phoenix",
+      "date": "2026-11-26",
+      "categorySlug": "agent-observability",
+      "sourceUrl": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.1.0",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-14-ragas-november-update",
+      "projectId": "agent-observability/ragas",
+      "date": "2026-11-14",
+      "categorySlug": "agent-observability",
+      "sourceUrl": "https://github.com/vibrantlabsai/ragas/releases/tag/v0.4.4",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-14-langgraph-november-update",
+      "projectId": "agent-frameworks/langgraph",
+      "date": "2026-11-14",
+      "categorySlug": "agent-frameworks",
+      "sourceUrl": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.22",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-20-langgraph-november-update",
+      "projectId": "agent-frameworks/langgraph",
+      "date": "2026-11-20",
+      "categorySlug": "agent-frameworks",
+      "sourceUrl": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.24",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-12-pydanticai-november-update",
+      "projectId": "agent-frameworks/pydanticai",
+      "date": "2026-11-12",
+      "categorySlug": "agent-frameworks",
+      "sourceUrl": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.68.0",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-27-pydanticai-november-update",
+      "projectId": "agent-frameworks/pydanticai",
+      "date": "2026-11-27",
+      "categorySlug": "agent-frameworks",
+      "sourceUrl": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.77.0",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-19-langchain-november-update",
+      "projectId": "data-agents/langchain",
+      "date": "2026-11-19",
+      "categorySlug": "agent-frameworks",
+      "sourceUrl": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.8.4",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-12-crewai-november-update",
+      "projectId": "data-agents/crewai",
+      "date": "2026-11-12",
+      "categorySlug": "agent-frameworks",
+      "sourceUrl": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.41",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-30-crewai-november-update",
+      "projectId": "data-agents/crewai",
+      "date": "2026-11-30",
+      "categorySlug": "agent-frameworks",
+      "sourceUrl": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.46",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-30-e2b-november-update",
+      "projectId": "agent-sandbox/e2b",
+      "date": "2026-11-30",
+      "categorySlug": "agent-sandbox",
+      "sourceUrl": "https://github.com/e2b-dev/E2B/releases/tag/e2b%402.67.0",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-25-composio-november-update",
+      "projectId": "tool-integrations/composio",
+      "date": "2026-11-25",
+      "categorySlug": "tool-integrations",
+      "sourceUrl": "https://github.com/ComposioHQ/composio/releases/tag/%40composio/cli%400.6.4",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-14-apache-polaris-november-update",
+      "projectId": "catalog-service/apache-polaris",
+      "date": "2026-11-14",
+      "categorySlug": "catalog-service",
+      "sourceUrl": "https://github.com/apache/polaris/releases/tag/apache-polaris-1.9.0",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-29-apache-polaris-november-update",
+      "projectId": "catalog-service/apache-polaris",
+      "date": "2026-11-29",
+      "categorySlug": "catalog-service",
+      "sourceUrl": "https://github.com/apache/polaris/releases/tag/apache-polaris-1.9.1",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-25-apache-paimon-november-update",
+      "projectId": "lake-format/apache-paimon",
+      "date": "2026-11-25",
+      "categorySlug": "lake-format",
+      "sourceUrl": "https://github.com/apache/paimon/releases/tag/release-2.1.1",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-20-duckdb-november-update",
+      "projectId": "sql-engine/duckdb",
+      "date": "2026-11-20",
+      "categorySlug": "sql-engine",
+      "sourceUrl": "https://github.com/duckdb/duckdb/releases/tag/v2.0.1",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-18-starrocks-november-update",
+      "projectId": "sql-engine/starrocks",
+      "date": "2026-11-18",
+      "categorySlug": "sql-engine",
+      "sourceUrl": "https://github.com/StarRocks/starrocks/releases/tag/4.1.8",
+      "dateBasis": "Date printed in the official version notes; the later GitHub publication date is stated in the item."
+    },
+    {
+      "id": "2026-11-19-apache-superset-november-update",
+      "projectId": "bi-tools/apache-superset",
+      "date": "2026-11-19",
+      "categorySlug": "bi-tools",
+      "sourceUrl": "https://github.com/apache/superset/releases/tag/7.0.0rc3",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-10-hex-november-update",
+      "projectId": "bi-tools/hex",
+      "date": "2026-11-10",
+      "categorySlug": "bi-tools",
+      "sourceUrl": "https://learn.hex.tech/changelog/2026-11-10",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-19-deepnote-november-update",
+      "projectId": "bi-tools/deepnote",
+      "date": "2026-11-19",
+      "categorySlug": "bi-tools",
+      "sourceUrl": "https://deepnote.com/blog/apps",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-27-basedash-november-update",
+      "projectId": "data-agents/basedash",
+      "date": "2026-11-27",
+      "categorySlug": "data-agents",
+      "sourceUrl": "https://www.basedash.com/changelog/2026-11-27",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-20-basedash-november-update",
+      "projectId": "data-agents/basedash",
+      "date": "2026-11-20",
+      "categorySlug": "bi-tools",
+      "sourceUrl": "https://www.basedash.com/changelog/2026-11-20",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-12-modal-november-update",
+      "projectId": "agent-sandbox/modal",
+      "date": "2026-11-12",
+      "categorySlug": "agent-sandbox",
+      "sourceUrl": "https://modal.com/changelog/new-sandbox-events-ui-for-execs-tcp-tunnels-and-http-requests",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-19-arcade-november-update",
+      "projectId": "tool-integrations/arcade",
+      "date": "2026-11-19",
+      "categorySlug": "tool-integrations",
+      "sourceUrl": "https://www.arcade.dev/blog/multi-profile/",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-18-llamaparse-november-update",
+      "projectId": "etl-elt-tools/llamaparse",
+      "date": "2026-11-18",
+      "categorySlug": "etl-elt-tools",
+      "sourceUrl": "https://www.llamaindex.ai/blog/introducing-ocria-1-5",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-16-alation-november-update",
+      "projectId": "catalog-service/alation",
+      "date": "2026-11-16",
+      "categorySlug": "catalog-service",
+      "sourceUrl": "https://docs.alation.com/en/latest/releases/releasenotes/2026AlationCustomerManagedReleaseNotes.html",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-22-atlan-november-update",
+      "projectId": "catalog-service/atlan",
+      "date": "2026-11-22",
+      "categorySlug": "ontology",
+      "sourceUrl": "https://platform.atlan.com/changelog",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-12-motherduck-november-update",
+      "projectId": "data-platforms/motherduck",
+      "date": "2026-11-12",
+      "categorySlug": "data-platforms",
+      "sourceUrl": "https://motherduck.com/docs/about-motherduck/release-notes/",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-24-motherduck-november-update",
+      "projectId": "data-platforms/motherduck",
+      "date": "2026-11-24",
+      "categorySlug": "data-platforms",
+      "sourceUrl": "https://motherduck.com/docs/about-motherduck/release-notes/",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-30-databricks-november-update",
+      "projectId": "data-platforms/databricks",
+      "date": "2026-11-30",
+      "categorySlug": "semantic-layer",
+      "sourceUrl": "https://docs.databricks.com/aws/en/release-notes/product/2026/november",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-13-zep-november-update",
+      "projectId": "agent-memory/zep",
+      "date": "2026-11-13",
+      "categorySlug": "agent-memory",
+      "sourceUrl": "https://help.getzep.com/v4/changelog",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-30-zep-november-update",
+      "projectId": "agent-memory/zep",
+      "date": "2026-11-30",
+      "categorySlug": "agent-memory",
+      "sourceUrl": "https://help.getzep.com/v4/changelog",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-10-lightdash-november-update",
+      "projectId": "bi-tools/lightdash",
+      "date": "2026-11-10",
+      "categorySlug": "bi-tools",
+      "sourceUrl": "https://changelog.lightdash.com/",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-16-lightdash-november-update",
+      "projectId": "bi-tools/lightdash",
+      "date": "2026-11-16",
+      "categorySlug": "bi-tools",
+      "sourceUrl": "https://changelog.lightdash.com/",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-18-dosi-november-update",
+      "projectId": "semantic-layer/dosi",
+      "date": "2026-11-18",
+      "categorySlug": "semantic-layer",
+      "sourceUrl": "https://dosi.datus.ai/release-notes/",
+      "dateBasis": "Package publication date, verified against the official PyPI JSON API; feature details from the linked official release notes.",
+      "dateEvidenceUrl": "https://pypi.org/pypi/dosi-engine/json"
+    },
+    {
+      "id": "2026-11-07-dosi-november-update",
+      "projectId": "semantic-layer/dosi",
+      "date": "2026-11-07",
+      "categorySlug": "semantic-layer",
+      "sourceUrl": "https://dosi.datus.ai/release-notes/",
+      "dateBasis": "Package publication date, verified against the official PyPI JSON API; feature details from the linked official release notes.",
+      "dateEvidenceUrl": "https://pypi.org/pypi/dosi-engine/json"
+    },
+    {
+      "id": "2026-11-30-gravitino-november-update",
+      "projectId": "catalog-service/gravitino",
+      "date": "2026-11-30",
+      "categorySlug": "ontology",
+      "sourceUrl": "https://github.com/apache/gravitino/pull/15435",
+      "dateBasis": "GitHub PR merged_at, explicitly a development milestone and not a software release."
+    },
+    {
+      "id": "2026-11-11-puppygraph-november-update",
+      "projectId": "graph-database/puppygraph",
+      "date": "2026-11-11",
+      "categorySlug": "graph-database",
+      "sourceUrl": "https://docs.puppygraph.com/releases/",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-22-puppygraph-november-update",
+      "projectId": "graph-database/puppygraph",
+      "date": "2026-11-22",
+      "categorySlug": "ontology",
+      "sourceUrl": "https://docs.puppygraph.com/releases/",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-25-puppygraph-november-update",
+      "projectId": "graph-database/puppygraph",
+      "date": "2026-11-25",
+      "categorySlug": "graph-database",
+      "sourceUrl": "https://docs.puppygraph.com/releases/",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-11-tigergraph-november-update",
+      "projectId": "graph-database/tigergraph",
+      "date": "2026-11-11",
+      "categorySlug": "graph-database",
+      "sourceUrl": "https://www.tigergraph.com/docs/tigergraph-server/4.2/release-notes/",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-06-nebulagraph-november-update",
+      "projectId": "graph-database/nebulagraph",
+      "date": "2026-11-06",
+      "categorySlug": "graph-database",
+      "sourceUrl": "https://nebula-graph.io/posts/nebulagraph-database-developer-edition-is-now-available-built-for-development-and-testing",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-24-nebulagraph-november-update",
+      "projectId": "graph-database/nebulagraph",
+      "date": "2026-11-24",
+      "categorySlug": "ontology",
+      "sourceUrl": "https://www.nebula-graph.com.cn/posts/ai-and-ontology",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-24-clickhouse-november-update",
+      "projectId": "sql-engine/clickhouse",
+      "date": "2026-11-24",
+      "categorySlug": "sql-engine",
+      "sourceUrl": "https://presentations.clickhouse.com/2026-release-26.11/",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-25-airbyte-november-update",
+      "projectId": "etl-elt-tools/airbyte",
+      "date": "2026-11-25",
+      "categorySlug": "etl-elt-tools",
+      "sourceUrl": "https://docs.airbyte.com/release_notes/self-managed/v-2.6",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-03-fivetran-november-update",
+      "projectId": "etl-elt-tools/fivetran",
+      "date": "2026-11-03",
+      "categorySlug": "etl-elt-tools",
+      "sourceUrl": "https://fivetran.com/docs/changelog/2026/november-2026",
+      "dateBasis": "Package publication date, verified against the official PyPI JSON API; feature details from the linked official release notes.",
+      "dateEvidenceUrl": "https://pypi.org/pypi/fivetran-connector-sdk/json"
+    },
+    {
+      "id": "2026-11-30-fivetran-november-update",
+      "projectId": "etl-elt-tools/fivetran",
+      "date": "2026-11-30",
+      "categorySlug": "etl-elt-tools",
+      "sourceUrl": "https://fivetran.com/docs/changelog/2026/november-2026",
+      "dateBasis": "Package publication date, verified against the official PyPI JSON API; feature details from the linked official release notes.",
+      "dateEvidenceUrl": "https://pypi.org/pypi/fivetran-connector-sdk/json"
+    },
+    {
+      "id": "2026-11-11-braintrust-november-update",
+      "projectId": "agent-observability/braintrust",
+      "date": "2026-11-11",
+      "categorySlug": "agent-observability",
+      "sourceUrl": "https://github.com/braintrustdata/braintrust-sdk-python/releases/tag/py-sdk-v0.50.0",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-15-pinecone-november-update",
+      "projectId": "vector-databases/pinecone",
+      "date": "2026-11-15",
+      "categorySlug": "vector-databases",
+      "sourceUrl": "https://docs.pinecone.io/release-notes/2026",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-22-delta-lake-november-update",
+      "projectId": "lake-format/delta-lake",
+      "date": "2026-11-22",
+      "categorySlug": "lake-format",
+      "sourceUrl": "https://github.com/delta-io/delta-rs/releases/tag/python-v1.7.0",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-22-apache-spark-november-update",
+      "projectId": "sql-engine/apache-spark",
+      "date": "2026-11-22",
+      "categorySlug": "sql-engine",
+      "sourceUrl": "https://spark.apache.org/releases/spark-release-3-5-10.html",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-19-apache-kafka-november-update",
+      "projectId": "etl-elt-tools/apache-kafka",
+      "date": "2026-11-19",
+      "categorySlug": "etl-elt-tools",
+      "sourceUrl": "https://kafka.apache.org/blog/2026/11/19/mitigating-cve-2026-114938-java4shell-in-apache-kafka-deployments/",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-13-metabase-november-update",
+      "projectId": "bi-tools/metabase",
+      "date": "2026-11-13",
+      "categorySlug": "bi-tools",
+      "sourceUrl": "https://github.com/metabase/metabase/releases/tag/v0.65.4",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-29-metabase-november-update",
+      "projectId": "bi-tools/metabase",
+      "date": "2026-11-29",
+      "categorySlug": "bi-tools",
+      "sourceUrl": "https://github.com/metabase/metabase/releases/tag/v0.65.7",
+      "dateBasis": "Official GitHub release published_at; notes and exact product identity reviewed."
+    },
+    {
+      "id": "2026-11-24-relationalai-november-update",
+      "projectId": "semantic-layer/relationalai",
+      "date": "2026-11-24",
+      "categorySlug": "ontology",
+      "sourceUrl": "https://docs.relational.ai/release-notes/python/2.3.0",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-18-honeydew-november-update",
+      "projectId": "semantic-layer/honeydew",
+      "date": "2026-11-18",
+      "categorySlug": "semantic-layer",
+      "sourceUrl": "https://honeydew.ai/blog/honeydew-to-join-workday/",
+      "dateBasis": "Dated official announcement, release notes or changelog entry; distinct from the article publication date."
+    },
+    {
+      "id": "2026-11-textql-ontology-submodules",
+      "projectId": "data-agents/textql",
+      "categorySlug": "ontology",
+      "sourceUrl": "https://docs.textql.com/product/changelog",
+      "sourcePeriod": {
+        "start": "2026-11-23",
+        "end": "2026-11-29"
+      },
+      "dateBasis": "Official changelog provides this week, without an exact announcement day."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+---
+title: "Prefect — honor Retry-After and preserve future state"
+summary: "Prefect 3.9.6 parses Retry-After while acquiring concurrency slots and fixes the state of futures returned by timed waits."
+date: "2026-11-30"
+kind: "open-source-update"
+organizations: [{"id": "prefect", "name": "Prefect"}]
+projectIds: ["scheduler/prefect"]
+stackBlocks: ["data-engineering-agent"]
+categorySlug: "scheduler"
+sourceUrl: "https://github.com/PrefectHQ/prefect/releases/tag/3.9.6"
+digestSlug: "data-agent-workflows-mcp-observability-digest-november-2026-part-2"
+draft: false
+---
+
+[Prefect](/resources/scheduler/prefect) — Prefect 3.9.6 parses Retry-After while acquiring concurrency slots and fixes the state of futures returned by timed waits. Agents submitting bursts of jobs need both backpressure and trustworthy completion state; neither should be inferred from a successful submission alone.
+
+[Official source](https://github.com/PrefectHQ/prefect/releases/tag/3.9.6).

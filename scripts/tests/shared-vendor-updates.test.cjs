@@ -343,7 +343,7 @@ test('the ten November records have one canonical metadata definition and comple
     assert.deepEqual(Object.keys(chinese).sort(), ['legacyAnchor','summary','title'],
       record.id+' Chinese copy inherits shared metadata');
     const english = matter(fs.readFileSync('content/updates/'+record.id+'.mdx','utf8')).data;
-    assert.deepEqual(Object.keys(english).sort(), ['date','digestSlug','draft','kind','legacyAnchor',
+    assert.deepEqual(Object.keys(english).sort(), ['categorySlug','date','digestSlug','draft','kind','legacyAnchor',
       'organizations','projectIds','sourceUrl','stackBlocks','summary','title'].sort());
   }
   const baselineRecords = expectedIds.map(id => getUpdateRecord(id));
@@ -368,48 +368,64 @@ test('the ten November records have one canonical metadata definition and comple
       id+' no inferred company/category association from the archived Collate or Deep Agents updates');
 });
 
-test('the four digest sources preserve all editorial content and reference order while adding the Ontology capability tag', () => {
-  const referenced = new Set();
-  for (const expected of migration.digests) {
-    const source = fs.readFileSync(expected.path,'utf8');
-    const parsed = matter(source);
-    // Retain frozen pre-migration evidence; only the requested capability taxonomy is enriched.
-    const originalMetadataSource=source.replace(/^stackBlocks:.*$/m,
-      'stackBlocks: '+JSON.stringify(expected.frontmatter.stackBlocks).replaceAll(',',', '));
-    assert.equal(sha(originalMetadataSource), expected.editorialSourceSha256,
-      expected.path+' original metadata, introduction, category headings, closing analysis and links');
-    assert.deepEqual(parsed.data, {...expected.frontmatter,stackBlocks:['ontology',...expected.frontmatter.stackBlocks]},
-      expected.path+' only Ontology capability is added to original frontmatter');
-    const ids = extractUpdateReferences(parsed.content);
-    assert.equal(ids.length, 5);
-    assert.equal(new Set(ids).size, 5, expected.path+' no repeated vendor sections');
-    assert.deepEqual(ids, expected.updateIds, expected.path+' original editorial order');
-    const counterpart = migration.digests.find(digest => digest.slug === expected.slug && digest.locale !== expected.locale);
-    const counterpartContent = matter(fs.readFileSync(counterpart.path,'utf8')).content;
-    assert.deepEqual(ids, extractUpdateReferences(counterpartContent), expected.path+' bilingual reference parity');
-    const expanded = expandUpdateReferences(parsed.content, expected.locale);
-    assert(!expanded.includes('<DigestUpdate'), expected.path+' references resolve to complete readable content');
-    assert.deepEqual(expanded.split('\n').filter(line => /^#{2,3}\s/.test(line)), expected.headings,
-      expected.path+' all original category and update headings available to the table of contents');
-    for (const id of ids) {
-      assert.equal(getUpdateRecord(id).digestSlug, expected.slug, id+' belongs to this edition');
-      assert(expanded.includes(getUpdateRecord(id).locales[expected.locale].body), id+' expanded full body');
-      referenced.add(id);
+test('expanded bilingual editions organize exact update records by the changed capability', () => {
+  const referenced=new Set();
+  for(const original of migration.digests){
+    const parsed=matter(fs.readFileSync(original.path,'utf8'));
+    for(const field of ['date','coverageStart','coverageEnd','series'])
+      assert.equal(parsed.data[field],original.frontmatter[field],original.path+' preserves publication and coverage');
+    const ids=recordsApi.validateDigestUpdateReferences(parsed.content,original.slug,false,original.locale);
+    assert(ids.length>original.updateIds.length);
+    for(const id of original.updateIds)assert(ids.includes(id),id+' original item retained');
+    assert.equal(new Set(ids).size,ids.length,'one appearance per update');
+    const counterpart=migration.digests.find(d=>d.slug===original.slug&&d.locale!==original.locale);
+    assert.deepEqual(ids,extractUpdateReferences(matter(fs.readFileSync(counterpart.path,'utf8')).content));
+    const expanded=expandUpdateReferences(parsed.content,original.locale);
+    assert(!expanded.includes('<DigestCategory')&&!expanded.includes('<DigestUpdate'));
+    for(const id of ids){
+      const record=getUpdateRecord(id);referenced.add(id);
+      assert.equal(record.digestSlug,original.slug);
+      assert(record.categorySlug,'an explicit development category is required');
+      if(record.date)assert(record.date>=parsed.data.coverageStart&&record.date<=parsed.data.coverageEnd,id+' coverage window');
+      assert(expanded.includes(record.locales[original.locale].body));
     }
-    if (expected.locale === 'en') {
-      const post = getBlogPostBySlug(expected.slug);
-      assert.equal(post.readingContent, expanded, expected.slug+' shared reading and TOC content');
-      assert.equal(post.readingTime, calculateReadingTime(expanded));
-      assert.equal(post.readingTime, expected.readingTime, expected.slug+' original reading length retained');
-      assert(post.readingTime > calculateReadingTime(post.content), expected.slug+' reference-only source does not shorten reading time');
-    } else {
-      assert.equal(getTranslation('blog', expected.slug).content, parsed.content);
+    if(original.locale==='en'){
+      const post=getBlogPostBySlug(original.slug);
+      assert.equal(post.readingContent,expanded);
+      assert.equal(post.readingTime,calculateReadingTime(expanded));
     }
   }
-  assert.equal(referenced.size, 10, 'every shared record is consumed by a published digest');
-  const page = fs.readFileSync('app/blog/[slug]/page.tsx','utf8');
-  assert.match(page, /<TableOfContents\s+content=\{post\.readingContent\}/,
-    'the live table of contents receives the full expanded headings');
+  assert.equal(referenced.size,getAllUpdateRecords().length,'all records appear in a bilingual edition');
+  const snowflake=getUpdateRecord('2026-11-03-snowflake-business-ontology');
+  assert.equal(snowflake.categorySlug,'ontology');
+  assert.equal(getUpdateRecord('2026-11-30-databricks-november-update').categorySlug,'semantic-layer');
+  const missing='<DigestUpdate id="'+snowflake.id+'" />';
+  assert.throws(()=>recordsApi.validateDigestUpdateReferences(missing,snowflake.digestSlug,false),/must appear under ontology/);
+  assert.throws(()=>recordsApi.validateDigestUpdateReferences('<DigestCategory slug="data-platforms" />\n'+missing,snowflake.digestSlug,false),/must appear under ontology/);
+  assert.doesNotThrow(()=>recordsApi.validateDigestUpdateReferences('<DigestCategory slug="ontology" />\n'+missing,snowflake.digestSlug,false));
+  assert.throws(()=>parse({categorySlug:'not-a-category'}),/Unknown update category/);
+  assert.equal(parse({categorySlug:'ontology'}).categorySlug,'ontology');
+});
+
+test('coverage review accounts for every canonical tool without manufacturing missing news', () => {
+  const review=JSON.parse(fs.readFileSync('content/november-2026-tool-coverage.json','utf8'));
+  const expected=categories.flatMap(c=>c.components.map(p=>`${c.slug}/${p.slug}`)).sort();
+  assert.deepEqual(review.projects.map(p=>p.projectId).sort(),expected);
+  assert.equal(new Set(review.projects.map(p=>p.projectId)).size,70);
+  const records=getAllUpdateRecords();
+  for(const project of review.projects){
+    const matches=records.filter(r=>r.projectIds.includes(project.projectId));
+    if(project.status==='included')assert.deepEqual(project.updateIds.slice().sort(),matches.map(r=>r.id).sort());
+    else {assert.equal(project.status,'no-qualifying-item-confirmed');assert.equal(matches.length,0);assert(project.note&&project.sources.length);}
+  }
+  for(const item of review.newRecordEvidence){
+    const record=getUpdateRecord(item.id),post=getBlogPostBySlug(record.digestSlug);
+    assert.equal(record.sourceUrl,item.sourceUrl);
+    assert.deepEqual(record.projectIds,[item.projectId]);
+    assert.equal(record.categorySlug,item.categorySlug);
+    if(record.date)assert(record.date>=post.frontmatter.coverageStart&&record.date<=post.frontmatter.coverageEnd);
+    else {assert(item.sourcePeriod);assert(item.sourcePeriod.start>=post.frontmatter.coverageStart&&item.sourcePeriod.end<=post.frontmatter.coverageEnd);}
+  }
 });
 
 const decodeHtml = value => value.replace(/&#(?:x([0-9a-f]+)|(\d+));/gi,
@@ -428,13 +444,13 @@ test('all twenty rendered update sections retain full prose, original anchors, o
   let count = 0, figures = {en:0,zh:0};
   for (const digest of migration.digests) {
     const html = readDigest(digest.slug, digest.locale);
-    if (digest.locale === 'en') assert.match(html, new RegExp(`<span>${digest.readingTime} min read</span>`),
+    if (digest.locale === 'en') assert.match(html, new RegExp(`<span>${getBlogPostBySlug(digest.slug).readingTime} min read</span>`),
       digest.slug+' final exported reading time matches the original complete article');
     const renderedSections = sections(html);
-    assert.equal(renderedSections.length, 5, digest.path+' five complete vendor sections');
-    for (const [index,id] of digest.updateIds.entries()) {
+    assert.equal(renderedSections.length,extractUpdateReferences(matter(fs.readFileSync(digest.path,'utf8')).content).length,digest.path+' complete expanded sections');
+    for (const id of digest.updateIds) {
       const record = getUpdateRecord(id), copy = record.locales[digest.locale];
-      const section = renderedSections[index], rendered = plainHtml(section);
+      const section = renderedSections.find(section=>section.includes(`id="${updateAnchor(id)}"`)), rendered = plainHtml(section);
       assert(section.includes(`id="${updateAnchor(id)}"`), id+' stable shared anchor in original order');
       assert.equal((html.match(new RegExp('id="'+updateAnchor(id)+'"','g')) || []).length, 1,
         id+' one shared anchor');
@@ -492,7 +508,8 @@ test('only explicitly associated tool exports show updates after technical featu
       assert(plainHtml(panel).includes(update.title), locale+' '+id+' localized shared title');
       assert(plainHtml(panel).includes(update.summary), locale+' '+id+' localized shared summary');
       assert(panel.includes(`href="${update.href}"`), locale+' '+id+' stable localized digest destination');
-      const topics=panel.match(/<div class="project-update-topics"[^>]*>[\s\S]*?<\/div>/)?.[0];
+      const item=(panel.match(/<li>[\s\S]*?<\/li>/g)||[]).find(item=>item.includes(`href="${update.href}"`));
+      const topics=item?.match(/<div class="project-update-topics"[^>]*>[\s\S]*?<\/div>/)?.[0];
       assert(topics,locale+' '+id+' development-specific capability labels');
       for(const block of update.record.stackBlocks)
         assert(topics.includes(`href="${prefix}/insights?tag=${block}"`),locale+' '+id+' precise '+block+' insight topic');

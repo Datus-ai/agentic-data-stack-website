@@ -12,6 +12,7 @@ import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import rehypePrettyCode from "rehype-pretty-code";
 import DigestUpdate from '@/components/blog/DigestUpdate';
+import DigestCategory from '@/components/blog/DigestCategory';
 
 export const dynamicParams = false;
 
@@ -44,6 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `/blog/${slug}`,
       locale: "en_US",
       publishedTime: post.frontmatter.date,
+      modifiedTime: post.frontmatter.updated || post.frontmatter.date,
       authors: [post.frontmatter.author],
       images: post.frontmatter.image
         ? [{ url: post.frontmatter.image, width: 1200, height: 630 }]
@@ -73,6 +75,7 @@ export default async function BlogPostPage({ params }: Props) {
     headline: post.frontmatter.title,
     description: post.frontmatter.description,
     datePublished: post.frontmatter.date,
+    dateModified: post.frontmatter.updated || post.frontmatter.date,
     author: {
       "@type": "Organization",
       name: post.frontmatter.author,
@@ -151,7 +154,7 @@ export default async function BlogPostPage({ params }: Props) {
               <div className="mt-10  prose prose-lg max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-p:text-muted prose-p:leading-relaxed prose-a:text-violet-400 prose-a:no-underline hover:prose-a:text-violet-300 prose-strong:text-foreground prose-code:text-violet-300 prose-code:bg-violet-500/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-pre:bg-card-bg prose-pre:border prose-pre:border-card-border prose-img:rounded-xl prose-img:border prose-img:border-card-border prose-li:text-muted prose-blockquote:border-violet-500/50 prose-blockquote:text-muted">
                 <MDXRemote
                   source={post.content}
-                  components={{DigestUpdate:({id}:{id:string})=><DigestUpdate id={id} locale="en"/>}}
+                  components={{DigestCategory:({slug}:{slug:string})=><DigestCategory slug={slug} locale="en"/>,DigestUpdate:({id}:{id:string})=><DigestUpdate id={id} locale="en"/>}}
                   options={{
                     mdxOptions: {
                       format: post.format,
@@ -197,7 +200,7 @@ export default async function BlogPostPage({ params }: Props) {
             {/* TOC sidebar */}
             <aside className="hidden lg:block">
               <div className="pt-8">
-                <TableOfContents content={post.readingContent} />
+              <TableOfContents content={post.readingContent} maxLevel={post.frontmatter.series === 'biweekly-digest' ? 2 : 3} />
               </div>
             </aside>
           </div>

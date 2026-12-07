@@ -10,6 +10,7 @@ export interface BlogFrontmatter {
   title: string;
   description: string;
   date: string;
+  updated?: string;
   author: string;
   keywords?: string[];
   image?: string;

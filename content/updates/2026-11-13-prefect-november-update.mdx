@@ -1,0 +1,17 @@
+---
+title: "Prefect — fixes for asynchronous flows and transactions"
+summary: "Prefect 3.9.3 fixes early closure of asynchronous generator flows, retry behavior and parent transactions committing after a child commit fails."
+date: "2026-11-13"
+kind: "open-source-update"
+organizations: [{"id": "prefect", "name": "Prefect"}]
+projectIds: ["scheduler/prefect"]
+stackBlocks: ["data-engineering-agent"]
+categorySlug: "scheduler"
+sourceUrl: "https://github.com/PrefectHQ/prefect/releases/tag/3.9.3"
+digestSlug: "data-agent-ontology-memory-digest-november-2026-part-1"
+draft: false
+---
+
+[Prefect](/resources/scheduler/prefect) — Prefect 3.9.3 fixes early closure of asynchronous generator flows, retry behavior and parent transactions committing after a child commit fails. It also adds automation search and ordering. These changes matter for agents that launch long-running jobs and then rely on the orchestrator’s reported state.
+
+[Official source](https://github.com/PrefectHQ/prefect/releases/tag/3.9.3).

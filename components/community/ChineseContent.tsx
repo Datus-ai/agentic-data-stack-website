@@ -17,6 +17,7 @@ import { categoryZh, componentZh } from "@/lib/zh-resources";
 import { getTranslation } from "@/lib/translated-content";
 import SubscribeForm from "@/components/newsletter/SubscribeForm";
 import DigestUpdate from '@/components/blog/DigestUpdate';
+import DigestCategory from '@/components/blog/DigestCategory';
 import {validateDigestUpdateReferences} from '@/lib/update-records';
 import OntologyStatus from '@/components/resources/OntologyStatus';
 export function chinesePaths(): string[][] {
@@ -74,6 +75,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
       headline: translation.title,
       description: translation.description,
       datePublished: post.frontmatter.date,
+      dateModified: post.frontmatter.updated || post.frontmatter.date,
       author: { "@type": "Organization", name: post.frontmatter.author },
       publisher: { "@type": "Organization", name: "Agentic Data Stack", url: "https://agenticdatastack.org" },
       image: post.frontmatter.image,
@@ -99,7 +101,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
           <div className="prose  prose-lg max-w-none prose-headings:tracking-tight prose-p:text-muted prose-li:text-muted prose-a:text-violet-300 prose-pre:bg-card-bg prose-img:rounded-xl prose-table:text-sm">
             <MDXRemote
               source={translation.content}
-              components={{DigestUpdate:({id}:{id:string})=><DigestUpdate id={id} locale="zh"/>}}
+              components={{DigestCategory:({slug}:{slug:string})=><DigestCategory slug={slug} locale="zh"/>,DigestUpdate:({id}:{id:string})=><DigestUpdate id={id} locale="zh"/>}}
               options={{
                 mdxOptions: {
                   format: translation.format,
