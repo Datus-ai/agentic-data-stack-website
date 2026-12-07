@@ -8,7 +8,9 @@ const commonLinks:Record<string,{title:string;description:string}>={
  'a16z: Your Data Agents Need Context':{title:'a16z：数据 Agent 需要上下文',description:'项目出现在文章及其市场图中；目录分类与 Stack 标签采用本站的分类体系。'},
 };
 export function projectDetails(component:ComponentInfo,locale:Locale){
- if(locale==='en')return {features:component.mainFeatures||[],links:component.externalLinks||[]};
+ const ontologyLinks:ExternalLink[]=(component.ontologyEvidence?.sources||[]).map(source=>({url:source.url,title:source.title[locale],description:source.description[locale]}));
+ const mergeLinks=(links:ExternalLink[])=>[...links,...ontologyLinks.filter(source=>!links.some(link=>link.url===source.url))];
+ if(locale==='en')return {features:component.mainFeatures||[],links:mergeLinks(component.externalLinks||[])};
  const translated=details[component.slug];
  const features=component.mainFeatures?.length?translated?.mainFeatures:[];
  if(!features||features.length!==(component.mainFeatures?.length||0))throw new Error(`Missing Chinese features: ${component.slug}`);
@@ -17,7 +19,7 @@ export function projectDetails(component:ComponentInfo,locale:Locale){
   if(!value)throw new Error(`Missing Chinese reference: ${component.slug} / ${link.title}`);
   return {...link,...value};
  });
- return {features,links};
+ return {features,links:mergeLinks(links)};
 }
 const cliNotes:Record<string,string>={
  'unity-catalog':'需具备 JDK 17，从源码构建，执行 sbt createTarball 生成发行包。',

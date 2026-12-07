@@ -16,6 +16,12 @@ export interface ComponentInfo {
   // Secondary capability categories; the owning category keeps the canonical URL.
   categorySlugs?: string[];
   categoryDescriptions?: Record<string, {en: string; zh: string}>;
+  ontologyEvidence?: {
+    reviewedAt: string;
+    mode: 'native' | 'extension' | 'integration';
+    availability?: 'preview' | 'experimental' | 'development';
+    sources: {url: string; title: {en: string; zh: string}; description: {en: string; zh: string}}[];
+  };
   logo?: string;
   seoTitle?: {en:string;zh:string};
   relatedResources?: {title:{en:string;zh:string};description:{en:string;zh:string};href:string}[];

@@ -43,6 +43,8 @@ A project has one canonical entry in `Category.components`, which defines its ex
 
 Snowflake and Databricks remain canonical Data Platforms entries and are also discoverable under Ontology. Ontology descriptions name Business Ontology and Genie Ontology respectively. Additional memberships should have evidence for a specific capability; company ownership alone is insufficient.
 
+The December 7 review screens all 70 existing projects and records each decision and primary sources in `content/ontology-capability-review.json` and `docs/ONTOLOGY-CAPABILITY-REVIEW.md`. Twenty projects qualify, including native modeling and dedicated extensions/integrations. `ontologyEvidence` in project enrichment adds a localized official reference to each tool's existing resources. Preserve experimental, preview, development-build and deployment limitations in the category description; a supported integration does not make its host a native ontology engine. A `not_verified` review decision records insufficient evidence, not a claim that the project can never support ontologies.
+
 An update's `stackBlocks` describe that development rather than every capability of its vendor. The Snowflake Business Ontology, Databricks Genie Ontology and Collate Ontology Studio records include `ontology`; they retain their original canonical `projectIds`. Their tool-page labels link to the matching Insights topic. Do not inherit warehouse, catalog or other platform topics into an unrelated announcement.
 
 ## Tool-page behavior

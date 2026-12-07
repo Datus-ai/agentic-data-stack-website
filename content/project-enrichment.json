@@ -68,6 +68,38 @@
     "overview": {
       "en": "Metadata and context platform connecting data assets, lineage and business knowledge for people and agents. Discover data assets through a searchable metadata catalog. Capture business definitions alongside technical metadata.",
       "zh": "通过可搜索的元数据目录发现数据资产，跨已连接的数据系统追踪血缘。将业务定义与技术元数据一起管理。"
+    },
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Connect business terms, metrics, domains and data assets in a contextual ontology; Orion maps relationships and governed semantic definitions reach agents through MCP.",
+        "zh": "通过上下文本体关联业务术语、指标、领域和数据资产；Orion 映射概念关系，并通过 MCP 向 Agent 提供受治理的语义定义。"
+      }
+    },
+    "stackBlocks": [
+      "metadata",
+      "data-context-store",
+      "context-building-tools",
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "native",
+      "sources": [
+        {
+          "url": "https://atlan.com/context-agents/",
+          "title": {
+            "en": "Atlan ontology capability reference",
+            "zh": "Atlan 本体能力官方资料"
+          },
+          "description": {
+            "en": "Connect business terms, metrics, domains and data assets in a contextual ontology; Orion maps relationships and governed semantic definitions reach agents through MCP.",
+            "zh": "通过上下文本体关联业务术语、指标、领域和数据资产；Orion 映射概念关系，并通过 MCP 向 Agent 提供受治理的语义定义。"
+          }
+        }
+      ]
     }
   },
   "alation": {
@@ -123,6 +155,36 @@
     "overview": {
       "en": "Data catalog and governance platform for discovering, documenting and understanding enterprise data. Catalog enterprise data assets and their business descriptions. Search catalog objects using documented APIs.",
       "zh": "管理企业数据资产目录及业务说明，通过协作与数据管理工作流维护元数据。通过已公开的 API 搜索目录对象。"
+    },
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Model business entities, relationships and rules with OWL/RDF and SHACL; bind concepts to catalog data, export Turtle, and publish governed ontology context through MCP.",
+        "zh": "使用 OWL/RDF 与 SHACL 建模业务实体、关系和规则；将概念绑定到目录数据，导出 Turtle，并通过 MCP 发布受治理的本体上下文。"
+      }
+    },
+    "stackBlocks": [
+      "metadata",
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "native",
+      "sources": [
+        {
+          "url": "https://www.alation.com/aios/ontologies/",
+          "title": {
+            "en": "Alation ontology capability reference",
+            "zh": "Alation 本体能力官方资料"
+          },
+          "description": {
+            "en": "Model business entities, relationships and rules with OWL/RDF and SHACL; bind concepts to catalog data, export Turtle, and publish governed ontology context through MCP.",
+            "zh": "使用 OWL/RDF 与 SHACL 建模业务实体、关系和规则；将概念绑定到目录数据，导出 Turtle，并通过 MCP 发布受治理的本体上下文。"
+          }
+        }
+      ]
     }
   },
   "dosi": {
@@ -191,6 +253,37 @@
     "overview": {
       "en": "Apache Ossie-native semantic layer that compiles governed metrics into SQL and serves agents through CLI, MCP, REST and Python. Define reusable metrics and relationships in Apache Ossie models. Share metric semantics across CLI, MCP, REST and Python interfaces.",
       "zh": "在 Apache Ossie 模型中定义可复用的指标与关系，将语义查询编译为数据仓库对应方言的 SQL。在 CLI、MCP、REST 与 Python 接口间共享指标语义。"
+    },
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Experimental Apache Ossie ontology support maps business concepts, roles and value domains to semantic models and concept-path SQL queries.",
+        "zh": "实验性 Apache Ossie 本体支持，将业务概念、角色与值域映射到语义模型，并通过概念路径生成 SQL 查询。"
+      }
+    },
+    "stackBlocks": [
+      "semantic-layer",
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "native",
+      "sources": [
+        {
+          "url": "https://dosi.datus.ai/reference/ontology/",
+          "title": {
+            "en": "Ontologies (experimental)",
+            "zh": "本体（实验性）"
+          },
+          "description": {
+            "en": "Experimental Apache Ossie ontology support maps business concepts, roles and value domains to semantic models and concept-path SQL queries.",
+            "zh": "实验性 Apache Ossie 本体支持，将业务概念、角色与值域映射到语义模型，并通过概念路径生成 SQL 查询。"
+          }
+        }
+      ],
+      "availability": "experimental"
     }
   },
   "honeydew": {
@@ -318,6 +411,37 @@
     "overview": {
       "en": "Decision intelligence platform that grounds reasoning in business models and relationships. Model business concepts and relationships with the PyRel SDK. Combine graph analytics, predictive analysis and optimization.",
       "zh": "使用 PyRel SDK 建模业务概念与关系，基于 Snowflake 数据构建决策流水线。结合图分析、预测分析与优化能力。"
+    },
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Builds executable business ontologies with concepts, typed properties, relationships and logical rules mapped to Snowflake data.",
+        "zh": "构建可执行业务本体，以概念、类型属性、关系和逻辑规则映射 Snowflake 数据。"
+      }
+    },
+    "stackBlocks": [
+      "semantic-layer",
+      "data-context-store",
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "native",
+      "sources": [
+        {
+          "url": "https://docs.relational.ai/build/modeling/declare-concepts/",
+          "title": {
+            "en": "Declare concepts",
+            "zh": "声明概念"
+          },
+          "description": {
+            "en": "Builds executable business ontologies with concepts, typed properties, relationships and logical rules mapped to Snowflake data.",
+            "zh": "构建可执行业务本体，以概念、类型属性、关系和逻辑规则映射 Snowflake 数据。"
+          }
+        }
+      ]
     }
   },
   "unstructured": {
@@ -938,6 +1062,37 @@
     "overview": {
       "en": "Enterprise data analysis agents grounded in business definitions and connected data sources. Ground data analysis in documented business context. Organize analysis in threads, dashboards and reusable artifacts.",
       "zh": "使用明确的业务上下文支撑数据分析，将结构化数据源连接到 Ana 分析 Agent。通过会话、仪表盘与可复用产物组织分析。"
+    },
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Maintains a Git-backed business ontology of definitions, entity relationships and executable .tql queries that Ana can inspect and reuse.",
+        "zh": "以 Git 管理业务本体，将定义、实体关系和可执行 .tql 查询集中保存，供 Ana 检查与复用。"
+      }
+    },
+    "stackBlocks": [
+      "data-analytic-agents",
+      "semantic-layer",
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "native",
+      "sources": [
+        {
+          "url": "https://www.textql.com/products/ontology",
+          "title": {
+            "en": "Ontology",
+            "zh": "Ontology 产品概览"
+          },
+          "description": {
+            "en": "Maintains a Git-backed business ontology of definitions, entity relationships and executable .tql queries that Ana can inspect and reuse.",
+            "zh": "以 Git 管理业务本体，将定义、实体关系和可执行 .tql 查询集中保存，供 Ana 检查与复用。"
+          }
+        }
+      ]
     }
   },
   "prefect": {
@@ -1257,6 +1412,37 @@
     "overview": {
       "en": "Context and memory platform giving agents governed access to business knowledge and user history. Combine business data, documents and conversations into agent context. Retrieve relevant context for user memory and business questions.",
       "zh": "将业务数据、文档与对话整合为 Agent 上下文，在时序上下文图中追踪事实与关系变化。为用户记忆与业务问题检索相关上下文。"
+    },
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Define a domain ontology with custom entity and relationship types, attributes and type hierarchies; project or graph settings guide extraction, with optional strict ontology enforcement.",
+        "zh": "通过自定义实体与关系类型、属性及类型层级定义领域本体；在项目或图范围内指导抽取，并可启用严格本体约束。"
+      }
+    },
+    "stackBlocks": [
+      "agent-memory",
+      "data-context-store",
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "native",
+      "sources": [
+        {
+          "url": "https://help.getzep.com/customizing-graph-structure",
+          "title": {
+            "en": "Zep ontology capability reference",
+            "zh": "Zep 本体能力官方资料"
+          },
+          "description": {
+            "en": "Define a domain ontology with custom entity and relationship types, attributes and type hierarchies; project or graph settings guide extraction, with optional strict ontology enforcement.",
+            "zh": "通过自定义实体与关系类型、属性及类型层级定义领域本体；在项目或图范围内指导抽取，并可启用严格本体约束。"
+          }
+        }
+      ]
     }
   },
   "e2b": {
@@ -1789,6 +1975,37 @@
     "overview": {
       "en": "Managed data platform combining governed storage, SQL analytics and AI services. Store and query governed data through managed SQL warehouses. Provide data engineering and AI services on the shared data platform.",
       "zh": "通过托管 SQL 数仓存储并查询受治理数据，通过角色与权限控制数据访问。在共享数据平台上提供数据工程与 AI 服务。"
+    },
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Business Ontology links approved business concepts, relationships and policies to implementing data and semantic-view metrics; currently Private Preview for selected accounts.",
+        "zh": "Business Ontology 将经审批的业务概念、关系和政策关联到底层数据与语义视图指标；目前为面向选定账户的私有预览。"
+      }
+    },
+    "stackBlocks": [
+      "data-warehouse",
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "native",
+      "sources": [
+        {
+          "url": "https://www.snowflake.com/en/developers/guides/getting-started-with-business-ontology/",
+          "title": {
+            "en": "Snowflake ontology capability reference",
+            "zh": "Snowflake 本体能力官方资料"
+          },
+          "description": {
+            "en": "Business Ontology links approved business concepts, relationships and policies to implementing data and semantic-view metrics; currently Private Preview for selected accounts.",
+            "zh": "Business Ontology 将经审批的业务概念、关系和政策关联到底层数据与语义视图指标；目前为面向选定账户的私有预览。"
+          }
+        }
+      ],
+      "availability": "preview"
     }
   },
   "databricks": {
@@ -1856,6 +2073,37 @@
     "overview": {
       "en": "Lakehouse platform bringing data engineering, analytics, governance and AI workloads together. Combine data engineering, SQL analytics and AI on a lakehouse platform. Build notebooks, workflows and data applications.",
       "zh": "在湖仓平台上整合数据工程、SQL 分析与 AI，通过 Unity Catalog 治理数据资产与访问。构建 Notebook、工作流与数据应用。"
+    },
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Genie Ontology combines governed business definitions with continuously learned rules, calculations and data relationships, supplying authoritative context to Genie and external agents; now generally available.",
+        "zh": "Genie Ontology 将受治理的业务定义与持续学习的规则、计算逻辑和数据关系结合，为 Genie 及外部 Agent 提供权威上下文；现已正式可用。"
+      }
+    },
+    "stackBlocks": [
+      "data-lake",
+      "data-warehouse",
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "native",
+      "sources": [
+        {
+          "url": "https://www.databricks.com/blog/announcing-ga-genie-ontology",
+          "title": {
+            "en": "Databricks ontology capability reference",
+            "zh": "Databricks 本体能力官方资料"
+          },
+          "description": {
+            "en": "Genie Ontology combines governed business definitions with continuously learned rules, calculations and data relationships, supplying authoritative context to Genie and external agents; now generally available.",
+            "zh": "Genie Ontology 将受治理的业务定义与持续学习的规则、计算逻辑和数据关系结合，为 Genie 及外部 Agent 提供权威上下文；现已正式可用。"
+          }
+        }
+      ]
     }
   },
   "motherduck": {
@@ -2302,6 +2550,35 @@
     "overview": {
       "en": "Tool integration and authentication platform connecting agents to external applications and MCP endpoints. Connect agents to application tools through reusable toolkits. Expose session tools through managed MCP access.",
       "zh": "通过可复用 Toolkit 将 Agent 连接到应用工具，管理用户认证与已连接账号。通过托管 MCP 开放会话工具。"
+    },
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Use the Microsoft Fabric toolkit to create, list and manage ontologies, including reading and updating ontology definitions through agent tools.",
+        "zh": "通过 Microsoft Fabric Toolkit 创建、列举与管理本体，并通过 Agent 工具读取和更新本体定义。"
+      }
+    },
+    "stackBlocks": [
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "integration",
+      "sources": [
+        {
+          "url": "https://docs.composio.dev/toolkits/microsoft_fabric",
+          "title": {
+            "en": "Composio ontology capability reference",
+            "zh": "Composio 本体能力官方资料"
+          },
+          "description": {
+            "en": "Use the Microsoft Fabric toolkit to create, list and manage ontologies, including reading and updating ontology definitions through agent tools.",
+            "zh": "通过 Microsoft Fabric Toolkit 创建、列举与管理本体，并通过 Agent 工具读取和更新本体定义。"
+          }
+        }
+      ]
     }
   },
   "arcade": {
@@ -2360,6 +2637,357 @@
     "overview": {
       "en": "Tool execution and MCP gateway platform for authorized agent access to business systems. Build and expose tools through the MCP runtime. Manage OAuth credentials without exposing them to agent prompts.",
       "zh": "通过 MCP 运行时构建并开放工具，通过用户范围的应用授权控制工具调用。管理 OAuth 凭证，避免向 Agent 提示词暴露凭证。"
+    }
+  },
+  "redash": {
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Reads RDF ontology-backed data through SPARQL endpoints and the eccenca Corporate Memory connector for analysis and dashboards.",
+        "zh": "通过 SPARQL 端点及 eccenca Corporate Memory 连接器读取 RDF 本体支撑的数据，用于分析和仪表盘。"
+      }
+    },
+    "stackBlocks": [
+      "bi",
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "integration",
+      "sources": [
+        {
+          "url": "https://documentation.eccenca.com/25.2/consume/consuming-graphs-with-redash/",
+          "title": {
+            "en": "Consuming Graphs in Redash",
+            "zh": "在 Redash 中使用知识图谱"
+          },
+          "description": {
+            "en": "Reads RDF ontology-backed data through SPARQL endpoints and the eccenca Corporate Memory connector for analysis and dashboards.",
+            "zh": "通过 SPARQL 端点及 eccenca Corporate Memory 连接器读取 RDF 本体支撑的数据，用于分析和仪表盘。"
+          }
+        }
+      ]
+    }
+  },
+  "gravitino": {
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Experimental ontology support in the main/unreleased development version: govern shared Apache Ossie concepts and map them to semantic models through REST, SDKs and MCP.",
+        "zh": "main 分支未发布开发版本中的实验性本体支持：治理共享的 Apache Ossie 业务概念，并通过 REST、SDK 和 MCP 将其映射到语义模型。"
+      }
+    },
+    "stackBlocks": [
+      "metadata",
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "native",
+      "sources": [
+        {
+          "url": "https://github.com/apache/gravitino/pull/15453/files",
+          "title": {
+            "en": "Apache Gravitino ontology capability reference",
+            "zh": "Apache Gravitino 本体能力官方资料"
+          },
+          "description": {
+            "en": "Experimental ontology support in the main/unreleased development version: govern shared Apache Ossie concepts and map them to semantic models through REST, SDKs and MCP.",
+            "zh": "main 分支未发布开发版本中的实验性本体支持：治理共享的 Apache Ossie 业务概念，并通过 REST、SDK 和 MCP 将其映射到语义模型。"
+          }
+        }
+      ],
+      "availability": "development"
+    }
+  },
+  "datusai": {
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Built-in OntologyAnalyst explores Apache Ossie concepts and relationship roles, then queries mapped data through DOSI’s experimental ontology runtime.",
+        "zh": "内置 OntologyAnalyst 探索 Apache Ossie 概念及关系角色，并通过 DOSI 的实验性本体运行时查询映射数据。"
+      }
+    },
+    "stackBlocks": [
+      "data-analytic-agents",
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "native",
+      "sources": [
+        {
+          "url": "https://docs.datus.ai/dev/subagent/ontology_analyst/",
+          "title": {
+            "en": "OntologyAnalyst Guide",
+            "zh": "OntologyAnalyst 指南"
+          },
+          "description": {
+            "en": "Built-in OntologyAnalyst explores Apache Ossie concepts and relationship roles, then queries mapped data through DOSI’s experimental ontology runtime.",
+            "zh": "内置 OntologyAnalyst 探索 Apache Ossie 概念及关系角色，并通过 DOSI 的实验性本体运行时查询映射数据。"
+          }
+        }
+      ],
+      "availability": "experimental"
+    }
+  },
+  "langchain": {
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Official langchain-community components connect RDF/OWL ontologies and Ontotext GraphDB to SPARQL question-answering workflows.",
+        "zh": "通过官方 langchain-community 组件，将 RDF/OWL 本体及 Ontotext GraphDB 接入基于 SPARQL 的问答工作流。"
+      }
+    },
+    "stackBlocks": [
+      "data-analytic-agents",
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "integration",
+      "sources": [
+        {
+          "url": "https://reference.langchain.com/python/langchain-community/graphs/ontotext_graphdb_graph/OntotextGraphDBGraph",
+          "title": {
+            "en": "OntotextGraphDBGraph",
+            "zh": "OntotextGraphDBGraph API 参考"
+          },
+          "description": {
+            "en": "Official langchain-community components connect RDF/OWL ontologies and Ontotext GraphDB to SPARQL question-answering workflows.",
+            "zh": "通过官方 langchain-community 组件，将 RDF/OWL 本体及 Ontotext GraphDB 接入基于 SPARQL 的问答工作流。"
+          }
+        }
+      ]
+    }
+  },
+  "wrenai": {
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Uses MDL to model business entities, semantic relationships, calculations and source mappings that guide agent SQL generation.",
+        "zh": "通过 MDL 建模业务实体、语义关系、计算与数据源映射，为 Agent 生成 SQL 提供语义约束。"
+      }
+    },
+    "stackBlocks": [
+      "data-analytic-agents",
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "native",
+      "sources": [
+        {
+          "url": "https://www.getwren.ai/post/how-we-design-our-semantic-engine-for-llms-the-backbone-of-the-semantic-layer-for-llm-architecture",
+          "title": {
+            "en": "How We Designed a Semantic Engine for LLMs",
+            "zh": "为大语言模型设计语义引擎"
+          },
+          "description": {
+            "en": "Uses MDL to model business entities, semantic relationships, calculations and source mappings that guide agent SQL generation.",
+            "zh": "通过 MDL 建模业务实体、语义关系、计算与数据源映射，为 Agent 生成 SQL 提供语义约束。"
+          }
+        }
+      ]
+    }
+  },
+  "neo4j": {
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Use the self-hosted Neo4j Labs n10s extension to import OWL/RDFS/SKOS, map RDF, validate SHACL and run basic inference; not available in Aura.",
+        "zh": "通过自托管 Neo4j Labs n10s 扩展导入 OWL/RDFS/SKOS、映射 RDF、校验 SHACL 并执行基础推理；不适用于 Aura。"
+      }
+    },
+    "stackBlocks": [
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "extension",
+      "sources": [
+        {
+          "url": "https://neo4j.com/labs/neosemantics/",
+          "title": {
+            "en": "Neo4j ontology capability reference",
+            "zh": "Neo4j 本体能力官方资料"
+          },
+          "description": {
+            "en": "Use the self-hosted Neo4j Labs n10s extension to import OWL/RDFS/SKOS, map RDF, validate SHACL and run basic inference; not available in Aura.",
+            "zh": "通过自托管 Neo4j Labs n10s 扩展导入 OWL/RDFS/SKOS、映射 RDF、校验 SHACL 并执行基础推理；不适用于 Aura。"
+          }
+        }
+      ]
+    }
+  },
+  "puppygraph": {
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Map source tables to a virtual business entity and relationship ontology, with typed endpoints, semantic descriptions and Apache Ossie interchange.",
+        "zh": "将源表映射为虚拟业务实体与关系本体，定义带类型的关系端点与语义说明，并支持 Apache Ossie 交换。"
+      }
+    },
+    "stackBlocks": [
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "native",
+      "sources": [
+        {
+          "url": "https://docs.puppygraph.com/modeling/building-a-graph/",
+          "title": {
+            "en": "PuppyGraph ontology capability reference",
+            "zh": "PuppyGraph 本体能力官方资料"
+          },
+          "description": {
+            "en": "Map source tables to a virtual business entity and relationship ontology, with typed endpoints, semantic descriptions and Apache Ossie interchange.",
+            "zh": "将源表映射为虚拟业务实体与关系本体，定义带类型的关系端点与语义说明，并支持 Apache Ossie 交换。"
+          }
+        }
+      ]
+    }
+  },
+  "tigergraph": {
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Use the official GraphRAG toolkit to build or supply a domain concept ontology, guide entity and relationship extraction, and retrieve connected context from TigerGraph.",
+        "zh": "使用官方 GraphRAG 工具包生成或提供领域概念本体，指导实体与关系抽取，并从 TigerGraph 检索相互关联的上下文。"
+      }
+    },
+    "stackBlocks": [
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "integration",
+      "sources": [
+        {
+          "url": "https://github.com/tigergraph/graphrag",
+          "title": {
+            "en": "TigerGraph ontology capability reference",
+            "zh": "TigerGraph 本体能力官方资料"
+          },
+          "description": {
+            "en": "Use the official GraphRAG toolkit to build or supply a domain concept ontology, guide entity and relationship extraction, and retrieve connected context from TigerGraph.",
+            "zh": "使用官方 GraphRAG 工具包生成或提供领域概念本体，指导实体与关系抽取，并从 TigerGraph 检索相互关联的上下文。"
+          }
+        }
+      ]
+    }
+  },
+  "dbt-semantic-layer": {
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Defines an analytical ontology of metrics, dimensions, entities and relationships; MetricFlow compiles modeled questions into SQL.",
+        "zh": "以指标、维度、实体及其关系定义分析本体，由 MetricFlow 将已建模问题编译为 SQL。"
+      }
+    },
+    "stackBlocks": [
+      "semantic-layer",
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "native",
+      "sources": [
+        {
+          "url": "https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026",
+          "title": {
+            "en": "Semantic Layer vs. Text-to-SQL: 2026 Benchmark Update",
+            "zh": "语义层与 Text-to-SQL：2026 年基准更新"
+          },
+          "description": {
+            "en": "Defines an analytical ontology of metrics, dimensions, entities and relationships; MetricFlow compiles modeled questions into SQL.",
+            "zh": "以指标、维度、实体及其关系定义分析本体，由 MetricFlow 将已建模问题编译为 SQL。"
+          }
+        }
+      ]
+    }
+  },
+  "clickhouse": {
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Via ClickHouse Loom, register ontology entity types, relation verbs and attributes, including descriptions and cardinality, for structured agent memory extraction.",
+        "zh": "通过 ClickHouse Loom 注册本体中的实体类型、关系词与属性，维护描述及基数，供结构化 Agent 记忆提取使用。"
+      }
+    },
+    "stackBlocks": [
+      "query-engine",
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "integration",
+      "sources": [
+        {
+          "url": "https://loom.clickhouse.com/docs/reference/operations/namespace",
+          "title": {
+            "en": "ClickHouse ontology capability reference",
+            "zh": "ClickHouse 本体能力官方资料"
+          },
+          "description": {
+            "en": "Via ClickHouse Loom, register ontology entity types, relation verbs and attributes, including descriptions and cardinality, for structured agent memory extraction.",
+            "zh": "通过 ClickHouse Loom 注册本体中的实体类型、关系词与属性，维护描述及基数，供结构化 Agent 记忆提取使用。"
+          }
+        }
+      ]
+    }
+  },
+  "duckdb": {
+    "categorySlugs": [
+      "ontology"
+    ],
+    "categoryDescriptions": {
+      "ontology": {
+        "en": "Use the community-maintained rdf extension to map relational data to RDF with R2RML and query mapped DuckDB tables with SPARQL.",
+        "zh": "通过社区维护的 rdf 扩展，以 R2RML 将关系数据映射为 RDF，并用 SPARQL 查询映射后的 DuckDB 表。"
+      }
+    },
+    "stackBlocks": [
+      "query-engine",
+      "ontology"
+    ],
+    "ontologyEvidence": {
+      "reviewedAt": "2026-12-07",
+      "mode": "extension",
+      "sources": [
+        {
+          "url": "https://duckdb.org/community_extensions/extensions/rdf",
+          "title": {
+            "en": "DuckDB ontology capability reference",
+            "zh": "DuckDB 本体能力官方资料"
+          },
+          "description": {
+            "en": "Use the community-maintained rdf extension to map relational data to RDF with R2RML and query mapped DuckDB tables with SPARQL.",
+            "zh": "通过社区维护的 rdf 扩展，以 R2RML 将关系数据映射为 RDF，并用 SPARQL 查询映射后的 DuckDB 表。"
+          }
+        }
+      ]
     }
   }
 }

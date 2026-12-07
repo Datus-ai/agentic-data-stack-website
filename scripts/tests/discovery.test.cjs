@@ -172,14 +172,28 @@ test('rendered capability filters reuse single tool cards and combine ontology w
    assert(card.classes.includes('block-ontology'),slug+' belongs to ontology capability');
    assert(card.html.includes('?block=ontology'),slug+' ontology tag is navigable');
   }
+  const ontologyProjects=getCategoryProjects('ontology');
+  const ontologyRoutes=ontologyProjects.map(({category,component})=>'/'+prefix+'resources/'+category.slug+'/'+component.slug).sort();
+  const ontologyFiltered=filtered('?category=ontology',cards);
+  assert.deepEqual(ontologyFiltered.cards.filter(card=>!card.hidden).map(card=>card.href).sort(),ontologyRoutes,
+   'all reviewed ontology capabilities, including DOSI, appear in the actual directory filter');
+  for(const route of ontologyRoutes){
+   const card=cards.find(card=>card.href===route);assert(card,route+' canonical directory card');
+   assert(card.classes.includes('block-ontology'),route+' ontology block remains independently filterable');
+   assert(card.html.includes('href="/'+prefix+'agentic-data-tools?category=ontology"'),route+' capability label opens its category filter');
+  }
   for(const query of ['?category=ontology','?category=ontology&block=ontology&layer=modern-data-stack','?category=data-platforms&block=ontology']){
    const result=filtered(query,cards);
    const visible=result.cards.filter(card=>!card.hidden).map(card=>card.href);
    for(const slug of ['snowflake','databricks'])assert(visible.includes('/'+prefix+'resources/data-platforms/'+slug),query+' includes '+slug);
    assert(!visible.some(href=>href.endsWith('/cube')),query+' does not infer ontology from semantic-layer');
   }
-  const wrongLayer=filtered('?category=ontology&layer=agent-infra',cards);
-  assert(wrongLayer.cards.every(card=>card.hidden),'ontology does not cross into Agent Infra through vendor ownership');
+  const infra=filtered('?category=ontology&layer=agent-infra',cards);
+  assert(infra.cards.some(card=>!card.hidden&&card.href==='/'+prefix+'resources/agent-memory/zep'),
+   'Zep retains its Agent Infra placement while exposing its ontology capability');
+  for(const slug of ['snowflake','databricks'])assert(!infra.cards.some(card=>!card.hidden&&card.href.endsWith('/'+slug)),'platform ontology does not inherit Agent Infra by ownership');
+  const expectedInfra=cards.filter(card=>card.classes.includes('category-ontology')&&card.classes.includes('layer-agent-infra')).map(card=>card.href).sort();
+  assert.deepEqual(infra.cards.filter(card=>!card.hidden).map(card=>card.href).sort(),expectedInfra,'explicit cross-layer ontology integrations retain their own layer');
   assert(html.includes('value="ontology"'),'Ontology available in actual filter fields');
  }
 });
@@ -209,6 +223,36 @@ test('Ontology category pages and hero capability links keep existing canonical 
    for(const category of ['data-platforms','ontology'])assert(capabilities.includes('href="/'+prefix+'resources/'+category+'"'));
    assert(!ontology.includes('href="/'+prefix+'resources/ontology/'+slug+'"'),'category does not create duplicate profile URL');
    assert(!fs.existsSync(`out/${prefix}resources/ontology/${slug}.html`),'no duplicate Ontology profile export');
+  }
+ }
+});
+
+test('Ontology membership has current primary evidence and preserves the review boundary for every catalog tool',()=>{
+ const review=require('../../content/ontology-capability-review.json');
+ const canonical=categories.flatMap(category=>category.components.map(component=>({id:category.slug+'/'+component.slug,category,component})));
+ const reviewed=new Map(review.projects.map(project=>[project.id,project]));
+ assert.equal(reviewed.size,review.projects.length,'one review decision per canonical project');
+ assert.deepEqual([...reviewed.keys()].sort(),canonical.map(project=>project.id).sort(),'every existing tool was screened');
+ const members=getCategoryProjects('ontology');
+ const included=review.projects.filter(project=>project.decision==='include').map(project=>project.id).sort();
+ assert.deepEqual(members.map(({category,component})=>category.slug+'/'+component.slug).sort(),included,'only evidenced tools are listed');
+ assert(included.includes('semantic-layer/dosi'),'DOSI is explicitly included');
+ for(const {id,category,component} of canonical){
+  const audit=reviewed.get(id);assert(audit.reason&&audit.sources.length,id+' documented scope and sources');
+  assert(['include','not_verified'].includes(audit.decision),id+' explicit research decision');
+  for(const source of audit.sources)assert(new URL(source.url).protocol==='https:',id+' public primary evidence');
+  if(audit.decision!=='include'){
+   assert(!projectCategorySlugs(category,component).includes('ontology'),id+' no inferred capability');
+   continue;
+  }
+  const evidence=component.ontologyEvidence;assert(evidence,id+' evidence accompanies its membership');
+  assert.equal(evidence.reviewedAt,review.reviewedAt);assert(['native','extension','integration'].includes(evidence.mode));
+  if(evidence.availability)assert(['experimental','preview','development'].includes(evidence.availability));
+  assert(evidence.sources.length,id+' at least one capability-specific official reference');
+  assert(component.stackBlocks.includes('ontology'),id+' ontology filter matches category membership');
+  for(const locale of ['en','zh']){
+   assert(component.categoryDescriptions.ontology[locale].length>25,id+' clear localized capability scope');
+   for(const source of evidence.sources)assert(source.title[locale]&&source.description[locale],id+' localized evidence');
   }
  }
 });

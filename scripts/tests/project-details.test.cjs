@@ -2,9 +2,10 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),ts=require('typescript');
 const cache={};
-function load(file){file=path.resolve(file);if(cache[file])return cache[file].exports;const m={exports:{}};cache[file]=m;new Function('require','exports','module',ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText)(name=>name.endsWith('.json')?require(path.resolve(path.dirname(file),name)):name.startsWith('.')?load(path.resolve(path.dirname(file),name+'.ts')):require(name),m.exports,m);return m.exports;}
+function load(file){file=path.resolve(file);if(cache[file])return cache[file].exports;const m={exports:{}};cache[file]=m;new Function('require','exports','module',ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText)(name=>{const target=name.startsWith('@/')?path.resolve(name.slice(2)):name.startsWith('.')?path.resolve(path.dirname(file),name):null;return !target?require(name):target.endsWith('.json')?require(target):load(target+'.ts');},m.exports,m);return m.exports;}
 const {categories}=load('lib/categories.ts');
 const {componentZh}=load('lib/zh-resources.ts');
+const {projectDetails}=load('lib/project-details.ts');
 const translated=JSON.parse(fs.readFileSync('content/zh/project-details.json','utf8'));
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll("'",'&#x27;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const plain=s=>s.replace(/<[^>]*>/g,'').replace(/&#x([\da-f]+);/gi,(_,hex)=>String.fromCodePoint(parseInt(hex,16))).replace(/&#(\d+);/g,(_,number)=>String.fromCodePoint(Number(number))).replace(/&(amp|quot|apos|lt|gt|nbsp);/g,(_,name)=>({amp:'&',quot:'"',apos:"'",lt:'<',gt:'>',nbsp:' '})[name]).replace(/\s+/g,' ').trim();
@@ -101,8 +102,15 @@ test('every bilingual tool page offers only working page anchors for its actual 
 test('all 38 additions contain researched bilingual content and explicit integration evidence',()=>{
  const enrichment=require('../../content/project-enrichment.json');
  const sources=require('../../content/project-research-sources.json');
- assert.equal(Object.keys(enrichment).length,38);
- for(const [slug,project] of Object.entries(enrichment)){
+ // The original full-content research set remains required; capability-only updates
+ // to older tools do not need to duplicate their existing canonical content.
+ const additions=('atlan alation dosi honeydew relationalai unstructured fivetran apache-kafka llamaparse sqlmesh '+
+  'hex deepnote basedash julius-ai textql prefect evermind mem0 letta zep e2b modal langfuse arize-phoenix '+
+  'braintrust ragas langsmith snowflake databricks motherduck qdrant pgvector pinecone weaviate langgraph '+
+  'pydanticai composio arcade').split(' ');
+ assert.equal(additions.length,38);
+ for(const slug of additions){
+  const project=enrichment[slug];assert(project&&sources[slug],slug+' original researched content retained');
   assert(project.mainFeatures.length>=4,slug+' technical features');
   assert(project.externalLinks.length>=3,slug+' references');
   assert.equal(translated[slug].externalLinks.length,project.externalLinks.length,slug+' translated references');
@@ -184,5 +192,42 @@ test('Dagster keeps validation, scheduling and deployment prerequisites visible 
    assert(related.includes('href="/'+prefix+route+'"'));
    assert(fs.existsSync('out/'+prefix+route+'.html'));
   }
+ }
+});
+
+test('every Ontology tool publishes its localized capability evidence on its existing profile',()=>{
+ for(const category of categories)for(const project of category.components){
+  if(!project.ontologyEvidence)continue;
+  for(const locale of ['en','zh']){
+   const prefix=locale==='zh'?'/zh':'';
+   const route=prefix+'/resources/'+category.slug+'/'+project.slug;
+   const html=fs.readFileSync('out'+route+'.html','utf8');
+   const references=html.match(/<section class="project-references"[^>]*>[\s\S]*?<\/section>/)?.[0];assert(references,route+' reference section');
+   assert(plain(references).includes((locale==='zh'?'本体能力核查日期':'Ontology capability reviewed')+' · '+project.ontologyEvidence.reviewedAt),
+    route+' current capability review is distinct from general source review');
+   assert(html.includes('href="'+prefix+'/resources/ontology"'),route+' original profile links to capability category');
+   for(const source of project.ontologyEvidence.sources){
+    assert(references.includes('href="'+esc(source.url)+'"'),route+' capability source destination');
+    assert(plain(references).includes(source.title[locale]),route+' translated capability source title');
+    assert(plain(references).includes(source.description[locale]),route+' accurate capability and availability scope');
+   }
+   assert(!fs.existsSync(`out${prefix}/resources/ontology/${project.slug}.html`),route+' no duplicated profile');
+  }
+ }
+});
+
+test('capability references merge without duplicating existing URLs or losing original localized references',()=>{
+ const existing={title:'Official product or project reference',description:'Existing general overview.',url:'https://example.org/reference'};
+ const added={url:'https://example.org/ontology',title:{en:'Ontology extension reference',zh:'本体扩展资料'},description:{en:'An experimental extension with explicit ontology mappings.',zh:'提供明确本体映射的实验性扩展。'}};
+ const component={slug:'test-capability-reference',name:'Example',description:'Example project',externalLinks:[existing],
+  ontologyEvidence:{mode:'extension',availability:'experimental',reviewedAt:'2026-12-07',sources:[
+   {url:existing.url,title:{en:'A second label for the same URL',zh:'同一链接的另一标签'},description:{en:'Duplicate source entry.',zh:'重复来源条目。'}},added,
+  ]}};
+ for(const locale of ['en','zh']){
+  const {links}=projectDetails(component,locale);
+  assert.deepEqual(links.map(link=>link.url),[existing.url,added.url],'each source URL appears once');
+  assert.equal(links[0].title,locale==='en'?existing.title:'官方项目资料','original title or translation retained');
+  assert.equal(links[0].description,locale==='en'?existing.description:'项目概览与技术信息的官方来源。','original scope retained');
+  assert.deepEqual(links[1],{url:added.url,title:added.title[locale],description:added.description[locale]},'new capability evidence is fully localized');
  }
 });
