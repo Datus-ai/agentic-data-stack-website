@@ -29,21 +29,22 @@ Use the links below for the reviewed distribution test. They use a fixed `via`
 code, not arbitrary UTM text. On a matching destination, the shared loader queues
 one `distribution_landing` event per document load, with `distribution_channel`,
 `content_campaign` and `site_language`. Unknown or duplicate codes and codes on
-the wrong destination are ignored. The canonical URL, browser URL and form
-submission are not changed. Nothing is stored or propagated to another page by
-this feature.
+the wrong destination are ignored. The canonical and browser URLs are not changed. A recognized label is now
+retained in tab-scoped session storage for at most 30 minutes and can accompany
+the next native website form submission. See subscriber source metadata below.
 
 | Channel | Link | Availability |
 | --- | --- | --- |
-| LinkedIn: Metabase guide | https://agenticdatastack.org/resources/bi-tools/metabase?via=linkedin-metabase-guide | Existing page; enable measurement after this PR is merged. |
-| LinkedIn: semantic example | https://agenticdatastack.org/semantic-layer-example?via=linkedin-semantic-example | Wait for the separate example page to be merged and publicly tested. |
-| dbt Community | https://agenticdatastack.org/semantic-layer-example?via=dbt-semantic-example | Wait for the example; use the community's designated sharing channel. |
-| Locally Optimistic | https://agenticdatastack.org/semantic-layer-example?via=locally-optimistic-semantic-example | Wait for the example; use the community's designated sharing channel. |
-| DataTalks.Club | https://agenticdatastack.org/semantic-layer-example?via=datatalks-semantic-example | Wait for the example; the member writes and reviews the final post. |
-| Data Engineering Weekly | https://agenticdatastack.org/semantic-layer-example?via=data-engineering-weekly-semantic-example | Wait for the example and editorial acceptance; an editor may use the untagged URL instead. |
+| LinkedIn: Metabase guide | https://agenticdatastack.org/resources/bi-tools/metabase?via=linkedin-metabase-guide | Live page; LinkedIn publication remains separately authorized. |
+| LinkedIn: semantic example | https://agenticdatastack.org/semantic-layer-example?via=linkedin-semantic-example | Live example; the LinkedIn draft remains unpublished. |
+| dbt Community | https://agenticdatastack.org/semantic-layer-example?via=dbt-semantic-example | Live example; use the designated sharing channel after approval. |
+| Locally Optimistic | https://agenticdatastack.org/semantic-layer-example?via=locally-optimistic-semantic-example | Live example; use the designated sharing channel after approval. |
+| DataTalks.Club | https://agenticdatastack.org/semantic-layer-example?via=datatalks-semantic-example | Live example; a member must write and review the final post. |
+| Data Engineering Weekly | https://agenticdatastack.org/semantic-layer-example?via=data-engineering-weekly-semantic-example | Live example; submission awaits authorization and editorial acceptance. |
 
 The same codes work on the equivalent `/zh/` destination. A new code requires a
-reviewed change to the registry in `public/analytics.js`. Do not add email,
+reviewed change to the single registry in `public/analytics.js`, shared by
+Analytics arrival events and subscriber source metadata. Do not add email,
 company, recipient IDs or tokens to these links. Do not add distribution tags to
 internal navigation. The event carries static registry labels, never the raw
 code, arbitrary query values or form fields.
@@ -60,7 +61,7 @@ custom dimensions for `distribution_channel` and `content_campaign` (plus
 as event counts. Reloads can create multiple events for the same user; users
 across channel rows can overlap. A same-session funnel from this event to
 `newsletter_signup_submit` can describe submission attempts, but not confirmed
-subscribers. No recipient data is joined to Buttondown.
+subscribers. No recipient-level data is sent to Analytics or joined between the two systems.
 
 These events measure attempts, not confirmed subscribers or delivered resource
 emails. A visit to a confirmation page does not generate a signup event.
@@ -115,3 +116,72 @@ with `content_type=tool_profile`, `method=copy_link|copy_reference|linkedin`,
 `item_id` and `site_language`. A manual-selection fallback does not report a
 successful copy. These are sharing intentions, not published posts. See
 `docs/TOOL-PROFILE-SHARING.md` for the experiment and asset maintenance.
+
+
+## Subscriber source metadata
+
+A valid native submission to this website's configured Buttondown newsletter
+adds four hidden fields on production only:
+
+| Metadata key | Meaning / values |
+| --- | --- |
+| `website_source` | Last recognized public link label in this tab: `linkedin`, `dbt_community`, `locally_optimistic`, `datatalks_club`, `data_engineering_weekly`, `reader_share`; otherwise `unattributed`. |
+| `website_campaign` | The fixed campaign for that label: `metabase_guide`, `semantic_layer_example`, `tool_profiles`; otherwise `none`. |
+| `website_form_location` | The submitting form's placement: `hero`, `article`, `footer`, `page`. |
+| `website_form_kind` | `newsletter` or `resources`. This does not express newsletter consent. |
+
+The fields describe the **most recent website submission** recorded for an
+address, not its original acquisition or a verified referring organization.
+They may be overwritten when the same address submits again. Never count an
+existing subscriber submitting again as subscriber growth. A tagged link may
+also be forwarded; a label is not an endorsement or a verified referral.
+
+Only a known code on its matching destination is captured. Stored state contains
+that fixed code and its capture time; it contains no URL, referrer, email, name,
+company, arbitrary UTM values or user identifier. Internal navigation does not
+add tracking parameters. Each tab retains only the last recognized label for
+30 minutes from capture; navigation does not renew that window. A later valid
+external link label replaces the previous one. Invalid or expired state produces
+`unattributed`, never a guessed `direct` or `organic` source.
+
+The form still uses Buttondown's native POST and confirmation flow. Source
+metadata is added even when the GA4 measurement ID is missing or its remote
+loader is blocked, provided this first-party script itself runs. If storage is
+unavailable, the current tagged page can still label its own form; attribution
+cannot survive a navigation. If JavaScript or this script is blocked entirely,
+forms submit normally without these extra fields. Local and preview hosts do
+not record or attach source metadata.
+
+Existing `lang`, `newsletter_consent`, requested-resource fields, form validation
+and redirect intent are not changed. In particular, requesting slides with the
+optional checkbox unchecked does not add consent. No existing subscriber is
+modified by a build or deployment, and no API key is shipped to the browser.
+
+### Review confirmed subscribers after deployment
+
+1. Merge and deploy this PR, then use a designated test address with a recognized
+   link. Follow an internal link to the newsletter page and submit. This test
+   can send a confirmation email, so use an address whose owner agreed to it.
+2. In Buttondown, open that subscriber's Notes and verify the four metadata keys.
+   The HTML embed supports hidden `metadata__<key>` inputs; these keys are not
+   new required questions for readers. Add metadata columns in the subscriber
+   dashboard when they have values.
+3. For source breakdowns, include only deliverable, confirmed subscribers with
+   explicit `newsletter_consent=agreed`. Keep resource-only and unactivated
+   records separate. Missing historical metadata stays unknown; do not backfill
+   consent or sources from language, names, IPs or assumptions.
+4. Track the effective subscriber total against a dated baseline. A source
+   breakdown is a view of current last-submission labels, not immutable cohort
+   attribution. Use verified creation/confirmation dates when analyzing new
+   subscribers; historical opt-ins without dates cannot be assigned to a
+   campaign. Do not divide lifetime subscribers by a 30-day visitor count as a
+   signup conversion rate.
+
+Validation in this PR covers browser-model tests, exported script/config
+integration and a local browser harness using exported forms and native FormData.
+The harness simulates the production location and cancels the POST before any
+network submission. It does not prove a production Buttondown
+write, email delivery or confirmed attribution; verify those after owner merge
+with the agreed test address.
+
+Reference: [Buttondown HTML embeds and hidden subscriber metadata](https://docs.buttondown.com/building-your-subscriber-base).

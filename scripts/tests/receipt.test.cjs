@@ -2,13 +2,17 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
 const vm=require('node:vm');
-const script=readFileSync('scripts/designer-theme/assets/site.js','utf8').split('// Keep only submission intent,')[1].split('// Shared Stack filters:')[0];
+const fullScript=readFileSync('scripts/designer-theme/assets/site.js','utf8');
+const start=fullScript.indexOf('// Keep only submission intent,');
+const end=fullScript.indexOf('\n})();',start)+'\n})();'.length;
+assert(start>=0&&end>start,'Receipt interaction must be present');
+const script=fullScript.slice(start,end);
 function run({kind='resources',newsletter=false,confirmed=false,locale='zh',pageLocale=locale,missing=false,expired=false,blocked=false,browserLocale='en'}={}) {
  const nodes=Object.fromEntries(['title','lead','verification','consent'].map(k=>['.receipt-'+k,{textContent:'generic',hidden:k==='consent'}]));
  let saved=missing?null:JSON.stringify({kind,newsletter,locale,at:Date.now()-(expired?86400001:0)}),submit,redirect;
  const form={classList:{contains:()=>kind==='resources'},querySelector:()=>({checked:newsletter}),addEventListener:(_,handler)=>submit=handler};
  const receipt={classList:{contains:()=>confirmed},querySelector:s=>nodes[s]};
- vm.runInNewContext('// Keep only submission intent,'+script,{
+ vm.runInNewContext(script,{
   document:{documentElement:{lang:pageLocale},querySelectorAll:()=>[form],querySelector:()=>receipt},
   sessionStorage:{getItem:()=>{if(blocked)throw Error();return saved},setItem:(_,v)=>{if(blocked)throw Error();saved=v}},
   navigator:{language:browserLocale,languages:[browserLocale]},location:{replace:v=>redirect=v},Date,JSON
