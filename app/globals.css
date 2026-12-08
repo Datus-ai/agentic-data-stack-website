@@ -560,6 +560,35 @@ a, button, input, summary { -webkit-tap-highlight-color: transparent; }
 .subscribe-credit a { text-decoration:none; }
 .subscribe-credit a:hover { text-decoration:underline; }
 
+/* Compact tools directory entry; scope remains separate from other hubs. */
+body:has(.hub-ecosystem) .discovery-hero { padding-top:28px; padding-bottom:20px; }
+body:has(.hub-ecosystem) .discovery-hero .page-hero-art { display:none; }
+body:has(.hub-ecosystem) .discovery-hero .eyebrow { margin-bottom:12px; }
+body:has(.hub-ecosystem) .discovery-hero h1 { max-width:none; font-size:clamp(30px,3.4vw,42px); line-height:1.15; margin:0; }
+body:has(.hub-ecosystem) .discovery-hero .hero-copy { max-width:80ch; margin-top:12px; font-size:16px; line-height:1.6; }
+body:has(.hub-ecosystem) .discovery-hero .stack-view-switch,body:has(.hub-ecosystem) .discovery-hero .button-row { display:inline-flex; flex-wrap:wrap; margin-top:18px; vertical-align:bottom; }
+body:has(.hub-ecosystem) .discovery-hero .button-row { margin-left:32px; }
+body:has(.hub-ecosystem) .discovery-hero .button-row>.text-link { display:none; }
+body:has(.hub-ecosystem) .discovery-hero .button { min-height:38px; padding:8px 14px; font-size:13px; }
+.hub-ecosystem { padding-top:20px; }
+@media(max-width:760px){
+ body:has(.hub-ecosystem) .discovery-hero { padding-top:24px; padding-bottom:16px; }
+ body:has(.hub-ecosystem) .discovery-hero .button-row { display:flex; margin-left:0; margin-top:12px; gap:12px; }
+}
+
+/* Tools share the resource cards' hover treatment with a tighter heading. */
+.hub-ecosystem .topic-card { position:relative; isolation:isolate; }
+.hub-ecosystem .topic-card .project-logo { margin:0 0 16px; }
+.hub-ecosystem .topic-card .discovery-project-heading h3 { padding-top:0; }
+.hub-ecosystem .topic-card .discovery-tags a { font-family:inherit; font-size:11px; border:0; border-radius:4px; background:var(--surface); padding:4px 9px; line-height:inherit; }
+.hub-ecosystem .topic-card .discovery-project-heading h3 a:hover { text-decoration:none; }
+@media(hover:hover){
+ .hub-ecosystem .topic-card { background-image:linear-gradient(var(--signal),var(--signal)); background-repeat:no-repeat; background-position:0 0; background-size:0 2px; transition:background-size .3s var(--ease-out),background-color .16s; }
+ .hub-ecosystem .topic-card:hover { background-color:var(--surface); background-size:100% 2px; }
+}
+.hub-ecosystem .topic-card:active { background-color:var(--surface); }
+.hub-ecosystem .topic-card:hover .discovery-tags a,.hub-ecosystem .topic-card:active .discovery-tags a { background-color:#fff; }
+
 /* Compact resources entry and the designer's shared ruled-card layout. */
 .resource-hero { padding-top:28px; padding-bottom:20px; }
 .resource-hero .eyebrow { margin-bottom:12px; }
