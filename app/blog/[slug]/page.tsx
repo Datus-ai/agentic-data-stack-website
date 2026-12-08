@@ -56,6 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title: post.frontmatter.title,
       description: post.frontmatter.description,
+      ...(post.frontmatter.image ? { images: [post.frontmatter.image] } : {}),
     },
   };
 }

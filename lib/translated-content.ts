@@ -12,6 +12,7 @@ export function getTranslation(kind: "blog" | "newsletter", slug: string) {
     description: String(data.description),
     date: data.date,
     updated: data.updated,
+    image: typeof data.image === "string" ? data.image : undefined,
     content,
     format: file.endsWith(".mdx") ? "mdx" as const : "md" as const,
   };
