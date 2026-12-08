@@ -9,6 +9,8 @@ const labels:Record<string,{en:string;zh:string}>={
  'document-processing':{en:'Document Processing',zh:'文档处理'},
  'architecture':{en:'Architecture',zh:'架构设计'},
  'evaluation':{en:'Evaluation',zh:'评估与验证'},
+ 'tool-selection':{en:'Tool selection',zh:'工具选型'},
+ 'interactive-example':{en:'Interactive example',zh:'交互示例'},
  'agentic-data-stack':{en:'Agentic Data Stack',zh:'Agentic Data Stack'},
  'talk-write-up':{en:'Talk write-up',zh:'演讲解读'},
  'hangzhou':{en:'Hangzhou meetup',zh:'杭州 Meetup'},
