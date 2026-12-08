@@ -535,18 +535,47 @@ a, button, input, summary { -webkit-tap-highlight-color: transparent; }
 .subscribe-credit a { text-decoration:none; }
 .subscribe-credit a:hover { text-decoration:underline; }
 
-/* The resource title's native link covers its card; filter tags stay separate. */
-.hub-resources .discovery-card { position:relative; isolation:isolate; }
-.hub-resources .discovery-card .discovery-project-heading h2 a::after { content:""; position:absolute; inset:0; z-index:1; border-radius:inherit; }
+/* Compact resources entry and the designer's shared ruled-card layout. */
+.resource-hero { padding-top:28px; padding-bottom:20px; }
+.resource-hero .eyebrow { margin-bottom:12px; }
+.resource-hero .page-hero-art { display:none; }
+.resource-hero h1 { max-width:none; font-size:clamp(30px,3.4vw,42px); line-height:1.15; margin:0; }
+.resource-hero .hero-copy { max-width:80ch; margin-top:12px; font-size:16px; line-height:1.6; }
+.hub-resources { padding-top:16px; }
+.hub-resources .discovery-filters { gap:12px; grid-template-columns:minmax(130px,1fr) minmax(130px,1fr) minmax(180px,1.5fr) auto; }
+.hub-resources .discovery-filters label { gap:6px; }
+.hub-resources .discovery-filters select,.hub-resources .discovery-filters input { height:40px; }
+.hub-resources .discovery-filters .button { min-height:40px; }
+.hub-resources .discovery-count { margin:16px 0 12px; }
+.hub-resources .discovery-grid { gap:0; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--line-strong); border-left:1px solid var(--line); }
+.hub-resources .discovery-card { position:relative; isolation:isolate; min-height:240px; padding:28px 28px 32px; border:0; border-right:1px solid var(--line); border-bottom:1px solid var(--line); border-radius:0; background-color:transparent; box-shadow:none; }
+.hub-resources .discovery-card .eyebrow { margin:0 0 40px; }
+.hub-resources .discovery-project-heading { display:contents; }
+.hub-resources .discovery-card h2 { margin:0; font-size:var(--fs-22,22px); line-height:1.3; letter-spacing:-.015em; }
+:lang(zh) .hub-resources .discovery-card h2 { letter-spacing:0; }
+.hub-resources .discovery-card>p:not(.eyebrow) { margin-top:10px; font-size:15px; line-height:1.65; }
+.hub-resources .discovery-card .discovery-note { font-size:12px; margin-top:16px; }
+.hub-resources .discovery-tags { margin-top:auto; padding-top:24px; }
+/* Stretch the native title link while leaving the filter tags clickable. */
+.hub-resources .discovery-card .discovery-project-heading h2 a::after { content:""; position:absolute; inset:0; z-index:1; }
 .hub-resources .discovery-card .discovery-project-heading h2 a:focus-visible { outline:none; }
 .hub-resources .discovery-card .discovery-project-heading h2 a:focus-visible::after { outline:2px solid var(--signal); outline-offset:-3px; }
 .hub-resources .discovery-card .discovery-tags a { position:relative; z-index:2; }
-
-/* Match the designer's Stack card hover: surface tint and a growing signal rail. */
-.hub-resources .discovery-card:hover { border-color:#d5dedd; box-shadow:none; }
+.hub-resources .discovery-card:hover { border-color:var(--line); box-shadow:none; }
 .hub-resources .discovery-card .discovery-project-heading h2 a:hover { text-decoration:none; }
 @media (hover:hover) {
   .hub-resources .discovery-card { background-image:linear-gradient(var(--signal),var(--signal)); background-repeat:no-repeat; background-position:0 0; background-size:0 2px; transition:background-size .3s var(--ease-out),background-color .16s; }
   .hub-resources .discovery-card:hover { background-color:var(--surface); background-size:100% 2px; }
 }
 .hub-resources .discovery-card:active { background-color:var(--surface); }
+.hub-resources .discovery-card:hover .discovery-tags a,.hub-resources .discovery-card:active .discovery-tags a { background-color:#fff; }
+@media (max-width:950px) { .hub-resources .discovery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:760px) {
+  .resource-hero { padding-top:24px; padding-bottom:16px; }
+  .hub-resources .discovery-grid { grid-template-columns:minmax(0,1fr); }
+  .hub-resources .discovery-card { min-height:0; padding:24px 20px 28px; }
+  .hub-resources .discovery-card .eyebrow { margin-bottom:28px; }
+  .hub-resources .discovery-filters { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .hub-resources .discovery-filters label:has(input[type="search"]) { grid-column:1; }
+  .hub-resources .discovery-filters .button { grid-column:2; justify-self:stretch; }
+}
