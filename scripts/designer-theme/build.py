@@ -16,6 +16,7 @@ OUT = os.path.join(HERE, '..', '..', 'out')
 NEWSLETTER = json.load(open(os.path.join(HERE, '..', '..', 'content', 'newsletter-settings.json'), encoding='utf-8'))
 BUTTONDOWN_USERNAME = NEWSLETTER['buttondownUsername']
 SEMANTIC_EXAMPLE_VERSION = sha256(b''.join(open(os.path.join(HERE, '..', '..', 'public', f), 'rb').read() for f in ('semantic-layer-example.mjs', 'semantic-layer-example-model.mjs'))).hexdigest()[:12]
+ONTOLOGY_EXAMPLE_VERSION = sha256(b''.join(open(os.path.join(HERE, '..', '..', 'public', f), 'rb').read() for f in ('ontology-example.mjs', 'ontology-example-data.json'))).hexdigest()[:12]
 ANALYTICS = json.load(open(os.path.join(HERE, '..', '..', 'content', 'analytics-settings.json'), encoding='utf-8'))
 CARD_TAGS_VERSION = sha256(open(os.path.join(HERE, '..', '..', 'public', 'card-tag-overflow.js'), 'rb').read()).hexdigest()[:12]
 COMPARISON_VERSION = sha256(open(os.path.join(HERE, '..', '..', 'public', 'tool-comparison.js'), 'rb').read()).hexdigest()[:12]
@@ -145,7 +146,7 @@ def footer(loc):
 def forms(node, loc):
     t = T[loc]
     for fm in node.find_all('form'):
-        if fm.has('discovery-filters') or fm.has('comparison-controls'): continue
+        if fm.has('discovery-filters') or fm.has('comparison-controls') or fm.has('ontology-example-controls'): continue
         if fm.has('resource-request-form'):
             fm.attrs['data-resource-request'] = ''
             continue
@@ -166,6 +167,7 @@ def forms(node, loc):
 def page(rel, title, meta, body, body_cls=''):
     loc = loc_of(rel); t = T[loc]
     semantic_module = f'<script type="module" src="/semantic-layer-example.mjs?v={SEMANTIC_EXAMPLE_VERSION}"></script>' if strip_loc(rel) == 'semantic-layer-example.html' else ''
+    ontology_module = f'<script type="module" src="/ontology-example.mjs?v={ONTOLOGY_EXAMPLE_VERSION}"></script>' if strip_loc(rel) == 'ontology-example.html' else ''
     form_tree = dom._P(); form_tree.feed(body); forms(form_tree.root, loc)
     legacy_category = strip_loc(rel).split('/')[1] if strip_loc(rel).startswith('resources/') else ''
     if legacy_category in CAT_ICONS:
@@ -211,6 +213,7 @@ def page(rel, title, meta, body, body_cls=''):
 <script src="/assets/site.js?v={ASSET_VERSION}" defer></script>
 <script src="/assets/local-overrides.js?v={ASSET_VERSION}" defer></script>
 {semantic_module}
+{ontology_module}
 {f'<script src="/tool-comparison.js?v={COMPARISON_VERSION}" defer></script>' if strip_loc(rel) == 'compare-tools.html' else ''}
 {f'<script src="/card-tag-overflow.js?v={CARD_TAGS_VERSION}" defer></script>' if strip_loc(rel) in ('insights.html', 'blog.html') else ''}
 </body>
@@ -797,7 +800,7 @@ def build():
         shutil.copyfile(os.path.join(SRC, feed), target)
     # static files
     shutil.copytree(os.path.join(SRC, 'images'), os.path.join(OUT, 'images'))
-    for directory in ('downloads', 'contribute'):
+    for directory in ('downloads', 'contribute', 'ontology-example-attribution'):
         if os.path.isdir(os.path.join(SRC, directory)):
             shutil.copytree(os.path.join(SRC, directory), os.path.join(OUT, directory))
     # Keep root IndexNow verification files in the final designer export.
@@ -806,7 +809,7 @@ def build():
               'b3220edf429b4387b6f0cae51866a4a7.txt'):
         if os.path.exists(os.path.join(SRC, f)): shutil.copy(os.path.join(SRC, f), os.path.join(OUT, f))
     shutil.copytree(os.path.join(HERE, 'assets'), os.path.join(OUT, 'assets'))
-    for module in ('semantic-layer-example.mjs', 'semantic-layer-example-model.mjs'):
+    for module in ('semantic-layer-example.mjs', 'semantic-layer-example-model.mjs', 'ontology-example.mjs', 'ontology-example-data.json'):
         shutil.copyfile(os.path.join(SRC, module), os.path.join(OUT, module))
     fd = os.path.join(OUT, 'assets', 'fonts'); os.makedirs(fd, exist_ok=True)
     for f in os.listdir(os.path.join(HERE, 'static')) if os.path.isdir(os.path.join(HERE, 'static')) else []:

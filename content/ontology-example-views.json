@@ -1,0 +1,394 @@
+{
+  "stock-low": {
+    "group": {
+      "en": "Inventory",
+      "zh": "库存"
+    },
+    "title": {
+      "en": "Below-safety-stock positions",
+      "zh": "低于安全库存的记录"
+    },
+    "description": {
+      "en": "A derived concept selects inventory positions whose on-hand quantity is below their own safety-stock threshold.",
+      "zh": "派生概念选出当前库存量低于各自安全库存阈值的门店–产品库存记录。"
+    },
+    "grain": {
+      "en": "One store × product × snapshot, at 2026-08-28 18:50. A stock position is not a sale.",
+      "zh": "粒度为门店 × 产品 × 快照时间；快照为 2026-08-28 18:50。库存记录不是销售记录。"
+    },
+    "rule": "BelowSafetyStockPosition extends InventoryPosition; InventoryPosition.below_safety_stock == true; on_hand_quantity < safety_stock_quantity",
+    "path": "BelowSafetyStockPosition → stocked_at → Store; for_product → Product",
+    "graph": {
+      "root": "BelowSafetyStockPosition",
+      "note": "extends InventoryPosition",
+      "first": "Store",
+      "second": "Product",
+      "role1": "stocked_at",
+      "role2": "for_product",
+      "chain": false,
+      "active": [
+        1,
+        2
+      ]
+    },
+    "headers": {
+      "en": [
+        "Store ID",
+        "Store",
+        "Product",
+        "On hand",
+        "Safety stock",
+        "Snapshot"
+      ],
+      "zh": [
+        "门店 ID",
+        "门店",
+        "产品",
+        "当前库存",
+        "安全库存",
+        "快照时间"
+      ]
+    },
+    "mappings": [
+      [
+        "stocked_at.id",
+        "inventory_positions.store_id → locations.location_id"
+      ],
+      [
+        "for_product.name",
+        "products.product_name"
+      ],
+      [
+        "below_safety_stock",
+        "on_hand_quantity < safety_stock_quantity"
+      ]
+    ]
+  },
+  "stock-all": {
+    "group": {
+      "en": "Inventory",
+      "zh": "库存"
+    },
+    "title": {
+      "en": "All inventory positions",
+      "zh": "全部库存记录"
+    },
+    "description": {
+      "en": "Use the parent concept to include positions above and below safety stock, with the same identity and relationships.",
+      "zh": "切换为父概念，查看全部门店–产品库存记录；实体标识与关系保持一致，不再应用低库存子类型条件。"
+    },
+    "grain": {
+      "en": "One store × product × snapshot, at 2026-08-28 18:50. This single snapshot does not show a trend.",
+      "zh": "粒度为门店 × 产品 × 快照时间；快照为 2026-08-28 18:50。单次快照不代表变化趋势。"
+    },
+    "rule": "InventoryPosition identity = [store_id, product_id, snapshot_at]",
+    "path": "InventoryPosition → stocked_at → Store; for_product → Product",
+    "graph": {
+      "root": "InventoryPosition",
+      "note": "store × product × snapshot",
+      "first": "Store",
+      "second": "Product",
+      "role1": "stocked_at",
+      "role2": "for_product",
+      "chain": false,
+      "active": [
+        1,
+        2
+      ]
+    },
+    "headers": {
+      "en": [
+        "Store ID",
+        "Store",
+        "Product",
+        "On hand",
+        "Safety stock",
+        "Snapshot"
+      ],
+      "zh": [
+        "门店 ID",
+        "门店",
+        "产品",
+        "当前库存",
+        "安全库存",
+        "快照时间"
+      ]
+    },
+    "mappings": [
+      [
+        "stocked_at.id",
+        "inventory_positions.store_id → locations.location_id"
+      ],
+      [
+        "for_product.name",
+        "products.product_name"
+      ],
+      [
+        "snapshot_at",
+        "inventory_positions.snapshot_date_time"
+      ]
+    ]
+  },
+  "shipment-destination": {
+    "group": {
+      "en": "Shipment roles",
+      "zh": "货运角色"
+    },
+    "title": {
+      "en": "Shipments by destination",
+      "zh": "按目的地查看货运"
+    },
+    "description": {
+      "en": "Follow delivers_to to the receiving store. Changing the relationship role changes which location the same shipment returns.",
+      "zh": "沿 delivers_to 追踪收货门店。切换关系角色，同一笔货运会返回不同角色的地点。"
+    },
+    "grain": {
+      "en": "One shipment. Scheduled and estimated arrivals are separate fields; a later arrival cannot cause an earlier stock snapshot.",
+      "zh": "粒度为一笔货运；计划与预计到达时间分别保留。晚于库存快照的货运延误不能据此解释更早的低库存。"
+    },
+    "rule": "Shipment.delivers_to → Store (ManyToOne)",
+    "path": "Shipment → delivers_to → Store",
+    "graph": {
+      "root": "Shipment",
+      "note": "one shipment",
+      "first": "DistributionCenter",
+      "second": "Store",
+      "role1": "originates_at",
+      "role2": "delivers_to",
+      "chain": false,
+      "active": [
+        2
+      ]
+    },
+    "headers": {
+      "en": [
+        "Shipment",
+        "Destination ID",
+        "Destination store",
+        "Product",
+        "Scheduled arrival",
+        "Estimated arrival"
+      ],
+      "zh": [
+        "货运单",
+        "目的地 ID",
+        "收货门店",
+        "产品",
+        "计划到达",
+        "预计到达"
+      ]
+    },
+    "mappings": [
+      [
+        "delivers_to.id",
+        "shipments.to_store_id → locations.location_id"
+      ],
+      [
+        "contains_product.name",
+        "products.product_name"
+      ],
+      [
+        "estimated_arrival",
+        "shipments.estimated_arrival"
+      ]
+    ]
+  },
+  "shipment-origin": {
+    "group": {
+      "en": "Shipment roles",
+      "zh": "货运角色"
+    },
+    "title": {
+      "en": "Shipments by origin",
+      "zh": "按起点查看货运"
+    },
+    "description": {
+      "en": "Follow originates_at to the distribution center. It uses the location dataset through a different foreign key from the destination.",
+      "zh": "沿 originates_at 找到配送中心。起点和目的地使用同一地点数据集，但通过不同的外键关联。"
+    },
+    "grain": {
+      "en": "One shipment. Origin and destination are queried separately so each generated query follows one explicit location role.",
+      "zh": "粒度为一笔货运。起点与目的地分别查询，每条生成查询只沿一个明确的地点角色展开。"
+    },
+    "rule": "Shipment.originates_at → DistributionCenter (ManyToOne)",
+    "path": "Shipment → originates_at → DistributionCenter",
+    "graph": {
+      "root": "Shipment",
+      "note": "one shipment",
+      "first": "DistributionCenter",
+      "second": "Store",
+      "role1": "originates_at",
+      "role2": "delivers_to",
+      "chain": false,
+      "active": [
+        1
+      ]
+    },
+    "headers": {
+      "en": [
+        "Shipment",
+        "Origin ID",
+        "Origin distribution center",
+        "Product",
+        "Scheduled arrival",
+        "Estimated arrival"
+      ],
+      "zh": [
+        "货运单",
+        "起点 ID",
+        "发货配送中心",
+        "产品",
+        "计划到达",
+        "预计到达"
+      ]
+    },
+    "mappings": [
+      [
+        "originates_at.id",
+        "shipments.from_location_id → locations.location_id"
+      ],
+      [
+        "contains_product.name",
+        "products.product_name"
+      ],
+      [
+        "scheduled_arrival",
+        "shipments.scheduled_arrival"
+      ]
+    ]
+  },
+  "reading-above": {
+    "group": {
+      "en": "Temperature evidence",
+      "zh": "温度证据"
+    },
+    "title": {
+      "en": "Above-safe-temperature readings",
+      "zh": "高于安全温度的读数"
+    },
+    "description": {
+      "en": "Trace an above-threshold reading to its refrigeration unit and then to its store. This establishes a location path, not product loss.",
+      "zh": "将高于安全温度的读数追踪到冷柜，再追踪到门店。它提供地点路径，不代表已经发生产品损失。"
+    },
+    "grain": {
+      "en": "One reading. Fixed sample window: 2026-08-28 18:00–20:00, end exclusive. Source timestamps have no timezone annotation.",
+      "zh": "粒度为一条读数。固定样例窗口：2026-08-28 18:00–20:00，不含结束时刻。源时间值未标注时区。"
+    },
+    "rule": "temperature_c > observed_on.maximum_safe_temp_c (within the fixed window)",
+    "path": "RefrigerationReading → observed_on → RefrigerationUnit → operates_at → Store",
+    "graph": {
+      "root": "RefrigerationReading",
+      "note": "one timestamped reading",
+      "first": "RefrigerationUnit",
+      "second": "Store",
+      "role1": "observed_on",
+      "role2": "operates_at",
+      "chain": true,
+      "active": [
+        1,
+        2
+      ]
+    },
+    "headers": {
+      "en": [
+        "Reading",
+        "Store ID",
+        "Store",
+        "Unit",
+        "Temperature °C",
+        "Safe maximum °C",
+        "Observed at"
+      ],
+      "zh": [
+        "读数 ID",
+        "门店 ID",
+        "门店",
+        "冷柜",
+        "温度 °C",
+        "安全上限 °C",
+        "观测时间"
+      ]
+    },
+    "mappings": [
+      [
+        "observed_on.id",
+        "refrigeration_telemetry.unit_id → refrigeration_units.unit_id"
+      ],
+      [
+        "observed_on.operates_at.id",
+        "refrigeration_units.store_id → locations.location_id"
+      ],
+      [
+        "temperature_c",
+        "refrigeration_telemetry.temperature_c"
+      ]
+    ]
+  },
+  "reading-all": {
+    "group": {
+      "en": "Temperature evidence",
+      "zh": "温度证据"
+    },
+    "title": {
+      "en": "All readings in the observation window",
+      "zh": "观察窗口内的全部读数"
+    },
+    "description": {
+      "en": "Keep the same unit-to-store path and time window, while including readings on both sides of the safe-temperature threshold.",
+      "zh": "保留相同的冷柜到门店路径和时间窗口，同时展示安全温度阈值两侧的读数。"
+    },
+    "grain": {
+      "en": "One reading. Fixed sample window: 2026-08-28 18:00–20:00, end exclusive. Source timestamps have no timezone annotation.",
+      "zh": "粒度为一条读数。固定样例窗口：2026-08-28 18:00–20:00，不含结束时刻。源时间值未标注时区。"
+    },
+    "rule": "2026-08-28 18:00:00 ≤ observed_at < 2026-08-28 20:00:00",
+    "path": "RefrigerationReading → observed_on → RefrigerationUnit → operates_at → Store",
+    "graph": {
+      "root": "RefrigerationReading",
+      "note": "one timestamped reading",
+      "first": "RefrigerationUnit",
+      "second": "Store",
+      "role1": "observed_on",
+      "role2": "operates_at",
+      "chain": true,
+      "active": [
+        1,
+        2
+      ]
+    },
+    "headers": {
+      "en": [
+        "Reading",
+        "Store ID",
+        "Store",
+        "Unit",
+        "Temperature °C",
+        "Safe maximum °C",
+        "Observed at"
+      ],
+      "zh": [
+        "读数 ID",
+        "门店 ID",
+        "门店",
+        "冷柜",
+        "温度 °C",
+        "安全上限 °C",
+        "观测时间"
+      ]
+    },
+    "mappings": [
+      [
+        "observed_on.id",
+        "refrigeration_telemetry.unit_id → refrigeration_units.unit_id"
+      ],
+      [
+        "observed_on.operates_at.id",
+        "refrigeration_units.store_id → locations.location_id"
+      ],
+      [
+        "observed_at",
+        "refrigeration_telemetry.timestamp"
+      ]
+    ]
+  }
+}
