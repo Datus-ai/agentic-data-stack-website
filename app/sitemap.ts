@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/stack",
     "/insights",
     "/semantic-layer-example",
+    "/ontology-example",
     "/resources/events",
     ...speakers.map(s=>`/speakers/${s.slug}`),
     "/resources/events/hangzhou/2026",

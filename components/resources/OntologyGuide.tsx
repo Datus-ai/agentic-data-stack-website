@@ -78,6 +78,7 @@ export default function OntologyGuide({locale}: {locale: Locale}) {
       ['Apply calculation rules', 'Define net revenue, completion, refunds, currency, time and aggregation grain; avoid line-item fan-out.'],
       ['Execute with evidence', 'Query with an authorized identity and return definitions, mappings, filters and actual results.'],
     ]).map(([title, description], index) => <li key={title}><OntologyStepGraphic step={index} locale={locale}/><strong>{title}</strong><span>{description}</span></li>)}</ol>
+    <p><a className="text-link" href={local('/ontology-example')}>{zh ? '打开 Lakeshore 本体交互示例：切换概念与关系，检查映射和结果' : 'Open the Lakeshore ontology example: switch concepts and roles, then inspect mappings and results'} →</a></p>
     <p>{zh ? '将这些步骤落实到一个或多个组件。选型时要求候选方案展示实际采用的关系与计算规则，而不是只展示一张概念图。' : 'Implement these steps in one or several components. Ask each candidate to expose the relationships and calculation rules actually used, alongside its concept diagram.'} <a href={local('/semantic-layer-example')}>{zh ? '用交互示例检查关联与重复计数' : 'Inspect joins and double counting in the interactive example'} →</a></p>
 
     <h3>{zh ? '推理与约束校验需要分别验证' : 'Test reasoning and constraint validation separately'}</h3>
