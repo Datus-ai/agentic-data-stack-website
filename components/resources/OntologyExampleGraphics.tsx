@@ -4,6 +4,7 @@ export function OntologyRelationships({locale}: {locale: Locale}) {
   const zh = locale === 'zh';
   const arrow = `ontology-role-arrow-${locale}`;
   return <figure className="ontology-relationship-figure">
+    <p className="bi-scroll-hint">{zh ? '左右滑动查看完整关系图。' : 'Swipe horizontally to inspect the full relationship graph.'}</p>
     <div className="ontology-diagram-scroll" tabIndex={0} role="region" aria-label={zh ? '订单本体关系图，可横向滚动' : 'Order ontology relationships; scroll horizontally'}>
       <svg className="ontology-relationship-svg" viewBox="0 0 1000 425" role="img" aria-labelledby={`ontology-graph-title-${locale} ontology-graph-desc-${locale}`}>
         <title id={`ontology-graph-title-${locale}`}>{zh ? '订单、客户、订单行与产品的业务关系' : 'Business relationships between order, customer, order line and product'}</title>
@@ -17,7 +18,7 @@ export function OntologyRelationships({locale}: {locale: Locale}) {
         </g>
         <g className="ontology-edge-labels">
           <text x="285" y="42">paid_by</text><text x="249" y="194">received_by</text>
-          <text x="286" y="337">contains · 1:N</text><text x="651" y="340">for_product</text>
+          <text x="286" y="295">contains · 1:N</text><text x="651" y="340">for_product</text>
         </g>
         <g className="ontology-entity ontology-order"><rect x="22" y="137" width="200" height="144" rx="5"/><text x="42" y="171" className="ontology-entity-type">Order</text><text x="42" y="203">{zh ? '订单 O-1001' : 'Order O-1001'}</text><text x="42" y="253" className="ontology-entity-note">{zh ? '分析起点' : 'Start here'}</text></g>
         <g className="ontology-entity ontology-payer"><rect x="365" y="18" width="263" height="98" rx="5"/><text x="385" y="50" className="ontology-entity-type">Customer</text><text x="385" y="82">C-101 · {zh ? '付款方' : 'Payer'}</text></g>
