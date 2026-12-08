@@ -109,7 +109,7 @@ test('talk-based material preserves attribution, bilingual explanations and the 
    if(!prefix){
     const svg=readFileSync(`public/images/guides/agent-memory/${figure}-en.svg`,'utf8');
     assert(!/[\u3400-\u9fff]/.test(svg),'English diagram contains no Chinese labels');
-    assert(svg.includes('Adapted from Zhang Chen'));
+    assert(svg.includes('English translation of Zhang Chen'));
     assert(readFileSync('out'+image).equals(readFileSync('public'+image)));
    }
   }

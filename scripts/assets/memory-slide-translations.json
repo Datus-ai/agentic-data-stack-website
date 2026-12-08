@@ -1,0 +1,216 @@
+{
+  "111": [
+    {
+      "original": "长期记忆靠两条路径一起工作",
+      "english": "Long-term memory works through two paths",
+      "maxWidth": 870,
+      "bold": true
+    },
+    {
+      "original": "在线· 前台",
+      "english": "Online · foreground",
+      "maxWidth": 135,
+      "bold": true
+    },
+    {
+      "original": "用户提问",
+      "english": "User question",
+      "maxWidth": 190,
+      "bold": true
+    },
+    {
+      "original": "这次如何部署？",
+      "english": "How should we deploy this time?",
+      "maxWidth": 190,
+      "bold": false
+    },
+    {
+      "original": "召回相关记忆",
+      "english": "Recall relevant memories",
+      "maxWidth": 190,
+      "bold": true
+    },
+    {
+      "original": "偏好+ 历史+ 技能",
+      "english": "Preferences + history + skills",
+      "maxWidth": 190,
+      "bold": false
+    },
+    {
+      "original": "执行与回答",
+      "english": "Act and respond",
+      "maxWidth": 190,
+      "bold": true
+    },
+    {
+      "original": "沉淀新的经历",
+      "english": "Retain new experiences",
+      "maxWidth": 190,
+      "bold": false
+    },
+    {
+      "original": "长期记忆与原始轨迹",
+      "english": "Long-term memory and original traces",
+      "maxWidth": 800,
+      "bold": true
+    },
+    {
+      "original": "离线· 后台",
+      "english": "Offline · background",
+      "maxWidth": 135,
+      "bold": true
+    },
+    {
+      "original": "回看历史",
+      "english": "Review history",
+      "maxWidth": 190,
+      "bold": true
+    },
+    {
+      "original": "用户/ 项目/ 任务",
+      "english": "User / project / task",
+      "maxWidth": 190,
+      "bold": false
+    },
+    {
+      "original": "整理与提炼",
+      "english": "Organize and distill",
+      "maxWidth": 190,
+      "bold": true
+    },
+    {
+      "original": "更新· 归并· 总结",
+      "english": "Update · merge · summarize",
+      "maxWidth": 190,
+      "bold": false
+    },
+    {
+      "original": "评测后发布",
+      "english": "Publish after evaluation",
+      "maxWidth": 190,
+      "bold": true
+    },
+    {
+      "original": "档案· 技能· 样本",
+      "english": "Profiles · skills · samples",
+      "maxWidth": 190,
+      "bold": false
+    }
+  ],
+  "121": [
+    {
+      "original": "memsearch：跨Agent、跨时间、按需深入",
+      "english": "memsearch: across agents, across time, deeper on demand",
+      "maxWidth": 868,
+      "bold": true
+    },
+    {
+      "original": "前台召回：存下经历，几天后接着用",
+      "english": "Foreground recall: save experiences and reuse them days later",
+      "maxWidth": 860,
+      "bold": false
+    },
+    {
+      "original": "时间",
+      "english": "Time",
+      "maxWidth": 70,
+      "bold": true
+    },
+    {
+      "original": "检索深度",
+      "english": "Retrieval depth",
+      "maxWidth": 88,
+      "bold": true
+    },
+    {
+      "original": "周一",
+      "english": "Monday",
+      "maxWidth": 65,
+      "bold": false
+    },
+    {
+      "original": "周三",
+      "english": "Wednesday",
+      "maxWidth": 78,
+      "bold": false
+    },
+    {
+      "original": "周五",
+      "english": "Friday",
+      "maxWidth": 70,
+      "bold": false
+    },
+    {
+      "original": "①周一· Claude Code",
+      "english": "Monday · Claude Code",
+      "maxWidth": 190,
+      "bold": true
+    },
+    {
+      "original": "修复超时：重试3 次",
+      "english": "Fix timeout: retry 3 times",
+      "maxWidth": 212,
+      "bold": true
+    },
+    {
+      "original": "写入MD",
+      "english": "Write MD",
+      "maxWidth": 90,
+      "bold": true
+    },
+    {
+      "original": "②周五· 换到Codex",
+      "english": "Friday · switch to Codex",
+      "maxWidth": 252,
+      "bold": true
+    },
+    {
+      "original": "「之前为什么改成3 次？」",
+      "english": "“Why did we change it to 3 retries?”",
+      "maxWidth": 268,
+      "bold": true
+    },
+    {
+      "original": "召回片段",
+      "english": "Recall fragment",
+      "maxWidth": 188,
+      "bold": true
+    },
+    {
+      "original": "周一：重试3 次",
+      "english": "Monday: retry 3 times",
+      "maxWidth": 188,
+      "bold": true
+    },
+    {
+      "original": "展开上下文",
+      "english": "Expand context",
+      "maxWidth": 154,
+      "bold": true
+    },
+    {
+      "original": "追溯原始对话",
+      "english": "Trace original conversation",
+      "maxWidth": 154,
+      "bold": true
+    },
+    {
+      "original": "原始JSONL",
+      "english": "Raw JSONL",
+      "maxWidth": 95,
+      "bold": true
+    },
+    {
+      "original": "超时后重试3 次，间隔1 秒。",
+      "english": "After a timeout, retry 3 times, 1 second apart.",
+      "maxWidth": 365,
+      "bold": false
+    },
+    {
+      "original": "\"3 次重试足以覆盖短暂抖动。\"}",
+      "english": "\"3 retries are enough to cover transient jitter.\"}",
+      "maxWidth": 365,
+      "bold": false
+    }
+  ]
+}
