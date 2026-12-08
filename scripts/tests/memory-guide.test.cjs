@@ -97,10 +97,21 @@ test('talk-based material preserves attribution, bilingual explanations and the 
   const content=guide(read(prefix));
   for(const route of ['speakers/zhang-chen','events/hangzhou/2026#recording','resources/events/hangzhou/2026','resources/agent-memory/memsearch'])assert(content.includes(`href="/${prefix}${route}"`),route);
   assert(content.includes('https://arxiv.org/abs/2309.02427'));
+  assert(!content.includes('CoALA 论文：Cognitive Architectures for Language Agents'));
+  assert(!content.includes('class="bi-source-links"'));
+  assert(!content.includes('Original slide in Chinese'));
+  assert(new RegExp('<a[^>]+href="https://arxiv.org/abs/2309.02427"[^>]*>'+ (prefix?'CoALA 论文':'CoALA') +'</a>').test(content));
   for(const term of ['Semantic','Episodic','Procedural','Dreaming','RSI'])assert(content.includes(term),term);
   for(const figure of ['agent-memory-paths','memsearch']){
-   assert(content.includes(`src="/images/events/hangzhou-2026/recap/${figure}.webp"`));
-   assert(content.includes(`href="/images/events/hangzhou-2026/recap/${figure}.webp"`));
+   const image=prefix?`/images/events/hangzhou-2026/recap/${figure}.webp`:`/images/guides/agent-memory/${figure}-en.webp`;
+   assert(content.includes(`src="${image}"`));
+   assert(content.includes(`href="${image}"`));
+   if(!prefix){
+    const svg=readFileSync(`public/images/guides/agent-memory/${figure}-en.svg`,'utf8');
+    assert(!/[\u3400-\u9fff]/.test(svg),'English diagram contains no Chinese labels');
+    assert(svg.includes('Adapted from Zhang Chen'));
+    assert(readFileSync('out'+image).equals(readFileSync('public'+image)));
+   }
   }
   assert.equal((content.match(/class="recap-slide-figure"/g)||[]).length,2);
   for(const id of ['memory-types','memory-recall-consolidation','memory-memsearch-practice','memory-trace-improvement'])assert.equal((content.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
