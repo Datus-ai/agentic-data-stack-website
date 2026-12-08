@@ -4,6 +4,8 @@ Routes: `/ontology-example` and `/zh/ontology-example`. Both are linked from the
 
 The page explores six views: inventory parent/derived concepts, shipment origin/destination roles, and temperature readings with/without the safe-temperature predicate. Location selection changes the saved DOSI request, SQL and records together. It never treats a browser filter as a fresh database query.
 
+The introduction places the reader in the role of a retail operations lead preparing a replenishment investigation. Three question cards provide entry points into stock, shipments and refrigeration. Each view names a business question, explains how to read the concept graph, and suggests the next evidence to verify. Field mappings and selection rules are available in a native disclosure so readers can inspect business records before opening technical details. Empty-state guidance for shipment origins explains the distribution-center role and how to return to receiving stores. The scenario cards reset the question/location together; ordinary selector changes still preserve the selected location.
+
 ## Source and reproduction
 
 The fictional sample comes from [Lakeshore Retail demo commit 1a14a5c](https://github.com/Datus-ai/lakeshore-retail-dosi-demo/tree/1a14a5c853220892a137f89c444bed7005c2a639). The source model, ontology, mapping and bundled DuckDB are unchanged. Their SHA-256 hashes and the DOSI version are recorded in the public snapshot. The Microsoft MIT sample notice and Apache demo license are retained under `public/ontology-example-attribution/` and linked on the page.
