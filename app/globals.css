@@ -541,3 +541,12 @@ a, button, input, summary { -webkit-tap-highlight-color: transparent; }
 .hub-resources .discovery-card .discovery-project-heading h2 a:focus-visible { outline:none; }
 .hub-resources .discovery-card .discovery-project-heading h2 a:focus-visible::after { outline:2px solid var(--signal); outline-offset:-3px; }
 .hub-resources .discovery-card .discovery-tags a { position:relative; z-index:2; }
+
+/* Match the designer's Stack card hover: surface tint and a growing signal rail. */
+.hub-resources .discovery-card:hover { border-color:#d5dedd; box-shadow:none; }
+.hub-resources .discovery-card .discovery-project-heading h2 a:hover { text-decoration:none; }
+@media (hover:hover) {
+  .hub-resources .discovery-card { background-image:linear-gradient(var(--signal),var(--signal)); background-repeat:no-repeat; background-position:0 0; background-size:0 2px; transition:background-size .3s var(--ease-out),background-color .16s; }
+  .hub-resources .discovery-card:hover { background-color:var(--surface); background-size:100% 2px; }
+}
+.hub-resources .discovery-card:active { background-color:var(--surface); }
