@@ -57,4 +57,6 @@ The designer preview opens at `http://localhost:8001`. The development command b
 - Theme source: `scripts/designer-theme/`. Edit source files rather than `out/` or `.designer-source/`.
 - [Content and taxonomy](docs/STACK-CONTENT.md) · [Tool submissions](docs/TOOL-SUBMISSIONS.md) · [RSS feeds](docs/rss.md) · [Designer integration notes](docs/DESIGN-MERGE-REVIEW.md)
 
+Article sitemap dates use each language version's frontmatter: `date` is its publication date and optional `updated` is its latest substantive content update, both in `YYYY-MM-DD` format. Update `updated` when revising an article's main content, including referenced digest updates; cosmetic changes do not need a new date. Rebuilding does not refresh these dates. Pages without a reliable authored date omit `lastmod`; source-review dates and event dates are not publication timestamps.
+
 Sponsored by [Datus.ai](https://datus.ai).

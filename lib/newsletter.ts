@@ -8,6 +8,7 @@ export interface NewsletterFrontmatter {
   title: string;
   description: string;
   date: string;
+  updated?: string;
   issue: number;
   tags?: string[];
   draft?: boolean;

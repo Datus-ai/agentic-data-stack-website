@@ -10,6 +10,8 @@ export function getTranslation(kind: "blog" | "newsletter", slug: string) {
   return {
     title: String(data.title),
     description: String(data.description),
+    date: data.date,
+    updated: data.updated,
     content,
     format: file.endsWith(".mdx") ? "mdx" as const : "md" as const,
   };
