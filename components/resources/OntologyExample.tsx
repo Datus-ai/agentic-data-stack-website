@@ -6,7 +6,7 @@ import {formatRequest} from '@/public/ontology-example.mjs';
 
 export function ontologyExampleMetadata(locale: Locale) {
   return pageMetadata(
-    {en:'Interactive Ontology Example: Lakeshore Retail Business Relationships', zh:'本体交互示例：用 Lakeshore 理解业务关系、映射与查询'},
+    {en:'Interactive Ontology Example for Data Agents', zh:'本体（Ontology）交互示例：业务关系与数据映射'},
     {en:'Explore ontology subtypes, shipment roles and multi-hop relationships with Lakeshore Retail sample data. Inspect mappings, DOSI-generated SQL and reproducible results.', zh:'用 Lakeshore Retail 虚构零售样例交互理解本体：切换低库存子类型、货运起终点与温度追踪，查看关系图、字段映射、DOSI 生成的 SQL 和实际查询结果。'},
     '/ontology-example', locale,
   );
@@ -18,7 +18,7 @@ export default function OntologyExample({locale}: {locale: Locale}) {
   const snapshot = view.snapshots.all;
   const rows: Record<string, string|number|boolean|null>[] = snapshot.rows;
   return <Shell locale={locale}>
-    <section className="page-hero site-width ontology-example-hero"><a className="text-link" href={localPath('/resources/ontology#ontology-example',locale)}>{zh?'本体选型指南':'Ontology selection guide'} ←</a><h1>{zh?'沿着业务关系，找到具体证据。':'Follow business relationships to the evidence.'}</h1><p className="hero-copy">{zh?'用 Lakeshore Retail 的库存、货运与温度数据，观察概念、关系角色和数据映射如何改变一次查询。':'Explore how concepts, relationship roles and data mappings shape a query using Lakeshore Retail inventory, shipments and temperature readings.'}</p><p className="fine-print">{zh?'虚构零售样例 · 无需注册。浏览器切换已由 DOSI 在本地 DuckDB 上执行并保存的结果，不连接你的数据库，也不调用大模型。':'Fictional retail sample · No signup required. The browser switches between saved results executed by DOSI on local DuckDB; it does not connect to your database or call a language model.'}</p></section>
+    <section className="page-hero site-width ontology-example-hero"><a className="text-link" href={localPath('/resources/ontology#ontology-example',locale)}>{zh?'本体选型指南':'Ontology selection guide'} ←</a><h1>{zh?'本体（Ontology）交互示例':'Interactive Ontology Example for Data Agents'}</h1><p className="hero-copy">{zh?'用 Lakeshore Retail 的库存、货运与温度数据，观察概念、关系角色和数据映射如何改变一次查询。':'Explore how concepts, relationship roles and data mappings shape a query using Lakeshore Retail inventory, shipments and temperature readings.'}</p><p className="fine-print">{zh?'虚构零售样例 · 无需注册。浏览器切换已由 DOSI 在本地 DuckDB 上执行并保存的结果，不连接你的数据库，也不调用大模型。':'Fictional retail sample · No signup required. The browser switches between saved results executed by DOSI on local DuckDB; it does not connect to your database or call a language model.'}</p></section>
     <section className="site-section"><div className="site-width ontology-explorer" id="ontology-explorer" data-locale={locale}>
       <form className="ontology-example-controls" aria-label={zh?'选择本体示例':'Choose an ontology example'}>
         <label>{zh?'探索的问题':'Explore a question'}<select name="view" defaultValue="stock-low" disabled>{['stock','shipment','reading'].map(group=><optgroup key={group} label={data.views[group==='stock'?'stock-low':group==='shipment'?'shipment-destination':'reading-above'].group[locale]}>{Object.entries(data.views).filter(([key])=>key.startsWith(group)).map(([key,item])=><option key={key} value={key}>{item.title[locale]}</option>)}</optgroup>)}</select></label>
