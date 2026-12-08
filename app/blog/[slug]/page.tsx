@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import BlogSubscribeBox from "@/components/blog/BlogSubscribeBox";
 import TableOfContents from "@/components/blog/TableOfContents";
 import TagBadge from "@/components/TagBadge";
 import { getBlogPostBySlug, getBlogPostSlugs } from "@/lib/blog";
@@ -111,7 +112,7 @@ export default async function BlogPostPage({ params }: Props) {
         />
 
         <article className="mx-auto max-w-6xl px-6">
-          <div className="relative lg:grid lg:grid-cols-[1fr_200px] lg:gap-12">
+          <div className="blog-reading-layout relative lg:grid lg:grid-cols-[1fr_200px] lg:gap-12">
             {/* Main column: header + body at consistent width */}
             <div className="mx-auto w-full max-w-3xl lg:mx-0 lg:max-w-none">
               {/* Header */}
@@ -151,6 +152,7 @@ export default async function BlogPostPage({ params }: Props) {
               </header>
 
               {/* Content */}
+              <div className="blog-subscribe-mobile"><BlogSubscribeBox locale="en" /></div>
               <div className="mt-10  prose prose-lg max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-p:text-muted prose-p:leading-relaxed prose-a:text-violet-400 prose-a:no-underline hover:prose-a:text-violet-300 prose-strong:text-foreground prose-code:text-violet-300 prose-code:bg-violet-500/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-pre:bg-card-bg prose-pre:border prose-pre:border-card-border prose-img:rounded-xl prose-img:border prose-img:border-card-border prose-li:text-muted prose-blockquote:border-violet-500/50 prose-blockquote:text-muted">
                 <MDXRemote
                   source={post.content}
@@ -198,10 +200,9 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
 
             {/* TOC sidebar */}
-            <aside className="hidden lg:block">
-              <div className="pt-8">
+            <aside className="blog-sidebar">
               <TableOfContents content={post.readingContent} maxLevel={post.frontmatter.series === 'biweekly-digest' ? 2 : 3} />
-              </div>
+              <BlogSubscribeBox locale="en" />
             </aside>
           </div>
         </article>
