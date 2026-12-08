@@ -199,7 +199,7 @@ def page(rel, title, meta, body, body_cls=''):
 <script>document.documentElement.className='js'</script>
 <!-- Native Buttondown embed: account configured in content/newsletter-settings.json. -->
 <meta name="buttondown-username" content="{E(BUTTONDOWN_USERNAME)}"/>
-<script src="/analytics.js?v={ANALYTICS_VERSION}" data-measurement-id="{E(ANALYTICS['measurementId'])}" defer></script>
+<script src="/analytics.js?v={ANALYTICS_VERSION}" data-measurement-id="{E(ANALYTICS['measurementId'])}" data-newsletter="{E(BUTTONDOWN_USERNAME)}" defer></script>
 </head>
 <body class="page-{kind_of(rel)} {body_cls}" data-i18n="{i18n}">
 {head_html}
