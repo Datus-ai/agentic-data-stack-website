@@ -98,8 +98,8 @@ T = {
 }
 def header(loc, rel):
     t = T[loc]; P = (lambda p: '/zh' + p) if loc == 'zh' else (lambda p: p); home = '/zh' if loc == 'zh' else '/'
-    cur = section_of(rel); c = lambda k: ' aria-current="page"' if cur == k and (k != 'resources' or strip_loc(rel) == 'resources.html' or strip_loc(rel).startswith('resources/events')) else ''
-    learn_cur = ' is-current' if cur in ('blog', 'insights', 'newsletter', 'issue') or strip_loc(rel) == 'resources.html' or strip_loc(rel).startswith('resources/events') else ''
+    cur = 'intro' if strip_loc(rel) == 'blog/what-is-agentic-data-stack.html' else section_of(rel); c = lambda k: ' aria-current="page"' if cur == k and (k != 'resources' or strip_loc(rel) == 'resources.html' or strip_loc(rel).startswith('resources/events')) else ''
+    learn_cur = ' is-current' if cur in ('intro', 'blog', 'insights', 'newsletter', 'issue') or strip_loc(rel) == 'resources.html' or strip_loc(rel).startswith('resources/events') else ''
     return f'''<a class="skip-link" href="#main-content">Skip to content / 跳至内容</a>
 <header class="site-header">
   <nav class="site-nav" aria-label="{t['nav']}">
@@ -117,6 +117,7 @@ def header(loc, rel):
       <div class="nav-learn{learn_cur}">
         <button class="nav-learn-toggle" type="button" aria-expanded="false" aria-controls="learn-menu">{t['learn']}<span class="chev" aria-hidden="true"></span></button>
         <div id="learn-menu" class="nav-learn-menu" hidden>
+          <a href="{P('/blog/what-is-agentic-data-stack')}"{c('intro')}><strong>{"入门指南" if loc == "zh" else "Getting started"}</strong><small>{"理解定义、架构与实践示例" if loc == "zh" else "Definition, architecture and practical examples"}</small></a>
           <a href="{P('/insights')}"{c('insights')}><strong>{t['blog']}</strong><small>{t['blog_d']}</small></a>
           <a href="{P('/resources')}"{c('resources')}><strong>{t['res']}</strong><small>{t['res_d']}</small></a>
           <a href="{P('/newsletter')}"{c('newsletter')}><strong>{"双周简报" if loc == "zh" else "Biweekly Digest"}</strong><small>{"订阅邮件，阅读往期简报" if loc == "zh" else "Subscribe and read past digests"}</small></a>
