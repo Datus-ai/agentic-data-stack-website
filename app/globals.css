@@ -534,3 +534,10 @@ a, button, input, summary { -webkit-tap-highlight-color: transparent; }
 .subscribe-credit { grid-column:1 / -1; margin:4px 0 0; font-size:11px; line-height:1.6; color:var(--muted); }
 .subscribe-credit a { text-decoration:none; }
 .subscribe-credit a:hover { text-decoration:underline; }
+
+/* The resource title's native link covers its card; filter tags stay separate. */
+.hub-resources .discovery-card { position:relative; isolation:isolate; }
+.hub-resources .discovery-card .discovery-project-heading h2 a::after { content:""; position:absolute; inset:0; z-index:1; border-radius:inherit; }
+.hub-resources .discovery-card .discovery-project-heading h2 a:focus-visible { outline:none; }
+.hub-resources .discovery-card .discovery-project-heading h2 a:focus-visible::after { outline:2px solid var(--signal); outline-offset:-3px; }
+.hub-resources .discovery-card .discovery-tags a { position:relative; z-index:2; }
