@@ -535,6 +535,22 @@ a, button, input, summary { -webkit-tap-highlight-color: transparent; }
 .subscribe-credit a { text-decoration:none; }
 .subscribe-credit a:hover { text-decoration:underline; }
 
+/* Compact tools directory entry; scope remains separate from other hubs. */
+body:has(.hub-ecosystem) .discovery-hero { padding-top:28px; padding-bottom:20px; }
+body:has(.hub-ecosystem) .discovery-hero .page-hero-art { display:none; }
+body:has(.hub-ecosystem) .discovery-hero .eyebrow { margin-bottom:12px; }
+body:has(.hub-ecosystem) .discovery-hero h1 { max-width:none; font-size:clamp(30px,3.4vw,42px); line-height:1.15; margin:0; }
+body:has(.hub-ecosystem) .discovery-hero .hero-copy { max-width:80ch; margin-top:12px; font-size:16px; line-height:1.6; }
+body:has(.hub-ecosystem) .discovery-hero .stack-view-switch,body:has(.hub-ecosystem) .discovery-hero .button-row { display:inline-flex; flex-wrap:wrap; margin-top:18px; vertical-align:bottom; }
+body:has(.hub-ecosystem) .discovery-hero .button-row { margin-left:32px; }
+body:has(.hub-ecosystem) .discovery-hero .button-row>.text-link { display:none; }
+body:has(.hub-ecosystem) .discovery-hero .button { min-height:38px; padding:8px 14px; font-size:13px; }
+.hub-ecosystem { padding-top:20px; }
+@media(max-width:760px){
+ body:has(.hub-ecosystem) .discovery-hero { padding-top:24px; padding-bottom:16px; }
+ body:has(.hub-ecosystem) .discovery-hero .button-row { display:flex; margin-left:0; margin-top:12px; gap:12px; }
+}
+
 /* Compact resources entry and the designer's shared ruled-card layout. */
 .resource-hero { padding-top:28px; padding-bottom:20px; }
 .resource-hero .eyebrow { margin-bottom:12px; }
