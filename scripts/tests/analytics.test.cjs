@@ -122,18 +122,43 @@ test('newsletter attempts record placement and locale without interfering with n
     assert.equal(call[2].form_location, placement);
     assert.equal(call[2].site_language, 'zh');
     assert.equal(call[2].newsletter_opt_in, true);
-    assert.equal(Object.keys(call[2]).sort().join(','), 'form_location,newsletter_opt_in,site_language,transport_type');
+    assert.equal(call[2].form_kind, 'newsletter');
+    assert.equal(b.calls().filter(call => call[1] === 'newsletter_signup_submit').length, 1);
+    assert.equal(Object.keys(call[2]).sort().join(','), 'form_kind,form_location,newsletter_opt_in,site_language,transport_type');
   }
 });
 
-test('resource requests retain optional consent and never masquerade as confirmed newsletter signup', () => {
-  for (const consent of [false, true]) {
-    const b = browser();
-    b.events.submit({target: form({resource: true, consent}), defaultPrevented: false});
-    const call = b.calls().at(-1);
-    assert.equal(call[1], 'resource_request_submit');
-    assert.equal(call[2].newsletter_opt_in, consent);
+test('resource requests count a newsletter attempt only with explicit optional consent', () => {
+  for (const locale of ['en', 'zh-CN']) for (const consent of [false, true]) {
+    const b = browser({locale});
+    const event = {target: form({resource: true, consent, placement: 'page'}), defaultPrevented: false,
+      preventDefault() { throw Error('Analytics must not cancel the single native POST'); }};
+    b.events.submit(event);
+    const attempts = b.calls().filter(call => call[0] === 'event');
+    const resourceCalls = attempts.filter(call => call[1] === 'resource_request_submit');
+    const signupCalls = attempts.filter(call => call[1] === 'newsletter_signup_submit');
+    assert.equal(resourceCalls.length, 1);
+    assert.equal(signupCalls.length, consent ? 1 : 0);
+    assert.equal(attempts.length, consent ? 2 : 1);
+    for (const call of attempts) {
+      assert.equal(call[2].newsletter_opt_in, consent);
+      assert.equal(call[2].form_kind, 'resources');
+      assert.equal(call[2].site_language, locale === 'en' ? 'en' : 'zh');
+      assert.equal(call[2].form_location, 'page');
+      assert(!/confirm|success/i.test(call[1]));
+    }
   }
+});
+
+test('missing resource consent, invalid submissions and confirmation views never create signup attempts', () => {
+  const b = browser();
+  const missing = form({resource: true});
+  missing.querySelector = () => null;
+  b.events.submit({target: missing, defaultPrevented: false});
+  b.events.submit({target: form({resource: true, consent: true, valid: false}), defaultPrevented: false});
+  b.events.submit({target: form({resource: true, consent: true}), defaultPrevented: true});
+  assert.equal(b.calls().filter(call => call[1] === 'newsletter_signup_submit').length, 0);
+  assert.equal(b.calls().filter(call => call[1] === 'resource_request_submit').length, 1);
 });
 
 test('invalid, unrelated and cancelled forms are not counted', () => {

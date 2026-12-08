@@ -136,11 +136,15 @@
       form.closest('.home-hero') ? 'hero' : form.closest('article') ? 'article' : 'page';
     // These are attempts, not confirmed subscriptions or successful deliveries.
     // Never serialize FormData, input values, query strings or email addresses.
-    window.gtag('event', resource ? 'resource_request_submit' : 'newsletter_signup_submit', {
+    var payload = {
       form_location: placement,
+      form_kind: resource ? 'resources' : 'newsletter',
       site_language: document.documentElement.lang.startsWith('zh') ? 'zh' : 'en',
       newsletter_opt_in: resource ? !!(consent && consent.checked) : true,
       transport_type: 'beacon'
-    });
+    };
+    if (resource) window.gtag('event', 'resource_request_submit', payload);
+    // One native POST can request a resource and explicitly request a newsletter.
+    if (payload.newsletter_opt_in) window.gtag('event', 'newsletter_signup_submit', payload);
   });
 })();
