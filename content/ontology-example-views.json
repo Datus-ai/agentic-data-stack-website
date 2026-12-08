@@ -1,16 +1,16 @@
 {
   "stock-low": {
     "group": {
-      "en": "Inventory",
-      "zh": "库存"
+      "en": "Store inventory",
+      "zh": "门店库存"
     },
     "title": {
-      "en": "Below-safety-stock positions",
-      "zh": "低于安全库存的记录"
+      "en": "Which stores have products below safety stock?",
+      "zh": "哪些门店的商品低于安全库存？"
     },
     "description": {
-      "en": "A derived concept selects inventory positions whose on-hand quantity is below their own safety-stock threshold.",
-      "zh": "派生概念选出当前库存量低于各自安全库存阈值的门店–产品库存记录。"
+      "en": "Safety stock is the sample’s inventory buffer. Start with the store-product records below that threshold to decide where to follow up with the store team.",
+      "zh": "安全库存是这个样例设置的库存缓冲线。先找出当前数量低于它的门店和商品，确定需要核实补货的记录。"
     },
     "grain": {
       "en": "One store × product × snapshot, at 2026-08-28 18:50. A stock position is not a sale.",
@@ -62,20 +62,32 @@
         "below_safety_stock",
         "on_hand_quantity < safety_stock_quantity"
       ]
-    ]
+    ],
+    "businessMeaning": {
+      "en": "InventoryPosition means one product’s stock at one store and one point in time. BelowSafetyStockPosition is the subset below its safety threshold; stocked_at identifies the store and for_product identifies the product.",
+      "zh": "InventoryPosition 表示某家门店、某种商品在一个时点的库存。BelowSafetyStockPosition 是其中低于安全线的部分；stocked_at 找到门店，for_product 找到商品。"
+    },
+    "nextStep": {
+      "en": "Inspect the store, product, on-hand stock and safety stock, then ask the store team to confirm the replenishment need. Being below the buffer does not mean the item has sold out.",
+      "zh": "查看门店、商品、当前库存和安全库存，再与门店团队核实补货需求。低于安全库存线表示缓冲库存不足，并不代表已经售罄。"
+    },
+    "empty": {
+      "en": "No sample records match this question and location. Try All locations or another question to continue the investigation.",
+      "zh": "这个业务问题和地点在样例中没有匹配记录。可以选择“全部地点”或换一个问题继续排查。"
+    }
   },
   "stock-all": {
     "group": {
-      "en": "Inventory",
-      "zh": "库存"
+      "en": "Store inventory",
+      "zh": "门店库存"
     },
     "title": {
-      "en": "All inventory positions",
-      "zh": "全部库存记录"
+      "en": "How does stock compare across stores and products?",
+      "zh": "各门店、各商品的库存如何？"
     },
     "description": {
-      "en": "Use the parent concept to include positions above and below safety stock, with the same identity and relationships.",
-      "zh": "切换为父概念，查看全部门店–产品库存记录；实体标识与关系保持一致，不再应用低库存子类型条件。"
+      "en": "View the full inventory snapshot, including products above and below safety stock. Compare it with the low-stock view to see which records the business rule selects.",
+      "zh": "查看完整库存快照，包括安全线以上和以下的商品。与低库存视图对照，就能看出业务条件选中了哪些记录。"
     },
     "grain": {
       "en": "One store × product × snapshot, at 2026-08-28 18:50. This single snapshot does not show a trend.",
@@ -127,20 +139,32 @@
         "snapshot_at",
         "inventory_positions.snapshot_date_time"
       ]
-    ]
+    ],
+    "businessMeaning": {
+      "en": "The store and product relationships stay the same. Choosing the parent concept InventoryPosition removes the low-stock condition, so you can inspect the wider population.",
+      "zh": "门店和商品的关系保持不变。选择父概念 InventoryPosition 后，不再限定低库存条件，可以查看更完整的库存情况。"
+    },
+    "nextStep": {
+      "en": "Choose a store and compare its products. Use the low-stock view to narrow the list again; this one inventory snapshot does not show a time trend.",
+      "zh": "可以选一家门店，比较不同商品；再切回低库存视图缩小范围。这是一份库存快照，无法单独说明库存的变化趋势。"
+    },
+    "empty": {
+      "en": "No sample records match this question and location. Try All locations or another question to continue the investigation.",
+      "zh": "这个业务问题和地点在样例中没有匹配记录。可以选择“全部地点”或换一个问题继续排查。"
+    }
   },
   "shipment-destination": {
     "group": {
-      "en": "Shipment roles",
-      "zh": "货运角色"
+      "en": "Replenishment routes",
+      "zh": "补货去向"
     },
     "title": {
-      "en": "Shipments by destination",
-      "zh": "按目的地查看货运"
+      "en": "Which stores will receive the replenishment?",
+      "zh": "补货送往哪些门店？"
     },
     "description": {
-      "en": "Follow delivers_to to the receiving store. Changing the relationship role changes which location the same shipment returns.",
-      "zh": "沿 delivers_to 追踪收货门店。切换关系角色，同一笔货运会返回不同角色的地点。"
+      "en": "After finding stock that needs attention, inspect the replenishment shipments and their receiving stores. Keep the shipment ID so you can check its origin next.",
+      "zh": "找到需要关注的库存后，查看补货单及其收货门店。记住货运单 ID，下一步就能用同一张单核对发货地。"
     },
     "grain": {
       "en": "One shipment. Scheduled and estimated arrivals are separate fields; a later arrival cannot cause an earlier stock snapshot.",
@@ -191,20 +215,32 @@
         "estimated_arrival",
         "shipments.estimated_arrival"
       ]
-    ]
+    ],
+    "businessMeaning": {
+      "en": "Shipment is a replenishment shipment. The delivers_to relationship identifies its receiving Store; a delivery destination and an origin distribution center play different roles.",
+      "zh": "Shipment 是一笔补货货运，delivers_to 指向它的收货门店 Store。收货门店和发货配送中心承担不同角色。"
+    },
+    "nextStep": {
+      "en": "Choose a receiving store and inspect its shipment IDs and arrival times. To inspect the origin, select “Which distribution centers dispatch the shipments?” and set the location to All locations; match the same shipment ID.",
+      "zh": "先选收货门店，查看货运单 ID、计划与预计到达时间。要核对发货地，可切换“由哪些配送中心发货？”，将地点选为“全部地点”，再对照相同货运单 ID。"
+    },
+    "empty": {
+      "en": "No sample records match this question and location. Try All locations or another question to continue the investigation.",
+      "zh": "这个业务问题和地点在样例中没有匹配记录。可以选择“全部地点”或换一个问题继续排查。"
+    }
   },
   "shipment-origin": {
     "group": {
-      "en": "Shipment roles",
-      "zh": "货运角色"
+      "en": "Replenishment routes",
+      "zh": "补货去向"
     },
     "title": {
-      "en": "Shipments by origin",
-      "zh": "按起点查看货运"
+      "en": "Which distribution centers dispatch the shipments?",
+      "zh": "由哪些配送中心发货？"
     },
     "description": {
-      "en": "Follow originates_at to the distribution center. It uses the location dataset through a different foreign key from the destination.",
-      "zh": "沿 originates_at 找到配送中心。起点和目的地使用同一地点数据集，但通过不同的外键关联。"
+      "en": "Trace the shipment back to its dispatching distribution center. This tells you which origin to ask about, while the destination view identifies the receiving store.",
+      "zh": "沿货运单追踪发货配送中心，明确需要与哪一端核实。收货门店则通过“补货送往哪些门店？”视图查看。"
     },
     "grain": {
       "en": "One shipment. Origin and destination are queried separately so each generated query follows one explicit location role.",
@@ -255,20 +291,32 @@
         "scheduled_arrival",
         "shipments.scheduled_arrival"
       ]
-    ]
+    ],
+    "businessMeaning": {
+      "en": "The originates_at relationship connects Shipment to DistributionCenter. Both origins and destinations come from location data, but the named relationship determines which role is returned.",
+      "zh": "originates_at 将货运单 Shipment 连到发货配送中心 DistributionCenter。起终点都使用地点数据，但关系名称明确了查询的是哪一个角色。"
+    },
+    "nextStep": {
+      "en": "Choose a distribution center, or All locations, then match shipment IDs with the destination view. Keep scheduled and estimated arrivals separate when discussing timing with logistics.",
+      "zh": "选择一个配送中心或“全部地点”，再用货运单 ID 与收货门店视图对应。与物流团队讨论时，分别核对计划到达和预计到达时间。"
+    },
+    "empty": {
+      "en": "This sample has no shipment with the selected location as its origin. Stores are destinations here. Choose a distribution center or All locations, or switch to the receiving-store view.",
+      "zh": "样例中没有以当前地点为发货地的货运记录。门店在这里是收货方；请选配送中心或“全部地点”，也可以切回收货门店视图。"
+    }
   },
   "reading-above": {
     "group": {
-      "en": "Temperature evidence",
-      "zh": "温度证据"
+      "en": "Refrigeration checks",
+      "zh": "冷柜读数"
     },
     "title": {
-      "en": "Above-safe-temperature readings",
-      "zh": "高于安全温度的读数"
+      "en": "Which refrigeration readings need a closer look?",
+      "zh": "哪些冷柜读数值得复查？"
     },
     "description": {
-      "en": "Trace an above-threshold reading to its refrigeration unit and then to its store. This establishes a location path, not product loss.",
-      "zh": "将高于安全温度的读数追踪到冷柜，再追踪到门店。它提供地点路径，不代表已经发生产品损失。"
+      "en": "Check readings warmer than each unit’s safe maximum, then find the unit and store responsible for the follow-up. The selected window is fixed so the examples remain comparable.",
+      "zh": "找出高于各自冷柜安全温度上限的读数，再定位冷柜和所属门店，为设备状态复查提供线索。示例使用固定观察窗口，方便相互对照。"
     },
     "grain": {
       "en": "One reading. Fixed sample window: 2026-08-28 18:00–20:00, end exclusive. Source timestamps have no timezone annotation.",
@@ -322,20 +370,32 @@
         "temperature_c",
         "refrigeration_telemetry.temperature_c"
       ]
-    ]
+    ],
+    "businessMeaning": {
+      "en": "RefrigerationReading is one temperature observation. observed_on identifies the refrigeration unit; operates_at then identifies its store. That chain tells you where to investigate.",
+      "zh": "RefrigerationReading 是一条温度读数。observed_on 找到产生读数的冷柜，再沿 operates_at 找到所属门店，形成可追踪的排查线索。"
+    },
+    "nextStep": {
+      "en": "Compare the reading with the unit’s safe maximum and ask the store team to check the equipment. These records do not assign a product to a unit, so they cannot establish product loss.",
+      "zh": "把读数与该冷柜的安全上限比较，再联系门店核实设备状态。样例没有商品到冷柜的分配关系，因此不能据此确认某件商品已经损失。"
+    },
+    "empty": {
+      "en": "No sample records match this question and location. Try All locations or another question to continue the investigation.",
+      "zh": "这个业务问题和地点在样例中没有匹配记录。可以选择“全部地点”或换一个问题继续排查。"
+    }
   },
   "reading-all": {
     "group": {
-      "en": "Temperature evidence",
-      "zh": "温度证据"
+      "en": "Refrigeration checks",
+      "zh": "冷柜读数"
     },
     "title": {
-      "en": "All readings in the observation window",
-      "zh": "观察窗口内的全部读数"
+      "en": "What do the other readings in this window show?",
+      "zh": "同一时段的其他读数是什么情况？"
     },
     "description": {
-      "en": "Keep the same unit-to-store path and time window, while including readings on both sides of the safe-temperature threshold.",
-      "zh": "保留相同的冷柜到门店路径和时间窗口，同时展示安全温度阈值两侧的读数。"
+      "en": "Compare all readings in the same window, including values on both sides of the safe limit. This gives context for the readings selected by the exception view.",
+      "zh": "把同一观察窗口内的全部读数放在一起查看，包括安全线上下的值，为“值得复查的读数”提供对照。"
     },
     "grain": {
       "en": "One reading. Fixed sample window: 2026-08-28 18:00–20:00, end exclusive. Source timestamps have no timezone annotation.",
@@ -389,6 +449,18 @@
         "observed_at",
         "refrigeration_telemetry.timestamp"
       ]
-    ]
+    ],
+    "businessMeaning": {
+      "en": "The reading-to-unit-to-store relationship is unchanged. This view removes only the above-safe-temperature condition, while retaining the same observation window.",
+      "zh": "“读数 → 冷柜 → 门店”的关系不变。这个视图只取消高于安全温度的筛选条件，保留相同观察窗口。"
+    },
+    "nextStep": {
+      "en": "Choose the same store in both temperature views and compare the timestamped records. A short observation window is one part of an equipment investigation, not a complete explanation of stock conditions.",
+      "zh": "在两个温度视图中选择同一家门店，对照带时间的记录。短时观察窗口只是设备排查的一部分，无法单独解释库存状况。"
+    },
+    "empty": {
+      "en": "No sample records match this question and location. Try All locations or another question to continue the investigation.",
+      "zh": "这个业务问题和地点在样例中没有匹配记录。可以选择“全部地点”或换一个问题继续排查。"
+    }
   }
 }

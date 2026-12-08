@@ -53,6 +53,7 @@ async function initialize() {
       const {view,snapshot,rows,columns,pages}=selection;
       viewControl.value=state.view;placeControl.value=state.location;
       set('.ontology-current-title',view.title[locale]);set('.ontology-current-description',view.description[locale]);set('.ontology-current-path',view.path);set('.ontology-current-rule',view.rule);set('.ontology-current-grain',view.grain[locale]);
+      set('.ontology-business-meaning',view.businessMeaning[locale]);set('.ontology-business-next-step',view.nextStep[locale]);set('.ontology-empty',view.empty[locale]);
       updateGraph(view.graph);
       const mapping=$('.ontology-current-mappings');mapping.replaceChildren();
       for(const [concept,field] of view.mappings){const box=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.append(cell('code',concept));dd.append(cell('code',field));box.append(dt,dd);mapping.append(box);}
@@ -67,6 +68,7 @@ async function initialize() {
     controls.addEventListener('submit',event=>event.preventDefault());
     controls.addEventListener('change',()=>{state={view:viewControl.value,location:placeControl.value};page=0;render();});
     controls.addEventListener('reset',event=>{event.preventDefault();state={view:'stock-low',location:'all'};page=0;render();});
+    for(const link of root.querySelectorAll('.ontology-scenario-card')) link.addEventListener('click',event=>{if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();state=resolveState(data,new URL(link.href).search);page=0;render();controls.scrollIntoView({behavior:'smooth',block:'start'});});
     $('.ontology-prev').addEventListener('click',()=>{page--;render(false);});$('.ontology-next').addEventListener('click',()=>{page++;render(false);});
     window.addEventListener('popstate',()=>{state=resolveState(data,window.location.search);page=0;render(false);});
     $('.ontology-copy').addEventListener('click',async()=>{const url=new URL(window.location.pathname+window.location.search,window.location.origin).href;try{await navigator.clipboard.writeText(url);set('.ontology-copy-status',zh?'已复制当前示例链接。':'Example link copied.');$('.ontology-copy-fallback').hidden=true;}catch{const fallback=$('.ontology-copy-fallback');fallback.value=url;fallback.hidden=false;fallback.focus();fallback.select();set('.ontology-copy-status',zh?'请复制下方链接。':'Copy the link below.');}});
