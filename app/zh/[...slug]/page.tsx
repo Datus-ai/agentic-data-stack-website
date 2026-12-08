@@ -31,12 +31,17 @@ export async function generateMetadata({ params }: Props) {
   }
   const t = chineseTitle(slug);
   if (!t) return {};
-  return pageMetadata(
+  const metadata = pageMetadata(
     { en: t.title, zh: t.title },
     { en: t.description, zh: t.description },
     `/${slug.join("/")}`,
     "zh",
   );
+  if ("image" in t && typeof t.image === "string") {
+    metadata.openGraph = { ...metadata.openGraph, images: [t.image] };
+    metadata.twitter = { ...metadata.twitter, images: [t.image] };
+  }
+  return metadata;
 }
 export default async function Page({ params }: Props) {
   const { slug } = await params;

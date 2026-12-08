@@ -2,6 +2,7 @@
 from pathlib import Path
 import shutil, re, json
 import build
+from static_routes import add_static_routes
 ROOT = Path(__file__).resolve().parents[2]
 source = ROOT / '.designer-source'
 output = ROOT / 'out'
@@ -18,6 +19,7 @@ try:
     build.build()
     (output/'assets/local-overrides.css').write_text(overrides)
     (output/'assets/local-overrides.js').write_text('// Community and architecture use the designer interaction in site.js.\n')
+    add_static_routes(output)
 except Exception:
     if output.exists():shutil.rmtree(output)
     shutil.copytree(source,output)

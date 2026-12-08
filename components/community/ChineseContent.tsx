@@ -83,7 +83,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
       dateModified: post.frontmatter.updated || post.frontmatter.date,
       author: { "@type": "Organization", name: post.frontmatter.author },
       publisher: { "@type": "Organization", name: "Agentic Data Stack", url: "https://agenticdatastack.org" },
-      image: post.frontmatter.image,
+      image: translation.image || post.frontmatter.image,
       inLanguage: "zh-CN",
       mainEntityOfPage: `https://agenticdatastack.org/zh/blog/${key}`,
       ...(digest ? {

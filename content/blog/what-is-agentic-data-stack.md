@@ -1,465 +1,109 @@
 ---
-title: "What is Agentic Data Stack? A Complete Guide"
-description: "Explore how modern data stacks are evolving to serve AI agents. Learn about the shift from human-optimized to agent-optimized data infrastructure, real-world architectures, and practical implementation strategies."
-date: "2026-03-20"
+title: "What Is an Agentic Data Stack? Architecture, Components, and a Practical Example"
+description: "Understand the Agentic Data Stack: data agents, business context, storage, queries and pipelines, with governance, validation and human collaboration throughout."
+date: "2026-12-08"
 author: "Agentic Data Stack Community"
-keywords: ["agentic data stack", "building agentic data stack", "traditional vs agentic data stack", "autonomous data engineering", "AI-powered data transformation"]
-tags: ["architecture", "fundamentals", "agentic-data-stack"]
-image: "/images/blog/agentic-architecture-layers.png"
-draft: true
+contentType: "practice"
+keywords: ["what is an agentic data stack", "agentic data stack architecture", "data agents", "semantic layer", "agent infrastructure"]
+tags: ["Architecture", "Fundamentals", "Data Agents", "Semantic Layer", "Agent Memory", "Evaluation"]
+stackBlocks: ["data-analytic-agents", "data-engineering-agent", "metadata", "semantic-layer", "agent-memory", "agent-sandbox", "agent-observability"]
+image: "/images/blog/agentic-data-stack-introduction-en.png"
 ---
 
-# What is Agentic Data Stack? A Complete Guide
+An **Agentic Data Stack** is a data technology stack designed and evolved for AI agents. It helps agents understand data and business context, then carry out discovery, development, analysis and operations under governed, verifiable conditions.
 
-The data landscape is undergoing a fundamental shift. For decades, we've built data stacks optimized for humans—BI analysts clicking through dashboards, data engineers writing SQL, and business users waiting for reports. But as AI agents become capable of autonomously building models, pipelines, and dashboards, a critical question emerges:
+The change concerns both **Data Agents** and the systems they use. An analytical agent needs a usable definition of a business metric, an authorized way to query it and evidence for the answer. A data engineering agent also needs interfaces for inspecting models, proposing changes, running tests and recovering from failures. Better reasoning and better infrastructure have to develop together.
 
-**How do data systems evolve in an agentic world?**
+This introduction follows the community's [Stack map](/stack): **Data Agents**, **Modern Data Stack** and **Agent Infra**. Governance, validation and human collaboration run across all three.
 
-## The Evolution: From Modern to Agentic Data Stack
+![Agentic Data Stack overview: Data Agents, Modern Data Stack and Agent Infra, with governance, validation and human collaboration across the stack.](/images/blog/agentic-data-stack-introduction-en.svg)
 
-### Modern Data Stack: Optimized for Humans
+## What changes when agents use data systems
 
-The modern data stack revolutionized how we handle data. Tools like Snowflake, dbt, Looker, and Fivetran made it easier for humans to:
+Data platforms already automate many tasks through scheduled jobs, APIs, orchestration and tests. Agentic workflows build on those capabilities. An agent can interpret a request, select tools and revise its plan based on results, within the scope a team gives it.
 
-- Extract, transform, and load data (ETL/ELT)
-- Build data models and pipelines
-- Create dashboards and visualizations
-- Run ad-hoc SQL queries
+That makes several questions more visible:
 
-But this stack has a fundamental limitation: **every action requires human intervention**. A data analyst must know which table to query. A data engineer must manually write transformation logic. A business user must interpret dashboard results.
+- Can the agent discover relevant data and understand its meaning?
+- Can it distinguish a maintained business definition from an inferred one?
+- Which actions can its identity actually perform?
+- Can a reviewer reconstruct the calculation or change?
+- What happens when the request is ambiguous, a tool fails or a result disagrees with a known value?
 
-### Agentic Data Stack: Optimized for Agents
+A useful architecture makes these questions answerable through explicit definitions, interfaces and execution records. A successful tool call is one part of the evidence; the business result still needs to be checked.
 
-An **agentic data stack** flips this paradigm. It's a data infrastructure designed from the ground up for AI agents to operate autonomously. Agents don't just query data—they:
+## Three layers in the community map
 
-![Modern vs Agentic Data Stack Comparison](/images/blog/modern-vs-agentic-comparison.png)
-*Figure 1: Evolution from human-driven modern data stacks to agent-driven agentic systems*
+The layers help organize capabilities and dependencies. A product can contribute to several parts of the stack; its deployment and particular features determine what it can do.
 
-- **Build** complete data pipelines from raw sources
-- **Optimize** transformations and query patterns
-- **Monitor** data quality and system health
-- **Maintain** the entire data stack continuously
+| Layer | Main responsibility | Capabilities to examine |
+| --- | --- | --- |
+| **Data Agents** | Plan and carry out data work using business context | Analytical, engineering and operations agents; context stores and context-building tools |
+| **Modern Data Stack** | Store, process, describe and serve data | Sources, pipelines, storage, query engines, catalogs, semantics, ontology, quality and analytics |
+| **Agent Infra** | Support the operation and improvement of agents | Memory, inference and post-training infrastructure, sandboxes and agent observability |
 
-**The key difference**: Modern data stacks are *passive platforms* where humans drive actions. Agentic data stacks are *active, reasoning systems* where agents operate autonomously while humans focus on architecture and direction.
+### Data Agents
 
-> **💡 Key Insight**: The shift to agentic isn't about replacing humans—it's about **amplifying human expertise through intelligent automation**. Data engineers become context architects. Data analysts become strategic directors. Agents handle the repetitive execution.
+A data analysis agent might turn a question into a metric request, query a supported model and explain the result. A data engineering agent might inspect lineage, propose a transformation and run its tests. An operations agent might investigate a failed pipeline and prepare a recovery action.
 
-## Why Now? The Convergence of Three Forces
+These tasks depend on context: schemas, metric definitions, valid relationships, previous decisions and relevant examples. Context-building tools and maintained context stores help make that knowledge available. Its owner, version and freshness matter when the agent uses it to make a decision.
 
-Three trends are converging to make agentic data stacks not just possible, but necessary:
+Explore the [Data Agents directory](/agentic-data-tools?layer=data-agents) to see implementations across these roles.
 
-### 1. AI Agents Reached Production Capability
+### Modern Data Stack
 
-LLMs like GPT-4, Claude, and open-source models have crossed a critical threshold:
+The existing data platform supplies much of the execution foundation: warehouses, lakes, query engines, streaming and batch systems, transformation tools and analytics applications.
 
-- They can reason about complex data relationships
-- They generate correct SQL with proper context
-- They understand business logic and domain terminology
-- They learn from feedback and improve over time
+Metadata and business meaning connect that foundation to an agent's task. A [data catalog](/resources/catalog-service) can help discover assets, ownership and lineage. A [semantic layer](/resources/semantic-layer) can make metrics, dimensions, time rules and valid joins available through a defined query path. An [ontology](/resources/ontology) can represent business concepts and relationships; the supported reasoning and calculation capabilities depend on the implementation.
 
-In 2026, **79% of organizations already use AI agents** for data tasks, with **96% planning expansion** (source: enterprise adoption surveys). This isn't experimentation—it's production deployment.
+These capabilities work together. Finding a table does not establish the correct metric, and retrieving a definition does not establish permission to execute a query. Teams need to connect discovery, meaning and authorized execution explicitly.
 
-### 2. Data Complexity Exceeded Human Capacity
+### Agent Infra
 
-Modern data platforms are increasingly complex:
+Agents also need an operating environment. Inference infrastructure serves models; sandboxes provide execution environments; memory supports information retained across tasks or sessions; observability captures agent activity for investigation and evaluation.
 
-- **Hundreds to thousands of tables** in enterprise data warehouses
-- **Complex join paths** across fact and dimension tables
-- **Business logic buried in SQL**, tribal knowledge, or documentation
-- **Ever-changing schemas** as businesses evolve
+Choose these capabilities around the task. Memory needs an update and deletion policy as well as a retrieval path. A sandbox needs a defined isolation boundary and resource limits. A trace needs enough context to explain a result without unnecessarily retaining sensitive data. The [Agent Memory guide](/resources/agent-memory#memory-guide-title) examines retention, retrieval and cross-agent use in more detail.
 
-Data teams can't keep up. The "expert who knows where everything is" doesn't scale. Organizations need **systems that capture, organize, and evolve context** for both humans and agents.
+## Governance, validation and human collaboration
 
-### 3. Cost Pressure on Data Teams
+These concerns span the workflow, from choosing context to returning an answer or applying a change.
 
-Data teams face mounting pressure:
+**Governance** connects the caller's identity to allowed tools, data and actions. A team should test what the agent can read, query and modify separately. For an MCP connection, the [protocol's authorization specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) describes authorization for HTTP-based transports; the data system still needs to enforce the intended access policy.
 
-- Endless backlog of ad-hoc requests
-- Repetitive SQL queries for similar questions
-- Manual dashboard maintenance
-- Firefighting data quality issues
+**Validation** checks whether an action or answer meets the task's requirements. For analysis, that includes metric definitions, grain, filters, time rules, joins, data freshness and actual results. For engineering work, it includes tests, changes to downstream outputs and a workable recovery path.
 
-**Agentic systems offer a solution**: Let agents handle repetitive, well-defined tasks while humans focus on architecture, governance, and strategic questions.
+**Human collaboration** gives business owners, engineers and users a way to resolve ambiguity and review consequential actions. An agent can prepare a proposal or show supporting evidence before a person approves a change. Corrections can inform future work when they are reviewed and maintained as reusable knowledge.
 
-## Core Components of an Agentic Data Stack
+## A practical example from question to evidence
 
-An agentic data stack isn't just "add AI to existing tools." It requires fundamental rethinking of how data systems are structured. Based on production implementations and emerging patterns, here are the key components:
+Consider a request for completed-order value by region. A useful workflow can make each decision inspectable:
 
-![Agentic Data Stack Architecture Layers](/images/blog/agentic-architecture-layers.png)
-*Figure 2: Five-layer architecture of an agentic data stack*
+1. **Clarify the definition.** Confirm which orders count, which time field to use, the reporting period and the unit of measurement.
+2. **Find maintained context.** Discover the relevant model, metric, dimensions and permitted relationships, together with their owner and revision where available.
+3. **Plan the query.** Select an authorized interface and identity, and decide which definitions and filters the request requires.
+4. **Execute and inspect.** Capture the request or generated SQL, actual result, errors and data freshness.
+5. **Validate and explain.** Compare with an independently checked result, examine joins and exclusions, and return the answer with its supporting evidence.
 
-### 1. Context & Semantic Intelligence
+The site's [interactive semantic-layer example](/semantic-layer-example) uses fictional orders and order items to expose one common failure. Its default calculation returns **400 sample units at order grain**; summing across expanded item rows returns **920**. Both calculations can run, but they answer different questions because the join changes how often order values are counted.
 
-**Purpose**: Make data understandable for agents and provide shared language, constraints, and memory.
+You can inspect the data and SQL, change filters and time rules, and see which rows contribute. This provides a concrete acceptance task: can an agent identify and explain the difference, use the intended definition and retain evidence for its answer?
 
-**Components**:
-- **Catalog Services**: Not just passive metadata stores, but active agent memory systems
-- **Metadata & Lineage**: Table definitions, column relationships, data flow
-- **Semantic Layer**: Business concepts, metrics definitions, calculation logic
-- **Ownership & Policy**: Who owns what, access rules, governance constraints
+## How to start with an existing data platform
 
-**Why it matters**: Agents can't reason about data without context. A semantic layer that says "revenue = SUM(transaction_amount) WHERE status = 'completed'" is far more useful than raw table schemas.
+Start with one bounded workflow and a result that a person can independently verify. A recurring analytical question, a model documentation task or a pipeline investigation can provide a useful first scope.
 
-**Example Implementation**: Datus agent's Context Engine automatically captures metadata, semantic models, metrics, and reference SQL into a living knowledge base. As data engineers write queries and correct mistakes, the system learns and improves reasoning accuracy.
+- **Define the task and decision owner.** Record what a correct result means, what is ambiguous and when a person should review the work.
+- **Expose the required context.** Maintain the relevant schemas, business definitions, relationships and examples with a clear update process.
+- **Provide a constrained execution path.** Begin with the access and actions the task needs, then test allowed and denied requests using the actual identity.
+- **Retain useful evidence.** Keep the definition, request, query, result and failure details needed to reproduce or review the work, with suitable retention controls.
+- **Evaluate changes before expanding the scope.** Repeat result and permission checks when a model, metric, tool or workflow changes. Add write actions when their review and recovery paths are ready.
 
-### 2. Planning, Orchestration & Skills
+The community's [evaluation framework](/blog/agentic-data-stack-evaluation-framework) provides a broader set of questions about interfaces, versioning, latency, scalability and reliability.
 
-**Purpose**: Turn requests into structured plans, invoke tools, coordinate multi-step workflows, and manage control flow.
+## Explore the stack by capability
 
-**Components**:
-- **Planner**: Breaks down complex requests into executable steps
-- **Workflow Engine**: Orchestrates multi-step data operations
-- **Tool Registry (MCP)**: Catalog of available tools and APIs
-- **Skills Library**: Reusable agent capabilities with versioning
-- **Sub-agents**: Specialized agents for specific domains
-- **Human Approval Gates**: Critical checkpoints for validation
+Use the [category map](/stack) to understand responsibilities, the [tool directory](/agentic-data-tools) to explore implementations and [tool comparison](/compare-tools) to examine documented capabilities side by side. Check availability labels and the cited product documentation when planning a trial: a preview or development feature has a different readiness boundary from a generally available one.
 
-**Why it matters**: "Build a dashboard showing monthly revenue by region" requires planning—identify tables, write SQL, create transformations, build visualizations. Agents need orchestration logic.
+For concrete practice, continue with the [semantic-layer guide](/resources/semantic-layer#semantic-guide-title), [Agent Memory guide](/resources/agent-memory#memory-guide-title) or [Hangzhou meetup recap](/events/hangzhou/2026/recap).
 
-**Example**: AgenticDataTown's Mayor agent coordinates three executor agents (Data DevOps, Data Engineer, Data Analyst) through a mission board, validating each step before proceeding.
-
-### 3. Execution & Data Operations
-
-**Purpose**: Execute queries, pipelines, model builds, backfills, validation, and operational actions across the data platform.
-
-**Components**:
-- **SQL Engines**: Query engines that agents can invoke (Snowflake, StarRocks, DuckDB)
-- **Lakehouse/Warehouse**: Iceberg, Delta Lake, or warehouse tables
-- **ETL/ELT Pipelines**: dbt, Airflow, or agent-written transformations
-- **Data Quality**: Validation rules, anomaly detection, monitoring
-- **Versioning & Time Travel**: Checkpoints for agent experimentation
-- **Reproducibility**: Audit trails and rollback capability
-
-**Why it matters**: Agents need safe, reproducible ways to execute data operations. Time travel and versioning allow agents to experiment without breaking production.
-
-### 4. Storage, Systems & Governance Foundation
-
-**Purpose**: Provide durable data, scalable infrastructure, access control, telemetry, and governance guardrails.
-
-**Components**:
-- **Table Formats**: Iceberg, Delta Lake, Hudi for ACID guarantees
-- **Object Storage**: S3, GCS, Azure Blob for raw data
-- **Databases & Streams**: PostgreSQL, Kafka, etc.
-- **IAM & Security**: Role-based access control, secrets management
-- **Observability**: Logs, traces, metrics for agent actions
-- **Cost Control**: Resource limits, budget alerts
-
-**Why it matters**: Agents can be powerful—and dangerous. Strong governance prevents accidental data deletion, unauthorized access, or runaway costs.
-
-### 5. Continuous Feedback Loop
-
-**Purpose**: Evaluate agent outputs, capture corrections, and improve system accuracy over time.
-
-**Components**:
-- **Evaluation Framework**: Compare agent outputs vs. expected results
-- **Feedback Mechanisms**: Thumbs up/down, issue reports, corrections
-- **Success Stories**: Capture working examples for future reference
-- **Monitoring & Alerts**: Track agent reliability and accuracy
-- **Continuous Improvement**: Retrain models, update skills, refine prompts
-
-**Why it matters**: Static agents stagnate. Self-evolving agents improve through feedback loops, becoming more accurate over time.
-
-## Real-World Example: AgenticDataTown
-
-To illustrate how agentic data stacks work in practice, let's examine **AgenticDataTown**—a live experiment where AI agents autonomously build and operate a data stack.
-
-### The Setup
-
-**Tagline**: "A live experiment where AI agents build a data stack"
-
-**Architecture**: Inspired by Stanford Town's multi-agent simulation, AgenticDataTown uses an **orchestrator-executor pattern**:
-
-- **Mayor (Orchestrator)**: Coordinates tasks, validates outputs, manages workflow
-- **Data DevOps Agent**: Handles infrastructure, containers, service deployment
-- **Data Engineer Agent**: Builds pipelines, creates tables, manages transformations
-- **Data Analyst Agent**: Creates dashboards, generates insights, defines metrics
-
-### The Mission
-
-Starting with raw data sources (e.g., `bigquery-public-data.crypto_ethereum`), agents collaboratively:
-
-1. **Provision infrastructure** (lakehouse setup, container orchestration)
-2. **Ingest data** (load raw blockchain data into Iceberg tables)
-3. **Build pipelines** (transform raw data into analytics-ready models)
-4. **Create dashboards** (visualize key metrics and trends)
-5. **Generate insights** (identify patterns, anomalies, opportunities)
-
-All with **minimal human intervention**—humans define goals and validate results, but agents do the work.
-
-### The "Town Project" Structure
-
-AgenticDataTown uses a standardized directory structure that serves as the contract between agents:
-
-```
-/Town-Project/
-├── agent.md              # System architecture, key indexes
-├── Service/              # Infrastructure components (start/stop/health scripts)
-├── Artifacts/            # Tables, pipelines, metrics, dashboards (indexed)
-├── Workspace/            # Agent work logs, in-progress projects
-├── Specs/                # Task specifications & acceptance criteria
-├── Agents/               # Orchestrator & executor configs, memory, logs
-└── Skills/               # Versioned skill repository (database)
-```
-
-**This structure is critical**: It provides agents with a consistent interface to find services, access artifacts, check specs, and log work.
-
-**Example: agent.md (System Entry Point)**
-
-```markdown
-# AgenticDataTown System Architecture
-
-## Quick Start
-- Services: `cd Service/ && ./start_all.sh`
-- Check health: `./Service/*/health.sh`
-- View artifacts: `ls Artifacts/tables/`, `Artifacts/metrics/`
-
-## Core Commands
-- Start lakehouse: `Service/iceberg/start.sh`
-- Run pipeline: `Workspace/default/run_pipeline.sh`
-- Validate task: `python Specs/validation.py --task-id=<id>`
-
-## Key Indexes
-- All tables: `Artifacts/tables/registry.yaml`
-- All metrics: `Artifacts/metrics/definitions.yaml`
-- All agents: `Agents/*/config.yaml`
-```
-
-This single file gives agents everything they need to navigate the system.
-
-### Validation Loops
-
-Every task goes through a validation cycle:
-
-1. **Mayor assigns task** to appropriate executor agent
-2. **Executor performs work** (write pipeline, create table, etc.)
-3. **Specs define success criteria** (e.g., "pipeline must run in <5 minutes, produce >95% data quality score")
-4. **Validation agent checks output** against specs
-5. **Feedback loop**: If validation fails, executor retries with learnings
-6. **Success**: Artifact is published, skill is versioned and saved
-
-This ensures **quality control** while allowing agents to learn from failures.
-
-### Powered by Datus Agent Framework
-
-Under the hood, AgenticDataTown uses **Datus**, an open-source data engineering agent framework:
-
-- **Datus-CLI**: Engineers interact with agents via command line
-- **Datus Subagents**: Specialized agents for semantic modeling, metric generation, SQL analysis
-- **Context Engine**: Captures metadata, semantic models, metrics, reference SQL
-- **Knowledge Base**: Six modules (schema metadata, semantic models, metrics, reference SQL, external knowledge, platform docs)
-- **Continuous Learning**: Every query and feedback improves model accuracy
-
-**Key insight**: AgenticDataTown proves that agent-driven data stacks aren't science fiction—they're deployable today with the right framework.
-
-## How Roles Evolve in an Agentic World
-
-A common concern: **Will agents replace data engineers and analysts?**
-
-The answer is **no—roles evolve, they don't disappear**.
-
-![Role Evolution Diagram](/images/blog/role-evolution-diagram.png)
-*Figure 3: How data engineering and analyst roles evolve in an agentic world*
-
-### Data Engineers: From Pipeline Builders to Context Architects
-
-**Old Focus**: Writing ETL code, debugging pipelines, maintaining transformations
-
-**New Focus**:
-- **Architecture Design**: Structuring data for agent reasoning (semantic layers, metrics frameworks)
-- **Context Building**: Creating rich metadata, semantic models, business glossaries
-- **Governance**: Defining access policies, validation rules, quality standards
-- **Agent Orchestration**: Designing workflows, managing multi-agent systems
-
-**Example**: Instead of writing 50 similar SQL transformations, a data engineer builds a semantic model once. Agents then generate correct transformations based on that context.
-
-**Practical workflow with Datus**:
-
-```bash
-# Engineer creates semantic model once
-$ datus-cli --namespace production
-> /gen_semantic_model transactions
-
-# Datus generates YAML semantic model
-# semantic_models/transactions.yml created
-
-# Now agents can generate any transformation
-> "Calculate monthly revenue by region"
-
-# Agent uses semantic model to generate:
-SELECT 
-  region,
-  DATE_TRUNC('month', transaction_date) AS month,
-  SUM(amount) AS revenue
-FROM transactions
-WHERE status = 'completed'
-GROUP BY region, month
-ORDER BY month DESC, revenue DESC
-```
-
-The semantic model provides context agents need—no more hallucinating column names or business logic.
-
-### Data Analysts: From Query Writers to Hypothesis Directors
-
-**Old Focus**: Writing SQL, building dashboards, answering ad-hoc questions
-
-**New Focus**:
-- **Strategic Direction**: Defining business questions worth investigating
-- **Hypothesis Formulation**: Framing problems for agents to explore
-- **Result Validation**: Verifying agent-generated insights
-- **Domain Expertise**: Providing business context agents can't infer
-
-**Example**: An analyst asks, "Why did revenue drop 15% in Q2?" Agents explore data, identify root causes (specific product lines, customer segments, regions), and propose hypotheses. The analyst validates findings and decides next actions.
-
-**The future isn't "agents replace humans"—it's "agents amplify humans"**.
-
-## Getting Started: Building Your First Agentic Data Stack
-
-Ready to start? Here's a practical roadmap:
-
-![Implementation Roadmap](/images/blog/implementation-roadmap.png)
-*Figure 4: Four-phase implementation roadmap for agentic data stacks*
-
-### Phase 1: Establish Context Foundation (Weeks 1-4)
-
-**Goal**: Build the semantic layer agents need to reason about your data.
-
-**Actions**:
-1. **Catalog your metadata**: Document tables, columns, relationships
-2. **Define semantic models**: Map business concepts to database schemas
-3. **Capture reference SQL**: Save working queries with explanations
-4. **Build metrics definitions**: Standardize KPIs (revenue, churn, DAU, etc.)
-
-**Tools**: Use frameworks like Datus, dbt's semantic layer, or MetricFlow to structure this knowledge.
-
-**Success metric**: Agents can answer "What's the revenue for Q4?" without you writing SQL.
-
-### Phase 2: Deploy Domain-Specific Subagents (Weeks 5-8)
-
-**Goal**: Create specialized agents for high-frequency use cases.
-
-**Actions**:
-1. **Identify top 3-5 data domains** (e.g., sales, marketing, product)
-2. **Build scoped subagents** for each domain (limit to 5-10 tables per agent)
-3. **Add business rules** (e.g., "always exclude test users")
-4. **Deploy web chatbots** for analysts to self-serve
-
-**Success metric**: 50% reduction in ad-hoc SQL requests to your data team.
-
-### Phase 3: Implement Feedback Loops (Weeks 9-12)
-
-**Goal**: Enable continuous improvement through human feedback.
-
-**Actions**:
-1. **Add upvote/downvote** on agent responses
-2. **Capture corrections** when agents make mistakes
-3. **Log success stories** for working queries
-4. **Retrain or refine** agents based on feedback
-
-**Success metric**: Agent accuracy improves by 20% month-over-month.
-
-### Phase 4: Scale to Production Workflows (Months 4-6)
-
-**Goal**: Let agents handle production data operations with governance.
-
-**Actions**:
-1. **Define critical workflows** (daily pipelines, weekly reports)
-2. **Add validation gates** (data quality checks, approval flows)
-3. **Implement time travel** for safe experimentation
-4. **Set up observability** (logs, metrics, alerts)
-
-**Success metric**: 80% of routine pipelines managed by agents with <5% error rate.
-
-## Common Pitfalls to Avoid
-
-### 1. **Jumping Straight to Automation**
-
-Don't deploy agents without context. Agents operating on raw schemas hallucinate. Build semantic layers first.
-
-### 2. **No Human Oversight**
-
-Even advanced agents make mistakes. Always include validation gates and human approval for critical operations.
-
-### 3. **Ignoring Governance**
-
-Agents can access any data they're given. Implement role-based access control (RBAC) and audit logs from day one.
-
-### 4. **Static Agent Configurations**
-
-The best agentic systems evolve. Build feedback loops so agents improve over time.
-
-### 5. **Vendor Lock-In**
-
-Choose open, composable architectures over proprietary black boxes. Look for Apache 2.0-licensed frameworks and open table formats (Iceberg, Delta Lake).
-
-## The Future of Agentic Data Stacks
-
-Where is this headed? Here are emerging trends:
-
-### 1. **On-Prem Agentic Systems**
-
-Enterprises are pushing for private deployment of agent frameworks, avoiding cloud vendor lock-in. Expect small, fine-tuned models running on-premise with full data sovereignty.
-
-### 2. **Multi-Agent Collaboration**
-
-Beyond single agents, we'll see **agent teams** with specialized roles (similar to AgenticDataTown's mayor-executor model) collaborating on complex data projects.
-
-### 3. **Self-Evolving Skills**
-
-Agent skills will become versioned, shareable artifacts. Imagine a "skill marketplace" where data teams publish and download agent capabilities.
-
-### 4. **Agent-Native Data Formats**
-
-New table formats and semantic layers designed specifically for agent consumption. Think "JSON for agents" with rich metadata, versioning, and provenance baked in.
-
-### 5. **Regulatory Frameworks**
-
-As agents handle sensitive data, expect governance standards, compliance certifications, and audit frameworks tailored for agentic systems.
-
-## Join the Agentic Data Stack Community
-
-This space is evolving rapidly. We're a community of data engineers, analysts, and architects exploring how modern data stacks serve agents.
-
-**How to participate**:
-- **Follow** the [Agentic Data Stack LinkedIn page](#) and [Luma calendar](#)
-- **Submit a talk** via our [Call for Proposals (CFP)](#)—share your experience building, operating, or designing agentic data systems
-- **Learn** from past sessions and shared materials
-
-**We focus on**:
-- Agent-operated data workloads for data engineering and analysis
-- Architecture and system design for agents (not vendor pitches)
-- Real production practices from data platform teams
-- Patterns over products, systems over demos
-
-**Core values**: Vendor-neutral. Practice-driven. Architecture-first.
-
-## Conclusion: From Passive Platforms to Active Systems
-
-The shift to agentic data stacks isn't about replacing humans—it's about **rethinking how we build data systems**.
-
-**Modern data stack**: Passive platforms where humans query, transform, and analyze.  
-**Agentic data stack**: Active, reasoning systems where agents operate autonomously while humans architect and govern.
-
-The question isn't *whether* your data stack will become agentic—it's *when* and *how*. Early adopters are already seeing results:
-
-**Measured Impact**:
-- **50-80% reduction** in ad-hoc SQL requests to data teams
-- **70% faster** time-to-insight (minutes vs. days for common queries)
-- **Data teams refocused** on strategic work: 60% time on architecture vs. 20% before
-- **Agent accuracy improving**: 65% → 85% over 3 months with feedback loops
-- **Self-improving systems** that get smarter over time
-
-**Real-world validation**: A mid-sized e-commerce company deployed domain-specific subagents for sales, marketing, and product analytics. After 2 months:
-- Ad-hoc Slack requests to data team: **-73%** (from 120/week to 32/week)
-- Analyst self-service rate: **+200%** (30% → 90% of queries answered independently)
-- Data engineer time spent on repetitive SQL: **-85%** (40 hrs/week → 6 hrs/week)
-- Time reallocated to: Building semantic models, improving data quality, designing governance frameworks
-
-**The era of the agentic data stack is here**. The question is: Are you ready to evolve?
-
----
-
-*Want to see an agentic data stack in action? Check out [AgenticDataTown](#), a live experiment where AI agents autonomously build and operate a complete data infrastructure. Or explore [Datus](#), the open-source framework powering agentic data engineering.*
-
----
-
-**Keywords**: agentic data stack, building agentic data stack, traditional vs agentic data stack, autonomous data engineering, AI-powered data transformation, intelligent data systems, data quality for AI agents, agentic semantic layer, autonomous data pipelines, agent-driven data analytics
+[Subscribe to the biweekly digest](/newsletter) for developments and practical insights across data agents, business context and data infrastructure.
