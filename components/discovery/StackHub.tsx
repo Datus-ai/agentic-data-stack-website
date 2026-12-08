@@ -3,7 +3,7 @@ import FeedLinks from '@/components/FeedLinks';
 import {localPath,text,type Locale} from '@/lib/community';
 import {categories,projectCategorySlugs} from '@/lib/categories';
 import {categoryZh,componentZh} from '@/lib/zh-resources';
-import {getAllBlogPosts} from '@/lib/blog';
+import {getAllBlogPosts,getBlogPostBySlug} from '@/lib/blog';
 import {getTranslation} from '@/lib/translated-content';
 import {stackLayers,stackBlocks,categoryBlocks,articleBlocks,layersForBlocks} from '@/lib/stack-taxonomy';
 import {topicId,topicLabel} from '@/lib/content-topics';
@@ -14,6 +14,7 @@ import ToolSubmission from './ToolSubmission';
 import {semanticGuideMeta} from '@/components/resources/SemanticLayerGuide';
 import {catalogGuideMeta} from '@/components/resources/CatalogGuide';
 import {biGuideMeta} from '@/components/resources/AgenticBiGuide';
+import {memoryGuideMeta} from '@/components/resources/AgentMemoryGuide';
 export type HubKind='ecosystem'|'insights'|'resources';
 type Entry={id:string;title:string;description:string;href:string;blocks:string[];tags?:string[];layers?:string[];kind:string;date?:string;note?:string;categories?:string[];logo?:string;ontologyStatus?:OntologyMaturity};
 const labels={ecosystem:{en:'Tools directory',zh:'工具目录'},insights:{en:'Insights',zh:'动态与洞察'},resources:{en:'Resources',zh:'资源'}};
@@ -21,6 +22,8 @@ export default function StackHub({locale,kind}:{locale:Locale;kind:HubKind}) {
  const zh=locale==='zh';
  const hubPath=kind==='ecosystem'?'/agentic-data-tools':'/'+kind;
  const Heading=kind==='ecosystem'?'h3':'h2';
+ const introduction=kind==='resources'?getBlogPostBySlug('what-is-agentic-data-stack'):null;
+ const introductionTranslation=introduction&&zh?getTranslation('blog',introduction.slug):null;
  const types=kind==='ecosystem'?[['project',zh?'项目与工具':'Projects & tools']]:kind==='insights'?[['industry',zh?'行业动态':'Industry updates'],['practice',zh?'技术实践':'Practice'],['perspective',zh?'观点':'Perspectives'],['recap',zh?'活动回顾':'Event recaps']]:[['slides',zh?'演讲资料':'Slides'],['recording',zh?'活动回放':'Recordings'],['guide',zh?'指南与教程':'Guides'],['paper',zh?'论文':'Papers']];
  let entries:Entry[]=[];
  if(kind==='ecosystem') entries=categories.flatMap(c=>c.components.map(p=>({id:c.slug+'-'+p.slug,title:p.name,description:zh?(componentZh[p.slug]||p.description):p.description,href:localPath(`/resources/${c.slug}/${p.slug}`,locale),blocks:p.stackBlocks||categoryBlocks[c.slug]||[],layers:p.stackLayers||(c.slug==='graph-database'||c.slug==='scheduler'?['modern-data-stack']:undefined),kind:'project',categories:projectCategorySlugs(c,p),ontologyStatus:p.ontologyEvidence?.status,logo:p.logo||`/images/projects/${p.slug}.png`})));
@@ -31,9 +34,11 @@ export default function StackHub({locale,kind}:{locale:Locale;kind:HubKind}) {
  if(kind==='resources') entries=[
   {id:'hangzhou-slides',tags:['hangzhou'],title:zh?'杭州站完整演讲资料':'Hangzhou meetup slide collection',description:zh?'六场分享的完整 PDF 合集，通过表单申请邮件领取。':'The complete slide collection from six talks. Request the PDF by email.',href:localPath('/resources/events/hangzhou/2026',locale),blocks:['semantic-layer','data-context-store','agent-memory'],kind:'slides',note:zh?'PDF · 中文':'PDF · Chinese'},
   {id:'hangzhou-recording',tags:['hangzhou'],title:zh?'杭州 Meetup 完整回放':'Hangzhou meetup recording',description:zh?'观看本次活动的完整视频回放。':'Watch the full meetup recording.',href:localPath('/events/hangzhou/2026#recording',locale),blocks:['semantic-layer','data-context-store','agent-memory'],kind:'recording',note:zh?'视频 · 中文':'Video · Chinese'},
+  ...(introduction&&(!zh||introductionTranslation)?[{id:'stack-introduction',title:introductionTranslation?.title||introduction.frontmatter.title,description:introductionTranslation?.description||introduction.frontmatter.description,href:localPath('/blog/'+introduction.slug,locale),blocks:[],layers:stackLayers.map(layer=>layer.id),tags:['architecture','fundamentals'],kind:'guide'}]:[]),
   {id:'semantic-layer-guide',tags:['tool-selection','evaluation'],title:semanticGuideMeta[locale].title,description:semanticGuideMeta[locale].description,href:localPath('/resources/semantic-layer',locale)+'#semantic-guide-title',blocks:['semantic-layer'],kind:'guide'},
   {id:'catalog-service-guide',tags:['tool-selection','evaluation'],title:catalogGuideMeta[locale].title,description:catalogGuideMeta[locale].description,href:localPath('/resources/catalog-service',locale)+'#catalog-guide-title',blocks:['metadata','data-context-store'],kind:'guide'},
   {id:'agentic-bi-guide',tags:['tool-selection','evaluation'],title:biGuideMeta[locale].title,description:biGuideMeta[locale].description,href:localPath('/resources/bi-tools',locale)+'#bi-guide-title',blocks:['bi','data-analytic-agents'],kind:'guide'},
+  {id:'agent-memory-guide',title:memoryGuideMeta[locale].title,description:memoryGuideMeta[locale].description,href:localPath('/resources/agent-memory',locale)+'#memory-guide-title',blocks:['agent-memory','data-context-store'],tags:['architecture','evaluation'],kind:'guide'},
   {id:'evaluation-guide',tags:['architecture','evaluation'],title:zh?'Agent-ready 数据组件评估框架':'Agent-ready component evaluation framework',description:zh?'从开放接口到可靠执行，评估组件对 Agent 的支持。':'A practical framework for evaluating data components for agent workflows.',href:localPath('/blog/agentic-data-stack-evaluation-framework',locale),blocks:['quality-testing','agent-observability'],kind:'guide'},
   {id:'semantic-example',tags:['semantic-layer','interactive-example'],title:zh?'语义层交互示例：定义、SQL 与结果':'Semantic layer example: definitions, SQL & results',description:zh?'用样例数据检查时间口径、过滤与一对多关联，下载数据和当前定义。':'Inspect time dimensions, filters and one-to-many joins with sample data. Download the data and current definition.',href:localPath('/semantic-layer-example',locale),blocks:['semantic-layer','quality-testing'],kind:'guide',note:zh?'交互示例 · 无需注册':'Interactive example · No signup required'},
  ];
