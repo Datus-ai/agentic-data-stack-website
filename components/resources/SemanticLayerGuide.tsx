@@ -78,6 +78,7 @@ export default function SemanticLayerGuide({locale}:{locale:Locale}) {
     <dl className="bi-patterns">{roles.map(([title, description])=><div key={title}><dt>{title}</dt><dd>{description}</dd></div>)}</dl>
     <p>{zh?'这些能力可以在同一系统中组合。可进一步阅读':'These capabilities can work together. Explore the'} <a href={local('/resources/catalog-service')}>{zh?'数据目录指南':'data catalog guide'}</a>{zh?'、':' and '}<a href={local('/blog/datus-business-context-hangzhou')}>{zh?'业务上下文实践':'business-context practice'}</a>{zh?'。概念参考：':' for examples. Concept references: '}<Source href={sources.rag}>{zh?'RAG 原始论文':'original RAG paper'}</Source>{' · '}<Source href={sources.ontology}>W3C OWL 2 Primer</Source>{zh?'。':'.'}</p>
 
+    <p><a href={local('/resources/ontology#ontology-guide-title')}>{zh?'本体与语义层：比较关系建模、指标计算与约束校验':'Ontology vs semantic layer: compare relationship modeling, metric calculations and validation'}</a> →</p>
     <h3>{zh?'让一次分析请求留下完整依据':'Make an analytical request traceable'}</h3>
     <ol className="semantic-request-flow" aria-label={zh?'分析请求示意流程':'Illustrative analytical request flow'}>{(zh?[
       ['明确问题','确认需要的指标、时间与业务范围。'],['请求共享定义','选择受支持的指标、维度与过滤条件。'],['受控查询','通过已授权的接口与身份编译或执行。'],['返回证据','保留定义、查询、结果与数据时效。'],

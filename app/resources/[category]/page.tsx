@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import AgenticBiGuide, {biGuideMeta, BiGuideJump} from '@/components/resources/AgenticBiGuide';
 import CatalogGuide, {catalogGuideMeta, CatalogGuideJump} from '@/components/resources/CatalogGuide';
 import AgentMemoryGuide, {memoryGuideMeta, MemoryGuideJump} from '@/components/resources/AgentMemoryGuide';
+import OntologyGuide, {ontologyGuideMeta, OntologyGuideJump} from '@/components/resources/OntologyGuide';
 import SemanticLayerGuide, {semanticGuideMeta, SemanticGuideJump} from '@/components/resources/SemanticLayerGuide';
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category: slug } = await params;
   const category = getCategoryBySlug(slug);
   if (!category) return {};
-  const guideMeta = slug === 'bi-tools' ? biGuideMeta.en : slug === 'catalog-service' ? catalogGuideMeta.en : slug === 'semantic-layer' ? semanticGuideMeta.en : slug === 'agent-memory' ? memoryGuideMeta.en : undefined;
+  const guideMeta = slug === 'bi-tools' ? biGuideMeta.en : slug === 'catalog-service' ? catalogGuideMeta.en : slug === 'semantic-layer' ? semanticGuideMeta.en : slug === 'agent-memory' ? memoryGuideMeta.en : slug === 'ontology' ? ontologyGuideMeta.en : undefined;
 
   return {
     alternates: { canonical: `/resources/${slug}`, languages: { en: `/resources/${slug}`, "zh-CN": `/zh${`/resources/${slug}`}` } },
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: guideMeta?.description || category.description,
       type: "website",
     },
-    ...(['semantic-layer','agent-memory'].includes(slug) && guideMeta ? {twitter: {card: 'summary_large_image' as const, title: guideMeta.title, description: guideMeta.description}} : {}),
+    ...(['semantic-layer','agent-memory','ontology'].includes(slug) && guideMeta ? {twitter: {card: 'summary_large_image' as const, title: guideMeta.title, description: guideMeta.description}} : {}),
   };
 }
 
@@ -46,7 +47,7 @@ export default async function CategoryPage({ params }: Props) {
   const projects = getCategoryProjects(category);
   const overview = getCategoryOverview(slug);
   const resources = getResourcesByCategory(slug);
-  const guideMeta = slug === 'bi-tools' ? biGuideMeta.en : slug === 'catalog-service' ? catalogGuideMeta.en : slug === 'semantic-layer' ? semanticGuideMeta.en : slug === 'agent-memory' ? memoryGuideMeta.en : undefined;
+  const guideMeta = slug === 'bi-tools' ? biGuideMeta.en : slug === 'catalog-service' ? catalogGuideMeta.en : slug === 'semantic-layer' ? semanticGuideMeta.en : slug === 'agent-memory' ? memoryGuideMeta.en : slug === 'ontology' ? ontologyGuideMeta.en : undefined;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -76,12 +77,12 @@ export default async function CategoryPage({ params }: Props) {
           {/* Category Header */}
           <div className="mb-12 mt-6">
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              {slug === 'bi-tools' ? 'Agentic BI & Analytics Tools' : slug === 'catalog-service' ? catalogGuideMeta.en.heading : slug === 'semantic-layer' ? semanticGuideMeta.en.heading : slug === 'agent-memory' ? memoryGuideMeta.en.heading : category.title}
+              {slug === 'bi-tools' ? 'Agentic BI & Analytics Tools' : slug === 'catalog-service' ? catalogGuideMeta.en.heading : slug === 'semantic-layer' ? semanticGuideMeta.en.heading : slug === 'agent-memory' ? memoryGuideMeta.en.heading : slug === 'ontology' ? ontologyGuideMeta.en.heading : category.title}
             </h1>
             <p className="mt-4 max-w-3xl text-lg text-muted">
-              {slug === 'catalog-service' ? catalogGuideMeta.en.lead : slug === 'semantic-layer' ? semanticGuideMeta.en.lead : slug === 'agent-memory' ? memoryGuideMeta.en.lead : category.description}
+              {slug === 'catalog-service' ? catalogGuideMeta.en.lead : slug === 'semantic-layer' ? semanticGuideMeta.en.lead : slug === 'agent-memory' ? memoryGuideMeta.en.lead : slug === 'ontology' ? ontologyGuideMeta.en.lead : category.description}
             </p>
-            {overview && !['catalog-service','semantic-layer','agent-memory'].includes(slug) && (
+            {overview && !['catalog-service','semantic-layer','agent-memory','ontology'].includes(slug) && (
               <div className="mt-6 max-w-3xl text-muted leading-relaxed">
                 {overview.content.split("\n").filter(Boolean).map((p, i) => (
                   <p key={i} className="mt-3">
@@ -94,6 +95,7 @@ export default async function CategoryPage({ params }: Props) {
             {slug==='catalog-service'&&<CatalogGuideJump locale="en"/>}
             {slug==='semantic-layer'&&<SemanticGuideJump locale="en"/>}
             {slug==='agent-memory'&&<MemoryGuideJump locale="en"/>}
+            {slug==='ontology'&&<OntologyGuideJump locale="en"/>}
           </div>
 
           {/* Tools Section */}
@@ -178,6 +180,7 @@ export default async function CategoryPage({ params }: Props) {
         {slug === 'catalog-service' && <CatalogGuide locale="en"/>}
         {slug === 'semantic-layer' && <SemanticLayerGuide locale="en"/>}
         {slug === 'agent-memory' && <AgentMemoryGuide locale="en"/>}
+        {slug === 'ontology' && <OntologyGuide locale="en"/>}
       </main>
       <Footer />
     </>

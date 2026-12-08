@@ -391,7 +391,8 @@ ul.guidelines li::before{content:"";top:29px;width:10px;height:2px;background:va
 
 /* ---------- tool / category (resources) */
 .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.tool-card header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tool-card header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.tool-card header .chip{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .tool-card h3 a{text-decoration:none}
 .tool-card h3 a::after{content:"";position:absolute;inset:0}
 .tool-card .badges{margin-top:18px}
