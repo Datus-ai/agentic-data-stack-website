@@ -20,7 +20,7 @@ test('Data Agents capability review covers every canonical agent without duplica
  const all=categories.flatMap(c=>c.components);
  assert.equal(new Set(all.map(p=>p.slug)).size,all.length);
  assert.deepEqual(review.projects.map(p=>p.slug).sort(),agents.components.map(p=>p.slug).sort());
- assert.equal(review.newMemberships,17);
+ assert.equal(review.newMemberships,16);
  assert.equal(review.projects.reduce((sum,p)=>sum+p.addedCategories.length,0),review.newMemberships);
  for(const item of review.projects){
   const p=agents.components.find(p=>p.slug===item.slug);
@@ -68,5 +68,15 @@ test('multi-capability directory cards expose valid category, block and layer fi
    for(const block of p.stackBlocks){assert(stackBlocks.some(b=>b.id===block));assert(classes.includes('block-'+block));}
    for(const layer of p.stackLayers||layersForBlocks(p.stackBlocks))assert(classes.includes('layer-'+layer));
   }
+ }
+});
+
+test('TextQL has exactly the four approved capabilities with no sandbox or memory tags',()=>{
+ const p=agents.components.find(p=>p.slug==='textql');
+ assert.deepEqual(projectCategorySlugs(agents,p).sort(),['bi-tools','data-agents','ontology','semantic-layer']);
+ for(const excluded of ['agent-memory','agent-sandbox']){
+  assert(!p.stackBlocks.includes(excluded));
+  assert(!p.categoryDescriptions[excluded]);
+  assert(!getCategoryProjects(excluded).some(x=>x.component.slug==='textql'));
  }
 });

@@ -91,3 +91,20 @@ test('memsearch profile documents real CLI and Skills paths without claiming MCP
   assert(html.includes(prefix?'不依赖 MCP 服务':'rather than an MCP server'));
  }
 });
+
+test('talk-based material preserves attribution, bilingual explanations and the resource request gate',()=>{
+ for(const prefix of ['','zh/']){
+  const content=guide(read(prefix));
+  for(const route of ['speakers/zhang-chen','events/hangzhou/2026#recording','resources/events/hangzhou/2026','resources/agent-memory/memsearch'])assert(content.includes(`href="/${prefix}${route}"`),route);
+  assert(content.includes('https://arxiv.org/abs/2309.02427'));
+  for(const term of ['Semantic','Episodic','Procedural','Dreaming','RSI'])assert(content.includes(term),term);
+  for(const figure of ['agent-memory-paths','memsearch']){
+   assert(content.includes(`src="/images/events/hangzhou-2026/recap/${figure}.webp"`));
+   assert(content.includes(`href="/images/events/hangzhou-2026/recap/${figure}.webp"`));
+  }
+  assert.equal((content.match(/class="recap-slide-figure"/g)||[]).length,2);
+  for(const id of ['memory-types','memory-recall-consolidation','memory-memsearch-practice','memory-trace-improvement'])assert.equal((content.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
+  for(const term of prefix?['在线召回与离线整理','不等于用于计算指标','候选规则','回归评测','Zilliz Cloud']:['Online recall and offline consolidation','different role from the semantic layer','candidate rules','regression evaluation','Zilliz Cloud'])assert(content.includes(term),term);
+  assert(!content.includes('href="/downloads/hangzhou-2026-slides.pdf"'));
+ }
+});

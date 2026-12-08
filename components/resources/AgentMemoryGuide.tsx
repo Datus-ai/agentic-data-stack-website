@@ -17,6 +17,7 @@ export const memoryGuideMeta = {
   },
 };
 const sources = {
+  coala: 'https://arxiv.org/abs/2309.02427',
   concepts: 'https://docs.langchain.com/oss/python/concepts/memory',
   context: 'https://www.anthropic.com/research/effective-context-engineering-for-ai-agents',
   mem0: 'https://docs.mem0.ai/core-concepts/memory-operations/add',
@@ -32,6 +33,7 @@ export function MemoryGuideJump({locale}:{locale:Locale}) {
   const zh=locale==='zh';
   return <nav className="memory-guide-jump bi-guide-jump" aria-label={zh?'Agent Memory 指南导航':'Agent memory guide navigation'}>
     <a className="text-link" href="#memory-guide-title">{zh?'理解记忆的职责':'Understand memory’s role'} ↓</a>
+    <a className="text-link" href="#memory-recall-consolidation">{zh?'在线召回与离线整理':'Online recall and offline consolidation'} ↓</a>
     <a className="text-link" href="#memory-data-example">{zh?'查看数据分析案例':'See the data analysis example'} ↓</a>
     <a className="text-link" href="#memory-tool-paths">{zh?'对照工具与验证路径':'Compare tools and trial questions'} ↓</a>
   </nav>;
@@ -50,15 +52,13 @@ export default function AgentMemoryGuide({locale}:{locale:Locale}) {
     ['Semantic layers and business definitions','Expose reviewable metrics, dimensions, relationships and calculation rules.','Memory can retain a definition reference; resolve its current authorized version before calculating.'],
   ];
   const types=zh?[
-    ['当前任务上下文','例如本次分析的时间范围与待核对的数据集。先确认它是否只属于当前任务。'],
-    ['事实与偏好','例如用户偏好的周起始日。保留适用范围与来源，避免把一次性要求当成长期偏好。'],
-    ['任务经验','例如上次关联订单与明细时出现重复计数。保存检查步骤与证据，后续仍要验证。'],
-    ['流程与规则','例如分析结果发布前的复核流程。由负责人维护版本，并区分批准的流程和 Agent 推测。'],
+    ['语义记忆（Semantic Memory）','保留知识与事实。例如指标的定义引用、字段含义或项目约束；使用前仍需核对来源、版本与权限。'],
+    ['情景记忆（Episodic Memory）','保留过去任务中的经历。例如一次错误关联的查询、修复过程及结果，方便后续回查。'],
+    ['程序性记忆（Procedural Memory）','保留做事的方法。例如经审核的去重检查步骤或可复用 Skill；执行前检查适用条件。'],
   ]:[
-    ['Current task context','For example, this analysis’s date range and datasets awaiting review. Establish whether it belongs only to the current task.'],
-    ['Facts and preferences','For example, the user’s preferred week start. Retain scope and origin; a one-off request need not become a lasting preference.'],
-    ['Task experience','For example, a previous join duplicated order totals. Keep the check and evidence, then verify them again in the next task.'],
-    ['Procedures and rules','For example, review before publishing an analysis. Let an owner maintain versions and distinguish approved procedures from an agent’s guesses.'],
+    ['Semantic memory','Knowledge and facts: for example, metric references, field meanings or project constraints. Check their source, version and access before use.'],
+    ['Episodic memory','Past experience: for example, an incorrect join, its repair and the observed result, retained for later inspection.'],
+    ['Procedural memory','Ways to act: for example, reviewed deduplication steps or a reusable Skill. Check when the procedure applies before executing it.'],
   ];
   const flow=zh?[
     ['提出问题','分析员要求按周查看订单趋势，指定本次使用的时区。Agent 读取当前身份下可用的数据与定义。'],
@@ -89,6 +89,7 @@ export default function AgentMemoryGuide({locale}:{locale:Locale}) {
   return <section className="memory-agent-guide site-section" aria-labelledby="memory-guide-title"><div className="site-width">
     <h2 id="memory-guide-title">{zh?'如何为 Data Agent 设计可验证的记忆':'Design verifiable memory for a Data Agent'}</h2>
     <p>{zh?'一个实用起点是：只保存后续任务确实需要、能够说明来源并允许更新的上下文。保存更多内容之前，先确定它由谁提供、对谁可见，以及何时应当失效。':'A useful starting point is context that later tasks need, whose origin can be explained and whose contents can be corrected. Before retaining more, establish who supplied it, who may see it and when it should stop applying.'}</p>
+    <p>{zh?'本指南结合 ': 'This guide draws on '}<a href={local('/speakers/zhang-chen')}>{zh?'Zilliz 的张晨':'Zhang Chen from Zilliz'}</a>{zh?' 在 2026 年 11 月 28 日杭州 Meetup 的 Agent Memory 分享，并对照研究论文与项目官方文档。演讲中的架构思路用于组织下面的设计与验证步骤。':'’s Agent Memory talk at the November 28, 2026 Hangzhou Meetup, alongside research and official project documentation. The talk’s architecture provides a starting point for the design and validation steps below.'} <a href={local('/events/hangzhou/2026#recording')}>{zh?'观看活动回放（中文）':'Watch the event recording (Chinese)'}</a>{' · '}<a href={local('/resources/events/hangzhou/2026')}>{zh?'申请演讲资料':'Request the talk slides'}</a></p>
     <p>{zh?'LangChain 文档区分线程内状态与跨会话记忆，并讨论事实、经验和流程等记忆类型。下方把这些概念用于数据分析场景。':'LangChain distinguishes thread state from cross-session memory and discusses memories of facts, experience and procedures. The examples below apply those concepts to data analysis.'} <Source href={sources.concepts}>{zh?'记忆概念与范围':'Memory concepts and scope'}</Source></p>
 
     <h3 id="memory-boundaries">{zh?'记忆、RAG、检查点与语义层分别做什么？':'Memory, RAG, checkpoints and semantic layers'}</h3>
@@ -96,8 +97,19 @@ export default function AgentMemoryGuide({locale}:{locale:Locale}) {
     <div className="bi-table-wrap" tabIndex={0} role="region" aria-label={zh?'记忆与相关组件的职责对照，可横向滚动':'Memory responsibilities; scroll horizontally'}><table className="bi-comparison"><caption>{zh?'按职责拆分一个 Data Agent 工作流':'Responsibilities within a Data Agent workflow'}</caption><thead><tr>{(zh?['组件职责','适合保存或处理什么','需要另外验证什么']:['Responsibility','What it handles','What else to verify']).map(t=><th scope="col" key={t}>{t}</th>)}</tr></thead><tbody>{responsibilities.map(([title,description,boundary])=><tr key={title}><th scope="row">{title}</th><td>{description}</td><td>{boundary}</td></tr>)}</tbody></table></div>
     <p>{zh?'这些职责可以由同一产品承载，也可能分布在多个组件。Anthropic 的上下文工程文章讨论压缩与外部笔记等策略；保留内容之后，还需要决定本次推理实际读取哪些内容。':'One product can cover several responsibilities, or several components can cooperate. Anthropic discusses compaction and external notes as context-management strategies; retaining information still leaves a decision about what enters the next model request.'} <Source href={sources.context}>{zh?'上下文工程与外部笔记':'Context engineering and external notes'}</Source></p>
 
-    <h3>{zh?'先确定记忆的内容与生命周期':'Choose the contents and lifecycle first'}</h3>
+    <h3 id="memory-types">{zh?'用 CoALA 区分三类长期记忆':'Three long-term memory types in CoALA'}</h3>
+    <p>{zh?'CoALA 将短期工作记忆与长期记忆分开，并把长期记忆分为语义、情景和程序性记忆。张晨在演讲中用知识、经历和 Skill 解释这三类；下面把它们用于数据工作流。':'CoALA separates working memory from long-term semantic, episodic and procedural memory. Zhang Chen illustrates these as knowledge, experience and Skills; the examples below apply that distinction to data workflows.'} <Source href={sources.coala}>{zh?'CoALA 论文：Cognitive Architectures for Language Agents':'CoALA: Cognitive Architectures for Language Agents'}</Source></p>
     <dl className="bi-patterns">{types.map(([title,description])=><div key={title}><dt>{title}</dt><dd>{description}</dd></div>)}</dl>
+    <p>{zh?'这些分类描述内容的职责，不限定存储格式。文本笔记、结构化记录和关系图可以分别承载不同内容；“语义记忆”也不等于用于计算指标的“语义层”。':'These are roles for information, not prescribed storage formats. Notes, structured records and graphs can hold different kinds of content. Semantic memory also has a different role from the semantic layer used to calculate metrics.'}</p>
+
+    <h3 id="memory-recall-consolidation">{zh?'在线召回与离线整理：两条路径协作':'Online recall and offline consolidation'}</h3>
+    <p>{zh?'张晨把长期记忆的运行方式分为前台与后台：前台为当前任务找回有用内容，后台回看经历、修订和归并记忆，再经过评测发布。演讲用“Dreaming”概括这类后台整理。':'Zhang Chen presents two cooperating paths: foreground recall brings relevant context into the current task; background consolidation revisits experience, revises and merges notes, then evaluates the result before publication. The talk uses “Dreaming” for this background maintenance.'}</p>
+    <dl className="bi-patterns">
+      <div><dt>{zh?'在线：召回、执行、留下证据':'Online: recall, act and retain evidence'}</dt><dd>{zh?'根据当前问题检索相关偏好、任务经历或技能；需要时展开来源，再在当前权限下执行。把结果、版本和失败信息留作后续整理的输入。':'Retrieve relevant preferences, past tasks or procedures. Expand the source when needed, act with current permissions, and retain results, versions and failures for later review.'}</dd></div>
+      <div><dt>{zh?'离线：修订、归并、提炼与验收':'Offline: revise, merge, distill and validate'}</dt><dd>{zh?'按用户、项目与任务组织历史，更新已变化的事实，合并重复经历，提炼候选 Skill。保留原始轨迹的回查入口，验证收益后再发布新版本。':'Organize history by user, project and task; update changed facts, merge repeated experiences and propose reusable Skills. Keep links to original traces and validate improvements before releasing a revision.'}</dd></div>
+    </dl>
+    <figure className="recap-slide-figure"><a href="/images/events/hangzhou-2026/recap/agent-memory-paths.webp" target="_blank" rel="noopener noreferrer"><img src="/images/events/hangzhou-2026/recap/agent-memory-paths.webp" width="1920" height="1080" loading="lazy" alt={zh?'张晨演讲：长期记忆的在线召回与离线整理两条路径':'Zhang Chen’s slide showing foreground recall and background memory consolidation'}/></a><figcaption>{zh?'张晨 · Zilliz，杭州 Meetup 演讲，第 5 页（合集第 111 页）。':'Zhang Chen · Zilliz, Hangzhou Meetup, talk slide 5 (combined deck page 111). Original slide in Chinese.'}</figcaption></figure>
+    <p>{zh?'对 Data Agent，可以把“昨天的指标定义引用已经过期”交给后台整理，但本次查询的权限、当前指标版本与计算验证仍需在线核对。定时整理或写入向量索引本身不能证明 Agent 已经学会更好的策略。':'For a Data Agent, background work can identify an outdated metric reference, while the current query still needs permission, definition-version and calculation checks. A scheduled maintenance job or a vector-index write alone does not demonstrate a better agent policy.'}</p>
 
     <h3 id="memory-data-example">{zh?'案例：每周订单分析如何使用记忆':'Example: memory in a weekly orders analysis'}</h3>
     <p>{zh?'以下是虚构的设计案例，用于安排验证任务；不是任何工具的运行结果或性能评测。':'This fictional design scenario defines a trial. It is not a tool execution result or performance benchmark.'}</p>
@@ -113,6 +125,19 @@ export default function AgentMemoryGuide({locale}:{locale:Locale}) {
       <tr><th scope="row"><a href={local('/resources/agent-memory/letta')}>Letta</a></th><td>{zh?'当前 Agent SDK 文档描述以 Git 仓库保存 Agent 记忆，并区分每轮进入上下文的 system 目录与按需读取的其他文件。':'Current Agent SDK docs describe git-backed agent memory, separating the system directory included each turn from other files read on demand.'}<ul className="bi-source-links"><li><Source href={sources.letta}>{zh?'Agent SDK 记忆模型':'Agent SDK memory model'}</Source></li></ul></td><td>{zh?'哪类内容可以进入长期指令？共享记忆、文件变更和运行中的读取分别如何批准与追踪？':'Which content may become persistent instructions? How are shared memory, file changes and reads during a run approved and traced?'}</td></tr>
       <tr><th scope="row"><a href={local('/resources/agent-memory/zep')}>Zep / Graphiti</a></th><td>{zh?'Graphiti 文档描述随时间演变的上下文图，以及结合时间、文本、语义与图关系的检索。':'Graphiti documents evolving context graphs and retrieval combining time, text, semantic and graph signals.'}<ul className="bi-source-links"><li><Source href={sources.zep}>{zh?'Graphiti 架构概览':'Graphiti architecture overview'}</Source></li></ul></td><td>{zh?'把关系更新后，再询问现在与过去的状态。分别核对时间有效性、证据与访问范围；托管 Zep 和开源 Graphiti 的部署及权限要单独检查。':'Update a relationship, then ask about present and past states. Check validity times, evidence and access separately; verify managed Zep and open-source Graphiti deployment and permissions independently.'}</td></tr>
     </tbody></table></div>
+
+    <h3 id="memory-memsearch-practice">{zh?'杭州分享中的 memsearch：跨 Agent 复用项目经历':'memsearch in the Hangzhou talk: reuse project experience across agents'}</h3>
+    <p>{zh?'演讲用一个跨时间、跨 Agent 的例子说明按需召回：周一在 Claude Code 处理超时问题，把处理方法写入 Markdown；周五换到 Codex，再从相关片段展开笔记，必要时追溯原始会话。这里有三层需要分别维护：可读记忆文件、Milvus 检索索引，以及原始会话与执行轨迹。':'The talk illustrates recall across time and agents: address a timeout in Claude Code on Monday, retain the decision in Markdown, then recall it in Codex on Friday. Start with relevant fragments, expand the note and inspect the original conversation if needed. Maintain three distinct layers: readable memory files, the Milvus retrieval index, and original conversations and execution traces.'} <a href={local('/resources/agent-memory/memsearch')}>{zh?'查看 memsearch 的接入与官方资料':'Explore memsearch integrations and official references'} →</a></p>
+    <figure className="recap-slide-figure"><a href="/images/events/hangzhou-2026/recap/memsearch.webp" target="_blank" rel="noopener noreferrer"><img src="/images/events/hangzhou-2026/recap/memsearch.webp" width="1920" height="1080" loading="lazy" alt={zh?'memsearch 演讲示例：从 Markdown 片段展开上下文并回查原始会话':'memsearch talk example: recall a Markdown fragment, expand its context and inspect the original conversation'}/></a><figcaption>{zh?'张晨 · Zilliz，杭州 Meetup 演讲，第 15 页（合集第 121 页）。':'Zhang Chen · Zilliz, Hangzhou Meetup, talk slide 15 (combined deck page 121). Original slide in Chinese.'}</figcaption></figure>
+    <p>{zh?'张晨还讨论了底层存储与检索的选型：混合检索、时效与删除、多租户范围控制，以及用于后台整理的批量检索。这些是需要逐项评估的底座能力；演讲第 18 页（合集第 124 页）明确将部分按需检索能力标为 Zilliz Cloud，不能把这些能力全部视为 memsearch 或每种 Milvus 部署的默认功能。':'Zhang Chen also discusses storage and retrieval choices: hybrid search, freshness and deletion, tenant scoping, and batch retrieval for background work. Evaluate these individually. Talk slide 18 labels some on-demand retrieval capabilities as Zilliz Cloud features; they should not all be assumed to be defaults of memsearch or every Milvus deployment.'} <Source href="https://milvus.io/docs">{zh?'Milvus 官方文档':'Milvus documentation'}</Source></p>
+
+    <h3 id="memory-trace-improvement">{zh?'从执行轨迹提炼候选规则，再验证改进':'Distill candidate rules from traces, then validate improvements'}</h3>
+    <p>{zh?'在 RSI（Recursive Self-Improvement）的讨论中，张晨强调回看执行轨迹、筛选失败样例、对照成功路径，再修改规则或 Skill 并验证。用于数据工作流时，可以先把它落实为一个有版本、有审核的改进循环。':'In the discussion of RSI (Recursive Self-Improvement), Zhang Chen highlights reviewing execution traces, selecting failures, comparing successful paths and validating changes to rules or Skills. In a data workflow, start with a versioned improvement loop with explicit review.'}</p>
+    <dl className="bi-patterns">
+      <div><dt>{zh?'记录与对照':'Record and compare'}</dt><dd>{zh?'保留问题、工具调用、输入输出、数据与定义版本。把失败关联或错误口径与成功样例对照，定位适用条件。':'Retain the question, tool calls, inputs, outputs, data and definition versions. Compare a failed join or metric interpretation with successful cases to identify when a fix applies.'}</dd></div>
+      <div><dt>{zh?'生成候选，而非直接改生产':'Propose a candidate change'}</dt><dd>{zh?'把经验整理为候选检查规则、提示词或 Skill。保留证据与版本，涉及业务定义的修改交给负责人审核。':'Turn the lesson into a candidate check, prompt or Skill. Retain evidence and versions; ask the business owner to review changes to definitions.'}</dd></div>
+      <div><dt>{zh?'回归评测后再采用':'Adopt after regression evaluation'}</dt><dd>{zh?'同时运行原有成功样例与新增失败样例，检查正确性、权限边界、延迟和费用。无收益或引入回归的改动不发布，并保留回退路径。':'Run previous successful cases and the new failures. Check correctness, access boundaries, latency and cost; retain a rollback path and do not publish regressions or changes without benefit.'}</dd></div>
+    </dl>
 
     <h3 id="memory-validation">{zh?'用同一组任务验收记忆能力':'Validate memory with the same task set'}</h3>
     <ol className="bi-checks">{checks.map(([title,description])=><li key={title}><strong>{title}</strong><p>{description}</p></li>)}</ol>

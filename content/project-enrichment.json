@@ -1198,8 +1198,7 @@
     "categorySlugs": [
       "ontology",
       "semantic-layer",
-      "bi-tools",
-      "agent-sandbox"
+      "bi-tools"
     ],
     "categoryDescriptions": {
       "ontology": {
@@ -1213,18 +1212,13 @@
       "bi-tools": {
         "en": "Publish persistent Streamlit Data Apps and dashboards with interactive filters and refreshable analytical results.",
         "zh": "发布持久化的 Streamlit Data App 与仪表盘，支持交互筛选和可刷新分析结果。"
-      },
-      "agent-sandbox": {
-        "en": "Run your own agent loop against the Sandcastle API, with stateful Python, Bash, files and permission-scoped data access.",
-        "zh": "通过 Sandcastle API 运行自己的 Agent 循环，使用有状态 Python、Bash、文件和限定权限的数据访问。"
       }
     },
     "stackBlocks": [
       "data-analytic-agents",
       "semantic-layer",
       "ontology",
-      "bi",
-      "agent-sandbox"
+      "bi"
     ],
     "ontologyEvidence": {
       "reviewedAt": "2026-12-07",
