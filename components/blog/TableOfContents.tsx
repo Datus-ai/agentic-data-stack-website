@@ -9,7 +9,7 @@ interface Heading {
   level: number;
 }
 
-export default function TableOfContents({ content, maxLevel = 3 }: { content: string; maxLevel?: 2 | 3 }) {
+export default function TableOfContents({ content, maxLevel = 3, locale = "en" }: { content: string; maxLevel?: 2 | 3; locale?: "en" | "zh" }) {
   const [activeId, setActiveId] = useState<string>("");
   const headings = useMemo(() => content
       .split("\n")
@@ -46,9 +46,9 @@ export default function TableOfContents({ content, maxLevel = 3 }: { content: st
   if (headings.length < 3) return null;
 
   return (
-    <nav className="sticky top-28">
+    <nav className="toc sticky top-28" aria-label={locale === "zh" ? "本页目录" : "On this page"}>
       <h4 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted">
-        On this page
+        {locale === "zh" ? "本页目录" : "On this page"}
       </h4>
       <ul className="space-y-1 border-l border-card-border">
         {headings.map((h) => (

@@ -56,6 +56,7 @@ export const componentZh: Record<string, string> = {
   ...additionalComponentZh,
   dosi: "原生支持 Apache Ossie 的语义层，将统一指标编译为 SQL，并通过 CLI、MCP、REST 和 Python 服务 Agent。",
   evermind: "面向 AI Agent 的记忆基础设施，旗下 EverOS 提供跨会话、模型与平台的持久记忆。",
+  memsearch: "以 Markdown 保存记忆，结合 Milvus 混合检索，为编程 Agent 提供跨会话上下文。",
   mem0: "为 Agent 保存跨会话的用户记忆与上下文。",
   letta: "支持持久记忆和可编程上下文管理的有状态 Agent 平台。",
   e2b: "为 Agent 执行代码与使用工具提供隔离的云端环境。",

@@ -407,11 +407,12 @@ test('expanded bilingual editions organize exact update records by the changed c
   assert.equal(parse({categorySlug:'ontology'}).categorySlug,'ontology');
 });
 
-test('coverage review accounts for every canonical tool without manufacturing missing news', () => {
+test('coverage review accounts for its catalog snapshot without manufacturing news for later additions', () => {
   const review=JSON.parse(fs.readFileSync('content/november-2026-tool-coverage.json','utf8'));
-  const expected=categories.flatMap(c=>c.components.map(p=>`${c.slug}/${p.slug}`)).sort();
+  // Later additions are not retroactively claimed to have been researched for this digest.
+  const expected=categories.flatMap(c=>c.components.filter(p=>!p.reviewedAt||p.reviewedAt<=review.reviewedAt).map(p=>`${c.slug}/${p.slug}`)).sort();
   assert.deepEqual(review.projects.map(p=>p.projectId).sort(),expected);
-  assert.equal(new Set(review.projects.map(p=>p.projectId)).size,70);
+  assert.equal(new Set(review.projects.map(p=>p.projectId)).size,expected.length);
   const records=getAllUpdateRecords();
   for(const project of review.projects){
     const matches=records.filter(r=>r.projectIds.includes(project.projectId));

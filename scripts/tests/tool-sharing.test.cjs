@@ -33,7 +33,7 @@ test('all bilingual tool profiles preserve canonical titles and use specific OG/
   assert(png.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])));assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);assert(png.equals(exported));
   images.add(share.image);count++;
  }
- assert.equal(count,140);assert.equal(images.size,count);
+ assert.equal(count,categories.reduce((sum,c)=>sum+c.components.length,0)*2);assert.equal(images.size,count);
 });
 
 test('tool share controls reference the same localized profile, expose a copy fallback and route to the digest',()=>{

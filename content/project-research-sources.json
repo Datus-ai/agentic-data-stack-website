@@ -546,5 +546,24 @@
     "skillsVerified": true,
     "runtimeTested": false,
     "verificationNote": "Documentation review only. CLI examples were not installed or executed against a Metabase instance."
+  },
+  "memsearch": {
+    "reviewedAt": "2026-12-08",
+    "sourceUrls": [
+      "https://zilliztech.github.io/memsearch/",
+      "https://zilliztech.github.io/memsearch/architecture/",
+      "https://zilliztech.github.io/memsearch/cli/",
+      "https://zilliztech.github.io/memsearch/python-api/",
+      "https://zilliztech.github.io/memsearch/platforms/claude-code/",
+      "https://github.com/zilliztech/memsearch",
+      "https://zilliztech.github.io/memsearch/getting-started/",
+      "https://github.com/zilliztech/memsearch/blob/main/plugins/claude-code/skills/memory-recall/SKILL.md"
+    ],
+    "sourceCommit": "6ef243fef79ab4c6c750219e9d996e2a7bd9c2c5",
+    "logoSourceUrl": "https://github.com/zilliztech/memsearch/blob/main/assets/logo-icon.jpg",
+    "mcpRole": "unverified",
+    "cliVerified": true,
+    "skillsVerified": true,
+    "runtimeTested": false
   }
 }

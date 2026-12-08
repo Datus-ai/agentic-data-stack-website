@@ -1,6 +1,10 @@
+import BlogSubscribeBox from '@/components/blog/BlogSubscribeBox';
+import TableOfContents from '@/components/blog/TableOfContents';
+import {expandUpdateReferences} from '@/lib/update-records';
 import ProjectDetail from '@/components/resources/ProjectDetail';
 import AgenticBiGuide, {biGuideMeta, BiGuideJump} from '@/components/resources/AgenticBiGuide';
 import CatalogGuide, {catalogGuideMeta, CatalogGuideJump} from '@/components/resources/CatalogGuide';
+import AgentMemoryGuide, {memoryGuideMeta, MemoryGuideJump} from '@/components/resources/AgentMemoryGuide';
 import SemanticLayerGuide, {semanticGuideMeta, SemanticGuideJump} from '@/components/resources/SemanticLayerGuide';
 import StackHub from '@/components/discovery/StackHub';
 import {EventResourceCard} from "./EventRecapContent";
@@ -43,6 +47,7 @@ export function chineseTitle(slug: string[]) {
     if(slug[1]==='bi-tools' && slug.length===2) return biGuideMeta.zh;
     if(slug[1]==='catalog-service' && slug.length===2) return catalogGuideMeta.zh;
     if(slug[1]==='semantic-layer' && slug.length===2) return semanticGuideMeta.zh;
+    if(slug[1]==='agent-memory' && slug.length===2) return memoryGuideMeta.zh;
     const c = categories.find((c) => c.slug === slug[1]);
     const t = c?.components.find((t) => t.slug === slug[2]);
     return t
@@ -86,10 +91,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
         temporalCoverage: `${post.frontmatter.coverageStart}/${post.frontmatter.coverageEnd}`,
       } : {}),
     };
-    return (
-      <Shell locale="zh">
-        {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />}
-        <article className="site-width translated-article">
+    const articleBody = <>
           <Link href={section === "blog" ? "/zh/insights" : "/zh/newsletter"} className="text-link">
             ← {section === "blog" ? "全部文章" : "全部期刊"}
           </Link>
@@ -98,6 +100,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
           </p>
           <h1>{translation.title}</h1>
           <p className="hero-copy">{translation.description}</p>
+          {post && <div className="blog-subscribe-mobile"><BlogSubscribeBox locale="zh" /></div>}
           <div className="prose  prose-lg max-w-none prose-headings:tracking-tight prose-p:text-muted prose-li:text-muted prose-a:text-violet-300 prose-pre:bg-card-bg prose-img:rounded-xl prose-table:text-sm">
             <MDXRemote
               source={translation.content}
@@ -115,6 +118,12 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
           <Link className="text-link block-link" href={`/${section}/${key}`}>
             查看英文原文 →
           </Link>
+    </>;
+    return (
+      <Shell locale="zh">
+        {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />}
+        <article className={post?"site-width translated-article has-toc blog-with-subscribe":"site-width translated-article"}>
+          {post?<><div className="article-main">{articleBody}</div><aside className="blog-sidebar"><TableOfContents content={expandUpdateReferences(translation.content,'zh')} maxLevel={digest?2:3} locale="zh"/><BlogSubscribeBox locale="zh"/></aside></>:articleBody}
         </article>
       </Shell>
     );
@@ -133,18 +142,19 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
         <p className="eyebrow">RESOURCE HUB</p>
         <h1>
           {category
-            ? (key==='bi-tools'?'Agentic BI 与分析工具':key==='catalog-service'?catalogGuideMeta.zh.heading:key==='semantic-layer'?semanticGuideMeta.zh.heading:categoryZh[category.slug].title)
+            ? (key==='bi-tools'?'Agentic BI 与分析工具':key==='catalog-service'?catalogGuideMeta.zh.heading:key==='semantic-layer'?semanticGuideMeta.zh.heading:key==='agent-memory'?memoryGuideMeta.zh.heading:categoryZh[category.slug].title)
             : "探索 Agent-ready\n数据技术栈。"}
         </h1>
         <p className="hero-copy">
           {category
-            ? (key==='catalog-service'?catalogGuideMeta.zh.lead:key==='semantic-layer'?semanticGuideMeta.zh.lead:categoryZh[category.slug].description)
+            ? (key==='catalog-service'?catalogGuideMeta.zh.lead:key==='semantic-layer'?semanticGuideMeta.zh.lead:key==='agent-memory'?memoryGuideMeta.zh.lead:categoryZh[category.slug].description)
             : "从目录、湖表、计算与语义层，到 Data Agent 与图数据库，了解数据组件及其 MCP、CLI 和 Skills 能力。"}
         </p>
       </section>
       {key==='bi-tools'&&<div className="site-width"><BiGuideJump locale="zh"/></div>}
       {key==='catalog-service'&&<div className="site-width"><CatalogGuideJump locale="zh"/></div>}
       {key==='semantic-layer'&&<div className="site-width"><SemanticGuideJump locale="zh"/></div>}
+      {key==='agent-memory'&&<div className="site-width"><MemoryGuideJump locale="zh"/></div>}
       <section className="site-section">
         <div className="site-width topic-grid">
           {category
@@ -179,6 +189,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
       {key==='bi-tools'&&<AgenticBiGuide locale="zh"/>}
       {key==='catalog-service'&&<CatalogGuide locale="zh"/>}
       {key==='semantic-layer'&&<SemanticLayerGuide locale="zh"/>}
+      {key==='agent-memory'&&<AgentMemoryGuide locale="zh"/>}
     </Shell>
   );
 }

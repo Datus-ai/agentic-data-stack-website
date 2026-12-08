@@ -115,8 +115,8 @@ test('content topics filter independently of broad Stack layers and combine with
  a.fields.tag.value='';a.fields.type.value='';a.events.reset();assert(a.cards.every(c=>!c.hidden));
  for(const prefix of ['','zh/'])for(const kind of ['insights','resources']){
   const html=fs.readFileSync(`out/${prefix}${kind}.html`,'utf8');
-  assert(html.includes('discovery-topic-nav'));
-  assert(html.includes('?tag=evaluation'));
+  assert(!html.includes('discovery-topic-nav'),'Topic controls do not have duplicate navigation');
+  assert(html.includes('value="evaluation"'));
   assert(html.includes('tag-evaluation'));
   assert(html.includes('name="tag"'));
   assert(html.includes('Data Agent'));

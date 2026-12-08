@@ -84,6 +84,10 @@ export const toolLearningPaths: Record<string, ToolLearningLink[]> = {
     description: { en: 'The November 16–30 digest separates Skills guidance, tool access, authentication and enforced permissions.', zh: '11 月 16–30 日简报区分 Skills 指导、工具访问、身份认证与实际执行的权限。' },
   }],
   'agent-memory': [{
+    href: '/resources/agent-memory#memory-guide-title',
+    title: { en: 'Design memory for data workflows', zh: '设计数据工作流中的记忆' },
+    description: { en: 'Compare memory, retrieval and checkpoints, then test freshness, isolation and correction in a data analysis task.', zh: '区分记忆、检索与检查点，再用数据分析任务验证时效、隔离与纠错。' },
+  }, {
     href: memoryDigest,
     title: { en: 'Read about memory and persistent context', zh: '阅读记忆与持久上下文进展' },
     description: { en: 'The November 1–15 digest explores persistent memory and the boundaries of long-running agent work.', zh: '11 月 1–15 日简报关注持久记忆与长时 Agent 任务的边界。' },
