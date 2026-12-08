@@ -17,6 +17,7 @@ NEWSLETTER = json.load(open(os.path.join(HERE, '..', '..', 'content', 'newslette
 BUTTONDOWN_USERNAME = NEWSLETTER['buttondownUsername']
 SEMANTIC_EXAMPLE_VERSION = sha256(b''.join(open(os.path.join(HERE, '..', '..', 'public', f), 'rb').read() for f in ('semantic-layer-example.mjs', 'semantic-layer-example-model.mjs'))).hexdigest()[:12]
 ANALYTICS = json.load(open(os.path.join(HERE, '..', '..', 'content', 'analytics-settings.json'), encoding='utf-8'))
+CARD_TAGS_VERSION = sha256(open(os.path.join(HERE, '..', '..', 'public', 'card-tag-overflow.js'), 'rb').read()).hexdigest()[:12]
 COMPARISON_VERSION = sha256(open(os.path.join(HERE, '..', '..', 'public', 'tool-comparison.js'), 'rb').read()).hexdigest()[:12]
 ANALYTICS_VERSION = sha256(open(os.path.join(HERE, '..', '..', 'public', 'analytics.js'), 'rb').read()).hexdigest()[:12]
 ASSET_VERSION = sha256(b''.join(open(os.path.join(HERE, 'assets', f), 'rb').read() for f in ('site.css', 'site.js')) + open(os.path.join(HERE, '..', '..', 'app', 'globals.css'), 'rb').read()).hexdigest()[:12]
@@ -210,6 +211,7 @@ def page(rel, title, meta, body, body_cls=''):
 <script src="/assets/local-overrides.js?v={ASSET_VERSION}" defer></script>
 {semantic_module}
 {f'<script src="/tool-comparison.js?v={COMPARISON_VERSION}" defer></script>' if strip_loc(rel) == 'compare-tools.html' else ''}
+{f'<script src="/card-tag-overflow.js?v={CARD_TAGS_VERSION}" defer></script>' if strip_loc(rel) in ('insights.html', 'blog.html') else ''}
 </body>
 </html>
 '''
@@ -798,7 +800,7 @@ def build():
         if os.path.isdir(os.path.join(SRC, directory)):
             shutil.copytree(os.path.join(SRC, directory), os.path.join(OUT, directory))
     # Keep root IndexNow verification files in the final designer export.
-    for f in ('CNAME', 'robots.txt', 'sitemap.xml', 'preview.py', 'analytics.js', 'tool-comparison.js',
+    for f in ('CNAME', 'robots.txt', 'sitemap.xml', 'preview.py', 'analytics.js', 'tool-comparison.js', 'card-tag-overflow.js',
               '8fab83347c1146fc8b954570c1038852.txt',
               'b3220edf429b4387b6f0cae51866a4a7.txt'):
         if os.path.exists(os.path.join(SRC, f)): shutil.copy(os.path.join(SRC, f), os.path.join(OUT, f))
