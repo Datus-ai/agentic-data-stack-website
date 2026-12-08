@@ -51,6 +51,8 @@ Modern Data Stack 提供构件，Agentic Data Stack 让机器能够可靠地操�
 - 新 Agent 首次成功所需时间：少于一天。
 - Skill 复用率：超过 60% 的任务使用已有 Skill。
 
+[使用评估工作表](/zh/blog/agentic-data-stack-evaluation-framework#下载评估工作表)，记录具体部署、验证证据与后续行动。
+
 ### 为什么系统对人可靠，Agent 却频繁遇到困难？
 
 人可以凭直觉消除歧义、询问同事并操作图形界面。Agent 更依赖[目录服务](/zh/resources/catalog-service)和[语义层](/zh/resources/semantic-layer)提供的结构化契约。

@@ -48,7 +48,7 @@ The MDS gave us the building blocks. The Agentic Data Stack makes those blocks *
 
 ### Q: How do I measure agent-readiness quantitatively?
 
-**A**: Track these metrics over 20 missions:
+**A**: Track these metrics over 20 missions. Set acceptance criteria for your own workload and risk tolerance; the values below are suggested starting points:
 
 - **Mission completion rate** (target: >85%)
 - **Human interventions per mission** (target: <2)
@@ -56,6 +56,8 @@ The MDS gave us the building blocks. The Agentic Data Stack makes those blocks *
 - **Cost-per-mission trend** (target: -50% from mission 1 to mission 20)
 - **Time to first success** for new agents (target: <1 day)
 - **Skill reuse rate** (target: >60% of missions use existing skills)
+
+[Use the evaluation worksheet](/blog/agentic-data-stack-evaluation-framework#download-the-evaluation-worksheet) to record your deployment, test evidence and follow-up actions.
 
 ### Q: Our system is reliable for humans but agents struggle. Why?
 
