@@ -1,3 +1,6 @@
+import BlogSubscribeBox from '@/components/blog/BlogSubscribeBox';
+import TableOfContents from '@/components/blog/TableOfContents';
+import {expandUpdateReferences} from '@/lib/update-records';
 import ProjectDetail from '@/components/resources/ProjectDetail';
 import AgenticBiGuide, {biGuideMeta, BiGuideJump} from '@/components/resources/AgenticBiGuide';
 import CatalogGuide, {catalogGuideMeta, CatalogGuideJump} from '@/components/resources/CatalogGuide';
@@ -86,10 +89,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
         temporalCoverage: `${post.frontmatter.coverageStart}/${post.frontmatter.coverageEnd}`,
       } : {}),
     };
-    return (
-      <Shell locale="zh">
-        {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />}
-        <article className="site-width translated-article">
+    const articleBody = <>
           <Link href={section === "blog" ? "/zh/insights" : "/zh/newsletter"} className="text-link">
             ← {section === "blog" ? "全部文章" : "全部期刊"}
           </Link>
@@ -98,6 +98,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
           </p>
           <h1>{translation.title}</h1>
           <p className="hero-copy">{translation.description}</p>
+          {post && <div className="blog-subscribe-mobile"><BlogSubscribeBox locale="zh" /></div>}
           <div className="prose  prose-lg max-w-none prose-headings:tracking-tight prose-p:text-muted prose-li:text-muted prose-a:text-violet-300 prose-pre:bg-card-bg prose-img:rounded-xl prose-table:text-sm">
             <MDXRemote
               source={translation.content}
@@ -115,6 +116,12 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
           <Link className="text-link block-link" href={`/${section}/${key}`}>
             查看英文原文 →
           </Link>
+    </>;
+    return (
+      <Shell locale="zh">
+        {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />}
+        <article className={post?"site-width translated-article has-toc blog-with-subscribe":"site-width translated-article"}>
+          {post?<><div className="article-main">{articleBody}</div><aside className="blog-sidebar"><TableOfContents content={expandUpdateReferences(translation.content,'zh')} maxLevel={digest?2:3} locale="zh"/><BlogSubscribeBox locale="zh"/></aside></>:articleBody}
         </article>
       </Shell>
     );

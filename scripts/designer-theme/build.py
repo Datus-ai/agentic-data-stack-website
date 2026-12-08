@@ -688,6 +688,12 @@ def en_article(rel, root, kind):
     if aside:   # the prototype fills this list in the browser ("On this page"); build it here from the article headings
         toc = [(a.t(), a.attrs.get('href')) for a in aside.find_all('a') if (a.attrs.get('href') or '').startswith('#')]
         if not toc and prose is not None: toc = [(h.t(), '#' + h.attrs['id']) for h in prose.find_all('h2') if h.attrs.get('id')]
+        if toc and prose is not None:
+            # Keep the sidebar's depth while using the IDs actually rendered by MDX.
+            headings = [h for h in prose.find_all() if h.tag in ('h2', 'h3') and h.attrs.get('id')]
+            rendered_ids = {'#' + h.attrs['id'] for h in headings}
+            targets = {h.t(): '#' + h.attrs['id'] for h in headings}
+            toc = [(label, href if href in rendered_ids else targets.get(label, href)) for label, href in toc]
     byline = ''
     if kind == 'post':
         names = [t for t in after if not re.match(r'^[A-Z]$', t)]
@@ -695,15 +701,23 @@ def en_article(rel, root, kind):
         head_tags = ''
     else:
         head_tags = tags_html(after)
-    out = [f'<article class="site-width translated-article{" has-toc" if toc else ""}"><div class="article-main">',
+    early_box = art.find('section', 'blog-subscribe-box') if kind == 'post' else None
+    early_html = early_box.outer_html() if early_box else ''
+    out = [f'<article class="site-width translated-article{" has-toc" if toc or early_box else ""}"><div class="article-main">',
            f'<a class="text-link" href="{E(crumb.attrs["href"])}"><span class="arr" aria-hidden="true">←</span>{E(crumb.t())}</a>',
            f'<p class="eyebrow spaced">{"".join(f"<span>{E(m)}</span>" for m in meta)}</p><h1>{E(h1.t())}</h1><p class="hero-copy">{E(lead.t())}</p>{byline}{head_tags}',
+           (f'<div class="blog-subscribe-mobile">{early_html}</div>' if early_box else ''),
            f'<div class="prose">{prose_html(prose)}</div>', tags_html(tail_tags)]
     if back: out.append(f'<a class="text-link back-link" href="{E(back.attrs["href"])}">{E(back.t())}</a>')
     sbox = next((d for d in main.find_all('div', pred=lambda n: n.has('rounded-2xl')) if d.find('form')), None)
     if sbox: out.append(subscribe_card_from(sbox, 'en'))
     out.append('</div>')
-    if toc: out.append('<aside class="toc" aria-label="On this page"><p class="eyebrow">ON THIS PAGE</p><ol>' + ''.join(f'<li><a href="{E(h)}">{E(t)}</a></li>' for t, h in toc) + '</ol></aside>')
+    if early_box:
+        out.append('<aside class="blog-sidebar">')
+        if toc: out.append('<nav class="toc" aria-label="On this page"><p class="eyebrow">ON THIS PAGE</p><ol>' + ''.join(f'<li><a href="{E(h)}">{E(t)}</a></li>' for t, h in toc) + '</ol></nav>')
+        out.append(early_html + '</aside>')
+    elif toc:
+        out.append('<aside class="toc" aria-label="On this page"><p class="eyebrow">ON THIS PAGE</p><ol>' + ''.join(f'<li><a href="{E(h)}">{E(t)}</a></li>' for t, h in toc) + '</ol></aside>')
     out.append('</article>'); return wrap_main(''.join(out))
 
 def en_newsletter(rel, root):
