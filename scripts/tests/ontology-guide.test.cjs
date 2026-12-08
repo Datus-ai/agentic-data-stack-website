@@ -46,6 +46,12 @@ test('both languages include comparison, traceable example, validation distincti
     }
     for (const source of ['https://www.w3.org/TR/skos-primer/', 'https://www.w3.org/TR/owl2-overview/', 'https://www.w3.org/TR/shacl/', 'https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl']) assert(guide.includes(`href="${source}"`));
     assert(guide.includes('paid_by'));
+    assert(guide.includes('received_by'));
+    assert(guide.includes('ontology-relationship-figure'));
+    const graph = guide.match(/<svg class="ontology-relationship-svg"[\s\S]*?<\/svg>/)[0];
+    assert(graph.includes('<title') && graph.includes('<desc'));
+    for (const type of ['Customer', 'OrderLine', 'Product']) assert(graph.includes(type));
+    assert.equal((guide.match(/class="ontology-step-graphic"/g) || []).length, 4);
     assert(guide.includes(prefix ? '这是虚构的建模任务' : 'This is a fictional modeling task'));
     assert(guide.includes(prefix ? '推理与约束校验需要分别验证' : 'Test reasoning and constraint validation separately'));
     assert(guide.includes(prefix ? 'Released 或 Experimental 不等于 GA' : 'Released or Experimental does not mean GA'));

@@ -1,5 +1,6 @@
 import SubscribeForm from '@/components/newsletter/SubscribeForm';
 import {localPath, type Locale} from '@/lib/community';
+import {OntologyRelationships, OntologyStepGraphic} from './OntologyExampleGraphics';
 
 export const ontologyGuideMeta = {
   en: {
@@ -65,7 +66,8 @@ export default function OntologyGuide({locale}: {locale: Locale}) {
 
     <h3 id="ontology-example">{zh ? '示例：按付款客户查看已完成订单的净收入' : 'Example: net revenue from completed orders, by paying customer'}</h3>
     <p>{zh ? '这是虚构的建模任务。假设一笔订单由一个客户付款、另一个客户收货，而且包含多条订单行。一次分析需要同时回答下面四个问题。' : 'This is a fictional modeling task. An order is paid by one customer, received by another and contains several order lines. The analysis needs four connected decisions.'}</p>
-    <ol className="semantic-request-flow" aria-label={zh ? '业务概念到分析执行的示例流程' : 'Illustrative flow from business concepts to analytical execution'}>{(zh ? [
+    <OntologyRelationships locale={locale}/>
+    <ol className="semantic-request-flow ontology-illustrated-flow" aria-label={zh ? '业务概念到分析执行的示例流程' : 'Illustrative flow from business concepts to analytical execution'}>{(zh ? [
       ['选择业务关系', '明确使用 Order → paid_by → Customer，避免把收货方当成付款方。'],
       ['映射实际数据', '确认客户标识和付款关系对应的源字段，以及订单与订单行的关联。'],
       ['应用计算定义', '明确净收入、完成状态、退款、币种、时间与汇总粒度，避免订单行重复放大金额。'],
@@ -75,7 +77,7 @@ export default function OntologyGuide({locale}: {locale: Locale}) {
       ['Map to actual data', 'Resolve customer IDs and the payer relationship to source fields, including order-to-line joins.'],
       ['Apply calculation rules', 'Define net revenue, completion, refunds, currency, time and aggregation grain; avoid line-item fan-out.'],
       ['Execute with evidence', 'Query with an authorized identity and return definitions, mappings, filters and actual results.'],
-    ]).map(([title, description]) => <li key={title}><strong>{title}</strong><span>{description}</span></li>)}</ol>
+    ]).map(([title, description], index) => <li key={title}><OntologyStepGraphic step={index} locale={locale}/><strong>{title}</strong><span>{description}</span></li>)}</ol>
     <p>{zh ? '将这些步骤落实到一个或多个组件。选型时要求候选方案展示实际采用的关系与计算规则，而不是只展示一张概念图。' : 'Implement these steps in one or several components. Ask each candidate to expose the relationships and calculation rules actually used, alongside its concept diagram.'} <a href={local('/semantic-layer-example')}>{zh ? '用交互示例检查关联与重复计数' : 'Inspect joins and double counting in the interactive example'} →</a></p>
 
     <h3>{zh ? '推理与约束校验需要分别验证' : 'Test reasoning and constraint validation separately'}</h3>
