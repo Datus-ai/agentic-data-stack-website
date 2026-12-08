@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/newsletter",
     "/resources",
     "/agentic-data-tools",
+    "/compare-tools",
     "/stack",
     "/insights",
     "/semantic-layer-example",
