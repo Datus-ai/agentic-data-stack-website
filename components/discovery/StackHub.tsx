@@ -15,6 +15,7 @@ import {semanticGuideMeta} from '@/components/resources/SemanticLayerGuide';
 import {catalogGuideMeta} from '@/components/resources/CatalogGuide';
 import {biGuideMeta} from '@/components/resources/AgenticBiGuide';
 import {memoryGuideMeta} from '@/components/resources/AgentMemoryGuide';
+import {ontologyGuideMeta} from '@/components/resources/OntologyGuide';
 export type HubKind='ecosystem'|'insights'|'resources';
 type Entry={id:string;title:string;description:string;href:string;blocks:string[];tags?:string[];layers?:string[];kind:string;date?:string;note?:string;categories?:string[];logo?:string;ontologyStatus?:OntologyMaturity};
 const labels={ecosystem:{en:'Tools directory',zh:'工具目录'},insights:{en:'Insights',zh:'动态与洞察'},resources:{en:'Resources',zh:'资源'}};
@@ -36,6 +37,7 @@ export default function StackHub({locale,kind}:{locale:Locale;kind:HubKind}) {
   {id:'hangzhou-recording',tags:['hangzhou'],title:zh?'杭州 Meetup 完整回放':'Hangzhou meetup recording',description:zh?'观看本次活动的完整视频回放。':'Watch the full meetup recording.',href:localPath('/events/hangzhou/2026#recording',locale),blocks:['semantic-layer','data-context-store','agent-memory'],kind:'recording',note:zh?'视频 · 中文':'Video · Chinese'},
   ...(introduction&&(!zh||introductionTranslation)?[{id:'stack-introduction',title:introductionTranslation?.title||introduction.frontmatter.title,description:introductionTranslation?.description||introduction.frontmatter.description,href:localPath('/blog/'+introduction.slug,locale),blocks:[],layers:stackLayers.map(layer=>layer.id),tags:['architecture','fundamentals'],kind:'guide'}]:[]),
   {id:'semantic-layer-guide',tags:['tool-selection','evaluation'],title:semanticGuideMeta[locale].title,description:semanticGuideMeta[locale].description,href:localPath('/resources/semantic-layer',locale)+'#semantic-guide-title',blocks:['semantic-layer'],kind:'guide'},
+  {id:'ontology-guide',tags:['ontology','tool-selection','evaluation'],title:ontologyGuideMeta[locale].title,description:ontologyGuideMeta[locale].description,href:localPath('/resources/ontology',locale)+'#ontology-guide-title',blocks:['ontology','semantic-layer'],kind:'guide'},
   {id:'catalog-service-guide',tags:['tool-selection','evaluation'],title:catalogGuideMeta[locale].title,description:catalogGuideMeta[locale].description,href:localPath('/resources/catalog-service',locale)+'#catalog-guide-title',blocks:['metadata','data-context-store'],kind:'guide'},
   {id:'agentic-bi-guide',tags:['tool-selection','evaluation'],title:biGuideMeta[locale].title,description:biGuideMeta[locale].description,href:localPath('/resources/bi-tools',locale)+'#bi-guide-title',blocks:['bi','data-analytic-agents'],kind:'guide'},
   {id:'agent-memory-guide',title:memoryGuideMeta[locale].title,description:memoryGuideMeta[locale].description,href:localPath('/resources/agent-memory',locale)+'#memory-guide-title',blocks:['agent-memory','data-context-store'],tags:['architecture','evaluation'],kind:'guide'},
