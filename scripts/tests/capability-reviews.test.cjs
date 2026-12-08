@@ -18,9 +18,9 @@ const plain=s=>s.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&#x27;/g,
 
 test('Data Agents capability review covers every canonical agent without duplicating tool identities',()=>{
  const all=categories.flatMap(c=>c.components);
- assert.equal(all.length,70);assert.equal(new Set(all.map(p=>p.slug)).size,70);
+ assert.equal(new Set(all.map(p=>p.slug)).size,all.length);
  assert.deepEqual(review.projects.map(p=>p.slug).sort(),agents.components.map(p=>p.slug).sort());
- assert.equal(review.newMemberships,18);
+ assert.equal(review.newMemberships,17);
  assert.equal(review.projects.reduce((sum,p)=>sum+p.addedCategories.length,0),review.newMemberships);
  for(const item of review.projects){
   const p=agents.components.find(p=>p.slug===item.slug);
@@ -58,7 +58,7 @@ test('multi-capability directory cards expose valid category, block and layer fi
  for(const prefix of ['','zh/']){
   const html=fs.readFileSync(`out/${prefix}agentic-data-tools.html`,'utf8');
   const cards=html.match(/<article class="discovery-card[\s\S]*?<\/article>/g)||[];
-  assert.equal(cards.length,70);
+  assert.equal(cards.length,categories.reduce((sum,c)=>sum+c.components.length,0));
   for(const item of review.projects){
    const matching=cards.filter(card=>card.includes(`href="/${prefix}resources/data-agents/${item.slug}"`));
    assert.equal(matching.length,1,item.slug);

@@ -2,13 +2,14 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
 const read=prefix=>readFileSync(`out/${prefix}resources/agent-memory.html`,'utf8');
-const tools=['agent-memory/evermind','agent-memory/mem0','agent-memory/letta','agent-memory/zep','data-agents/wrenai','data-agents/crewai','data-agents/textql'];
+const tools=['agent-memory/evermind','agent-memory/mem0','agent-memory/letta','agent-memory/zep','data-agents/wrenai','data-agents/crewai','agent-memory/memsearch'];
 const guide=html=>html.split('class="memory-agent-guide site-section"')[1]?.split('</main>')[0];
 
-test('both final category pages retain all seven canonical tool destinations and the localized memory guide',()=>{
+test('both final category pages retain the curated canonical tool destinations and the localized memory guide',()=>{
   for(const prefix of ['','zh/']){
     const html=read(prefix),content=guide(html);
     assert(content);
+    assert(!html.includes(`href="/${prefix}resources/data-agents/textql"`),"TextQL is excluded from the memory category");
     assert.equal((html.match(/class="memory-agent-guide site-section"/g)||[]).length,1);
     assert(html.includes(prefix?'面向数据工作流的 Agent Memory':'AI Agent Memory for Data Workflows'));
     for(const route of tools){
@@ -19,7 +20,7 @@ test('both final category pages retain all seven canonical tool destinations and
     assert.equal(ids.length,new Set(ids).size,'unique anchors');
     for(const match of html.matchAll(/href="#(memory-[^"]+)"/g))assert(ids.includes(match[1]));
     assert.equal((content.match(/<caption>/g)||[]).length,2);
-    assert.equal((content.match(/scope="row"/g)||[]).length,8);
+    assert.equal((content.match(/scope="row"/g)||[]).length,9);
     assert.equal((content.match(/scope="col"/g)||[]).length,6);
     assert.equal((content.match(/<details class="faq-item"/g)||[]).length,2);
     assert(content.includes('role="region"')&&content.includes('tabindex="0"'));
@@ -55,6 +56,7 @@ test('official sources, product boundaries and the fictional data-workflow examp
       'https://docs.letta.com/agent-sdk/memory',
       'https://github.com/EverMind-AI/EverOS',
       'https://help.getzep.com/v4/graphiti/getting-started/overview',
+      'https://zilliztech.github.io/memsearch/architecture/',
     ])assert(content.includes(`href="${url}"`),url);
     assert(!content.includes('docs.letta.com/guides/agents/memory'));
     for(const text of prefix?['虚构的设计案例','按标识仍可读取','托管 Zep 和开源 Graphiti','记忆中的旧权限不能授予本次访问']:['fictional design scenario','retrievable by ID','managed Zep and open-source Graphiti','Remembered permissions cannot grant access'])assert(content.includes(text),text);
@@ -78,4 +80,14 @@ test('local learning paths and voluntary newsletter signup remain usable in each
       assert(panel.includes(`href="/${prefix}resources/agent-memory#memory-guide-title"`));
     }
   }
+});
+
+test('memsearch profile documents real CLI and Skills paths without claiming MCP support',()=>{
+ for(const prefix of ['','zh/']){
+  const html=readFileSync(`out/${prefix}resources/agent-memory/memsearch.html`,'utf8');
+  for(const value of ['memsearch index ./memory/ --provider onnx','memsearch search "weekly orders analysis" --provider onnx --top-k 5','memory-recall','https://zilliztech.github.io/memsearch/python-api/','MIT'])assert(html.includes(value),value);
+  const hero=html.match(/<section class="[^"]*project-detail-hero[^"]*"[^>]*>[\s\S]*?<\/section>/)[0];
+  assert(!hero.includes('<li>MCP</li>'));
+  assert(html.includes(prefix?'不依赖 MCP 服务':'rather than an MCP server'));
+ }
 });

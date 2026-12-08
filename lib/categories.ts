@@ -2295,6 +2295,12 @@ const originalCategories: Category[] = [
       stackBlocks: ["agent-memory"],
     },
     {
+      name: "memsearch", slug: "memsearch",
+      description: "Markdown-first semantic memory with Milvus-backed hybrid retrieval and plugins for coding agents.",
+      website: "https://zilliztech.github.io/memsearch/", github: "https://github.com/zilliztech/memsearch",
+      license: "MIT", stackBlocks: ["agent-memory"],
+    },
+    {
       "name": "Mem0",
       "slug": "mem0",
       "description": "Memory layer that retains user context across agent sessions.",

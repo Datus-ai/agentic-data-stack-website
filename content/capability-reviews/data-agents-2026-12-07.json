@@ -1,7 +1,7 @@
 {
   "category": "data-agents",
   "reviewedAt": "2026-12-07",
-  "newMemberships": 18,
+  "newMemberships": 17,
   "projects": [
     {
       "slug": "datusai",
@@ -290,8 +290,7 @@
       "addedCategories": [
         "semantic-layer",
         "bi-tools",
-        "agent-sandbox",
-        "agent-memory"
+        "agent-sandbox"
       ],
       "evidence": [
         {
@@ -323,17 +322,6 @@
           "sourceUrls": [
             "https://docs.textql.com/core/guides/agent-loop-sandcastles"
           ]
-        },
-        {
-          "category": "agent-memory",
-          "scope": {
-            "en": "Reuse permission-scoped, Git-backed business memory across Threads and agent loops, with reviewed writeback to canonical definitions.",
-            "zh": "在 Thread 和 Agent 循环间复用限定权限、由 Git 管理的业务记忆，经审核后将修改写回正式定义。"
-          },
-          "sourceUrls": [
-            "https://docs.textql.com/core/ontology/overview",
-            "https://docs.textql.com/core/guides/agent-loop-sandcastles"
-          ]
         }
       ],
       "availability": "Documented available capability; no new GA claim. Deployment and integration limits are recorded in scope.",
@@ -345,8 +333,13 @@
         {
           "category": "sql-engine",
           "reason": "Compiling queries does not make TextQL the database execution engine."
+        },
+        {
+          "category": "agent-memory",
+          "reason": "Excluded from the Agent Memory directory in the December 8 editorial review; retain TextQL in its other applicable categories."
         }
-      ]
+      ],
+      "revisedAt": "2026-12-08"
     }
   ]
 }

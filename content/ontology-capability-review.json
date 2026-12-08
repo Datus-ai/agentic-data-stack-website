@@ -1600,6 +1600,18 @@
           "detail": "FAQ explicitly contrasts its schema with an ontology, permits expressing an ontology in the schema, and explains vector/concept search and cross-references. This weaker claim is retained but does not cross the requested threshold alone."
         }
       ]
+    },
+    {
+      "id": "agent-memory/memsearch",
+      "reviewedAt": "2026-12-08",
+      "decision": "not_verified",
+      "reason": "The documented Markdown memory and Milvus retrieval engine does not establish ontology modeling or semantic mappings. No ontology membership is claimed.",
+      "sources": [
+        {
+          "url": "https://zilliztech.github.io/memsearch/architecture/",
+          "detail": "Reviewed Markdown capture, hybrid retrieval, incremental indexing and cross-platform plugins; no qualifying ontology capability was verified."
+        }
+      ]
     }
   ],
   "releasePolicy": {

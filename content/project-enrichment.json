@@ -1199,8 +1199,7 @@
       "ontology",
       "semantic-layer",
       "bi-tools",
-      "agent-sandbox",
-      "agent-memory"
+      "agent-sandbox"
     ],
     "categoryDescriptions": {
       "ontology": {
@@ -1218,10 +1217,6 @@
       "agent-sandbox": {
         "en": "Run your own agent loop against the Sandcastle API, with stateful Python, Bash, files and permission-scoped data access.",
         "zh": "通过 Sandcastle API 运行自己的 Agent 循环，使用有状态 Python、Bash、文件和限定权限的数据访问。"
-      },
-      "agent-memory": {
-        "en": "Reuse permission-scoped, Git-backed business memory across Threads and agent loops, with reviewed writeback to canonical definitions.",
-        "zh": "在 Thread 和 Agent 循环间复用限定权限、由 Git 管理的业务记忆，经审核后将修改写回正式定义。"
       }
     },
     "stackBlocks": [
@@ -1229,8 +1224,7 @@
       "semantic-layer",
       "ontology",
       "bi",
-      "agent-sandbox",
-      "agent-memory"
+      "agent-sandbox"
     ],
     "ontologyEvidence": {
       "reviewedAt": "2026-12-07",
@@ -3661,6 +3655,103 @@
         "title": "Unified Memory API",
         "url": "https://docs.crewai.com/en/concepts/memory",
         "description": "Standalone and Crew memory with scopes, slices, remember and recall."
+      }
+    ]
+  },
+  "memsearch": {
+    "reviewedAt": "2026-12-08",
+    "docsUrl": "https://zilliztech.github.io/memsearch/",
+    "apiDocsUrl": "https://zilliztech.github.io/memsearch/python-api/",
+    "cliSupport": true,
+    "cliName": "memsearch",
+    "cliDocsUrl": "https://zilliztech.github.io/memsearch/cli/",
+    "cliInstall": "pip install \"memsearch[onnx]\"",
+    "mcpSupport": false,
+    "mcpRole": "unverified",
+    "agentSkills": [
+      {
+        "name": "memory-recall (Claude Code plugin)",
+        "url": "https://github.com/zilliztech/memsearch/blob/main/plugins/claude-code/skills/memory-recall/SKILL.md"
+      }
+    ],
+    "integrationNotes": {
+      "mcp": {
+        "en": "The documented Claude Code integration uses Hooks, Skills and CLI rather than an MCP server. No official generic MCP server was verified in the README, architecture or platform documentation reviewed.",
+        "zh": "官方 Claude Code 集成使用 Hooks、Skills 和 CLI，不依赖 MCP 服务。本次查阅 README、架构与平台文档，未核实官方通用 MCP 服务。"
+      },
+      "cli": {
+        "en": "Requires Python 3.10+. The examples use local ONNX embeddings, whose model is downloaded on first use. Milvus Lite is the local default; remote Milvus or Zilliz Cloud requires separate configuration. Installing the package does not start a database server.",
+        "zh": "需要 Python 3.10 及以上版本。示例使用本地 ONNX 嵌入，首次使用会下载模型。默认使用本地 Milvus Lite；远程 Milvus 或 Zilliz Cloud 需另行配置。安装软件包不等于启动数据库服务。"
+      },
+      "skills": {
+        "en": "The official Claude Code plugin includes a memory-recall Skill that searches, expands notes and optionally reads original transcripts. Plugin installation and capture behavior depend on the host agent; follow its platform guide.",
+        "zh": "官方 Claude Code 插件提供 memory-recall Skill，可搜索记忆、展开笔记并按需读取原始会话。插件安装和记忆采集方式随宿主 Agent 而异，请按对应平台指南配置。"
+      }
+    },
+    "mainFeatures": [
+      "Markdown files remain the source of truth; the Milvus index is derived and rebuildable.",
+      "Hybrid retrieval combines dense vectors and BM25 sparse search with Reciprocal Rank Fusion.",
+      "Heading-based chunking and SHA-256 content hashes support incremental indexing of changed content.",
+      "A file watcher updates the index when memory files change; directory indexing cleans up chunks from deleted files.",
+      "Progressive recall moves from search results to expanded notes and, where available, original conversation transcripts.",
+      "CLI and Python API support custom agents; plugins connect coding agents such as Claude Code and Codex.",
+      "Use Milvus Lite locally or configure Milvus Server or Zilliz Cloud; embedding providers may be local or API-based."
+    ],
+    "externalLinks": [
+      {
+        "title": "memsearch architecture",
+        "url": "https://zilliztech.github.io/memsearch/architecture/",
+        "description": "Markdown source files, Milvus shadow indexes, hybrid search and incremental synchronization."
+      },
+      {
+        "title": "CLI reference",
+        "url": "https://zilliztech.github.io/memsearch/cli/",
+        "description": "Index, search, watch and expand memories from the command line."
+      },
+      {
+        "title": "Python API",
+        "url": "https://zilliztech.github.io/memsearch/python-api/",
+        "description": "Use the MemSearch class to index files and retrieve context in your own agent."
+      },
+      {
+        "title": "Claude Code plugin",
+        "url": "https://zilliztech.github.io/memsearch/platforms/claude-code/",
+        "description": "Hooks, Skills and CLI integration, with progressive recall and no MCP server."
+      },
+      {
+        "title": "memsearch source and license",
+        "url": "https://github.com/zilliztech/memsearch",
+        "description": "Official source, plugin implementations, installation instructions and MIT license."
+      }
+    ],
+    "overview": {
+      "en": "memsearch is Zilliz’s open-source, Markdown-first memory engine for AI agents. Memories remain editable files while Milvus provides a rebuildable hybrid search index. Use its CLI or Python API in a custom workflow, or its coding-agent plugins to capture and recall context across sessions. Embedding providers and storage backends are configurable; sharing an index still requires you to define project boundaries and access controls.",
+      "zh": "memsearch 是 Zilliz 开源的 Markdown 优先 Agent 记忆引擎。记忆保留为可编辑文件，Milvus 提供可重建的混合检索索引。可通过 CLI、Python API 接入自定义工作流，也可使用编程 Agent 插件采集和召回跨会话上下文。嵌入提供商与存储后端可配置；共享索引时仍需明确项目边界和访问控制。"
+    },
+    "commandExamples": [
+      {
+        "title": {
+          "en": "Install the CLI with local embeddings",
+          "zh": "安装 CLI 与本地嵌入支持"
+        },
+        "description": {
+          "en": "Use a Python 3.10+ environment. This installs the client and ONNX dependencies; the model downloads on first use.",
+          "zh": "在 Python 3.10 及以上环境中执行，安装客户端与 ONNX 依赖；模型会在首次使用时下载。"
+        },
+        "code": "pip install \"memsearch[onnx]\"\nmemsearch --help",
+        "sourceUrl": "https://zilliztech.github.io/memsearch/getting-started/"
+      },
+      {
+        "title": {
+          "en": "Index and search your Markdown memory",
+          "zh": "索引并检索 Markdown 记忆"
+        },
+        "description": {
+          "en": "Put Markdown notes in ./memory first. These commands use the same ONNX provider for indexing and search; configure a separate backend if not using local Milvus Lite.",
+          "zh": "先在 ./memory 中准备 Markdown 笔记。索引与检索使用相同的 ONNX 嵌入提供商；若不使用本地 Milvus Lite，请另行配置后端。"
+        },
+        "code": "memsearch index ./memory/ --provider onnx\nmemsearch search \"weekly orders analysis\" --provider onnx --top-k 5",
+        "sourceUrl": "https://zilliztech.github.io/memsearch/cli/"
       }
     ]
   }

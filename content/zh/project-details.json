@@ -2317,5 +2317,38 @@
         "description": "官方产品定位与功能概览。"
       }
     ]
+  },
+  "memsearch": {
+    "mainFeatures": [
+      "Markdown 文件是记忆的事实来源；Milvus 索引是可重建的派生数据。",
+      "结合稠密向量与 BM25 稀疏检索，通过 RRF 融合结果。",
+      "按标题分块，并用 SHA-256 内容哈希对变更内容进行增量索引。",
+      "文件监听器在记忆文件变化时更新索引；目录索引会清理已删除文件对应的分块。",
+      "渐进式召回从搜索结果进入完整笔记，并在可用时追溯原始会话。",
+      "CLI 与 Python API 支持自定义 Agent；插件可接入 Claude Code、Codex 等编程 Agent。",
+      "可使用本地 Milvus Lite，也可配置 Milvus Server 或 Zilliz Cloud；嵌入可使用本地模型或 API。"
+    ],
+    "externalLinks": [
+      {
+        "title": "memsearch 架构",
+        "description": "Markdown 源文件、Milvus 派生索引、混合检索与增量同步机制。"
+      },
+      {
+        "title": "CLI 参考",
+        "description": "通过命令行索引、搜索、监听和展开记忆。"
+      },
+      {
+        "title": "Python API",
+        "description": "通过 MemSearch 类为自定义 Agent 索引文件并检索上下文。"
+      },
+      {
+        "title": "Claude Code 插件",
+        "description": "通过 Hooks、Skills 与 CLI 实现渐进式召回，不依赖 MCP 服务。"
+      },
+      {
+        "title": "memsearch 源码与许可证",
+        "description": "官方源码、插件实现、安装说明与 MIT 许可证。"
+      }
+    ]
   }
 }

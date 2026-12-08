@@ -489,6 +489,16 @@
     "sourceHash": "8351517693a5537ba9ed01bbcbdd710635707b11677b4db59c4295fb7e1b898a",
     "pngHash": "aa4808edfdb76e7d65602a8d5960f6e6681671380e3678ed6caef33a9e0d46c3"
   },
+  "/resources/agent-memory/memsearch": {
+    "image": "/images/tool-profiles/memsearch-en.png",
+    "sourceHash": "e241ce9d14f4e1a0b24567d61a2fb8ccdce8ec96a229701bc50cef5b47754796",
+    "pngHash": "9aa297b626d3a112338ac540236ac3ffb4cbdc90b0e7937d033b51d2a12a0035"
+  },
+  "/zh/resources/agent-memory/memsearch": {
+    "image": "/images/tool-profiles/memsearch-zh.png",
+    "sourceHash": "982ca96e832b211f3a5f9f322a66325daf03a39d9aa26a85f0538f228fae1535",
+    "pngHash": "6239f8e25746f0adf27f6acae30718f7bbd677c9cc67ffc0a134e3ac6b49619a"
+  },
   "/resources/agent-memory/mem0": {
     "image": "/images/tool-profiles/mem0-en.png",
     "sourceHash": "b8ec7b3b0f53f318170bc855248f88f13827ee86c070e597eace0c9f35d1c89d",
