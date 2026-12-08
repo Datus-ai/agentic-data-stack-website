@@ -17,6 +17,7 @@ NEWSLETTER = json.load(open(os.path.join(HERE, '..', '..', 'content', 'newslette
 BUTTONDOWN_USERNAME = NEWSLETTER['buttondownUsername']
 SEMANTIC_EXAMPLE_VERSION = sha256(b''.join(open(os.path.join(HERE, '..', '..', 'public', f), 'rb').read() for f in ('semantic-layer-example.mjs', 'semantic-layer-example-model.mjs'))).hexdigest()[:12]
 ANALYTICS = json.load(open(os.path.join(HERE, '..', '..', 'content', 'analytics-settings.json'), encoding='utf-8'))
+COMPARISON_VERSION = sha256(open(os.path.join(HERE, '..', '..', 'public', 'tool-comparison.js'), 'rb').read()).hexdigest()[:12]
 ANALYTICS_VERSION = sha256(open(os.path.join(HERE, '..', '..', 'public', 'analytics.js'), 'rb').read()).hexdigest()[:12]
 ASSET_VERSION = sha256(b''.join(open(os.path.join(HERE, 'assets', f), 'rb').read() for f in ('site.css', 'site.js')) + open(os.path.join(HERE, '..', '..', 'app', 'globals.css'), 'rb').read()).hexdigest()[:12]
 E = lambda s: html.escape(str(s), quote=True)
@@ -36,7 +37,7 @@ def kind_of(rel):
     return 'stub'
 def section_of(rel):
     r = strip_loc(rel)
-    if r == 'agentic-data-tools.html': return 'ecosystem'
+    if r in ('agentic-data-tools.html', 'compare-tools.html'): return 'ecosystem'
     for k in ('stack', 'events', 'blog', 'insights', 'ecosystem', 'resources', 'about', 'cfp', 'newsletter'):
         if r == k + '.html' or r.startswith(k + '/'): return k
     return 'home'
@@ -142,7 +143,7 @@ def footer(loc):
 def forms(node, loc):
     t = T[loc]
     for fm in node.find_all('form'):
-        if fm.has('discovery-filters'): continue
+        if fm.has('discovery-filters') or fm.has('comparison-controls'): continue
         if fm.has('resource-request-form'):
             fm.attrs['data-resource-request'] = ''
             continue
@@ -199,7 +200,7 @@ def page(rel, title, meta, body, body_cls=''):
 <script>document.documentElement.className='js'</script>
 <!-- Native Buttondown embed: account configured in content/newsletter-settings.json. -->
 <meta name="buttondown-username" content="{E(BUTTONDOWN_USERNAME)}"/>
-<script src="/analytics.js?v={ANALYTICS_VERSION}" data-measurement-id="{E(ANALYTICS['measurementId'])}" defer></script>
+<script src="/analytics.js?v={ANALYTICS_VERSION}" data-measurement-id="{E(ANALYTICS['measurementId'])}" data-newsletter="{E(BUTTONDOWN_USERNAME)}" defer></script>
 </head>
 <body class="page-{kind_of(rel)} {body_cls}" data-i18n="{i18n}">
 {head_html}
@@ -208,6 +209,7 @@ def page(rel, title, meta, body, body_cls=''):
 <script src="/assets/site.js?v={ASSET_VERSION}" defer></script>
 <script src="/assets/local-overrides.js?v={ASSET_VERSION}" defer></script>
 {semantic_module}
+{f'<script src="/tool-comparison.js?v={COMPARISON_VERSION}" defer></script>' if strip_loc(rel) == 'compare-tools.html' else ''}
 </body>
 </html>
 '''
@@ -492,6 +494,14 @@ def build_community(rel, raw):
             template = open(os.path.join(HERE, 'templates', f'about-meet-{loc_of(rel)}.html'), encoding='utf-8').read()
             replace_parsed(organizing, template)
     main = transform(main, rel)
+    if strip_loc(rel) == 'compare-tools.html':
+        catalog = main.find('div', 'comparison-catalog')
+        if catalog:
+            # Keep the complete catalog out of visible/indexable page markup;
+            # the browser materializes only the reader's selected candidates.
+            entries = {item.attrs['id'].removeprefix('comparison-source-'): item.outer_html() for item in catalog.kids('article')}
+            payload = json.dumps(entries, ensure_ascii=False).replace('<', '\\u003c')
+            catalog.parent.children[catalog.parent.children.index(catalog)] = Raw('<script id="comparison-catalog-data" type="application/json">' + payload + '</script>')
     main.attrs = {'id': 'main-content', 'class': 'community-main'}
     return page(rel, title, meta, main.outer_html())
 
@@ -774,7 +784,7 @@ def build():
         if os.path.isdir(os.path.join(SRC, directory)):
             shutil.copytree(os.path.join(SRC, directory), os.path.join(OUT, directory))
     # Keep root IndexNow verification files in the final designer export.
-    for f in ('CNAME', 'robots.txt', 'sitemap.xml', 'preview.py', 'analytics.js',
+    for f in ('CNAME', 'robots.txt', 'sitemap.xml', 'preview.py', 'analytics.js', 'tool-comparison.js',
               '8fab83347c1146fc8b954570c1038852.txt',
               'b3220edf429b4387b6f0cae51866a4a7.txt'):
         if os.path.exists(os.path.join(SRC, f)): shutil.copy(os.path.join(SRC, f), os.path.join(OUT, f))

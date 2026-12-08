@@ -9,13 +9,13 @@ const source = fs.readFileSync('public/analytics.js', 'utf8');
 function browser({host = 'agenticdatastack.org', locale = 'en', canonical = 'https://agenticdatastack.org/newsletter/confirmed?token=private#email', href = canonical, toolProfile = false, id = settings.measurementId} = {}) {
   const events = {}, scripts = [];
   const document = {
-    currentScript: { getAttribute: () => id },
+    currentScript: { getAttribute: name => name === 'data-newsletter' ? 'agentic-data-stack' : id },
     documentElement: { lang: locale },
     referrer: 'https://example.org/story?email=private@example.org#private',
     querySelector: selector => selector==='link[rel="canonical"]'?{href:canonical}:selector==='.tool-share'&&toolProfile?{}:null,
     createElement: () => ({}),
     head: { appendChild: node => scripts.push(node) },
-    addEventListener: (name, handler) => { events[name] = handler; },
+    addEventListener: (name, handler) => { const previous=events[name]; events[name]=event=>{ if(previous)previous(event); handler(event); }; },
   };
   const window = {};
   const context = vm.createContext({ window, document, URL, Date,
@@ -56,7 +56,7 @@ test('preview hosts and invalid measurement IDs generate no Analytics traffic', 
     const b = browser(options);
     assert.equal(b.scripts.length, 0);
     assert.equal(b.calls().length, 0);
-    assert.equal(b.events.submit, undefined);
+    assert.equal(typeof b.events.submit, options.id === '' ? 'function' : 'undefined');
   }
 });
 
@@ -160,6 +160,7 @@ test('all final exported pages load exactly one shared tracker and export its as
     const html = fs.readFileSync(file, 'utf8');
     assert.equal((html.match(/src="\/analytics.js\?v=[a-f0-9]+"/g) || []).length, 1, file);
     assert(html.includes('data-measurement-id="' + settings.measurementId + '"'), file);
+    assert(html.includes('data-newsletter="agentic-data-stack"'), file);
     assert(!html.includes('src="https://www.googletagmanager.com/gtag/js'), file + ' no duplicate loader');
   }
   assert.equal(fs.readFileSync('out/analytics.js', 'utf8'), source);

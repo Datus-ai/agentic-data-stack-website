@@ -1,3 +1,89 @@
+// Preserve only a recognized public link label for the next native form submission.
+// This runs independently of GA4; it never reads subscriber input or sends a request.
+(function () {
+  'use strict';
+  if (location.hostname !== 'agenticdatastack.org' || location.protocol !== 'https:' ||
+      window.adsSignupSourceLoaded) return;
+  window.adsSignupSourceLoaded = true;
+  var script = document.currentScript;
+  var newsletter = script && script.getAttribute('data-newsletter');
+  var key = 'ads-website-source-v1', ttl = 30 * 60 * 1000;
+  var distributionLinks = {
+    'linkedin-metabase-guide': ['linkedin', 'metabase_guide', '/resources/bi-tools/metabase'],
+    'linkedin-semantic-example': ['linkedin', 'semantic_layer_example', '/semantic-layer-example'],
+    'dbt-semantic-example': ['dbt_community', 'semantic_layer_example', '/semantic-layer-example'],
+    'locally-optimistic-semantic-example': ['locally_optimistic', 'semantic_layer_example', '/semantic-layer-example'],
+    'datatalks-semantic-example': ['datatalks_club', 'semantic_layer_example', '/semantic-layer-example'],
+    'data-engineering-weekly-semantic-example': ['data_engineering_weekly', 'semantic_layer_example', '/semantic-layer-example']
+  };
+  function labels(code) {
+    if (code === 'tool-profile-share') return ['reader_share', 'tool_profiles'];
+    return Object.prototype.hasOwnProperty.call(distributionLinks, code) ? distributionLinks[code].slice(0, 2) : null;
+  }
+  function valid(record) {
+    return record && typeof record.at === 'number' && isFinite(record.at) &&
+      record.at <= Date.now() && Date.now() - record.at <= ttl &&
+      typeof record.code === 'string' && labels(record.code);
+  }
+  var current = null, memory = null;
+  try {
+    var arrival = new URL(location.href);
+    var canonical = document.querySelector('link[rel="canonical"]');
+    var page = canonical && new URL(canonical.href);
+    var codes = arrival.searchParams.getAll('via');
+    var code = codes.length === 1 ? codes[0] : '';
+    var path = arrival.pathname.replace(/^\/zh(?=\/)/, '').replace(/\/$/, '');
+    var pagePath = page && page.pathname.replace(/^\/zh(?=\/)/, '').replace(/\/$/, '');
+    var known = Object.prototype.hasOwnProperty.call(distributionLinks, code) ? distributionLinks[code] : null;
+    var tool = code === 'tool-profile-share' && /^\/resources\/[a-z0-9-]+\/[a-z0-9-]+$/.test(path) &&
+      !!document.querySelector('.tool-share');
+    if (page && page.origin === arrival.origin && path === pagePath && (tool || (known && path === known[2]))) {
+      var pair = labels(code);
+      current = {channel: pair[0], campaign: pair[1]};
+      if (tool) current.itemId = path;
+      memory = {code: code, at: Date.now()};
+      try { sessionStorage.setItem(key, JSON.stringify(memory)); } catch {}
+    }
+  } catch {}
+  function signupSource() {
+    var saved;
+    try {
+      saved = JSON.parse(sessionStorage.getItem(key) || 'null');
+      if (!valid(saved)) { sessionStorage.removeItem(key); saved = null; }
+    } catch {}
+    var pair = labels((valid(saved) ? saved : valid(memory) ? memory : {}).code);
+    return pair ? {channel: pair[0], campaign: pair[1]} : {channel: 'unattributed', campaign: 'none'};
+  }
+  window.adsWebsiteSource = {current: function () { return current; }};
+  document.addEventListener('submit', function (event) {
+    var form = event.target;
+    if (!form || form.tagName !== 'FORM' || event.defaultPrevented || !form.checkValidity() ||
+        !/^[a-z0-9-]+$/.test(newsletter || '')) return;
+    var action;
+    try { action = new URL(form.action); } catch { return; }
+    var resource = form.classList.contains('resource-request-form');
+    if ((!resource && !form.classList.contains('compact-subscribe')) ||
+        action.origin !== 'https://buttondown.com' || action.username || action.password ||
+        action.pathname !== '/api/emails/embed-subscribe/' + newsletter) return;
+    try {
+      var source = signupSource();
+      var placement = form.closest('footer') ? 'footer' : form.closest('.home-hero') ? 'hero' : form.closest('article') ? 'article' : 'page';
+      var values = {website_source: source.channel, website_campaign: source.campaign,
+        website_form_location: placement, website_form_kind: resource ? 'resources' : 'newsletter'};
+      Object.keys(values).forEach(function (name) {
+        var fieldName = 'metadata__' + name;
+        var field = form.querySelector('input[name="' + fieldName + '"]');
+        if (field && field.type !== 'hidden') return;
+        if (!field) {
+          field = document.createElement('input'); field.type = 'hidden'; field.name = fieldName;
+          form.appendChild(field);
+        }
+        field.value = values[name];
+      });
+    } catch {} // Metadata must never prevent the native Buttondown submission.
+  });
+})();
+
 // Shared by the Next.js prototype and the designer static export.
 (function () {
   'use strict';
@@ -17,48 +103,22 @@
   try {
     var candidate = new URL(canonical && canonical.href);
     if (candidate.origin === location.origin) page.pathname = candidate.pathname;
-  } catch (_) {}
+  } catch {}
   var referrer = '';
-  try { referrer = new URL(document.referrer).origin + '/'; } catch (_) {}
+  try { referrer = new URL(document.referrer).origin + '/'; } catch {}
   window.gtag('js', new Date());
   window.gtag('config', id, {page_location: page.href, page_referrer: referrer});
   // Public, predeclared distribution links only. Never forward arbitrary query
   // values, including free-form UTM values, tokens or email addresses.
-  var distributionLinks = {
-    'linkedin-metabase-guide': ['linkedin', 'metabase_guide', '/resources/bi-tools/metabase'],
-    'linkedin-semantic-example': ['linkedin', 'semantic_layer_example', '/semantic-layer-example'],
-    'dbt-semantic-example': ['dbt_community', 'semantic_layer_example', '/semantic-layer-example'],
-    'locally-optimistic-semantic-example': ['locally_optimistic', 'semantic_layer_example', '/semantic-layer-example'],
-    'datatalks-semantic-example': ['datatalks_club', 'semantic_layer_example', '/semantic-layer-example'],
-    'data-engineering-weekly-semantic-example': ['data_engineering_weekly', 'semantic_layer_example', '/semantic-layer-example']
-  };
   try {
-    var arrival = new URL(location.href);
-    var codes = arrival.searchParams.getAll('via');
-    var code = codes.length === 1 ? codes[0] : '';
-    var distribution = Object.prototype.hasOwnProperty.call(distributionLinks, code) ? distributionLinks[code] : null;
-    var arrivalPath = arrival.pathname.replace(/^\/zh(?=\/)/, '').replace(/\/$/, '');
-    var toolProfileShare = code === 'tool-profile-share' &&
-      /^\/(?:zh\/)?resources\/[a-z0-9-]+\/[a-z0-9-]+$/.test(page.pathname) &&
-      arrivalPath === page.pathname.replace(/^\/zh(?=\/)/, '').replace(/\/$/, '') &&
-      !!document.querySelector('.tool-share');
-    if (toolProfileShare) {
-      window.gtag('event', 'distribution_landing', {
-        distribution_channel: 'reader_share', content_campaign: 'tool_profiles',
-        item_id: page.pathname.replace(/^\/zh(?=\/)/, ''),
-        site_language: document.documentElement.lang.startsWith('zh') ? 'zh' : 'en'
-      });
+    var distribution = window.adsWebsiteSource && window.adsWebsiteSource.current();
+    if (distribution) {
+      var payload = {distribution_channel: distribution.channel, content_campaign: distribution.campaign,
+        site_language: document.documentElement.lang.startsWith('zh') ? 'zh' : 'en'};
+      if (distribution.itemId) payload.item_id = distribution.itemId;
+      window.gtag('event', 'distribution_landing', payload);
     }
-    if (distribution && arrivalPath === distribution[2]) {
-      // This records a tagged page load, not proof that the named community
-      // endorsed the resource, nor a confirmed newsletter subscription.
-      window.gtag('event', 'distribution_landing', {
-        distribution_channel: distribution[0],
-        content_campaign: distribution[1],
-        site_language: document.documentElement.lang.startsWith('zh') ? 'zh' : 'en'
-      });
-    }
-  } catch (_) {}
+  } catch {}
   var loader = document.createElement('script');
   loader.async = true;
   loader.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
@@ -68,7 +128,7 @@
     var form = event.target;
     if (!form || form.tagName !== 'FORM' || event.defaultPrevented || !form.checkValidity()) return;
     var action;
-    try { action = new URL(form.action); } catch (_) { return; }
+    try { action = new URL(form.action); } catch { return; }
     if (action.origin !== 'https://buttondown.com' || !action.pathname.startsWith('/api/emails/embed-subscribe/')) return;
     var resource = form.classList.contains('resource-request-form');
     var consent = form.querySelector('input[type="checkbox"][name="metadata__newsletter_consent"]');
