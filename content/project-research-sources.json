@@ -565,5 +565,25 @@
     "cliVerified": true,
     "skillsVerified": true,
     "runtimeTested": false
+  },
+  "nvidia-auto-ontology": {
+    "reviewedAt": "2026-12-09",
+    "sourceCommit": "cf26d76c1370243cc896fe012d3391282d2aa36a",
+    "sourceUrls": [
+      "https://github.com/NVIDIA/auto-ontology",
+      "https://github.com/NVIDIA/auto-ontology#quickstart",
+      "https://github.com/NVIDIA/auto-ontology/blob/main/docs/architecture.md",
+      "https://github.com/NVIDIA/auto-ontology/blob/main/docs/mcp.md",
+      "https://github.com/NVIDIA/auto-ontology/blob/main/docs/openapi/auto-ontology-api.json",
+      "https://github.com/NVIDIA/auto-ontology/blob/main/DEPLOYMENT.md",
+      "https://github.com/NVIDIA/auto-ontology/blob/main/LICENSE",
+      "https://github.com/NVIDIA/auto-ontology/releases/tag/v1.3.0"
+    ],
+    "logoSourceUrl": "https://github.com/NVIDIA/auto-ontology/blob/main/frontend/common/icons/svg/nvidia-logo.svg",
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": true,
+    "runtimeTested": false,
+    "verificationNote": "Documentation review. No application deployment, model API or database connection was executed. Main documentation may evolve beyond v1.3.0."
   }
 }

@@ -212,7 +212,7 @@ test('every Ontology tool publishes its localized capability evidence on its exi
     assert(plain(references).includes(source.title[locale]),route+' translated capability source title');
     assert(plain(references).includes(source.description[locale]),route+' accurate capability and availability scope');
    }
-   assert(!fs.existsSync(`out${prefix}/resources/ontology/${project.slug}.html`),route+' no duplicated profile');
+   if(category.slug!=='ontology')assert(!fs.existsSync(`out${prefix}/resources/ontology/${project.slug}.html`),route+' no duplicated profile');
   }
  }
 });

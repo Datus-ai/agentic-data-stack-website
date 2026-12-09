@@ -1,5 +1,6 @@
 // Curated from the supplied market map and candidate list; verified against official sources.
 import type {Category, ComponentInfo} from './categories';
+import {nvidiaAutoOntology} from './nvidia-auto-ontology';
 
 export const additionalProjects: Record<string, ComponentInfo[]> = {
   "data-agents": [
@@ -457,7 +458,7 @@ export const additionalCategories: Category[] = [
     "slug": "ontology",
     "description": "Business concepts, entities and relationships that connect data to shared meaning for people and agents.",
     "icon": "ontology",
-    "components": []
+    "components": [nvidiaAutoOntology]
   },
   {
     "title": "Vector Databases",
