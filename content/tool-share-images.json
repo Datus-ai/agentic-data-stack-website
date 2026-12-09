@@ -201,13 +201,13 @@
   },
   "/resources/etl-elt-tools/airbyte": {
     "image": "/images/tool-profiles/airbyte-en.png",
-    "sourceHash": "a64aa4b12fb11487ae5088ee45ba5512bfd245032cb6b8ce1ac6b283d0549070",
-    "pngHash": "ff845ce09a63ec1f7d0b69da4ae832b97966e37d5805be430c9f480ae2ad03eb"
+    "sourceHash": "0b3bca65df0cf79e31e613608aa4e04e1f4eaf09e6a106d332f1cac7cff843b4",
+    "pngHash": "2f3e558c656d24389fca8e397c7af3c7953b62a2cf2a194269d48e0a9e24deb9"
   },
   "/zh/resources/etl-elt-tools/airbyte": {
     "image": "/images/tool-profiles/airbyte-zh.png",
-    "sourceHash": "60e79aede4ff0a60588e896fafa4e32ced4cca2e16f6712ddabfbf739aca8823",
-    "pngHash": "f6981f97b76a542b864ce34a13ce664fdde25c3670c4f5d90b26db6dacac75d7"
+    "sourceHash": "b13e36bab22c3d46bf596ba5016429ecf220a81dbcf332899b084a5968a68a0f",
+    "pngHash": "2c62db96ebda20498095b4994981c573c8a96cb558fe83f9b0494d757dd311cf"
   },
   "/resources/etl-elt-tools/dbt": {
     "image": "/images/tool-profiles/dbt-en.png",
@@ -561,13 +561,13 @@
   },
   "/resources/agent-observability/arize-phoenix": {
     "image": "/images/tool-profiles/arize-phoenix-en.png",
-    "sourceHash": "b0bb069df24b4aed555526e548b8518c5913082b8b811a6c780dd056b722b4fa",
-    "pngHash": "83296c773a8fe9ed9868ed864c8d587b95c7c27c1cc97d503753ec7886a65ccc"
+    "sourceHash": "523247da398e7d5a809f1c47a147d958d7430d0e1b23bc2c845bd59a945933f8",
+    "pngHash": "b7b511f46b0e83986064a936fae73432db5276fa9440ad5c5fff1ce0c4aeb2e8"
   },
   "/zh/resources/agent-observability/arize-phoenix": {
     "image": "/images/tool-profiles/arize-phoenix-zh.png",
-    "sourceHash": "a891b737b3383b8b4b11d4fe7719c30fc8c5d3f350ba8c95080f18229c964464",
-    "pngHash": "50d48670e47d828f787dae1d5f036cc6fc1faeee5728b61af33ed4b83b4a7fca"
+    "sourceHash": "4fb525b11b72f0e3969e77d8375a97ea4fd6dffbb792f79bb07de1414d676fe7",
+    "pngHash": "18e4060338ce7e4fa3c322669fc8c48eb072acb24e61cca98049b69933bfdcd7"
   },
   "/resources/agent-observability/braintrust": {
     "image": "/images/tool-profiles/braintrust-en.png",

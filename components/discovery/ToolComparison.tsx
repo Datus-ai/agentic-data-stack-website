@@ -4,6 +4,8 @@ import {localPath,pageMetadata,type Locale} from '@/lib/community';
 import {categories,projectCategorySlugs} from '@/lib/categories';
 import {categoryZh,componentZh} from '@/lib/zh-resources';
 import OntologyStatus from '@/components/resources/OntologyStatus';
+import ToolOffering from '@/components/resources/ToolOffering';
+import {toolOffering} from '@/lib/tool-offerings';
 import {projectDetails} from '@/lib/project-details';
 
 export const comparisonMetadata=(locale:Locale)=>pageMetadata(
@@ -31,7 +33,7 @@ export default function ToolComparison({locale}:{locale:Locale}){
         const role=c.mcpRole?({server:zh?'服务端':'Server',client:zh?'客户端':'Client',gateway:zh?'网关':'Gateway',unverified:zh?'角色未核实':'Role unverified'}[c.mcpRole]):null;
         return <article className="comparison-source" id={`comparison-source-${c.slug}`} key={c.slug}>
           <h2><a href={local(`/resources/${category.slug}/${c.slug}`)}>{c.name}</a></h2>
-          <div className="comparison-field-0"><p>{c.overview?.[locale]||(zh?componentZh[c.slug]:c.description)}</p></div>
+          <div className="comparison-field-0"><ToolOffering component={c} locale={locale}/><p className="comparison-offering-note">{toolOffering(c).note[locale]}</p><p>{c.overview?.[locale]||(zh?componentZh[c.slug]:c.description)}</p></div>
           <div className="comparison-field-1"><ul>{projectCategorySlugs(category,c).map(id=><li key={id}><a href={local(`/resources/${id}`)}>{zh?categoryZh[id].title:categories.find(cat=>cat.slug===id)!.title}</a></li>)}</ul>{c.ontologyEvidence&&<OntologyStatus status={c.ontologyEvidence.status} locale={locale}/>}</div>
           <div className="comparison-field-2"><ul>{detail.features.map(feature=><li key={feature}>{feature}</li>)}</ul></div>
           <div className="comparison-field-3">{role&&<p><strong>{zh?'MCP 角色：':'MCP role: '}{role}</strong></p>}<p>{notes?.mcp[locale]||(c.mcpSupport?(zh?'目录记载了 MCP 接入，具体角色与配置请核对文档。':'MCP integration is listed; check the documentation for its role and setup.'):(zh?'目录尚无已核实的 MCP 接入说明。':'No verified MCP integration notes in the directory.'))}</p>{c.mcpServerUrl&&<a href={c.mcpServerUrl} target="_blank" rel="noopener noreferrer">{zh?'MCP 文档':'MCP reference'} ↗</a>}</div>

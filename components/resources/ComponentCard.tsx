@@ -1,5 +1,7 @@
 import Link from "next/link";
 import AgentBadges from "./AgentBadges";
+import ToolOffering from './ToolOffering';
+import {toolOffering} from '@/lib/tool-offerings';
 import OntologyStatus from './OntologyStatus';
 import type {OntologyMaturity} from '@/lib/ontology-status';
 
@@ -30,6 +32,7 @@ export default function ComponentCard({
   categorySlug,
   ontologyStatus,
 }: ComponentCardProps) {
+  const offering = toolOffering({slug, license, github});
   return (
     <div className="group relative flex flex-col rounded-2xl border border-card-border bg-card-bg p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet-500/50 hover:shadow-lg hover:shadow-violet-500/5">
       <div className="mb-3 flex items-start justify-between gap-3">
@@ -39,9 +42,9 @@ export default function ComponentCard({
         >
           {name}
         </Link>
-        {license && (
+        {offering.license && (
           <span className="shrink-0 rounded-full bg-white/5 px-2.5 py-0.5 text-xs font-medium text-muted ring-1 ring-white/10">
-            {license}
+            {offering.license}
           </span>
         )}
       </div>
@@ -50,6 +53,7 @@ export default function ComponentCard({
         {description}
       </p>
 
+      <ToolOffering component={{slug,license,github}} locale="en"/>
       {ontologyStatus && <OntologyStatus status={ontologyStatus} locale="en" />}
 
       <div className="mb-4">

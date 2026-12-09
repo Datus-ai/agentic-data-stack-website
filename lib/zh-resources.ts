@@ -63,7 +63,7 @@ export const componentZh: Record<string, string> = {
   e2b: "为 Agent 执行代码与使用工具提供隔离的云端环境。",
   modal: "提供云端计算与沙箱，运行 Agent 生成的代码和不受信任的程序。",
   langfuse: "面向大模型与 Agent 应用的开源追踪、评估和提示词管理平台。",
-  "arize-phoenix": "面向大模型应用与 Agent 工作流的开源可观测性与评估工具。",
+  "arize-phoenix": "面向大模型应用与 Agent 工作流的源码可见可观测性与评估工具。",
   "apache-polaris":
     "Apache Iceberg 的开源目录，提供基于 REST 的跨引擎互操作能力。",
   "unity-catalog": "面向数据与 AI 的开源统一目录，支持多格式、多引擎治理。",
@@ -80,7 +80,7 @@ export const componentZh: Record<string, string> = {
   clickhouse: "面向 PB 级实时分析的高性能列式 OLAP 数据库。",
   cube: "提供一致指标、支持构建数据应用的通用语义层。",
   "dbt-semantic-layer": "集成 dbt 生态、由 MetricFlow 驱动的治理型指标语义层。",
-  airbyte: "开源数据集成平台，为 ELT 流水线提供丰富连接器。",
+  airbyte: "源码可见的数据集成平台，为 ELT 流水线提供丰富连接器。",
   dbt: "以 SQL 为核心的转换工作流，让分析工程师在数仓中构建数据模型。",
   "apache-flink": "面向实时流水线与事件驱动应用的流处理框架。",
   "apache-superset": "支持丰富图表的数据探索与可视化平台。",

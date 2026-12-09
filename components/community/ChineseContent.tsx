@@ -25,6 +25,7 @@ import DigestUpdate from '@/components/blog/DigestUpdate';
 import DigestCategory from '@/components/blog/DigestCategory';
 import {validateDigestUpdateReferences} from '@/lib/update-records';
 import OntologyStatus from '@/components/resources/OntologyStatus';
+import ToolOffering from '@/components/resources/ToolOffering';
 export function chinesePaths(): string[][] {
   return [
     ["blog"],
@@ -169,7 +170,7 @@ export default function ChineseContent({ slug }: { slug: string[] }) {
                 >
                   <h3>{c.name}</h3>
                   <p>{c.categoryDescriptions?.[category.slug]?.zh||componentZh[c.slug]}</p>
-                  {c.ontologyEvidence&&<OntologyStatus status={c.ontologyEvidence.status} locale="zh"/>}
+                  <ToolOffering component={c} locale="zh"/>{c.ontologyEvidence&&<OntologyStatus status={c.ontologyEvidence.status} locale="zh"/>}
                   <span className="text-link">查看组件 →</span>
                 </Link>
               ))
