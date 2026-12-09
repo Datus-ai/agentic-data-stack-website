@@ -1046,7 +1046,7 @@ const originalCategories: Category[] = [
         name: "Airbyte",
         slug: "airbyte",
         description:
-          "Open-source data integration platform with 600+ connectors for ELT pipelines.",
+          "Source-available data integration platform with 600+ connectors for ELT pipelines.",
         website: "https://airbyte.com",
         github: "https://github.com/airbytehq/airbyte",
         license: "MIT",
@@ -2368,7 +2368,7 @@ const originalCategories: Category[] = [
     {
       "name": "Arize Phoenix",
       "slug": "arize-phoenix",
-      "description": "Open-source observability and evaluation for LLM applications and agent workflows.",
+      "description": "Source-available observability and evaluation for LLM applications and agent workflows.",
       "website": "https://arize.com/phoenix/",
       "github": "https://github.com/Arize-ai/phoenix",
       "stackBlocks": [

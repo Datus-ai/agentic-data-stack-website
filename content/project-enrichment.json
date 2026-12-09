@@ -1900,9 +1900,10 @@
       }
     ],
     "overview": {
-      "en": "Open-source observability and evaluation for LLM applications and agent workflows. Collect LLM and agent traces with OpenTelemetry-compatible instrumentation. Compare prompt and model experiments on datasets.",
+      "en": "Source-available observability and evaluation for LLM applications and agent workflows. Collect LLM and agent traces with OpenTelemetry-compatible instrumentation. Compare prompt and model experiments on datasets.",
       "zh": "通过兼容 OpenTelemetry 的埋点采集大模型与 Agent 追踪，使用评估器与标注评估回答及检索结果。基于数据集比较提示词与模型实验。"
-    }
+    },
+    "license": "Elastic-2.0"
   },
   "braintrust": {
     "reviewedAt": "2026-12-03",
@@ -3067,7 +3068,8 @@
         "url": "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.6",
         "description": "Published release containing semantic, report, dashboard and pipeline subagents."
       }
-    ]
+    ],
+    "license": "Apache-2.0"
   },
   "langchain": {
     "categorySlugs": [
@@ -3291,7 +3293,8 @@
         "url": "https://docs.getwren.ai/oss/concepts/memory_system",
         "description": "Store, recall and fetch reviewed knowledge; Markdown is durable storage and the retrieval index is optional."
       }
-    ]
+    ],
+    "license": "Apache-2.0 (code) / CC-BY-4.0 (docs)"
   },
   "neo4j": {
     "categorySlugs": [
@@ -3748,5 +3751,8 @@
         "sourceUrl": "https://zilliztech.github.io/memsearch/cli/"
       }
     ]
+  },
+  "airbyte": {
+    "license": "Elastic-2.0"
   }
 }

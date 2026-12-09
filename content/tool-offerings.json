@@ -1,0 +1,712 @@
+{
+  "apache-polaris": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/apache/polaris/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "unity-catalog": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/unitycatalog/unitycatalog/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "This entry covers the Apache-2.0 Unity Catalog project, not the entire commercial Databricks platform.",
+      "zh": "本条目指 Apache-2.0 的 Unity Catalog 项目，不代表完整 Databricks 商业平台开源。"
+    }
+  },
+  "gravitino": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/apache/gravitino/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "hive-metastore": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/apache/hive/blob/master/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "atlan": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://atlan.com/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "alation": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://www.alation.com/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "apache-iceberg": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/apache/iceberg/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "delta-lake": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/delta-io/delta/blob/master/LICENSE.txt",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "apache-hudi": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/apache/hudi/blob/master/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "apache-paimon": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/apache/paimon/blob/master/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "trino": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/trinodb/trino/blob/master/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "duckdb": {
+    "kind": "open-source",
+    "license": "MIT",
+    "sourceUrl": "https://github.com/duckdb/duckdb/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "apache-spark": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/apache/spark/blob/master/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "starrocks": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/StarRocks/starrocks/blob/main/LICENSE.txt",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+    }
+  },
+  "clickhouse": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/ClickHouse/ClickHouse/blob/master/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+    }
+  },
+  "dosi": {
+    "kind": "commercial",
+    "license": "Elastic-2.0",
+    "sourceUrl": "https://dosi.datus.ai/release-notes/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "DOSI is an Elastic-2.0 licensed runtime. Apache Ossie is a separate open specification; it does not make the runtime open source.",
+      "zh": "DOSI 运行时按 Elastic-2.0 分发；Apache Ossie 是独立的开放规范，不代表运行时开源。"
+    }
+  },
+  "cube": {
+    "kind": "open-source",
+    "license": "Apache-2.0 / MIT",
+    "sourceUrl": "https://github.com/cube-js/cube/blob/master/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+    }
+  },
+  "dbt-semantic-layer": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "This profile covers the commercial dbt platform Semantic Layer. MetricFlow and dbt MCP have separate open-source licenses.",
+      "zh": "本条目介绍 dbt 平台的商业语义层服务；MetricFlow 与 dbt MCP 分别采用开源许可证。"
+    }
+  },
+  "honeydew": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://honeydew.ai/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "relationalai": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://www.relational.ai/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "airbyte": {
+    "kind": "source-available",
+    "license": "Elastic-2.0",
+    "sourceUrl": "https://github.com/airbytehq/airbyte/blob/master/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The current main repository uses Elastic-2.0, with hosted-service restrictions. Individual connectors can have separate licenses.",
+      "zh": "当前主仓库采用 Elastic-2.0，包含托管服务限制；各连接器可能采用不同许可证。"
+    }
+  },
+  "dbt": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/dbt-labs/dbt/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "apache-flink": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/apache/flink/blob/master/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "unstructured": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/Unstructured-IO/unstructured/blob/main/LICENSE.md",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+    }
+  },
+  "fivetran": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://www.fivetran.com/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "apache-kafka": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/apache/kafka/blob/trunk/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "llamaparse": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://www.llamaindex.ai/llamaparse",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "sqlmesh": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/SQLMesh/sqlmesh/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+    }
+  },
+  "apache-superset": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/apache/superset/blob/master/LICENSE.txt",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "metabase": {
+    "kind": "open-source",
+    "license": "AGPL-3.0 (OSS) / Commercial (Enterprise)",
+    "sourceUrl": "https://github.com/metabase/metabase/blob/master/LICENSE.txt",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The core/community project is open source; enterprise code and hosted offerings have separate terms.",
+      "zh": "核心／社区项目采用开源许可；企业版代码和托管产品另有条款。"
+    }
+  },
+  "redash": {
+    "kind": "open-source",
+    "license": "BSD-2-Clause",
+    "sourceUrl": "https://github.com/getredash/redash/blob/master/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "lightdash": {
+    "kind": "open-source",
+    "license": "MIT (core) / Commercial (Enterprise)",
+    "sourceUrl": "https://github.com/lightdash/lightdash/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The core/community project is open source; enterprise code and hosted offerings have separate terms.",
+      "zh": "核心／社区项目采用开源许可；企业版代码和托管产品另有条款。"
+    }
+  },
+  "hex": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://hex.tech/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "deepnote": {
+    "kind": "open-source",
+    "license": "Apache-2.0 (local) / Commercial (Cloud)",
+    "sourceUrl": "https://deepnote.com/about",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "Apache-2.0 covers Deepnote Open Source for local work. Deepnote Cloud collaboration and hosted services are separate commercial offerings.",
+      "zh": "Apache-2.0 适用于本地 Deepnote Open Source；Deepnote Cloud 协作与托管服务为独立商业产品。"
+    }
+  },
+  "datusai": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/Datus-ai/Datus-agent/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "This label covers the Apache-2.0 Datus-agent project, not every Datus service or the separately licensed DOSI runtime.",
+      "zh": "此标签指 Apache-2.0 的 Datus-agent 项目，不代表所有 Datus 服务或另行授权的 DOSI 运行时。"
+    }
+  },
+  "wrenai": {
+    "kind": "open-source",
+    "license": "Apache-2.0 (code) / CC-BY-4.0 (docs)",
+    "sourceUrl": "https://github.com/Canner/WrenAI/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "Current repository code is Apache-2.0 and documentation is CC-BY-4.0; consult package metadata for published artifacts. Commercial services are separate.",
+      "zh": "当前仓库代码采用 Apache-2.0，文档采用 CC-BY-4.0；发布包以其包元数据为准，商业服务另行提供。"
+    }
+  },
+  "langchain": {
+    "kind": "open-source",
+    "license": "MIT",
+    "sourceUrl": "https://github.com/langchain-ai/langchain/blob/master/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "crewai": {
+    "kind": "open-source",
+    "license": "MIT",
+    "sourceUrl": "https://github.com/crewAIInc/crewAI/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "basedash": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://www.basedash.com/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "julius-ai": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://julius.ai/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "textql": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://www.textql.com/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "apache-airflow": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/apache/airflow/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "dagster": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/dagster-io/dagster/blob/master/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+    }
+  },
+  "prefect": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/PrefectHQ/prefect/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+    }
+  },
+  "neo4j": {
+    "kind": "open-source",
+    "license": "GPL-3.0",
+    "sourceUrl": "https://github.com/neo4j/neo4j/blob/2026.10/LICENSE.txt",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The Community code is GPL-3.0. Enterprise features and Aura managed services have separate commercial terms.",
+      "zh": "Community 代码采用 GPL-3.0；Enterprise 功能与 Aura 托管服务另有商业条款。"
+    }
+  },
+  "tigergraph": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://www.tigergraph.com",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "puppygraph": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://www.puppygraph.com",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "nebulagraph": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/vesoft-inc/nebula/blob/master/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "evermind": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/EverMind-AI/EverOS/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "memsearch": {
+    "kind": "open-source",
+    "license": "MIT",
+    "sourceUrl": "https://github.com/zilliztech/memsearch/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "mem0": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/mem0ai/mem0/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+    }
+  },
+  "letta": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/letta-ai/letta/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+    }
+  },
+  "zep": {
+    "kind": "commercial",
+    "license": "Commercial service / Apache-2.0 Graphiti",
+    "sourceUrl": "https://www.getzep.com/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "Zep is a commercial memory service. Its related Graphiti project is Apache-2.0; that license does not cover the entire Zep service.",
+      "zh": "Zep 是商业记忆服务；相关 Graphiti 项目采用 Apache-2.0，不代表完整 Zep 服务开源。"
+    }
+  },
+  "e2b": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/e2b-dev/E2B/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The sandbox infrastructure project is Apache-2.0; E2B hosted sandboxes are a commercial service.",
+      "zh": "沙箱基础设施项目采用 Apache-2.0；E2B 托管沙箱为商业服务。"
+    }
+  },
+  "modal": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://modal.com/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "langfuse": {
+    "kind": "open-source",
+    "license": "MIT (core) / Commercial (Enterprise)",
+    "sourceUrl": "https://github.com/langfuse/langfuse/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The core/community project is open source; enterprise code and hosted offerings have separate terms.",
+      "zh": "核心／社区项目采用开源许可；企业版代码和托管产品另有条款。"
+    }
+  },
+  "arize-phoenix": {
+    "kind": "source-available",
+    "license": "Elastic-2.0",
+    "sourceUrl": "https://github.com/Arize-ai/phoenix/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The current Phoenix main repository uses Elastic-2.0. Client packages may have separate licenses.",
+      "zh": "当前 Phoenix 主仓库采用 Elastic-2.0；客户端包可能采用其他许可证。"
+    }
+  },
+  "braintrust": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://www.braintrust.dev/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "ragas": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/vibrantlabsai/ragas/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "langsmith": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://www.langchain.com/langsmith/observability",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "snowflake": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://www.snowflake.com/en/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "databricks": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://www.databricks.com/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "motherduck": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://motherduck.com/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "qdrant": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/qdrant/qdrant/blob/master/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+    }
+  },
+  "pgvector": {
+    "kind": "open-source",
+    "license": "PostgreSQL",
+    "sourceUrl": "https://github.com/pgvector/pgvector/blob/master/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "pinecone": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://www.pinecone.io/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "weaviate": {
+    "kind": "open-source",
+    "license": "BSD-3-Clause (core) / Commercial (Enterprise)",
+    "sourceUrl": "https://github.com/weaviate/weaviate/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The core/community project is open source; enterprise code and hosted offerings have separate terms.",
+      "zh": "核心／社区项目采用开源许可；企业版代码和托管产品另有条款。"
+    }
+  },
+  "langgraph": {
+    "kind": "open-source",
+    "license": "MIT",
+    "sourceUrl": "https://github.com/langchain-ai/langgraph/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "pydanticai": {
+    "kind": "open-source",
+    "license": "MIT",
+    "sourceUrl": "https://github.com/pydantic/pydantic-ai/blob/main/LICENSE",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "composio": {
+    "kind": "commercial",
+    "license": "Commercial platform / MIT SDKs",
+    "sourceUrl": "https://github.com/ComposioHQ/composio",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The Composio platform is a commercial service. The linked MIT repository contains SDKs, CLI and adapters, not the complete hosted platform.",
+      "zh": "Composio 平台是商业服务；所链接的 MIT 仓库提供 SDK、CLI 与适配器，不是完整托管平台。"
+    }
+  },
+  "arcade": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://www.arcade.dev/",
+    "reviewedAt": "2026-12-09",
+    "note": {
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  }
+}
