@@ -9,7 +9,7 @@ class ComparisonPages(unittest.TestCase):
   report=json.loads((OUT/'comparison-pages-report.json').read_text());selection=json.loads((ROOT/'content/comparison-pages.json').read_text());self.assertEqual(report['pairs'],len(selection['pairs']))
   sitemap=ET.parse(OUT/'sitemap.xml');locations={x.text for x in sitemap.findall('.//{*}loc')}
   expected=set(report['paths'])
-  generated={'/'+p.relative_to(OUT).as_posix()[:-5] for prefix in ('','zh/') for p in (OUT/(prefix+'compare-tools')).rglob('*.html')}
+  generated={'/'+p.relative_to(OUT).as_posix()[:-5] for prefix in ('','zh/') for p in (OUT/(prefix+'compare-tools')).rglob('*.html') if p.name!='pairs.html'}
   self.assertEqual(generated,expected)
   sitemap_pairs={url.removeprefix('https://agenticdatastack.org') for url in locations if re.match(r'https://agenticdatastack.org/(?:zh/)?compare-tools/',url)}
   self.assertEqual(sitemap_pairs,expected)
@@ -53,5 +53,11 @@ class ComparisonPages(unittest.TestCase):
    for name in ('Cube','dbt Semantic Layer'):self.assertIn(name,text)
    self.assertIn('/'+prefix+'resources/semantic-layer/cube',text)
    self.assertIn('/'+prefix+'compare-tools?tools=cube,dbt-semantic-layer#edit',text)
-   self.assertTrue((OUT/(prefix+'compare-tools/pairs.html')).exists())
+   legacy=(OUT/(prefix+'compare-tools/pairs.html')).read_text()
+   target='/'+prefix+'agentic-data-tools'
+   self.assertIn('content="noindex, follow"',legacy);self.assertIn('content="0; url='+target+'"',legacy)
+   self.assertIn('href="https://agenticdatastack.org'+target+'"',legacy)
+   self.assertNotIn('/compare-tools/pairs', (OUT/'sitemap.xml').read_text())
+   for file in [OUT/(prefix+'compare-tools.html'),path,OUT/(prefix+'agentic-data-tools.html')]:
+    self.assertNotRegex(file.read_text(),r'href="[^"]*/compare-tools/pairs(?:[/?#"]|$)')
 if __name__=='__main__':unittest.main()
