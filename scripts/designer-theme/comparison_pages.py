@@ -103,21 +103,14 @@ def add_comparison_pages(output: Path):
                     if option.attrs.get('value') == ((a,b)[index] if index < 2 else ''): option.attrs['selected']=None
             chooser_html=chooser.outer_html()
             picker=f'''{chooser_html}<p class="comparison-status" role="status" aria-live="polite"></p><p class="comparison-fallback">{'可直接阅读以下对比；也可打开' if zh else 'Read the comparison below, or open'} <a href="{E(back)}#edit">{'工具选择页' if zh else 'the tool picker'}</a>{'。' if zh else '.'}</p><label class="comparison-copy-fallback" hidden>{'复制此对比链接' if zh else 'Copy this comparison link'}<input class="comparison-copy-url" type="text" readonly></label><script id="comparison-permalink-data" type="application/json">{payload}</script>'''
-            body=f'''<section class="page-hero site-width comparison-hero"><nav class="breadcrumb"><a href="{local('/compare-tools')}">{'工具对比' if zh else 'Compare tools'}</a> / {E(na)} vs {E(nb)}</nav><h1>{E(title)}</h1><p class="hero-copy">{E(description)}</p><div class="button-row"><a class="button button-outline" href="#comparison-controls">{'更换或添加工具' if zh else 'Change or add tools'}</a><a class="text-link" href="{local('/compare-tools/pairs')}">{'浏览工具对比' if zh else 'Browse comparisons'} →</a></div></section>
+            body=f'''<section class="page-hero site-width comparison-hero"><nav class="breadcrumb"><a href="{local('/compare-tools')}">{'工具对比' if zh else 'Compare tools'}</a> / {E(na)} vs {E(nb)}</nav><h1>{E(title)}</h1><p class="hero-copy">{E(description)}</p><div class="button-row"><a class="button button-outline" href="#comparison-controls">{'更换或添加工具' if zh else 'Change or add tools'}</a><a class="text-link" href="{local('/agentic-data-tools')}">{'浏览工具目录' if zh else 'Browse tools directory'} →</a></div></section>
 <section class="site-section comparison-workspace"><div class="site-width tool-comparison" data-comparison-tools="{a},{b}" data-comparison-catalog-url="{local('/compare-tools/catalog.json')}?v={catalog_revision}">{picker}{editorial}<h2 id="directory-reference">{reference_heading}</h2><p>{context}</p><p>{'以下内容来自工具目录与所列来源。功能是否可用取决于具体版本、部署方式和权限；请结合官方资料验证同一业务任务。' if zh else 'Details come from directory profiles and their linked sources. Availability depends on edition, deployment and permissions; use the official references to validate the same business task.'}</p>
 <div class="comparison-results"><div class="comparison-table-wrap" role="region" tabindex="0" aria-label="{E(na)} vs {E(nb)}"><table class="comparison-table"><caption>{E(na)} vs {E(nb)}</caption><thead><tr><th scope="col">{'对比项目' if zh else 'Compare'}</th><th scope="col">{links[a]}</th><th scope="col">{links[b]}</th></tr></thead><tbody>{rows}</tbody></table></div></div>{sources}</div></section><script src="{E(scripts[locale])}" defer></script>'''
             render(locale,title,description,path,body)
-        pages=(len(pairs)+99)//100
-        for page in range(pages):
-            path='/compare-tools/pairs'+('' if page==0 else '/'+str(page+1))
-            title=('工具对比目录' if zh else 'Tool comparison directory')+f' — {page+1} / {pages}'
-            items=''.join(f'<li><a href="{local("/compare-tools/"+canonical_pair((a,b)))}">{E(names[a])} vs {E(names[b])}</a></li>' for a,b in pairs[page*100:(page+1)*100])
-            nav=' '.join(f'<a href="{local("/compare-tools/pairs"+("" if i==0 else "/"+str(i+1)))}"'+(' aria-current="page"' if i==page else '')+f'>{i+1}</a>' for i in range(pages))
-            body=f'<section class="page-hero site-width"><h1>{E(title)}</h1><p><a href="{local("/compare-tools")}">{"选择工具并对比" if zh else "Choose tools to compare"} →</a></p></section><section class="site-section"><div class="site-width"><ul class="comparison-pair-links">{items}</ul><nav class="comparison-pair-pagination" aria-label="{"分页" if zh else "Pagination"}">{nav}</nav></div></section>'
-            render(locale,title,('浏览两个工具的功能与接入方式对比，第 '+str(page+1)+' 页。' if zh else f'Browse feature and integration comparisons between two tools, page {page+1}.'),path,body)
-        # A normal HTML entry lets people and crawlers discover the paginated list.
-        hub=output/(prefix+'/compare-tools.html').lstrip('/')
-        text=hub.read_text();text=text.replace('<div class="site-width tool-comparison">',f'<div class="site-width tool-comparison"><p><a class="text-link" href="{local("/compare-tools/pairs")}">{"浏览精选工具对比" if zh else "Browse selected comparisons"} →</a></p>',1);hub.write_text(text)
+        # Retire the published index without exposing another listing page.
+        destination = local('/agentic-data-tools')
+        legacy = output / (prefix + '/compare-tools/pairs.html').lstrip('/')
+        legacy.write_text(f'<!doctype html><html lang="{"zh-CN" if zh else "en"}"><head><meta charset="utf-8"><title>{"工具目录" if zh else "Tools directory"}</title><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0; url={destination}"><link rel="canonical" href="{ORIGIN}{destination}"></head><body><main><p><a href="{destination}">{"前往工具目录" if zh else "Go to the tools directory"}</a></p></main></body></html>')
     sitemap=output/'sitemap.xml';xml=sitemap.read_text()
     xml=re.sub(r'<url>\s*<loc>https://agenticdatastack\.org/(?:zh/)?compare-tools/[^<]+</loc>[\s\S]*?</url>', '', xml)
     additions=[]
