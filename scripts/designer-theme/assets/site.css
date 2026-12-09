@@ -926,3 +926,5 @@ ul.guidelines li::before{content:"";top:29px;width:10px;height:2px;background:va
 .tool-share>.tool-share-status{min-height:1.6em;color:var(--ink);margin:14px 0}
 .tool-share>.tool-share-subscribe{padding:18px 0 0;border-top:1px solid var(--line)}
 .tool-share-subscribe a{text-decoration:underline;text-underline-offset:4px}
+
+.comparison-pair-links{columns:2;column-gap:40px;list-style:none;padding:0}.comparison-pair-links li{break-inside:avoid;margin-bottom:12px}.comparison-pair-pagination{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}.comparison-pair-pagination a{padding:6px 10px;border:1px solid var(--line,#d5dedd)}.comparison-pair-pagination [aria-current=page]{font-weight:700;background:var(--surface,#edf0ea)}@media(max-width:700px){.comparison-pair-links{columns:1}}

@@ -1,6 +1,8 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+const {categories}=require('../lib/load-typescript.cjs')(process.cwd())(require('node:path').resolve('lib/categories.ts'));
+const projectCount=categories.reduce((sum,category)=>sum+category.components.length,0);
 const {normalizeSelection,comparisonUrl}=require('../../public/tool-comparison.js');
 
 test('shared shortlists accept only existing tools, remove duplicates and stop at three',()=>{
@@ -13,8 +15,9 @@ test('shared shortlists accept only existing tools, remove duplicates and stop a
 test('comparison links carry only chosen tools and preserve their order in either language',()=>{
  for(const path of ['/compare-tools','/zh/compare-tools']){
   const url=new URL(comparisonUrl('https://agenticdatastack.org',path,['letta','mem0']));
-  assert.equal(url.pathname,path);assert.equal(url.searchParams.get('tools'),'letta,mem0');
-  assert.deepEqual([...url.searchParams.keys()],['tools']);
+  assert.equal(url.pathname,path+'/letta-vs-mem0');assert.equal(url.search,'');
+  assert.equal(comparisonUrl('https://agenticdatastack.org',path,['mem0','letta']),url.href);
+  const triple=new URL(comparisonUrl('https://agenticdatastack.org',path,['mem0','letta','cube']));assert.equal(triple.searchParams.get('tools'),'mem0,letta,cube');
   assert.equal(comparisonUrl('https://agenticdatastack.org',path,[]),'https://agenticdatastack.org'+path);
  }
 });
@@ -26,9 +29,9 @@ test('both designer exports retain all canonical profiles, localized evidence an
   const sourceIds=Object.keys(catalog);
   assert(!html.includes('<article class="comparison-source"'),'catalog is data, not duplicated profile markup');
   assert(!payload.includes('<'),'safe script data');
-  assert.equal(sourceIds.length,70);assert.equal(new Set(sourceIds).size,70);
+  assert.equal(sourceIds.length,projectCount);assert.equal(new Set(sourceIds).size,projectCount);
   const profiles=[...fs.readFileSync(`out/${prefix}agentic-data-tools.html`,'utf8').matchAll(/<h[23]><a href="([^"]+)"/g)].map(m=>m[1]);
-  assert.equal(profiles.length,70);
+  assert.equal(profiles.length,projectCount);
   for(const profile of profiles){
    const source=catalog[profile.split('/').at(-1)];
    assert(source.includes(`href="${profile}"`));

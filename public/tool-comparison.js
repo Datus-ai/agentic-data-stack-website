@@ -7,7 +7,8 @@
   }
   function comparisonUrl(origin, path, ids) {
     var url = new URL(path, origin);
-    if (ids.length) url.searchParams.set('tools', ids.join(','));
+    if (ids.length === 2) url.pathname = path + '/' + ids.slice().sort().join('-vs-');
+    else if (ids.length) url.searchParams.set('tools', ids.join(','));
     return url.href;
   }
   if (typeof module !== 'undefined' && module.exports) module.exports = {normalizeSelection: normalizeSelection, comparisonUrl: comparisonUrl};
@@ -64,7 +65,7 @@
     status.textContent = ids.length < 2 ? (zh ? '选择至少两个工具开始对比。' : 'Choose at least two tools to start comparing.') : (zh ? '正在对比 ' + ids.length + ' 个候选工具。' : 'Comparing ' + ids.length + ' candidates.');
     table.classList.toggle('comparison-three', ids.length === 3);
     var href = comparisonUrl(location.origin, path, ids);
-    if (updateUrl) history.replaceState(null, '', href);
+    if (updateUrl) {var editable = new URL(path, location.origin);if (ids.length) editable.searchParams.set('tools',ids.join(','));history.replaceState(null,'',editable.pathname+editable.search+location.hash);}
     var alternate = zh ? '/compare-tools' : '/zh/compare-tools';
     document.querySelectorAll('.site-header a').forEach(function (link) {
       if (new URL(link.href, location.href).pathname === alternate) link.href = comparisonUrl(location.origin, alternate, ids);
@@ -78,6 +79,7 @@
   });
   form.addEventListener('submit', function (event) {
     event.preventDefault();
+    if (ids.length === 2) {location.assign(comparisonUrl(location.origin,path,ids));return;}
     if (ids.length >= 2) {
       var heading = panel.querySelector('#comparison-title');
       heading.focus();heading.scrollIntoView({block: 'start'});
@@ -100,6 +102,7 @@
   window.addEventListener('popstate', function () {
     ids=normalizeSelection(new URLSearchParams(location.search).get('tools'),known);render(false);
   });
+  if(ids.length===2 && location.hash!=='#edit'){location.replace(comparisonUrl(location.origin,path,ids));return;}
   render(false);
   panel.querySelector('.comparison-fallback').hidden=true;
   form.hidden=false;
