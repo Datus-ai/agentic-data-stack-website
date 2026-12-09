@@ -1,6 +1,6 @@
 """Export only curated comparisons backed by measured keyword demand."""
 from pathlib import Path
-import html, json, re
+import hashlib, html, json, re
 import dom
 
 ORIGIN = 'https://agenticdatastack.org'
@@ -11,13 +11,15 @@ def canonical_pair(ids):
     return '-vs-'.join(sorted(ids))
 
 def add_comparison_pages(output: Path):
-    catalogs, templates, nodes = {}, {}, {}
+    catalogs, templates, nodes, controls, scripts = {}, {}, {}, {}, {}
     for locale in ('en','zh'):
         prefix = '/zh' if locale == 'zh' else ''
         root = dom.parse(str(output / (prefix.lstrip('/') + '/compare-tools.html').lstrip('/')))
         packed = root.find('script', pred=lambda n: n.attrs.get('id') == 'comparison-catalog-data')
         catalogs[locale] = json.loads(packed.inner_html())
         nodes[locale] = {key: dom.frag(value)[0] for key,value in catalogs[locale].items()}
+        controls[locale] = root.find('form', cls='comparison-controls').outer_html()
+        scripts[locale] = root.find('script', pred=lambda n: 'tool-comparison.js' in n.attrs.get('src','')).attrs['src']
         head = root.find('head')
         dom.set_inner(head.find('title'), '__TITLE__')
         for node in head.find_all('meta'):
@@ -49,14 +51,16 @@ def add_comparison_pages(output: Path):
         if not entry.get('keyword') or not isinstance(entry.get('monthlySearches'), (int, float)) or entry['monthlySearches'] <= 0: raise ValueError('Curated pair requires positive measured search demand')
         pairs.append(pair)
     if not pairs: raise ValueError('At least one researched comparison is required')
+    payload = json.dumps([canonical_pair(pair) for pair in pairs])
     # Reruns must not leave obsolete generated combinations accessible.
     for prefix in ('', 'zh/'):
         directory = output / (prefix + 'compare-tools')
         if directory.exists():
             for stale in directory.rglob('*.html'): stale.unlink()
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / 'catalog.json').write_text(json.dumps(catalogs['zh' if prefix else 'en'], ensure_ascii=False))
         hub = output / (prefix + 'compare-tools.html')
         source = re.sub(r'<script id="comparison-permalink-data"[^>]*>[\s\S]*?</script>', '', hub.read_text())
-        payload = json.dumps([canonical_pair(pair) for pair in pairs])
         source = source.replace('</main>', '<script id="comparison-permalink-data" type="application/json">' + payload + '</script></main>')
         hub.write_text(source)
     entries = []
@@ -74,6 +78,7 @@ def add_comparison_pages(output: Path):
         links={k:n.find('h2').inner_html() for k,n in nodes[locale].items()}
         fields={k:[n.find(cls='comparison-field-'+str(i)).inner_html() for i in range(8)] for k,n in nodes[locale].items()}
         cats={k:{a.attrs['href']:a.t() for a in n.find(cls='comparison-field-1').find_all('a')} for k,n in nodes[locale].items()}
+        catalog_revision=hashlib.sha256((output/(prefix+'/compare-tools/catalog.json').lstrip('/')).read_bytes()).hexdigest()[:12]
         for a,b in pairs:
             na,nb=names[a],names[b];slug=canonical_pair((a,b));path='/compare-tools/'+slug
             title=f'{na} vs {nb}'+('：功能、接入与选型对比' if zh else ': Features & Data Agent Integration Compared')
@@ -82,9 +87,17 @@ def add_comparison_pages(output: Path):
             context=(f'{na} 与 {nb} 的共同分类：' if zh else f'{na} and {nb} share these directory categories: ') + ' · '.join(f'<a href="{E(k)}">{E(cats[a][k])}</a>' for k in common) if common else (f'{na} 与 {nb} 主要位于数据栈的不同位置。先查看下方能力分类，判断它们是替代方案，还是同一工作流中的互补组件。' if zh else f'{na} and {nb} primarily occupy different parts of the stack. Compare their categories below to decide whether they are alternatives or complementary components in your workflow.')
             rows=''.join(f'<tr class="comparison-row-{i}"><th scope="row">{label}</th><td class="comparison-value">{fields[a][i]}</td><td class="comparison-value">{fields[b][i]}</td></tr>' for i,label in enumerate(ROWS[locale]))
             back=local('/compare-tools')+'?tools='+a+','+b
-            body=f'''<section class="page-hero site-width comparison-hero"><nav class="breadcrumb"><a href="{local('/compare-tools')}">{'工具对比' if zh else 'Compare tools'}</a> / {E(na)} vs {E(nb)}</nav><h1>{E(title)}</h1><p class="hero-copy">{E(description)}</p><div class="button-row"><a class="button button-outline" href="{E(back)}#edit">{'更换或添加工具' if zh else 'Change or add tools'}</a><a class="text-link" href="{local('/compare-tools/pairs')}">{'浏览工具对比' if zh else 'Browse comparisons'} →</a></div></section>
-<section class="site-section"><div class="site-width"><h2>{'能力范围与使用场景' if zh else 'Scope and workflow fit'}</h2><p>{context}</p><p>{'以下内容来自工具目录与所列来源。功能是否可用取决于具体版本、部署方式和权限；请结合官方资料验证同一业务任务。' if zh else 'Details come from directory profiles and their linked sources. Availability depends on edition, deployment and permissions; use the official references to validate the same business task.'}</p>
-<div class="comparison-results"><div class="comparison-table-wrap" role="region" tabindex="0" aria-label="{E(na)} vs {E(nb)}"><table class="comparison-table"><caption>{E(na)} vs {E(nb)}</caption><thead><tr><th scope="col">{'对比项目' if zh else 'Compare'}</th><th scope="col">{links[a]}</th><th scope="col">{links[b]}</th></tr></thead><tbody>{rows}</tbody></table></div></div></div></section>'''
+            chooser=dom.frag(controls[locale])[0]
+            chooser.attrs['id']='comparison-controls'
+            for index,select in enumerate(chooser.find_all('select')):
+                for option in select.find_all('option'):
+                    option.attrs.pop('selected',None)
+                    if option.attrs.get('value') == ((a,b)[index] if index < 2 else ''): option.attrs['selected']=None
+            chooser_html=chooser.outer_html()
+            picker=f'''{chooser_html}<p class="comparison-status" role="status" aria-live="polite"></p><p class="comparison-fallback">{'可直接阅读以下对比；也可打开' if zh else 'Read the comparison below, or open'} <a href="{E(back)}#edit">{'工具选择页' if zh else 'the tool picker'}</a>{'。' if zh else '.'}</p><label class="comparison-copy-fallback" hidden>{'复制此对比链接' if zh else 'Copy this comparison link'}<input class="comparison-copy-url" type="text" readonly></label><script id="comparison-permalink-data" type="application/json">{payload}</script>'''
+            body=f'''<section class="page-hero site-width comparison-hero"><nav class="breadcrumb"><a href="{local('/compare-tools')}">{'工具对比' if zh else 'Compare tools'}</a> / {E(na)} vs {E(nb)}</nav><h1>{E(title)}</h1><p class="hero-copy">{E(description)}</p><div class="button-row"><a class="button button-outline" href="#comparison-controls">{'更换或添加工具' if zh else 'Change or add tools'}</a><a class="text-link" href="{local('/compare-tools/pairs')}">{'浏览工具对比' if zh else 'Browse comparisons'} →</a></div></section>
+<section class="site-section comparison-workspace"><div class="site-width tool-comparison" data-comparison-tools="{a},{b}" data-comparison-catalog-url="{local('/compare-tools/catalog.json')}?v={catalog_revision}">{picker}<h2>{'能力范围与使用场景' if zh else 'Scope and workflow fit'}</h2><p>{context}</p><p>{'以下内容来自工具目录与所列来源。功能是否可用取决于具体版本、部署方式和权限；请结合官方资料验证同一业务任务。' if zh else 'Details come from directory profiles and their linked sources. Availability depends on edition, deployment and permissions; use the official references to validate the same business task.'}</p>
+<div class="comparison-results"><div class="comparison-table-wrap" role="region" tabindex="0" aria-label="{E(na)} vs {E(nb)}"><table class="comparison-table"><caption>{E(na)} vs {E(nb)}</caption><thead><tr><th scope="col">{'对比项目' if zh else 'Compare'}</th><th scope="col">{links[a]}</th><th scope="col">{links[b]}</th></tr></thead><tbody>{rows}</tbody></table></div></div></div></section><script src="{E(scripts[locale])}" defer></script>'''
             render(locale,title,description,path,body)
         pages=(len(pairs)+99)//100
         for page in range(pages):

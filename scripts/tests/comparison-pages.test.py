@@ -22,11 +22,20 @@ class ComparisonPages(unittest.TestCase):
    bare=path.removeprefix('/zh') if path.startswith('/zh/') else path
    alternates={n.attrs.get('hreflang'):n.attrs['href'] for n in head.find_all('link') if n.attrs.get('rel')=='alternate' and n.attrs.get('hreflang')}
    self.assertEqual(alternates.get('en'),'https://agenticdatastack.org'+bare);self.assertEqual(alternates.get('zh-CN'),'https://agenticdatastack.org/zh'+bare)
-   self.assertIn('https://agenticdatastack.org'+path,locations);self.assertNotIn('noindex',content);self.assertNotIn('tool-comparison.js',content)
+   self.assertIn('https://agenticdatastack.org'+path,locations);self.assertNotIn('noindex',content)
    if '-vs-' in path:
     main=root.root.find('main');self.assertEqual(len(main.find_all('td',cls='comparison-value')),16)
     self.assertNotIn('comparison-catalog-data',content);self.assertIn('comparison-table',content)
     self.assertTrue(main.find('table').find('a'));self.assertNotIn(' hidden',main.find('table').outer_html())
+    controls=main.find('form',cls='comparison-controls');self.assertIsNotNone(controls)
+    panel=main.find(cls='tool-comparison');ids=panel.attrs['data-comparison-tools'].split(',')
+    catalog_path=panel.attrs['data-comparison-catalog-url'].split('?')[0]
+    catalog=json.loads((OUT/catalog_path.lstrip('/')).read_text());self.assertEqual(len(catalog),report['tools'])
+    for index,select in enumerate(controls.find_all('select')):
+     selected=select.find('option',pred=lambda n:'selected' in n.attrs).attrs['value']
+     self.assertEqual(selected,ids[index] if index<2 else '')
+     self.assertEqual(len(select.find_all('option')),report['tools']+1)
+    self.assertRegex(content,r'src="/tool-comparison\.js\?v=[a-f0-9]{12}"')
  def test_pair_order_and_references(self):
   from comparison_pages import canonical_pair
   self.assertEqual(canonical_pair(['gravitino','basedash']),'basedash-vs-gravitino')
