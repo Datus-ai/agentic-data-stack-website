@@ -15,8 +15,8 @@
     "sourceUrl": "https://github.com/unitycatalog/unitycatalog/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "This entry covers the Apache-2.0 Unity Catalog project, not the entire commercial Databricks platform.",
-      "zh": "本条目指 Apache-2.0 的 Unity Catalog 项目，不代表完整 Databricks 商业平台开源。"
+      "en": "This entry covers the Apache-2.0 Unity Catalog project, not the entire commercial Databricks platform. The Linux Foundation open-source project is separate from the managed Unity Catalog implementation in the commercial Databricks platform.",
+      "zh": "本条目指 Apache-2.0 的 Unity Catalog 项目，不代表完整 Databricks 商业平台开源。 Linux Foundation 的开源项目与 Databricks 商业平台中的托管 Unity Catalog 实现需分开评估。"
     }
   },
   "gravitino": {
@@ -135,8 +135,15 @@
     "sourceUrl": "https://github.com/StarRocks/starrocks/blob/main/LICENSE.txt",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
-      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+      "en": "StarRocks is Apache-2.0 open source. PhoenixAI (formerly CelerData) builds commercial Cloud and Anywhere products on that core; their production features and terms are separate.",
+      "zh": "StarRocks 核心采用 Apache-2.0 开源许可。PhoenixAI（原 CelerData）基于该核心提供商业 Cloud 与 Anywhere 产品，其生产功能与条款另行提供。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "PhoenixAI Cloud / Anywhere (formerly CelerData)",
+      "sourceUrl": "https://www.phoenixdata.ai/"
     }
   },
   "clickhouse": {
@@ -145,8 +152,15 @@
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse/blob/master/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
-      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings. Commercial offering: ClickHouse Cloud. The project license does not cover every hosted or enterprise capability.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。 商业产品：ClickHouse Cloud。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "ClickHouse Cloud",
+      "sourceUrl": "https://clickhouse.com/pricing"
     }
   },
   "dosi": {
@@ -165,8 +179,15 @@
     "sourceUrl": "https://github.com/cube-js/cube/blob/master/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
-      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings. Commercial offering: Cube Cloud. The project license does not cover every hosted or enterprise capability.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。 商业产品：Cube Cloud。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Cube Cloud",
+      "sourceUrl": "https://cube.dev/pricing"
     }
   },
   "dbt-semantic-layer": {
@@ -205,8 +226,15 @@
     "sourceUrl": "https://github.com/airbytehq/airbyte/blob/master/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The current main repository uses Elastic-2.0, with hosted-service restrictions. Individual connectors can have separate licenses.",
-      "zh": "当前主仓库采用 Elastic-2.0，包含托管服务限制；各连接器可能采用不同许可证。"
+      "en": "The current main repository uses Elastic-2.0, with hosted-service restrictions. Individual connectors can have separate licenses. Commercial offering: Airbyte Cloud / Enterprise. The project license does not cover every hosted or enterprise capability.",
+      "zh": "当前主仓库采用 Elastic-2.0，包含托管服务限制；各连接器可能采用不同许可证。 商业产品：Airbyte Cloud / Enterprise。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Airbyte Cloud / Enterprise",
+      "sourceUrl": "https://airbyte.com/pricing"
     }
   },
   "dbt": {
@@ -215,8 +243,15 @@
     "sourceUrl": "https://github.com/dbt-labs/dbt/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
-      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use. Commercial offering: dbt platform. The project license does not cover every hosted or enterprise capability.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。 商业产品：dbt platform。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "dbt platform",
+      "sourceUrl": "https://www.getdbt.com/pricing"
     }
   },
   "apache-flink": {
@@ -235,8 +270,15 @@
     "sourceUrl": "https://github.com/Unstructured-IO/unstructured/blob/main/LICENSE.md",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
-      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings. Commercial offering: Unstructured platform. The project license does not cover every hosted or enterprise capability.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。 商业产品：Unstructured platform。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Unstructured platform",
+      "sourceUrl": "https://unstructured.io/pricing"
     }
   },
   "fivetran": {
@@ -275,8 +317,15 @@
     "sourceUrl": "https://github.com/SQLMesh/sqlmesh/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
-      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings. Commercial offering: Tobiko Cloud. The project license does not cover every hosted or enterprise capability.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。 商业产品：Tobiko Cloud。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Tobiko Cloud",
+      "sourceUrl": "https://www.tobikodata.com/"
     }
   },
   "apache-superset": {
@@ -295,8 +344,15 @@
     "sourceUrl": "https://github.com/metabase/metabase/blob/master/LICENSE.txt",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The core/community project is open source; enterprise code and hosted offerings have separate terms.",
-      "zh": "核心／社区项目采用开源许可；企业版代码和托管产品另有条款。"
+      "en": "The core/community project is open source; enterprise code and hosted offerings have separate terms. Commercial offering: Metabase Cloud / Pro / Enterprise. The project license does not cover every hosted or enterprise capability.",
+      "zh": "核心／社区项目采用开源许可；企业版代码和托管产品另有条款。 商业产品：Metabase Cloud / Pro / Enterprise。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Metabase Cloud / Pro / Enterprise",
+      "sourceUrl": "https://www.metabase.com/pricing/"
     }
   },
   "redash": {
@@ -315,8 +371,15 @@
     "sourceUrl": "https://github.com/lightdash/lightdash/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The core/community project is open source; enterprise code and hosted offerings have separate terms.",
-      "zh": "核心／社区项目采用开源许可；企业版代码和托管产品另有条款。"
+      "en": "The core/community project is open source; enterprise code and hosted offerings have separate terms. Commercial offering: Lightdash Cloud / Enterprise. The project license does not cover every hosted or enterprise capability.",
+      "zh": "核心／社区项目采用开源许可；企业版代码和托管产品另有条款。 商业产品：Lightdash Cloud / Enterprise。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Lightdash Cloud / Enterprise",
+      "sourceUrl": "https://www.lightdash.com/pricing"
     }
   },
   "hex": {
@@ -335,8 +398,15 @@
     "sourceUrl": "https://deepnote.com/about",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "Apache-2.0 covers Deepnote Open Source for local work. Deepnote Cloud collaboration and hosted services are separate commercial offerings.",
-      "zh": "Apache-2.0 适用于本地 Deepnote Open Source；Deepnote Cloud 协作与托管服务为独立商业产品。"
+      "en": "Apache-2.0 covers Deepnote Open Source for local work. Deepnote Cloud collaboration and hosted services are separate commercial offerings. Commercial offering: Deepnote Cloud. The project license does not cover every hosted or enterprise capability.",
+      "zh": "Apache-2.0 适用于本地 Deepnote Open Source；Deepnote Cloud 协作与托管服务为独立商业产品。 商业产品：Deepnote Cloud。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Deepnote Cloud",
+      "sourceUrl": "https://deepnote.com/pricing"
     }
   },
   "datusai": {
@@ -345,8 +415,8 @@
     "sourceUrl": "https://github.com/Datus-ai/Datus-agent/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "This label covers the Apache-2.0 Datus-agent project, not every Datus service or the separately licensed DOSI runtime.",
-      "zh": "此标签指 Apache-2.0 的 Datus-agent 项目，不代表所有 Datus 服务或另行授权的 DOSI 运行时。"
+      "en": "This label covers the Apache-2.0 Datus-agent project, not every Datus service or the separately licensed DOSI runtime. This entry covers Datus-agent. DOSI and Datus Studio have separate licensing and are not commercial editions of this repository.",
+      "zh": "此标签指 Apache-2.0 的 Datus-agent 项目，不代表所有 Datus 服务或另行授权的 DOSI 运行时。 本条目介绍 Datus-agent；DOSI 与 Datus Studio 另行授权，不是该仓库的商业版本。"
     }
   },
   "wrenai": {
@@ -355,8 +425,15 @@
     "sourceUrl": "https://github.com/Canner/WrenAI/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "Current repository code is Apache-2.0 and documentation is CC-BY-4.0; consult package metadata for published artifacts. Commercial services are separate.",
-      "zh": "当前仓库代码采用 Apache-2.0，文档采用 CC-BY-4.0；发布包以其包元数据为准，商业服务另行提供。"
+      "en": "Current repository code is Apache-2.0 and documentation is CC-BY-4.0; consult package metadata for published artifacts. Commercial services are separate. Commercial offering: Wren AI Cloud / Enterprise. The project license does not cover every hosted or enterprise capability.",
+      "zh": "当前仓库代码采用 Apache-2.0，文档采用 CC-BY-4.0；发布包以其包元数据为准，商业服务另行提供。 商业产品：Wren AI Cloud / Enterprise。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Wren AI Cloud / Enterprise",
+      "sourceUrl": "https://www.getwren.ai/pricing"
     }
   },
   "langchain": {
@@ -365,8 +442,15 @@
     "sourceUrl": "https://github.com/langchain-ai/langchain/blob/master/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
-      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use. Commercial offering: LangSmith deployment platform. The project license does not cover every hosted or enterprise capability.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。 商业产品：LangSmith deployment platform。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "LangSmith deployment platform",
+      "sourceUrl": "https://www.langchain.com/pricing"
     }
   },
   "crewai": {
@@ -375,8 +459,15 @@
     "sourceUrl": "https://github.com/crewAIInc/crewAI/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
-      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use. Commercial offering: CrewAI Enterprise. The project license does not cover every hosted or enterprise capability.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。 商业产品：CrewAI Enterprise。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "CrewAI Enterprise",
+      "sourceUrl": "https://www.crewai.com/pricing"
     }
   },
   "basedash": {
@@ -425,8 +516,15 @@
     "sourceUrl": "https://github.com/dagster-io/dagster/blob/master/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
-      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings. Commercial offering: Dagster+. The project license does not cover every hosted or enterprise capability.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。 商业产品：Dagster+。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Dagster+",
+      "sourceUrl": "https://dagster.io/pricing"
     }
   },
   "prefect": {
@@ -435,8 +533,15 @@
     "sourceUrl": "https://github.com/PrefectHQ/prefect/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
-      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings. Commercial offering: Prefect Cloud. The project license does not cover every hosted or enterprise capability.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。 商业产品：Prefect Cloud。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Prefect Cloud",
+      "sourceUrl": "https://www.prefect.io/pricing"
     }
   },
   "neo4j": {
@@ -445,8 +550,15 @@
     "sourceUrl": "https://github.com/neo4j/neo4j/blob/2026.10/LICENSE.txt",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The Community code is GPL-3.0. Enterprise features and Aura managed services have separate commercial terms.",
-      "zh": "Community 代码采用 GPL-3.0；Enterprise 功能与 Aura 托管服务另有商业条款。"
+      "en": "The Community code is GPL-3.0. Enterprise features and Aura managed services have separate commercial terms. Commercial offering: Neo4j Enterprise / Aura. The project license does not cover every hosted or enterprise capability.",
+      "zh": "Community 代码采用 GPL-3.0；Enterprise 功能与 Aura 托管服务另有商业条款。 商业产品：Neo4j Enterprise / Aura。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Neo4j Enterprise / Aura",
+      "sourceUrl": "https://neo4j.com/pricing/"
     }
   },
   "tigergraph": {
@@ -475,8 +587,15 @@
     "sourceUrl": "https://github.com/vesoft-inc/nebula/blob/master/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
-      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use. Commercial offering: NebulaGraph Enterprise / Cloud. The project license does not cover every hosted or enterprise capability.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。 商业产品：NebulaGraph Enterprise / Cloud。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "NebulaGraph Enterprise / Cloud",
+      "sourceUrl": "https://nebula-graph.io/pricing"
     }
   },
   "evermind": {
@@ -485,8 +604,15 @@
     "sourceUrl": "https://github.com/EverMind-AI/EverOS/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
-      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use. Commercial offering: EverOS hosted service. The project license does not cover every hosted or enterprise capability.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。 商业产品：EverOS hosted service。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "EverOS hosted service",
+      "sourceUrl": "https://evermind.ai/everos-pricing"
     }
   },
   "memsearch": {
@@ -495,8 +621,8 @@
     "sourceUrl": "https://github.com/zilliztech/memsearch/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
-      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use. No separate commercial memsearch edition was verified. Zilliz Cloud is a different product.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。 未核实到独立的商业版 memsearch；Zilliz Cloud 是另一产品。"
     }
   },
   "mem0": {
@@ -505,8 +631,15 @@
     "sourceUrl": "https://github.com/mem0ai/mem0/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
-      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings. Commercial offering: Mem0 managed platform. The project license does not cover every hosted or enterprise capability.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。 商业产品：Mem0 managed platform。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Mem0 managed platform",
+      "sourceUrl": "https://mem0.ai/pricing"
     }
   },
   "letta": {
@@ -515,8 +648,15 @@
     "sourceUrl": "https://github.com/letta-ai/letta/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
-      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings. Commercial offering: Letta Cloud. The project license does not cover every hosted or enterprise capability.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。 商业产品：Letta Cloud。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Letta Cloud",
+      "sourceUrl": "https://www.letta.com/pricing"
     }
   },
   "zep": {
@@ -535,8 +675,15 @@
     "sourceUrl": "https://github.com/e2b-dev/E2B/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The sandbox infrastructure project is Apache-2.0; E2B hosted sandboxes are a commercial service.",
-      "zh": "沙箱基础设施项目采用 Apache-2.0；E2B 托管沙箱为商业服务。"
+      "en": "The sandbox infrastructure project is Apache-2.0; E2B hosted sandboxes are a commercial service. Commercial offering: E2B hosted sandboxes. The project license does not cover every hosted or enterprise capability.",
+      "zh": "沙箱基础设施项目采用 Apache-2.0；E2B 托管沙箱为商业服务。 商业产品：E2B hosted sandboxes。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "E2B hosted sandboxes",
+      "sourceUrl": "https://e2b.dev/pricing"
     }
   },
   "modal": {
@@ -555,8 +702,15 @@
     "sourceUrl": "https://github.com/langfuse/langfuse/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The core/community project is open source; enterprise code and hosted offerings have separate terms.",
-      "zh": "核心／社区项目采用开源许可；企业版代码和托管产品另有条款。"
+      "en": "The core/community project is open source; enterprise code and hosted offerings have separate terms. Commercial offering: Langfuse Cloud / Enterprise. The project license does not cover every hosted or enterprise capability.",
+      "zh": "核心／社区项目采用开源许可；企业版代码和托管产品另有条款。 商业产品：Langfuse Cloud / Enterprise。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Langfuse Cloud / Enterprise",
+      "sourceUrl": "https://langfuse.com/pricing"
     }
   },
   "arize-phoenix": {
@@ -565,8 +719,8 @@
     "sourceUrl": "https://github.com/Arize-ai/phoenix/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The current Phoenix main repository uses Elastic-2.0. Client packages may have separate licenses.",
-      "zh": "当前 Phoenix 主仓库采用 Elastic-2.0；客户端包可能采用其他许可证。"
+      "en": "The current Phoenix main repository uses Elastic-2.0. Client packages may have separate licenses. Arize AX is a separate commercial platform, not an open-source Phoenix edition.",
+      "zh": "当前 Phoenix 主仓库采用 Elastic-2.0；客户端包可能采用其他许可证。 Arize AX 是独立商业平台，不是开源版 Phoenix。"
     }
   },
   "braintrust": {
@@ -585,8 +739,8 @@
     "sourceUrl": "https://github.com/vibrantlabsai/ragas/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
-      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use. The reviewed Ragas project is Apache-2.0; a paid edition of this project was not established by the reviewed official page.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。 本次核查的 Ragas 项目采用 Apache-2.0；官方页面尚未确认该项目的收费版本。"
     }
   },
   "langsmith": {
@@ -635,8 +789,15 @@
     "sourceUrl": "https://github.com/qdrant/qdrant/blob/master/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings.",
-      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。"
+      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings. Commercial offering: Qdrant Cloud. The project license does not cover every hosted or enterprise capability.",
+      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。 商业产品：Qdrant Cloud。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Qdrant Cloud",
+      "sourceUrl": "https://qdrant.tech/pricing/"
     }
   },
   "pgvector": {
@@ -665,8 +826,15 @@
     "sourceUrl": "https://github.com/weaviate/weaviate/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The core/community project is open source; enterprise code and hosted offerings have separate terms.",
-      "zh": "核心／社区项目采用开源许可；企业版代码和托管产品另有条款。"
+      "en": "The core/community project is open source; enterprise code and hosted offerings have separate terms. Commercial offering: Weaviate Cloud / Enterprise. The project license does not cover every hosted or enterprise capability.",
+      "zh": "核心／社区项目采用开源许可；企业版代码和托管产品另有条款。 商业产品：Weaviate Cloud / Enterprise。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Weaviate Cloud / Enterprise",
+      "sourceUrl": "https://weaviate.io/pricing"
     }
   },
   "langgraph": {
@@ -675,8 +843,15 @@
     "sourceUrl": "https://github.com/langchain-ai/langgraph/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
-      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use. Commercial offering: LangSmith deployment platform. The project license does not cover every hosted or enterprise capability.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。 商业产品：LangSmith deployment platform。项目许可证不代表全部托管或企业功能采用相同许可。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "LangSmith deployment platform",
+      "sourceUrl": "https://www.langchain.com/pricing"
     }
   },
   "pydanticai": {
@@ -685,8 +860,8 @@
     "sourceUrl": "https://github.com/pydantic/pydantic-ai/blob/main/LICENSE",
     "reviewedAt": "2026-12-09",
     "note": {
-      "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
-      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+      "en": "The label describes the listed product or project; check the linked official terms for the edition you use. Pydantic AI is the MIT framework; Logfire and its AI Gateway are separate optional services, not a commercial edition of the framework.",
+      "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。 Pydantic AI 是 MIT 框架；Logfire 与 AI Gateway 是独立可选服务，不是该框架的商业版本。"
     }
   },
   "composio": {

@@ -587,7 +587,7 @@ def en_category(rel, root):
     for a in main.find_all('a', pred=lambda n: n.has('text-lg') and re.match(r'^/resources/[^/]+/[^/]+$', n.attrs.get('href') or '')):
         box = a.parent.parent; lic = a.parent.find('span'); p = box.find('p')
         ontology_status = box.find(cls='ontology-status')
-        offering = box.find(cls='tool-offering')
+        offering = box.find(cls='tool-offering-badges')
         bd = box.find('div', 'mb-4'); btx = texts(bd) if bd else []; badges = []; i = 0
         while i < len(btx):
             if btx[i].isdigit() and i + 1 < len(btx): badges.append(btx[i] + ' ' + btx[i + 1]); i += 2

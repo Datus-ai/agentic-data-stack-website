@@ -5,6 +5,8 @@ import type {Locale} from './community';
 export type OfferingKind = 'open-source' | 'commercial' | 'source-available';
 export type ToolOffering = {
   kind: OfferingKind;
+  additionalKinds?: OfferingKind[];
+  commercialEdition?: {name: string; sourceUrl: string};
   license: string;
   sourceUrl: string;
   reviewedAt?: string;
@@ -31,4 +33,8 @@ export function toolOffering(component: Pick<ComponentInfo, 'slug' | 'license' |
     }};
   }
   throw new Error(`Review the product/project offering before listing ${component.slug}`);
+}
+
+export function offeringKinds(offering: ToolOffering): OfferingKind[] {
+  return Array.from(new Set([offering.kind, ...(offering.additionalKinds || [])]));
 }
