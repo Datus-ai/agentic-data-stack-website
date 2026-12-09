@@ -1,0 +1,270 @@
+{
+  "reviewedAt": "2026-12-09",
+  "market": {
+    "locationCode": 2840,
+    "languageCode": "en",
+    "device": "desktop"
+  },
+  "method": "US English Google snapshots via OpenSEO. Organic positions are point-in-time observations, not a ranking guarantee. No private analytics are included.",
+  "queries": [
+    {
+      "keyword": "databricks vs snowflake",
+      "organic": [
+        {
+          "position": 1,
+          "title": "Snowflake vs Databricks. Which is good? : r/dataengineering",
+          "domain": null
+        },
+        {
+          "position": 2,
+          "title": "Snowflake vs. Databricks: 2026 Comparison",
+          "domain": "keebo.ai"
+        },
+        {
+          "position": 3,
+          "title": "Databricks vs. Snowflake",
+          "domain": "databricks.com"
+        },
+        {
+          "position": 4,
+          "title": "Databricks vs Snowflake: 5 key features compared (2026)",
+          "domain": "flexera.com"
+        },
+        {
+          "position": 5,
+          "title": "Databricks vs Snowflake vs Fabric: Which One Should You ...",
+          "domain": null
+        },
+        {
+          "position": 6,
+          "title": "Snowflake vs. Databricks: Interoperability, Enterprise ...",
+          "domain": "snowflake.com"
+        },
+        {
+          "position": 7,
+          "title": "Databricks vs Snowflake: Similarities & Differences",
+          "domain": "datacamp.com"
+        },
+        {
+          "position": 8,
+          "title": "What is the difference between Databricks and Snowflake?",
+          "domain": null
+        },
+        {
+          "position": 9,
+          "title": "Databricks vs Snowflake - 2026 take",
+          "domain": "bpcs.com"
+        },
+        {
+          "position": 10,
+          "title": "Databricks vs. Snowflake: An Honest Comparison in 2024",
+          "domain": "select.dev"
+        }
+      ],
+      "peopleAlsoAsk": [
+        "Is Snowflake or Databricks bigger?",
+        "Can ETL be done in Snowflake?",
+        "Can Databricks be used as a lakehouse?",
+        "Does OpenAI use Snowflake or Databricks?"
+      ]
+    },
+    {
+      "keyword": "snowflake vs databricks cost",
+      "organic": [
+        {
+          "position": 1,
+          "title": "Snowflake vs. Databricks: 2026 Comparison",
+          "domain": "keebo.ai"
+        },
+        {
+          "position": 2,
+          "title": "Are DataBricks cost savings over Snowflake to good to be ...",
+          "domain": null
+        },
+        {
+          "position": 3,
+          "title": "Databricks vs. Snowflake: An Honest Comparison in 2024",
+          "domain": "select.dev"
+        },
+        {
+          "position": 4,
+          "title": "Snowflake is Cheaper & Faster than Databricks Serverless ...",
+          "domain": null
+        },
+        {
+          "position": 5,
+          "title": "Snowflake vs. Databricks: Interoperability, Enterprise ...",
+          "domain": "snowflake.com"
+        },
+        {
+          "position": 6,
+          "title": "Databricks vs. Snowflake",
+          "domain": "databricks.com"
+        },
+        {
+          "position": 7,
+          "title": "Snowflake vs Databricks Pricing: Who's Really Playing Fair?",
+          "domain": "meltano.com"
+        },
+        {
+          "position": 8,
+          "title": "Teradata vs. Snowflake vs. Databricks: Workload ...",
+          "domain": "teradata.com"
+        },
+        {
+          "position": 9,
+          "title": "Databricks vs Snowflake (2026): Which One Fits Your Stack?",
+          "domain": "bigdataboutique.com"
+        },
+        {
+          "position": 10,
+          "title": "Databricks vs Snowflake: Cost Efficiency in Embedded ...",
+          "domain": "dataexpert.io"
+        }
+      ],
+      "peopleAlsoAsk": [
+        "Is Snowflake or Databricks bigger?",
+        "Can Databricks be used as a lakehouse?",
+        "What are the top 5 data warehouses?",
+        "Does OpenAI use Snowflake or Databricks?"
+      ]
+    },
+    {
+      "keyword": "databricks vs snowflake for ai agents",
+      "organic": [
+        {
+          "position": 1,
+          "title": "Databricks vs. Snowflake",
+          "domain": "databricks.com"
+        },
+        {
+          "position": 2,
+          "title": "Snowflake vs. Databricks: Interoperability, Enterprise ...",
+          "domain": "snowflake.com"
+        },
+        {
+          "position": 3,
+          "title": "Snowflake vs Databricks for AI Workloads in 2026",
+          "domain": "thinklytics.com"
+        },
+        {
+          "position": 4,
+          "title": "Snowflake vs Databricks. Which is good? : r/dataengineering",
+          "domain": null
+        },
+        {
+          "position": 5,
+          "title": "Why Interoperability Matters for AI Agents - Snowflake",
+          "domain": null
+        },
+        {
+          "position": 6,
+          "title": "Snowflake and Databricks: AI Visions Compared",
+          "domain": "cio.inc"
+        },
+        {
+          "position": 7,
+          "title": "Snowflake vs. Databricks: An AI and Enterprise Readiness ...",
+          "domain": "signal65.com"
+        },
+        {
+          "position": 8,
+          "title": "Databricks vs Snowflake & A Fairly Objective, Opinionated ...",
+          "domain": null
+        },
+        {
+          "position": 9,
+          "title": "Databricks vs Snowflake: 5 key features compared (2026)",
+          "domain": "flexera.com"
+        },
+        {
+          "position": 10,
+          "title": "Databricks vs Snowflake for AI Workloads",
+          "domain": "brainforge.ai"
+        }
+      ],
+      "peopleAlsoAsk": [
+        "Is Snowflake or Databricks bigger?",
+        "What can Databricks agents do?",
+        "Can Databricks be used as a lakehouse?",
+        "Does OpenAI use Snowflake or Databricks?"
+      ]
+    }
+  ],
+  "pagesReviewed": [
+    {
+      "url": "https://keebo.ai/blog/snowflake-vs-databricks/",
+      "position": 2,
+      "query": "databricks vs snowflake",
+      "coverage": [
+        "workload fit",
+        "cost components",
+        "operating effort",
+        "migration"
+      ],
+      "use": "Content-outline evidence; not independent proof of product performance."
+    },
+    {
+      "url": "https://www.databricks.com/databricks-vs-snowflake",
+      "position": 3,
+      "query": "databricks vs snowflake",
+      "coverage": [
+        "open data",
+        "cost claims",
+        "AI/ML",
+        "governance",
+        "migration"
+      ],
+      "use": "Vendor comparison; verify individual claims against technical documentation."
+    },
+    {
+      "url": "https://www.flexera.com/blog/finops/snowflake-vs-databricks/",
+      "position": 4,
+      "query": "databricks vs snowflake",
+      "coverage": [
+        "architecture",
+        "performance",
+        "integration",
+        "security",
+        "learning curve",
+        "ETL and coexistence FAQ"
+      ],
+      "use": "Content-outline evidence; outdated generalizations are not copied."
+    },
+    {
+      "url": "https://www.snowflake.com/en/snowflake-vs-databricks/",
+      "position": 2,
+      "query": "databricks vs snowflake for ai agents",
+      "coverage": [
+        "interoperability",
+        "enterprise controls",
+        "agent governance",
+        "performance claims"
+      ],
+      "use": "Vendor comparison; do not adopt blanket superiority claims."
+    }
+  ],
+  "selectedFaqTopics": [
+    "current platform differences",
+    "cost comparison",
+    "ETL and Snowpark",
+    "Databricks SQL for BI",
+    "Data Agent workflow",
+    "ontology versus metric computation",
+    "GA versus preview availability",
+    "coexistence and federation",
+    "commercial platforms versus open-source components",
+    "migration and validation"
+  ],
+  "omittedTopics": [
+    {
+      "topic": "Which company is bigger?",
+      "reason": "Market/company size is outside this page's technical selection scope."
+    },
+    {
+      "topic": "Does OpenAI use either platform?",
+      "reason": "A customer's procurement choice does not establish fit for the reader's workflow."
+    }
+  ],
+  "technicalEvidence": "The page's factual claims cite first-party documentation; comparator pages only inform coverage. Snowflake Business Ontology preview wording differs between a Private Preview guide and a Public Preview developer article. Genie Ontology has a Nov 11 GA announcement; new metric-view joins are separately Beta."
+}
