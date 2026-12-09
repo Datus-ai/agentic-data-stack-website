@@ -1,0 +1,1363 @@
+{
+  "langchain-vs-langgraph": {
+    "tools": [
+      "langchain",
+      "langgraph"
+    ],
+    "reviewedAt": "2026-12-09",
+    "sources": [
+      {
+        "id": "chain",
+        "url": "https://docs.langchain.com/oss/python/langchain/overview",
+        "label": {
+          "en": "LangChain overview",
+          "zh": "LangChain 概览"
+        }
+      },
+      {
+        "id": "graph",
+        "url": "https://docs.langchain.com/oss/python/langgraph/overview",
+        "label": {
+          "en": "LangGraph overview",
+          "zh": "LangGraph 概览"
+        }
+      },
+      {
+        "id": "approval",
+        "url": "https://docs.langchain.com/oss/python/langchain/human-in-the-loop",
+        "label": {
+          "en": "Tool-call review",
+          "zh": "工具调用审批"
+        }
+      },
+      {
+        "id": "interrupt",
+        "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+        "label": {
+          "en": "Graph interrupts",
+          "zh": "图中的中断与恢复"
+        }
+      },
+      {
+        "id": "persistence",
+        "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+        "label": {
+          "en": "Persistence and stores",
+          "zh": "检查点与持久化"
+        }
+      },
+      {
+        "id": "composition",
+        "url": "https://www.langchain.com/blog/deep-agents-vs-langchain-vs-langgraph",
+        "label": {
+          "en": "How the layers compose",
+          "zh": "三层架构如何组合"
+        }
+      },
+      {
+        "id": "chain-license",
+        "url": "https://github.com/langchain-ai/langchain/blob/master/LICENSE",
+        "label": {
+          "en": "LangChain MIT license",
+          "zh": "LangChain MIT 许可"
+        }
+      },
+      {
+        "id": "graph-license",
+        "url": "https://github.com/langchain-ai/langgraph/blob/main/LICENSE",
+        "label": {
+          "en": "LangGraph MIT license",
+          "zh": "LangGraph MIT 许可"
+        }
+      },
+      {
+        "id": "pricing",
+        "url": "https://www.langchain.com/pricing",
+        "label": {
+          "en": "LangSmith service pricing",
+          "zh": "LangSmith 服务定价"
+        }
+      }
+    ],
+    "en": {
+      "title": "LangChain vs LangGraph: Which Fits Your Data Agent?",
+      "description": "Compare LangChain and LangGraph for Data Agents: agent loops, explicit workflows, approvals, persistence, deployment costs and when to use both.",
+      "verdict": "Use LangChain to assemble a configurable model-and-tool loop. Use LangGraph when your application needs an explicit state machine with named steps and branches. They are composable layers, not a choice between a tool that can loop and one that cannot.",
+      "scope": "This guide compares the open-source Python agent framework and orchestration runtime. LangSmith is a separate platform; a LangChain or LangGraph application does not automatically require its paid services.",
+      "choices": [
+        {
+          "title": "Start with LangChain",
+          "text": "Your Data Agent selects among approved schema, metric and query tools, and most behavior fits a model/tool loop with middleware.",
+          "refs": "chain"
+        },
+        {
+          "title": "Start with LangGraph",
+          "text": "Your process must follow explicit validation, approval, retry or escalation paths, with state you control at each step.",
+          "refs": "graph"
+        },
+        {
+          "title": "Combine them",
+          "text": "Use a LangChain agent as a node in a wider LangGraph workflow, retaining reusable tools inside a controlled business process.",
+          "refs": "composition"
+        }
+      ],
+      "dimensions": [
+        {
+          "label": "Primary abstraction",
+          "a": "A configurable agent loop, model/tool integrations and middleware.",
+          "b": "Shared state, nodes and edges that you define explicitly.",
+          "refs": [
+            "chain",
+            "graph"
+          ]
+        },
+        {
+          "label": "Who chooses the next step?",
+          "a": "The model chooses tool calls inside the loop; middleware constrains or augments behavior.",
+          "b": "Your graph routes between deterministic code and agentic nodes; a node can still contain a model-driven loop.",
+          "refs": [
+            "chain",
+            "graph"
+          ]
+        },
+        {
+          "label": "Human review",
+          "a": "Human-in-the-loop middleware can pause selected tool calls for approval, editing or rejection.",
+          "b": "Interrupts can pause at a chosen point in your graph and resume with external input.",
+          "refs": [
+            "approval",
+            "interrupt"
+          ]
+        },
+        {
+          "label": "Remembering and resuming",
+          "a": "LangChain agents run on LangGraph; persistence must be configured for the behavior you need.",
+          "b": "Checkpointers keep thread state; stores hold application-defined information across threads.",
+          "refs": [
+            "chain",
+            "persistence"
+          ]
+        },
+        {
+          "label": "Application design effort",
+          "a": "Less orchestration code when the standard loop is a good fit; tool policies and failure handling still need design.",
+          "b": "More explicit state and routing to maintain, in exchange for direct control of process boundaries.",
+          "refs": [
+            "chain",
+            "graph"
+          ]
+        },
+        {
+          "label": "Relationship",
+          "a": "A higher-level entry point that can participate in a larger graph.",
+          "b": "A lower-level runtime that can be used without LangChain integrations.",
+          "refs": [
+            "composition",
+            "graph"
+          ]
+        }
+      ],
+      "workflow": {
+        "title": "One task: answer a governed revenue question",
+        "intro": "A finance user asks for revenue by region. The agent must use the approved revenue definition, respect the user’s data access, and review SQL before execution. The diagrams show two application designs for that same task.",
+        "lanes": [
+          {
+            "label": "LangChain: a constrained tool loop",
+            "steps": [
+              "Question",
+              "Model proposes tool call",
+              "Middleware / review",
+              "Run approved tool",
+              "Answer or loop"
+            ],
+            "note": "Attach review middleware to the query tool and validate its inputs. The loop itself is not limited to a fixed sequence."
+          },
+          {
+            "label": "LangGraph: an explicit business workflow",
+            "steps": [
+              "Question",
+              "Plan query",
+              "Validate SQL",
+              "Approval interrupt",
+              "Run query",
+              "Explain answer"
+            ],
+            "note": "Route invalid SQL back to planning; route rejected requests to revision or escalation. A planning node may itself use a LangChain agent."
+          }
+        ],
+        "caption": "Original design illustration, not a runnable deployment or a measured benchmark. Tool authorization and SQL validation remain application responsibilities.",
+        "refs": [
+          "approval",
+          "interrupt",
+          "composition"
+        ]
+      },
+      "tradeoffs": [
+        {
+          "title": "Open-source libraries and operating costs",
+          "text": "Both libraries use MIT licenses. Model inference, checkpoint storage, hosting and on-call work remain costs in a self-managed application. Compare those separately from the price of a managed service.",
+          "refs": [
+            "chain-license",
+            "graph-license"
+          ]
+        },
+        {
+          "title": "Managed services are another decision",
+          "text": "If you choose LangSmith hosting or observability, assess the selected service and plan separately. A framework comparison should not silently substitute platform pricing for library licensing.",
+          "refs": "pricing"
+        },
+        {
+          "title": "Start small, make boundaries explicit",
+          "text": "Keep a working loop until a concrete process requirement needs a named graph boundary. When combining them, define which layer owns retries, approval state and side effects so that a resume does not repeat a business action.",
+          "refs": [
+            "interrupt",
+            "composition"
+          ]
+        }
+      ],
+      "checks": [
+        "Use the same approved tools and model when comparing designs.",
+        "Check denied access, invalid SQL, rejected approval and a resumed execution—not only a successful answer.",
+        "Measure answer correctness, tool calls, latency, model spend and time needed to change one business rule."
+      ],
+      "faqs": [
+        {
+          "question": "Is LangChain only for linear chains?",
+          "answer": "No. Current LangChain agents use a model/tool loop and support middleware. That distinction matters more than the older “linear versus graph” description.",
+          "refs": "chain"
+        },
+        {
+          "question": "Does LangGraph require LangChain?",
+          "answer": "No. You can use its orchestration primitives directly; LangChain integrations and agents are optional building blocks.",
+          "refs": "graph"
+        },
+        {
+          "question": "Do I need LangGraph just to add human approval?",
+          "answer": "Not necessarily. LangChain provides tool-call review middleware. Choose an explicit graph when the larger process also needs custom control flow.",
+          "refs": [
+            "approval",
+            "interrupt"
+          ]
+        },
+        {
+          "question": "Will either framework make generated SQL safe?",
+          "answer": "Neither replaces database permissions, query validation, resource limits or the business definition of a metric. Build those controls into the tools and application boundary.",
+          "refs": []
+        }
+      ],
+      "scopeRefs": [
+        "chain",
+        "graph",
+        "pricing"
+      ]
+    },
+    "zh": {
+      "title": "LangChain vs LangGraph：Data Agent 框架与工作流选型",
+      "description": "对比 LangChain 与 LangGraph 的 Agent 循环、显式工作流、人工审批、状态持久化及部署成本，结合 Data Agent 场景判断何时选用或组合。",
+      "verdict": "需要组合模型与工具的可配置循环时，从 LangChain 入手；需要明确的状态、步骤和分支时，考虑 LangGraph。两者可以组合，不能简单理解为“一个只能线性执行，另一个才能循环”。",
+      "scope": "这里比较开源 Python Agent 框架与编排运行时。LangSmith 是另一个平台；使用 LangChain 或 LangGraph，并不自动要求购买 LangSmith 服务。",
+      "choices": [
+        {
+          "title": "从 LangChain 入手",
+          "text": "Data Agent 在已授权的表结构、指标和查询工具中选择操作，主要行为适合模型与工具的循环，可用中间件约束。",
+          "refs": "chain"
+        },
+        {
+          "title": "从 LangGraph 入手",
+          "text": "业务流程有明确的校验、审批、重试或升级处理路径，需要直接控制每一步的状态。",
+          "refs": "graph"
+        },
+        {
+          "title": "组合使用",
+          "text": "把 LangChain Agent 放进 LangGraph 的某个节点，在更大的业务流程中复用模型和工具能力。",
+          "refs": "composition"
+        }
+      ],
+      "dimensions": [
+        {
+          "label": "主要抽象",
+          "a": "可配置的 Agent 循环、模型与工具接入，以及中间件。",
+          "b": "显式定义的共享状态、节点与边。",
+          "refs": [
+            "chain",
+            "graph"
+          ]
+        },
+        {
+          "label": "谁决定下一步",
+          "a": "模型在循环中决定工具调用；中间件约束或扩展行为。",
+          "b": "由图路由确定性代码与 Agent 节点；节点内部仍可运行模型循环。",
+          "refs": [
+            "chain",
+            "graph"
+          ]
+        },
+        {
+          "label": "人工审批",
+          "a": "人工介入中间件可以暂停指定工具调用，等待批准、修改或拒绝。",
+          "b": "在图内选择中断位置，收到外部输入后恢复。",
+          "refs": [
+            "approval",
+            "interrupt"
+          ]
+        },
+        {
+          "label": "状态与恢复",
+          "a": "LangChain Agent 基于 LangGraph 运行，需要为目标行为配置持久化。",
+          "b": "Checkpointer 保存线程状态；Store 保存应用定义的跨线程信息。",
+          "refs": [
+            "chain",
+            "persistence"
+          ]
+        },
+        {
+          "label": "应用设计工作",
+          "a": "标准循环适用时，编排代码较少；仍须设计工具策略与失败处理。",
+          "b": "需要维护更明确的状态和路由，换取对流程边界的直接控制。",
+          "refs": [
+            "chain",
+            "graph"
+          ]
+        },
+        {
+          "label": "两者关系",
+          "a": "更高层的入口，也能参与更大的图。",
+          "b": "更低层的运行时，可以不依赖 LangChain 接入组件使用。",
+          "refs": [
+            "composition",
+            "graph"
+          ]
+        }
+      ],
+      "workflow": {
+        "title": "同一个任务：回答有治理要求的收入问题",
+        "intro": "财务用户要查询各地区收入。Agent 需要使用经确认的收入定义、遵守用户的数据权限，并在执行前检查 SQL。下面用同一任务说明两种应用设计。",
+        "lanes": [
+          {
+            "label": "LangChain：有约束的工具循环",
+            "steps": [
+              "用户问题",
+              "模型提出工具调用",
+              "中间件／审批",
+              "执行授权工具",
+              "回答或继续循环"
+            ],
+            "note": "为查询工具配置审批中间件并校验输入。Agent 循环本身并不限于固定顺序。"
+          },
+          {
+            "label": "LangGraph：显式的业务流程",
+            "steps": [
+              "用户问题",
+              "规划查询",
+              "校验 SQL",
+              "审批中断",
+              "执行查询",
+              "解释结果"
+            ],
+            "note": "SQL 无效时返回规划；审批拒绝时进入修改或升级处理。规划节点本身也可以使用 LangChain Agent。"
+          }
+        ],
+        "caption": "本站整理的设计示意，不是可直接部署的代码或性能实测。工具授权和 SQL 校验仍由应用负责。",
+        "refs": [
+          "approval",
+          "interrupt",
+          "composition"
+        ]
+      },
+      "tradeoffs": [
+        {
+          "title": "开源库与运行成本分开看",
+          "text": "两者使用 MIT 许可。自部署应用仍有模型推理、检查点存储、托管和运维成本；这些与商业托管服务的价格需要分开估算。",
+          "refs": [
+            "chain-license",
+            "graph-license"
+          ]
+        },
+        {
+          "title": "托管平台是另一项决策",
+          "text": "如果使用 LangSmith 的托管或观测服务，应单独核对所选服务与套餐。不能用平台定价替代对开源库许可的比较。",
+          "refs": "pricing"
+        },
+        {
+          "title": "从实际的流程边界出发",
+          "text": "已有循环能满足需求时，不必为了“用图”而重写。组合两者时，要明确重试、审批状态和副作用由哪一层负责，避免恢复执行时重复业务操作。",
+          "refs": [
+            "interrupt",
+            "composition"
+          ]
+        }
+      ],
+      "checks": [
+        "比较两种设计时，使用相同的授权工具和模型。",
+        "除了成功回答，还要检查拒绝访问、无效 SQL、审批拒绝与中断恢复。",
+        "记录答案正确性、工具调用、延迟、模型开销，以及修改一条业务规则所需的工作。"
+      ],
+      "faqs": [
+        {
+          "question": "LangChain 只能做线性的链吗？",
+          "answer": "不是。当前 LangChain Agent 使用模型与工具循环，并支持中间件。“线性对比图”的旧说法不足以指导现在的选型。",
+          "refs": "chain"
+        },
+        {
+          "question": "LangGraph 必须依赖 LangChain 吗？",
+          "answer": "不必须。可以直接使用它的编排原语；LangChain 接入组件和 Agent 是可选的构建块。",
+          "refs": "graph"
+        },
+        {
+          "question": "只加人工审批，也必须改写成 LangGraph 吗？",
+          "answer": "不一定。LangChain 已提供工具调用审批中间件；当更大的流程也需要自定义控制流时，再考虑显式的图。",
+          "refs": [
+            "approval",
+            "interrupt"
+          ]
+        },
+        {
+          "question": "用了其中一个，生成的 SQL 就安全吗？",
+          "answer": "都不能替代数据库权限、查询校验、资源限制或业务指标定义。需要把这些控制落实在工具和应用边界中。",
+          "refs": []
+        }
+      ],
+      "scopeRefs": [
+        "chain",
+        "graph",
+        "pricing"
+      ]
+    }
+  },
+  "langfuse-vs-langsmith": {
+    "tools": [
+      "langfuse",
+      "langsmith"
+    ],
+    "reviewedAt": "2026-12-09",
+    "sources": [
+      {
+        "id": "lf-otel",
+        "url": "https://langfuse.com/integrations/native/opentelemetry",
+        "label": {
+          "en": "Langfuse OpenTelemetry",
+          "zh": "Langfuse OpenTelemetry 接入"
+        }
+      },
+      {
+        "id": "ls-otel",
+        "url": "https://docs.langchain.com/langsmith/trace-with-opentelemetry",
+        "label": {
+          "en": "LangSmith OpenTelemetry",
+          "zh": "LangSmith OpenTelemetry 接入"
+        }
+      },
+      {
+        "id": "lf-eval",
+        "url": "https://langfuse.com/docs/evaluation/overview",
+        "label": {
+          "en": "Langfuse evaluation",
+          "zh": "Langfuse 评估文档"
+        }
+      },
+      {
+        "id": "ls-eval",
+        "url": "https://docs.langchain.com/langsmith/evaluation",
+        "label": {
+          "en": "LangSmith evaluation",
+          "zh": "LangSmith 评估文档"
+        }
+      },
+      {
+        "id": "lf-license",
+        "url": "https://langfuse.com/handbook/chapters/open-source",
+        "label": {
+          "en": "Langfuse licensing",
+          "zh": "Langfuse 开源与商业许可"
+        }
+      },
+      {
+        "id": "lf-host",
+        "url": "https://langfuse.com/self-hosting",
+        "label": {
+          "en": "Langfuse self-hosting",
+          "zh": "Langfuse 自部署"
+        }
+      },
+      {
+        "id": "ls-host",
+        "url": "https://docs.langchain.com/langsmith/self-hosted",
+        "label": {
+          "en": "LangSmith self-hosting",
+          "zh": "LangSmith 自部署"
+        }
+      },
+      {
+        "id": "lf-price",
+        "url": "https://langfuse.com/pricing",
+        "label": {
+          "en": "Langfuse pricing",
+          "zh": "Langfuse 定价"
+        }
+      },
+      {
+        "id": "ls-price",
+        "url": "https://www.langchain.com/pricing",
+        "label": {
+          "en": "LangSmith pricing",
+          "zh": "LangSmith 定价"
+        }
+      }
+    ],
+    "en": {
+      "title": "Langfuse vs LangSmith: Tracing, Evals & Self-Hosting",
+      "description": "Compare Langfuse and LangSmith for Data Agent tracing and evaluation, including OpenTelemetry, datasets, self-hosting, licensing and cost assumptions.",
+      "verdict": "Shortlist Langfuse when operating an open-source observability core is important. Shortlist LangSmith when its development, evaluation and deployment workflow fits your team. Both can trace non-LangChain agents, and neither should be selected on framework branding alone.",
+      "scope": "This guide compares observability and evaluation workflows, not the quality of the underlying model. Langfuse has an MIT-licensed core plus commercial enterprise modules and Cloud plans; do not treat every self-hosted add-on as MIT-licensed.",
+      "choices": [
+        {
+          "title": "Langfuse is worth evaluating",
+          "text": "You want to inspect and operate the core yourself, or need a self-managed starting point while comparing Cloud and enterprise add-ons.",
+          "refs": [
+            "lf-license",
+            "lf-host"
+          ]
+        },
+        {
+          "title": "LangSmith is worth evaluating",
+          "text": "You want its integrated tracing and testing workflow, and its Cloud or enterprise deployment terms fit your requirements.",
+          "refs": [
+            "ls-eval",
+            "ls-host",
+            "ls-price"
+          ]
+        },
+        {
+          "title": "Compare on the same traces",
+          "text": "Use supported instrumentation to send a small, redacted test workload to both. Check attribute mapping, evaluation results and access before switching.",
+          "refs": [
+            "lf-otel",
+            "ls-otel"
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "label": "Instrumentation",
+          "a": "OpenTelemetry ingestion and SDK integrations, independent of which agent runtime produces the spans.",
+          "b": "OpenTelemetry support includes non-LangChain applications; LangChain integrations are an option, not a requirement.",
+          "refs": [
+            "lf-otel",
+            "ls-otel"
+          ]
+        },
+        {
+          "label": "Evaluation loop",
+          "a": "Production scoring, datasets, experiments, human annotation and custom evaluators.",
+          "b": "Offline dataset experiments and online evaluation, with code, human and model-based assessment.",
+          "refs": [
+            "lf-eval",
+            "ls-eval"
+          ]
+        },
+        {
+          "label": "Self-hosted boundary",
+          "a": "Run the core on your infrastructure; production operations and enterprise add-on licensing remain your responsibility.",
+          "b": "Self-hosted and hybrid options are enterprise offerings with their own deployment requirements.",
+          "refs": [
+            "lf-host",
+            "lf-license",
+            "ls-host",
+            "ls-price"
+          ]
+        },
+        {
+          "label": "License and service",
+          "a": "MIT core, separately licensed enterprise modules, and paid managed Cloud plans.",
+          "b": "Commercial platform and plans; open-source LangChain or SDK availability does not make the platform open source.",
+          "refs": [
+            "lf-license",
+            "lf-price",
+            "ls-price"
+          ]
+        },
+        {
+          "label": "What to put in a budget",
+          "a": "Plan fee, billable units such as traces/observations/scores, data access requirements and optional add-ons—or self-hosting effort.",
+          "b": "Seats, trace usage and selected service consumption, plus deployment and retention requirements for the chosen plan.",
+          "refs": [
+            "lf-price",
+            "ls-price"
+          ]
+        },
+        {
+          "label": "What to verify before moving",
+          "a": "Span semantics, datasets, prompts, evaluators, retention and permission boundaries in the destination.",
+          "b": "The same artifacts and boundaries; a portable trace transport is not a complete migration of evaluation logic.",
+          "refs": [
+            "lf-otel",
+            "ls-otel",
+            "lf-eval",
+            "ls-eval"
+          ]
+        }
+      ],
+      "workflow": {
+        "title": "One task: find why a Data Agent returned the wrong revenue",
+        "intro": "Record a question, retrieved metric context, generated SQL, database result and final answer. Keep the same redacted examples and expected metric definition when comparing the two observability backends.",
+        "lanes": [
+          {
+            "label": "Langfuse: a self-hosted evaluation example",
+            "steps": [
+              "Agent spans",
+              "OTel / SDK",
+              "Langfuse project",
+              "Dataset + evaluator",
+              "Regression review"
+            ],
+            "note": "You operate the selected deployment. Decide what is captured and how identifiers link one request’s steps."
+          },
+          {
+            "label": "LangSmith: a Cloud evaluation example",
+            "steps": [
+              "Agent spans",
+              "OTel / SDK",
+              "LangSmith project",
+              "Dataset + evaluator",
+              "Regression review"
+            ],
+            "note": "Cloud is one deployment option. Check service terms, data handling and feature access for the chosen plan."
+          }
+        ],
+        "caption": "Original workflow illustration. Both products offer other deployment paths; these examples are not feature-exclusivity claims or measured test results.",
+        "refs": [
+          "lf-otel",
+          "ls-otel",
+          "lf-eval",
+          "ls-eval"
+        ]
+      },
+      "tradeoffs": [
+        {
+          "title": "Align the billing unit before comparing price",
+          "text": "A trace can contain many observations and scores. Compare the same request volume, span depth, sampling and access period using each vendor’s actual billing definitions, rather than multiplying the same “trace count” by two headline rates.",
+          "refs": [
+            "lf-price",
+            "ls-price"
+          ]
+        },
+        {
+          "title": "Self-hosting changes the work, not only the invoice",
+          "text": "Budget upgrades, backups, storage growth and availability. Confirm which controls are in the open-source distribution, which need an enterprise license, and which hosting arrangements need a contract.",
+          "refs": [
+            "lf-host",
+            "lf-license",
+            "ls-host"
+          ]
+        },
+        {
+          "title": "Migrate artifacts deliberately",
+          "text": "Keep a stable request identifier, verify span mapping, rebuild a small dataset and re-run evaluators before moving production. Retaining old trace history and recreating evaluation semantics are separate tasks.",
+          "refs": [
+            "lf-otel",
+            "ls-otel",
+            "lf-eval",
+            "ls-eval"
+          ]
+        }
+      ],
+      "checks": [
+        "Use the same failure cases: wrong metric definition, duplicated join rows, denied data access, invalid SQL and an incorrect final explanation.",
+        "Compare trace completeness and evaluator agreement with a human-reviewed expected result.",
+        "Measure instrumentation work, ingestion delay and investigation time; collect deployment-specific quotes before projecting a bill."
+      ],
+      "faqs": [
+        {
+          "question": "Does LangSmith require LangChain?",
+          "answer": "No. Its OpenTelemetry documentation explicitly supports other frameworks and manually instrumented applications.",
+          "refs": "ls-otel"
+        },
+        {
+          "question": "Does open source mean all Langfuse enterprise controls are free?",
+          "answer": "No. The core is MIT-licensed, while optional enterprise modules have commercial licensing. Verify the required controls against the licensing and deployment pages.",
+          "refs": [
+            "lf-license",
+            "lf-host"
+          ]
+        },
+        {
+          "question": "Will changing the trace backend improve SQL correctness automatically?",
+          "answer": "No. It can make failures visible and support repeatable evaluation. Your metric definitions, tool permissions, query checks and release process still determine the behavior.",
+          "refs": []
+        },
+        {
+          "question": "Can I treat the two cost models as price per identical trace?",
+          "answer": "No. Align observations, scores, seats, sampling, data access and other enabled services before calculating an estimate.",
+          "refs": [
+            "lf-price",
+            "ls-price"
+          ]
+        }
+      ],
+      "scopeRefs": [
+        "lf-license",
+        "lf-price",
+        "ls-price"
+      ]
+    },
+    "zh": {
+      "title": "Langfuse vs LangSmith：Agent 追踪、评估与自部署对比",
+      "description": "对比 Langfuse 与 LangSmith 的 Data Agent 追踪和评估流程，了解 OpenTelemetry、数据集、自部署、许可及成本口径的差异。",
+      "verdict": "如果看重可自行检查和运行的开源观测核心，可以评估 Langfuse；如果 LangSmith 的开发、评估和部署工作流更贴合团队，可以评估 LangSmith。两者都能追踪非 LangChain Agent，不能只根据框架品牌做选择。",
+      "scope": "这里比较观测与评估工作流，不比较底层模型的能力。Langfuse 包含 MIT 许可的核心、商业企业模块及 Cloud 套餐；不能把所有自部署增值功能都视为 MIT 开源。",
+      "choices": [
+        {
+          "title": "适合评估 Langfuse 的情况",
+          "text": "希望自行检查、运行核心系统，或需要先从自部署开始，再比较 Cloud 与企业增值功能。",
+          "refs": [
+            "lf-license",
+            "lf-host"
+          ]
+        },
+        {
+          "title": "适合评估 LangSmith 的情况",
+          "text": "希望使用它集成的追踪与测试工作流，并且 Cloud 或企业部署条款能满足要求。",
+          "refs": [
+            "ls-eval",
+            "ls-host",
+            "ls-price"
+          ]
+        },
+        {
+          "title": "用相同轨迹评估",
+          "text": "通过支持的接入方式，把一小组脱敏测试任务发送到两侧，核对属性映射、评估结果和访问边界后再切换。",
+          "refs": [
+            "lf-otel",
+            "ls-otel"
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "label": "接入与埋点",
+          "a": "支持 OpenTelemetry 接收与 SDK 接入，不取决于产生 span 的 Agent 运行时。",
+          "b": "OpenTelemetry 也支持非 LangChain 应用；LangChain 接入组件是选项，不是前提。",
+          "refs": [
+            "lf-otel",
+            "ls-otel"
+          ]
+        },
+        {
+          "label": "评估闭环",
+          "a": "生产评分、数据集、实验、人工标注与自定义评估器。",
+          "b": "离线数据集实验、在线评估，以及代码、人工和模型评分。",
+          "refs": [
+            "lf-eval",
+            "ls-eval"
+          ]
+        },
+        {
+          "label": "自部署边界",
+          "a": "在自己的基础设施运行核心系统，承担生产运维，并核对企业增值模块许可。",
+          "b": "自部署与混合部署属于企业方案，另有部署条件。",
+          "refs": [
+            "lf-host",
+            "lf-license",
+            "ls-host",
+            "ls-price"
+          ]
+        },
+        {
+          "label": "许可与服务",
+          "a": "MIT 核心、独立许可的企业模块，以及商业 Cloud 套餐。",
+          "b": "商业平台与套餐；LangChain 或 SDK 开源，不代表 LangSmith 平台开源。",
+          "refs": [
+            "lf-license",
+            "lf-price",
+            "ls-price"
+          ]
+        },
+        {
+          "label": "预算应包含什么",
+          "a": "套餐费、trace／observation／score 等计费单位、数据访问要求和增值项，或自部署运维成本。",
+          "b": "席位、trace 用量、所选服务用量，以及对应套餐的部署和数据保留需求。",
+          "refs": [
+            "lf-price",
+            "ls-price"
+          ]
+        },
+        {
+          "label": "切换前核对什么",
+          "a": "目标系统中的 span 语义、数据集、提示词、评估器、保留期与权限。",
+          "b": "同样要核对这些资产与边界；轨迹传输兼容，不等于评估逻辑已全部迁移。",
+          "refs": [
+            "lf-otel",
+            "ls-otel",
+            "lf-eval",
+            "ls-eval"
+          ]
+        }
+      ],
+      "workflow": {
+        "title": "同一个任务：定位 Data Agent 为什么算错了收入",
+        "intro": "记录用户问题、检索到的指标上下文、生成的 SQL、数据库结果与最终回答。对比两个观测后端时，使用相同的脱敏样本与预期指标定义。",
+        "lanes": [
+          {
+            "label": "Langfuse：自部署评估示例",
+            "steps": [
+              "Agent spans",
+              "OTel／SDK",
+              "Langfuse 项目",
+              "数据集与评估器",
+              "回归审阅"
+            ],
+            "note": "团队运行选定的部署环境，并决定采集内容与串联一次请求的标识。"
+          },
+          {
+            "label": "LangSmith：Cloud 评估示例",
+            "steps": [
+              "Agent spans",
+              "OTel／SDK",
+              "LangSmith 项目",
+              "数据集与评估器",
+              "回归审阅"
+            ],
+            "note": "Cloud 是一种部署选择；需要核对所选套餐的服务条款、数据处理和功能权限。"
+          }
+        ],
+        "caption": "本站整理的流程示意。两者还有其他部署方式；这里没有把示例描述为某一家独有功能，也没有宣称已完成性能测试。",
+        "refs": [
+          "lf-otel",
+          "ls-otel",
+          "lf-eval",
+          "ls-eval"
+        ]
+      },
+      "tradeoffs": [
+        {
+          "title": "先对齐计费单位，再比价格",
+          "text": "一个 trace 可能包含多个 observation 和 score。应按两侧实际定义，对齐请求数、轨迹深度、采样与访问周期，而不是拿同一个“trace 数”直接乘以两种标价。",
+          "refs": [
+            "lf-price",
+            "ls-price"
+          ]
+        },
+        {
+          "title": "自部署不只是少一笔服务费",
+          "text": "要估算升级、备份、存储增长和可用性维护，并确认需要的控制属于开源发行版、企业许可还是合同内的托管服务。",
+          "refs": [
+            "lf-host",
+            "lf-license",
+            "ls-host"
+          ]
+        },
+        {
+          "title": "逐项迁移资产",
+          "text": "保留稳定的请求标识，核对 span 映射，先重建小数据集并重新运行评估器，再切换生产。保留旧轨迹与复现评估语义，是两项不同的工作。",
+          "refs": [
+            "lf-otel",
+            "ls-otel",
+            "lf-eval",
+            "ls-eval"
+          ]
+        }
+      ],
+      "checks": [
+        "使用同一组失败案例：指标口径错误、join 重复计数、拒绝访问、无效 SQL、最终解释错误。",
+        "把轨迹完整性和评估器判断与人工确认的预期结果进行对照。",
+        "记录埋点工作、写入延迟和排查耗时；估算费用前获取适用于实际部署的价格。"
+      ],
+      "faqs": [
+        {
+          "question": "LangSmith 必须配合 LangChain 使用吗？",
+          "answer": "不必须。官方 OpenTelemetry 文档明确支持其他框架与手动埋点的应用。",
+          "refs": "ls-otel"
+        },
+        {
+          "question": "Langfuse 开源，就代表企业控制全部免费吗？",
+          "answer": "不是。核心使用 MIT 许可，可选企业模块有商业许可。要按实际需要的控制核对许可与部署文档。",
+          "refs": [
+            "lf-license",
+            "lf-host"
+          ]
+        },
+        {
+          "question": "更换追踪后端，会自动提高 SQL 正确性吗？",
+          "answer": "不会。它能帮助暴露失败并重复评估，但业务指标定义、工具权限、查询校验和发布流程仍决定应用行为。",
+          "refs": []
+        },
+        {
+          "question": "两家的成本都可以按同一种 trace 单价比较吗？",
+          "answer": "不能。先对齐 observation、score、席位、采样、数据访问周期和其他启用服务，再计算估算值。",
+          "refs": [
+            "lf-price",
+            "ls-price"
+          ]
+        }
+      ],
+      "scopeRefs": [
+        "lf-license",
+        "lf-price",
+        "ls-price"
+      ]
+    }
+  },
+  "clickhouse-vs-duckdb": {
+    "tools": [
+      "clickhouse",
+      "duckdb"
+    ],
+    "reviewedAt": "2026-12-09",
+    "sources": [
+      {
+        "id": "ch-intro",
+        "url": "https://clickhouse.com/docs/get-started/about/intro",
+        "label": {
+          "en": "ClickHouse overview",
+          "zh": "ClickHouse 概览"
+        }
+      },
+      {
+        "id": "duck-concurrency",
+        "url": "https://duckdb.org/docs/2.0/connect/concurrency",
+        "label": {
+          "en": "DuckDB concurrency and remote access",
+          "zh": "DuckDB 并发与远程接入"
+        }
+      },
+      {
+        "id": "duck-tuning",
+        "url": "https://duckdb.org/docs/2.0/guides/performance/how_to_tune_workloads",
+        "label": {
+          "en": "DuckDB workload tuning",
+          "zh": "DuckDB 工作负载调优"
+        }
+      },
+      {
+        "id": "ch-access",
+        "url": "https://clickhouse.com/docs/concepts/features/security/access-rights",
+        "label": {
+          "en": "ClickHouse roles and policies",
+          "zh": "ClickHouse 角色与权限策略"
+        }
+      },
+      {
+        "id": "ch-limits",
+        "url": "https://clickhouse.com/docs/concepts/features/configuration/settings/query-complexity",
+        "label": {
+          "en": "ClickHouse query limits",
+          "zh": "ClickHouse 查询资源限制"
+        }
+      },
+      {
+        "id": "ch-license",
+        "url": "https://github.com/ClickHouse/ClickHouse/blob/master/LICENSE",
+        "label": {
+          "en": "ClickHouse Apache 2.0 license",
+          "zh": "ClickHouse Apache 2.0 许可"
+        }
+      },
+      {
+        "id": "duck-license",
+        "url": "https://github.com/duckdb/duckdb/blob/main/LICENSE",
+        "label": {
+          "en": "DuckDB MIT license",
+          "zh": "DuckDB MIT 许可"
+        }
+      },
+      {
+        "id": "ch-price",
+        "url": "https://clickhouse.com/pricing",
+        "label": {
+          "en": "ClickHouse Cloud pricing",
+          "zh": "ClickHouse Cloud 定价"
+        }
+      },
+      {
+        "id": "duck-remote",
+        "url": "https://duckdb.org/quack/faq",
+        "label": {
+          "en": "DuckDB Quack FAQ",
+          "zh": "DuckDB Quack 常见问题"
+        }
+      }
+    ],
+    "en": {
+      "title": "ClickHouse vs DuckDB: Data Agent Workload Comparison",
+      "description": "Compare ClickHouse and DuckDB for Data Agents: in-process analytics versus server OLAP, concurrency, data access, operating costs and workload evaluation.",
+      "verdict": "Start with embedded DuckDB for a Data Agent working close to files or an application process. Evaluate ClickHouse server when the analytical data is a shared service with governed access for many clients. Choose from the workload and operating model, not an unsupported universal speed ranking.",
+      "scope": "The baseline here is ClickHouse server versus DuckDB in-process mode. DuckDB also documents remote access through Quack and concurrent workflows through DuckLake; embedded mode is not the whole ecosystem. Those deployment choices must be evaluated explicitly.",
+      "choices": [
+        {
+          "title": "DuckDB fits the starting point",
+          "text": "The task is local or application-embedded analytics, and your team wants to begin with data near the process rather than operate a separate analytical service.",
+          "refs": "duck-tuning"
+        },
+        {
+          "title": "ClickHouse fits the starting point",
+          "text": "Many clients need an analytical server, with centrally configured identities, roles, data policies and query limits.",
+          "refs": [
+            "ch-intro",
+            "ch-access",
+            "ch-limits"
+          ]
+        },
+        {
+          "title": "Using both can be reasonable",
+          "text": "Use a local engine for development or bounded exploration and a shared analytical service for served workloads. Validate SQL, types and metric definitions rather than assuming engine interchangeability.",
+          "refs": [
+            "duck-tuning",
+            "ch-intro"
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "label": "Baseline deployment",
+          "a": "A separate analytical database server, self-managed or provided as a Cloud service.",
+          "b": "An analytical engine embedded in the process for this comparison; remote options are separate architectural choices.",
+          "refs": [
+            "ch-intro",
+            "duck-concurrency"
+          ]
+        },
+        {
+          "label": "Concurrency model",
+          "a": "Clients use a database service whose permissions and resource policies are configured centrally.",
+          "b": "In-process read/write concurrency is within one process; multiple read-only processes are another mode. Quack and DuckLake provide additional approaches.",
+          "refs": [
+            "ch-access",
+            "duck-concurrency"
+          ]
+        },
+        {
+          "label": "Governance boundary",
+          "a": "Server-side users, roles, row policies, settings profiles and quotas can form part of the application’s access boundary.",
+          "b": "For embedded use, the application and its file/data access boundary must enforce the intended permissions. Do not expose an unrestricted engine as a public query tool.",
+          "refs": [
+            "ch-access",
+            "duck-concurrency"
+          ]
+        },
+        {
+          "label": "Resource behavior to test",
+          "a": "Measure the served workload with actual query limits and the chosen deployment, rather than importing a benchmark result from a different setup.",
+          "b": "Measure memory, thread settings, spill behavior and file layout on the machine that will run the process.",
+          "refs": [
+            "ch-limits",
+            "duck-tuning"
+          ]
+        },
+        {
+          "label": "Operating effort",
+          "a": "Account for the selected server or Cloud service, ingestion, upgrades and workload controls.",
+          "b": "Account for the application environment, storage and job lifecycle; adding a remote service introduces another operating boundary.",
+          "refs": [
+            "ch-intro",
+            "ch-price",
+            "duck-concurrency"
+          ]
+        },
+        {
+          "label": "License versus service",
+          "a": "Apache 2.0 open-source database; ClickHouse Cloud is a separately priced managed service.",
+          "b": "MIT-licensed engine; infrastructure and any separately selected managed service are additional costs.",
+          "refs": [
+            "ch-license",
+            "ch-price",
+            "duck-license"
+          ]
+        }
+      ],
+      "workflow": {
+        "title": "One task: a revenue query, two execution boundaries",
+        "intro": "An analyst asks the Data Agent for revenue by region. In both designs, the query uses an approved orders relation with one row per order and a documented net_revenue field. The placement of the engine and access controls differs.",
+        "lanes": [
+          {
+            "label": "ClickHouse server design",
+            "steps": [
+              "Agent request",
+              "Authorized service identity",
+              "Query policy + limits",
+              "ClickHouse server",
+              "Bounded result"
+            ],
+            "note": "Use the actual user or service permissions. An allowed SQL statement is not automatically an allowed business answer."
+          },
+          {
+            "label": "Embedded DuckDB design",
+            "steps": [
+              "Agent request",
+              "Application policy",
+              "DuckDB connection",
+              "Approved file / database",
+              "Bounded result"
+            ],
+            "note": "The process must only reach approved data. Remote DuckDB deployments need their own access and concurrency design."
+          }
+        ],
+        "caption": "Original architecture illustration for two deployment modes, not a performance comparison. No latency, scale threshold or cost saving is claimed.",
+        "refs": [
+          "ch-access",
+          "ch-limits",
+          "duck-concurrency"
+        ],
+        "code": "SELECT region, SUM(net_revenue) AS revenue\nFROM orders\nGROUP BY region\nORDER BY revenue DESC;",
+        "codeLabel": "Illustrative query after preparing the same approved orders relation",
+        "codeNote": "The schema is fictional. This query omits connection setup and data loading; it is not evidence that ingestion, access policy or performance are equivalent."
+      },
+      "tradeoffs": [
+        {
+          "title": "Budget for the chosen deployment",
+          "text": "An open-source license does not remove compute, storage or operations costs. Compare a self-managed ClickHouse server with its actual infrastructure; compare ClickHouse Cloud using its service pricing. Cost embedded DuckDB inside the application that runs it.",
+          "refs": [
+            "ch-price",
+            "ch-license",
+            "duck-license"
+          ]
+        },
+        {
+          "title": "Moving the workload changes more than the SQL",
+          "text": "Check types, functions, file layouts, result semantics and the mechanism for authorizing each request. A portable SELECT statement does not transfer the service’s access policy or concurrency guarantees.",
+          "refs": [
+            "duck-tuning",
+            "ch-access",
+            "duck-concurrency"
+          ]
+        },
+        {
+          "title": "Handle resource limits and partial results explicitly",
+          "text": "A Data Agent should know whether a query completed, timed out or produced an incomplete result. Match database-side controls with application-side timeouts and answer validation instead of assuming LIMIT alone controls the work done.",
+          "refs": "ch-limits"
+        }
+      ],
+      "checks": [
+        "Use the same data snapshot, metric grain and SQL meaning; record engine versions, hardware, layout and any preprocessing.",
+        "Separate a single exploratory query from concurrent clients and continuous updates. Test cold and warm runs and observe memory as well as latency.",
+        "Verify denied access, timeout and incomplete-result behavior before using the query output in a business answer."
+      ],
+      "faqs": [
+        {
+          "question": "Does DuckDB mean one thread or only one query at a time?",
+          "answer": "No. Its in-process concurrency model supports multiple threads and non-conflicting writes within a writer process. The restriction is about access modes and process boundaries, not a universal single-thread limit.",
+          "refs": "duck-concurrency"
+        },
+        {
+          "question": "Can DuckDB support remote or multi-process workflows?",
+          "answer": "Yes. Current documentation describes the Quack remote protocol and DuckLake with a coordinated catalog. Evaluate those modes separately from directly sharing an embedded database file.",
+          "refs": [
+            "duck-concurrency",
+            "duck-remote"
+          ]
+        },
+        {
+          "question": "Is ClickHouse always faster than DuckDB?",
+          "answer": "No universal conclusion follows from the product names. Query shape, data layout, hardware, concurrency, caching and configuration change the result. Measure the workload you plan to serve.",
+          "refs": [
+            "duck-tuning",
+            "ch-limits"
+          ]
+        },
+        {
+          "question": "Can I replace a governed query service with a local engine?",
+          "answer": "Only after recreating the required authorization, data boundary, concurrency and operating controls. Similar SQL output is not proof of an equivalent service.",
+          "refs": [
+            "ch-access",
+            "duck-concurrency"
+          ]
+        }
+      ],
+      "scopeRefs": [
+        "duck-concurrency",
+        "ch-intro",
+        "duck-remote"
+      ]
+    },
+    "zh": {
+      "title": "ClickHouse vs DuckDB：Data Agent 查询与并发选型",
+      "description": "对比 ClickHouse 与 DuckDB 的进程内分析和服务端 OLAP 模式，了解并发、数据访问、运行成本，以及如何评估 Data Agent 查询工作负载。",
+      "verdict": "Data Agent 主要在文件或应用进程附近做分析时，可以从嵌入式 DuckDB 入手；分析数据需要作为共享服务、向多个客户端提供有治理的访问时，可以评估 ClickHouse 服务端。应按工作负载与运行模式选择，不能靠一个笼统的速度排名。",
+      "scope": "这里以 ClickHouse 服务端对比 DuckDB 的进程内模式。DuckDB 官方也提供 Quack 远程接入和 DuckLake 并发方案，嵌入式模式不是其生态的全部；需要把具体部署方式单独纳入评估。",
+      "choices": [
+        {
+          "title": "适合从 DuckDB 开始",
+          "text": "任务是本地或应用内分析，希望先在进程附近处理数据，而不是运行单独的分析服务。",
+          "refs": "duck-tuning"
+        },
+        {
+          "title": "适合从 ClickHouse 开始",
+          "text": "多个客户端需要分析服务，并希望集中配置身份、角色、数据策略和查询资源限制。",
+          "refs": [
+            "ch-intro",
+            "ch-access",
+            "ch-limits"
+          ]
+        },
+        {
+          "title": "两者也可以共存",
+          "text": "在本地引擎中开发或做有界探索，在共享分析服务中承载对外查询。需要验证 SQL、类型与指标口径，不能假设引擎可以无差别替换。",
+          "refs": [
+            "duck-tuning",
+            "ch-intro"
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "label": "比较的部署基线",
+          "a": "独立的分析数据库服务，可以自部署，也可以选择 Cloud 服务。",
+          "b": "本页比较进程内的分析引擎；远程接入属于另一种需要明确选择的架构。",
+          "refs": [
+            "ch-intro",
+            "duck-concurrency"
+          ]
+        },
+        {
+          "label": "并发模式",
+          "a": "客户端通过数据库服务访问，集中配置权限与资源策略。",
+          "b": "进程内读写并发在一个进程内；多进程只读是另一种模式。Quack 与 DuckLake 还提供其他方案。",
+          "refs": [
+            "ch-access",
+            "duck-concurrency"
+          ]
+        },
+        {
+          "label": "治理边界",
+          "a": "服务端用户、角色、行策略、设置配置与配额可作为应用访问边界的一部分。",
+          "b": "嵌入式使用时，应由应用和文件／数据访问边界落实权限，不能把不受限的引擎直接暴露成公共查询工具。",
+          "refs": [
+            "ch-access",
+            "duck-concurrency"
+          ]
+        },
+        {
+          "label": "需要测试的资源行为",
+          "a": "在实际部署与查询限制下测量服务工作负载，不能套用另一种配置的基准结果。",
+          "b": "在实际运行机器上测量内存、线程设置、溢写行为和文件布局。",
+          "refs": [
+            "ch-limits",
+            "duck-tuning"
+          ]
+        },
+        {
+          "label": "运维工作",
+          "a": "核算所选服务端或 Cloud 服务、数据写入、升级和工作负载控制。",
+          "b": "核算应用运行环境、存储与任务生命周期；增加远程服务后，也增加了运行边界。",
+          "refs": [
+            "ch-intro",
+            "ch-price",
+            "duck-concurrency"
+          ]
+        },
+        {
+          "label": "开源许可与商业服务",
+          "a": "数据库使用 Apache 2.0 许可；ClickHouse Cloud 是单独定价的托管服务。",
+          "b": "引擎使用 MIT 许可；基础设施和另选的托管服务需另行核算。",
+          "refs": [
+            "ch-license",
+            "ch-price",
+            "duck-license"
+          ]
+        }
+      ],
+      "workflow": {
+        "title": "同一个收入查询，两种执行边界",
+        "intro": "分析师向 Data Agent 查询各地区收入。两种设计都使用经过确认的 orders 关系，每个订单一行，并有定义清楚的 net_revenue 字段；差别在于引擎与访问控制放在哪里。",
+        "lanes": [
+          {
+            "label": "ClickHouse 服务端设计",
+            "steps": [
+              "Agent 请求",
+              "授权服务身份",
+              "查询策略与限制",
+              "ClickHouse 服务端",
+              "有界结果"
+            ],
+            "note": "使用实际用户或服务的权限。SQL 被允许执行，不代表它一定能给出被授权且正确的业务答案。"
+          },
+          {
+            "label": "DuckDB 嵌入式设计",
+            "steps": [
+              "Agent 请求",
+              "应用访问策略",
+              "DuckDB 连接",
+              "授权文件／数据库",
+              "有界结果"
+            ],
+            "note": "进程只能访问被允许的数据；远程 DuckDB 部署需要单独设计访问和并发控制。"
+          }
+        ],
+        "caption": "本站整理的两种部署模式示意，不是性能对比，没有宣称延迟、规模阈值或节省费用。",
+        "refs": [
+          "ch-access",
+          "ch-limits",
+          "duck-concurrency"
+        ],
+        "code": "SELECT region, SUM(net_revenue) AS revenue\nFROM orders\nGROUP BY region\nORDER BY revenue DESC;",
+        "codeLabel": "先准备口径一致、已授权的 orders 关系，再使用此示意查询",
+        "codeNote": "数据结构为虚构示例，省略连接和加载过程；不能据此认定两侧的写入、权限策略或性能相同。"
+      },
+      "tradeoffs": [
+        {
+          "title": "按具体部署核算成本",
+          "text": "开源许可不等于没有计算、存储和运维成本。自部署 ClickHouse 应按实际基础设施核算；ClickHouse Cloud 按服务定价核算；嵌入式 DuckDB 则计入运行它的应用成本。",
+          "refs": [
+            "ch-price",
+            "ch-license",
+            "duck-license"
+          ]
+        },
+        {
+          "title": "迁移的内容不止 SQL",
+          "text": "要核对类型、函数、文件布局、结果语义以及每次请求的授权机制。SELECT 语句可以移植，不代表服务的访问策略与并发保证也已迁移。",
+          "refs": [
+            "duck-tuning",
+            "ch-access",
+            "duck-concurrency"
+          ]
+        },
+        {
+          "title": "显式处理资源限制和不完整结果",
+          "text": "Data Agent 应能区分查询完成、超时或结果不完整。把数据库限制与应用超时、答案校验配合使用，不能认为只加 LIMIT 就能限制整个查询的工作量。",
+          "refs": "ch-limits"
+        }
+      ],
+      "checks": [
+        "使用相同的数据快照、指标粒度和 SQL 语义，记录引擎版本、硬件、数据布局及预处理。",
+        "把单次探索查询与多客户端并发、持续更新分开测试，区分冷启动和热运行，同时观察内存与延迟。",
+        "用于业务回答前，确认拒绝访问、超时与不完整结果的处理方式。"
+      ],
+      "faqs": [
+        {
+          "question": "DuckDB 就是单线程、一次只能跑一个查询吗？",
+          "answer": "不是。进程内并发模型支持多线程，以及一个写进程内不冲突的并发写入。限制涉及访问模式与进程边界，不能一概理解为单线程。",
+          "refs": "duck-concurrency"
+        },
+        {
+          "question": "DuckDB 可以支持远程或多进程工作流吗？",
+          "answer": "可以。当前官方文档介绍了 Quack 远程协议，以及通过协调目录实现并发的 DuckLake。应把这些模式与直接共享嵌入式数据库文件分开评估。",
+          "refs": [
+            "duck-concurrency",
+            "duck-remote"
+          ]
+        },
+        {
+          "question": "ClickHouse 一定比 DuckDB 快吗？",
+          "answer": "不能仅从产品名称得出结论。查询形态、数据布局、硬件、并发、缓存与配置都会影响结果，需要测量实际准备承载的工作负载。",
+          "refs": [
+            "duck-tuning",
+            "ch-limits"
+          ]
+        },
+        {
+          "question": "本地引擎可以直接替代有治理的查询服务吗？",
+          "answer": "需要先补齐授权、数据边界、并发与运行控制。SQL 输出相似，并不能证明两个服务等价。",
+          "refs": [
+            "ch-access",
+            "duck-concurrency"
+          ]
+        }
+      ],
+      "scopeRefs": [
+        "duck-concurrency",
+        "ch-intro",
+        "duck-remote"
+      ]
+    }
+  }
+}
