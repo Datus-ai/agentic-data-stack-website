@@ -1,0 +1,771 @@
+{
+  "checkedAt": "2026-12-09",
+  "provider": "OpenSEO get_keyword_metrics",
+  "locationCode": 2840,
+  "languageCode": "en",
+  "market": "United States / English",
+  "requested": [
+    "cube vs dbt",
+    "dbt vs cube",
+    "cube vs dbt semantic layer",
+    "dbt semantic layer vs cube",
+    "cube vs honeydew",
+    "honeydew vs cube",
+    "dosi vs cube",
+    "cube vs dosi",
+    "snowflake vs databricks",
+    "databricks vs snowflake",
+    "duckdb vs clickhouse",
+    "clickhouse vs duckdb",
+    "clickhouse vs snowflake",
+    "snowflake vs clickhouse",
+    "clickhouse vs starrocks",
+    "starrocks vs clickhouse",
+    "trino vs spark",
+    "spark vs trino",
+    "duckdb vs snowflake",
+    "snowflake vs duckdb",
+    "motherduck vs snowflake",
+    "snowflake vs motherduck",
+    "dagster vs airflow",
+    "airflow vs dagster",
+    "prefect vs airflow",
+    "airflow vs prefect",
+    "dagster vs prefect",
+    "prefect vs dagster",
+    "dbt vs sqlmesh",
+    "sqlmesh vs dbt",
+    "airbyte vs fivetran",
+    "fivetran vs airbyte",
+    "kafka vs flink",
+    "flink vs kafka",
+    "metabase vs superset",
+    "superset vs metabase",
+    "metabase vs redash",
+    "redash vs metabase",
+    "metabase vs lightdash",
+    "lightdash vs metabase",
+    "hex vs deepnote",
+    "deepnote vs hex",
+    "wrenai vs textql",
+    "textql vs wrenai",
+    "basedash vs metabase",
+    "metabase vs basedash",
+    "mem0 vs zep",
+    "zep vs mem0",
+    "mem0 vs letta",
+    "letta vs mem0",
+    "zep vs letta",
+    "letta vs zep",
+    "mem0 vs evermind",
+    "evermind vs mem0",
+    "memsearch vs mem0",
+    "mem0 vs memsearch",
+    "pinecone vs qdrant",
+    "qdrant vs pinecone",
+    "weaviate vs qdrant",
+    "qdrant vs weaviate",
+    "pinecone vs weaviate",
+    "weaviate vs pinecone",
+    "pgvector vs qdrant",
+    "qdrant vs pgvector",
+    "pgvector vs pinecone",
+    "pinecone vs pgvector",
+    "neo4j vs tigergraph",
+    "tigergraph vs neo4j",
+    "neo4j vs nebulagraph",
+    "nebulagraph vs neo4j",
+    "puppygraph vs neo4j",
+    "neo4j vs puppygraph",
+    "langchain vs langgraph",
+    "langgraph vs langchain",
+    "crewai vs langgraph",
+    "langgraph vs crewai",
+    "pydantic ai vs langgraph",
+    "langgraph vs pydantic ai",
+    "crewai vs langchain",
+    "langchain vs crewai",
+    "e2b vs modal",
+    "modal vs e2b",
+    "langfuse vs langsmith",
+    "langsmith vs langfuse",
+    "arize phoenix vs langfuse",
+    "langfuse vs arize phoenix",
+    "braintrust vs langsmith",
+    "langsmith vs braintrust",
+    "braintrust vs langfuse",
+    "langfuse vs braintrust",
+    "unity catalog vs apache polaris",
+    "apache polaris vs unity catalog",
+    "gravitino vs unity catalog",
+    "unity catalog vs gravitino",
+    "iceberg vs delta lake",
+    "delta lake vs iceberg",
+    "iceberg vs hudi",
+    "hudi vs iceberg"
+  ],
+  "returned": [
+    {
+      "keyword": "langchain vs langgraph",
+      "search_volume": 3600,
+      "keyword_difficulty": 12,
+      "main_intent": "informational",
+      "cpc": 6.28,
+      "competition": 0.09,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "databricks vs snowflake",
+      "search_volume": 2400,
+      "keyword_difficulty": 11,
+      "main_intent": "informational",
+      "cpc": 23.95,
+      "competition": 0.17,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "langgraph vs langchain",
+      "search_volume": 1900,
+      "keyword_difficulty": 12,
+      "main_intent": "informational",
+      "cpc": 6.87,
+      "competition": 0.09,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "snowflake vs databricks",
+      "search_volume": 1900,
+      "keyword_difficulty": 15,
+      "main_intent": "informational",
+      "cpc": 21.82,
+      "competition": 0.18,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "langfuse vs langsmith",
+      "search_volume": 590,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 11.22,
+      "competition": 0.32,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "flink vs kafka",
+      "search_volume": 480,
+      "keyword_difficulty": 5,
+      "main_intent": "informational",
+      "cpc": 10.04,
+      "competition": 0.04,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "dagster vs airflow",
+      "search_volume": 390,
+      "keyword_difficulty": 6,
+      "main_intent": "informational",
+      "cpc": 11.55,
+      "competition": 0.29,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "langsmith vs langfuse",
+      "search_volume": 390,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 11.12,
+      "competition": 0.29,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "clickhouse vs snowflake",
+      "search_volume": 320,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 19.33,
+      "competition": 0.13,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "crewai vs langgraph",
+      "search_volume": 260,
+      "keyword_difficulty": 4,
+      "main_intent": "commercial",
+      "cpc": 15.39,
+      "competition": 0.18,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "delta lake vs iceberg",
+      "search_volume": 260,
+      "keyword_difficulty": 16,
+      "main_intent": "informational",
+      "cpc": 11.75,
+      "competition": 0.12,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "iceberg vs delta lake",
+      "search_volume": 210,
+      "keyword_difficulty": 2,
+      "main_intent": "informational",
+      "cpc": 14.11,
+      "competition": 0.2,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "langgraph vs crewai",
+      "search_volume": 210,
+      "keyword_difficulty": 6,
+      "main_intent": "commercial",
+      "cpc": 0.34,
+      "competition": 0.11,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "prefect vs airflow",
+      "search_volume": 210,
+      "keyword_difficulty": 0,
+      "main_intent": "navigational",
+      "cpc": 6.18,
+      "competition": 0.28,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "duckdb vs clickhouse",
+      "search_volume": 170,
+      "keyword_difficulty": 0,
+      "main_intent": "commercial",
+      "cpc": 13.62,
+      "competition": 0.14,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "metabase vs superset",
+      "search_volume": 170,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 12.16,
+      "competition": 0.04,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "superset vs metabase",
+      "search_volume": 170,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 12.16,
+      "competition": 0.04,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "airbyte vs fivetran",
+      "search_volume": 140,
+      "keyword_difficulty": 0,
+      "main_intent": "commercial",
+      "cpc": 65.86,
+      "competition": 0.36,
+      "competition_level": "MEDIUM"
+    },
+    {
+      "keyword": "airflow vs dagster",
+      "search_volume": 140,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 13.37,
+      "competition": 0.27,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "clickhouse vs duckdb",
+      "search_volume": 140,
+      "keyword_difficulty": 0,
+      "main_intent": "commercial",
+      "cpc": 18.46,
+      "competition": 0.16,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "kafka vs flink",
+      "search_volume": 140,
+      "keyword_difficulty": 5,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.02,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "pydantic ai vs langgraph",
+      "search_volume": 140,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 6.34,
+      "competition": 0.04,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "dagster vs prefect",
+      "search_volume": 110,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 17.3,
+      "competition": 0.16,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "pgvector vs pinecone",
+      "search_volume": 110,
+      "keyword_difficulty": 10,
+      "main_intent": "informational",
+      "cpc": 8.9,
+      "competition": 0.18,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "prefect vs dagster",
+      "search_volume": 110,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 10.22,
+      "competition": 0.21,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "sqlmesh vs dbt",
+      "search_volume": 110,
+      "keyword_difficulty": 2,
+      "main_intent": "commercial",
+      "cpc": null,
+      "competition": 0.03,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "starrocks vs clickhouse",
+      "search_volume": 110,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 44.67,
+      "competition": 0.23,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "trino vs spark",
+      "search_volume": 110,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 9.68,
+      "competition": 0.03,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "braintrust vs langfuse",
+      "search_volume": 90,
+      "keyword_difficulty": 0,
+      "main_intent": "commercial",
+      "cpc": 44.86,
+      "competition": 0.33,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "crewai vs langchain",
+      "search_volume": 90,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 13.89,
+      "competition": 0.12,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "langchain vs crewai",
+      "search_volume": 90,
+      "keyword_difficulty": 5,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.09,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "pinecone vs weaviate",
+      "search_volume": 90,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 25.03,
+      "competition": 0.05,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "qdrant vs pgvector",
+      "search_volume": 90,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 7.94,
+      "competition": 0.09,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "airflow vs prefect",
+      "search_volume": 70,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.19,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "braintrust vs langsmith",
+      "search_volume": 70,
+      "keyword_difficulty": 0,
+      "main_intent": "commercial",
+      "cpc": 44.03,
+      "competition": 0.37,
+      "competition_level": "MEDIUM"
+    },
+    {
+      "keyword": "duckdb vs snowflake",
+      "search_volume": 70,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 1.4,
+      "competition": 0.09,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "fivetran vs airbyte",
+      "search_volume": 70,
+      "keyword_difficulty": 0,
+      "main_intent": "commercial",
+      "cpc": 50.19,
+      "competition": 0.35,
+      "competition_level": "MEDIUM"
+    },
+    {
+      "keyword": "hudi vs iceberg",
+      "search_volume": 70,
+      "keyword_difficulty": 1,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.04,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "pgvector vs qdrant",
+      "search_volume": 70,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 5.77,
+      "competition": 0.1,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "pinecone vs pgvector",
+      "search_volume": 70,
+      "keyword_difficulty": 10,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.12,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "pinecone vs qdrant",
+      "search_volume": 70,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.08,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "snowflake vs clickhouse",
+      "search_volume": 70,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 43.03,
+      "competition": 0.15,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "arize phoenix vs langfuse",
+      "search_volume": 50,
+      "keyword_difficulty": 0,
+      "main_intent": "commercial",
+      "cpc": 2.51,
+      "competition": 0.21,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "langfuse vs braintrust",
+      "search_volume": 50,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.34,
+      "competition_level": "MEDIUM"
+    },
+    {
+      "keyword": "langgraph vs pydantic ai",
+      "search_volume": 50,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.07,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "langsmith vs braintrust",
+      "search_volume": 50,
+      "keyword_difficulty": 0,
+      "main_intent": "commercial",
+      "cpc": 65.21,
+      "competition": 0.41,
+      "competition_level": "MEDIUM"
+    },
+    {
+      "keyword": "mem0 vs zep",
+      "search_volume": 50,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.07,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "qdrant vs pinecone",
+      "search_volume": 50,
+      "keyword_difficulty": 7,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.22,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "tigergraph vs neo4j",
+      "search_volume": 50,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 8.19,
+      "competition": 0.17,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "clickhouse vs starrocks",
+      "search_volume": 40,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 45.58,
+      "competition": 0.16,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "dbt vs sqlmesh",
+      "search_volume": 40,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.01,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "motherduck vs snowflake",
+      "search_volume": 40,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 11.72,
+      "competition": 0.17,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "neo4j vs tigergraph",
+      "search_volume": 40,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 4.32,
+      "competition": 0.06,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "iceberg vs hudi",
+      "search_volume": 30,
+      "keyword_difficulty": 3,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.1,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "mem0 vs letta",
+      "search_volume": 30,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 21,
+      "competition": 0.11,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "spark vs trino",
+      "search_volume": 30,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.02,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "weaviate vs pinecone",
+      "search_volume": 30,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.19,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "weaviate vs qdrant",
+      "search_volume": 30,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.05,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "zep vs mem0",
+      "search_volume": 30,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.05,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "deepnote vs hex",
+      "search_volume": 20,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 13.1,
+      "competition": 0.13,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "langfuse vs arize phoenix",
+      "search_volume": 20,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": 15.08,
+      "competition": 0.36,
+      "competition_level": "MEDIUM"
+    },
+    {
+      "keyword": "letta vs mem0",
+      "search_volume": 20,
+      "keyword_difficulty": null,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.2,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "puppygraph vs neo4j",
+      "search_volume": 20,
+      "keyword_difficulty": null,
+      "main_intent": "commercial",
+      "cpc": null,
+      "competition": 0.08,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "qdrant vs weaviate",
+      "search_volume": 20,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.01,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "cube vs dbt",
+      "search_volume": 10,
+      "keyword_difficulty": null,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.03,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "cube vs dbt semantic layer",
+      "search_volume": 10,
+      "keyword_difficulty": null,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.05,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "dbt semantic layer vs cube",
+      "search_volume": 10,
+      "keyword_difficulty": null,
+      "main_intent": "informational",
+      "cpc": 19.06,
+      "competition": 0.19,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "hex vs deepnote",
+      "search_volume": 10,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.26,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "lightdash vs metabase",
+      "search_volume": 10,
+      "keyword_difficulty": null,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.11,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "metabase vs redash",
+      "search_volume": 10,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.09,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "nebulagraph vs neo4j",
+      "search_volume": 10,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.1,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "redash vs metabase",
+      "search_volume": 10,
+      "keyword_difficulty": 0,
+      "main_intent": "informational",
+      "cpc": null,
+      "competition": 0.07,
+      "competition_level": "LOW"
+    },
+    {
+      "keyword": "snowflake vs duckdb",
+      "search_volume": 10,
+      "keyword_difficulty": null,
+      "main_intent": "informational",
+      "cpc": 12.07,
+      "competition": 0.15,
+      "competition_level": "LOW"
+    }
+  ],
+  "notes": [
+    "Estimated average monthly searches, not visits or rankings.",
+    "Reverse word-order variants are not summed.",
+    "Missing results mean unknown or below provider measurement, not proven zero."
+  ]
+}
