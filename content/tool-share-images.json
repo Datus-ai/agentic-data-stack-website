@@ -708,5 +708,15 @@
     "image": "/images/tool-profiles/arcade-zh.png",
     "sourceHash": "51b6c3f33395120eb93a18711a950c09f394eda37ba5f1d1e6f34faf7b5de3a3",
     "pngHash": "cd09c6d7378c9def40a90340b6c0b2b2c0a11d72db9a0e261d5bd6fc3754f8de"
+  },
+  "/resources/ontology/nvidia-auto-ontology": {
+    "image": "/images/tool-profiles/nvidia-auto-ontology-en.png",
+    "sourceHash": "031e9e60859d99b63f73ccb0a37d2be5f30e87da55b46560077c49f5f57c15a2",
+    "pngHash": "c1f87d0e513d8c53e8729c95d8ac7a2f5fc415da6359f8109e5eac245bfc7bd0"
+  },
+  "/zh/resources/ontology/nvidia-auto-ontology": {
+    "image": "/images/tool-profiles/nvidia-auto-ontology-zh.png",
+    "sourceHash": "473385d2e2ef906c2b696f4101fa04ba30dfaf55a4333ec189395dc5a1c3ceb0",
+    "pngHash": "2f23a06da466f0081d1289984a150878d11169697c736b071aacda40e7a5a3c3"
   }
 }

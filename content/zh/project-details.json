@@ -2350,5 +2350,41 @@
         "description": "官方源码、插件实现、安装说明与 MIT 许可证。"
       }
     ]
+  },
+  "nvidia-auto-ontology": {
+    "mainFeatures": [
+      "根据 Schema、元数据与查询历史起草概念、映射和关系，由领域专家审阅并认证",
+      "将业务术语关联到源表、字段、审阅后的 SQL 指标与血缘",
+      "使用检索到的定义支撑分析问题，校验生成的查询并返回 SQL 与执行步骤",
+      "通过兼容 Apache Ossie 的 YAML 导入和导出语义模型",
+      "向外部 Agent 提供只读 MCP 工具与基于令牌认证的 REST API",
+      "通过 Docker Compose 或官方 Helm 方案自托管；模型与源数据库需要另行配置"
+    ],
+    "externalLinks": [
+      {
+        "title": "官方项目与快速入门",
+        "description": "项目范围、专家认证、模型前置条件与 Compose 快速入门。"
+      },
+      {
+        "title": "架构与查询依据",
+        "description": "本体生成、问答、数据源映射与查询校验。"
+      },
+      {
+        "title": "MCP 接入",
+        "description": "只读工具、认证与已有部署的连接方式。"
+      },
+      {
+        "title": "REST API 定义",
+        "description": "官方公共 API 操作与请求结构。"
+      },
+      {
+        "title": "部署指南",
+        "description": "Helm 部署与配置边界。"
+      },
+      {
+        "title": "源码许可与发布版本",
+        "description": "已发布 v1.3.0；部署前核对对应源码许可与版本配置。"
+      }
+    ]
   }
 }

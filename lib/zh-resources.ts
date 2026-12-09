@@ -54,6 +54,7 @@ export const categoryZh: Record<
 };
 export const componentZh: Record<string, string> = {
   ...additionalComponentZh,
+  "nvidia-auto-ontology": "根据企业元数据生成并审阅本体，为 Data Agent 提供业务概念、数据映射与受治理的查询上下文。",
   dosi: "原生支持 Apache Ossie 的语义层，将统一指标编译为 SQL，并通过 CLI、MCP、REST 和 Python 服务 Agent。",
   evermind: "面向 AI Agent 的记忆基础设施，旗下 EverOS 提供跨会话、模型与平台的持久记忆。",
   memsearch: "以 Markdown 保存记忆，结合 Milvus 混合检索，为编程 Agent 提供跨会话上下文。",
