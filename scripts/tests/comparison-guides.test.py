@@ -21,7 +21,7 @@ class ComparisonGuides(unittest.TestCase):
         selection = json.loads((ROOT / 'content/comparison-pages.json').read_text())
         curated = {'-vs-'.join(sorted(pair['tools'])) for pair in selection['pairs']}
         guides = load_guides(curated)
-        self.assertEqual(set(guides), {'langchain-vs-langgraph', 'langfuse-vs-langsmith', 'clickhouse-vs-duckdb'})
+        self.assertEqual(set(guides), {'langchain-vs-langgraph', 'langfuse-vs-langsmith', 'clickhouse-vs-duckdb', 'databricks-vs-snowflake'})
         for slug, guide in guides.items():
             for locale in ('en', 'zh'):
                 with self.subTest(slug=slug, locale=locale):
@@ -34,9 +34,9 @@ class ComparisonGuides(unittest.TestCase):
                     description = root.find('meta', pred=lambda node: node.attrs.get('name') == 'description')
                     self.assertEqual(description.attrs['content'], guide[locale]['description'])
                     self.assertEqual(len(main.find(cls='comparison-results').find_all('td')), 16)
-                    self.assertEqual(len(article.find(cls='comparison-guide-matrix').find_all('td')), 12)
+                    self.assertEqual(len(article.find(cls='comparison-guide-matrix').find_all('td')), 2 * len(guide[locale]['dimensions']))
                     self.assertEqual(len(article.find_all('div', cls='comparison-flow-lane')), 2)
-                    self.assertEqual(len(article.find(cls='comparison-guide-faq').find_all('details')), 4)
+                    self.assertEqual(len(article.find(cls='comparison-guide-faq').find_all('details')), len(guide[locale]['faqs']))
                     self.assertIn(guide[locale]['verdict'], article.t())
                     ids = {node.attrs['id'] for node in main.find_all(pred=lambda node: 'id' in node.attrs)}
                     for anchor in article.find('nav').find_all('a'):
@@ -49,6 +49,18 @@ class ComparisonGuides(unittest.TestCase):
                         self.assertEqual(link.attrs.get('target'), '_blank')
                     self.assertEqual(source_section.find('time').attrs['datetime'], guide['reviewedAt'])
                     self.assertIsNotNone(main.find('form', cls='comparison-controls'))
+
+    def test_platform_comparison_preserves_feature_maturity_notes(self):
+        guides = json.loads((ROOT / 'content/comparison-guides.json').read_text())
+        guide = guides['databricks-vs-snowflake']
+        for locale in ('en', 'zh'):
+            copy = guide[locale]
+            self.assertEqual(len(copy['dimensions']), 8)
+            self.assertEqual(len(copy['faqs']), 10)
+            self.assertIn('2026', copy['dimensions'][4]['a'])
+            self.assertIn('Private Preview', copy['dimensions'][4]['b'])
+            self.assertIn('Public Preview', copy['dimensions'][4]['b'])
+            self.assertIn('Beta', copy['dimensions'][3]['a'])
 
     def test_non_editorial_comparisons_remain_directory_references(self):
         for prefix in ('', 'zh/'):

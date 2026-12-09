@@ -1359,5 +1359,754 @@
         "duck-remote"
       ]
     }
+  },
+  "databricks-vs-snowflake": {
+    "tools": [
+      "databricks",
+      "snowflake"
+    ],
+    "reviewedAt": "2026-12-09",
+    "sources": [
+      {
+        "id": "db-sql",
+        "url": "https://docs.databricks.com/aws/en/sql/",
+        "label": {
+          "en": "Databricks SQL and data warehousing",
+          "zh": "Databricks SQL 与数据仓库"
+        }
+      },
+      {
+        "id": "sf-compute",
+        "url": "https://docs.snowflake.com/en/user-guide/warehouses-overview",
+        "label": {
+          "en": "Snowflake virtual warehouses",
+          "zh": "Snowflake 虚拟仓库"
+        }
+      },
+      {
+        "id": "db-genie",
+        "url": "https://docs.databricks.com/aws/en/genie-agents/concepts",
+        "label": {
+          "en": "Genie Agents concepts",
+          "zh": "Genie Agents 概念"
+        }
+      },
+      {
+        "id": "sf-agents",
+        "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents",
+        "label": {
+          "en": "Snowflake Cortex Agents",
+          "zh": "Snowflake Cortex Agents"
+        }
+      },
+      {
+        "id": "db-metrics",
+        "url": "https://docs.databricks.com/aws/en/uc-semantics/metric-views",
+        "label": {
+          "en": "Unity Catalog metric views",
+          "zh": "Unity Catalog 指标视图"
+        }
+      },
+      {
+        "id": "sf-semantics",
+        "url": "https://docs.snowflake.com/en/user-guide/views-semantic/overview",
+        "label": {
+          "en": "Snowflake semantic views",
+          "zh": "Snowflake 语义视图"
+        }
+      },
+      {
+        "id": "db-ontology",
+        "url": "https://www.databricks.com/blog/announcing-ga-genie-ontology",
+        "label": {
+          "en": "Genie Ontology GA announcement, November 11",
+          "zh": "Genie Ontology 11 月 11 日 GA 公告"
+        }
+      },
+      {
+        "id": "sf-ontology-guide",
+        "url": "https://www.snowflake.com/en/developers/guides/getting-started-with-business-ontology/",
+        "label": {
+          "en": "Business Ontology guide: Private Preview",
+          "zh": "Business Ontology 指南：Private Preview"
+        }
+      },
+      {
+        "id": "sf-ontology-blog",
+        "url": "https://www.snowflake.com/en/developers/blog/from-correct-sql-to-accurate-business-answers-snowflake-business-ontology/",
+        "label": {
+          "en": "Business Ontology article: Public Preview",
+          "zh": "Business Ontology 文章：Public Preview"
+        }
+      },
+      {
+        "id": "db-governance",
+        "url": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/",
+        "label": {
+          "en": "Unity Catalog governance",
+          "zh": "Unity Catalog 治理"
+        }
+      },
+      {
+        "id": "sf-governance",
+        "url": "https://docs.snowflake.com/en/user-guide/snowflake-horizon",
+        "label": {
+          "en": "Snowflake Horizon Catalog",
+          "zh": "Snowflake Horizon Catalog"
+        }
+      },
+      {
+        "id": "db-federation",
+        "url": "https://docs.databricks.com/aws/en/query-federation/",
+        "label": {
+          "en": "Databricks query and catalog federation",
+          "zh": "Databricks 查询与目录联邦"
+        }
+      },
+      {
+        "id": "sf-iceberg",
+        "url": "https://docs.snowflake.com/en/user-guide/tables-iceberg",
+        "label": {
+          "en": "Snowflake Iceberg table support",
+          "zh": "Snowflake Iceberg 表支持"
+        }
+      },
+      {
+        "id": "db-price",
+        "url": "https://www.databricks.com/product/pricing",
+        "label": {
+          "en": "Databricks product pricing",
+          "zh": "Databricks 产品定价"
+        }
+      },
+      {
+        "id": "sf-cost",
+        "url": "https://docs.snowflake.com/en/user-guide/cost-understanding-overall",
+        "label": {
+          "en": "Snowflake cost components",
+          "zh": "Snowflake 成本构成"
+        }
+      },
+      {
+        "id": "sf-etl",
+        "url": "https://docs.snowflake.com/en/user-guide/dynamic-tables/overview",
+        "label": {
+          "en": "Snowflake dynamic tables",
+          "zh": "Snowflake 动态表"
+        }
+      },
+      {
+        "id": "sf-snowpark",
+        "url": "https://docs.snowflake.com/en/developer-guide/snowpark/index",
+        "label": {
+          "en": "Snowpark developer APIs",
+          "zh": "Snowpark 开发接口"
+        }
+      },
+      {
+        "id": "db-beta",
+        "url": "https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents",
+        "label": {
+          "en": "Metric-view joins and relationship constraints: Beta",
+          "zh": "指标视图查询时关联与关系约束：Beta"
+        }
+      },
+      {
+        "id": "sf-ontology-engineering",
+        "url": "https://www.snowflake.com/en/blog/engineering/business-ontology-context/",
+        "label": {
+          "en": "Business Ontology engineering article: Private Preview",
+          "zh": "Business Ontology 工程文章：Private Preview"
+        }
+      }
+    ],
+    "en": {
+      "title": "Databricks vs Snowflake: Cost, Governance & Data Agents",
+      "description": "Compare Databricks and Snowflake for Data Agents: SQL, cost, governance, semantic layers, ontology availability, interoperability and migration FAQs.",
+      "verdict": "Choose around the workload, existing data estate and operating model. Databricks and Snowflake both serve SQL analytics and AI use cases; “lakehouse for engineers versus warehouse for analysts” is no longer enough. For a Data Agent, trusted definitions, authorized execution and a repeatable evaluation matter more than a platform-wide winner.",
+      "scope": "This guide compares the commercial platforms and the capabilities relevant to a governed Data Agent. Availability was reviewed on December 9, 2026; a platform being generally available does not make every ontology, connector or semantic feature GA in every account.",
+      "scopeRefs": [
+        "db-sql",
+        "sf-compute",
+        "db-ontology",
+        "sf-ontology-guide"
+      ],
+      "choices": [
+        {
+          "title": "Evaluate Databricks in your existing engineering workflow",
+          "text": "Start with the SQL, notebook and Unity Catalog assets your team already maintains. Test Genie and metric views against the business questions and access rules you actually need.",
+          "refs": [
+            "db-sql",
+            "db-governance",
+            "db-genie",
+            "db-metrics"
+          ]
+        },
+        {
+          "title": "Evaluate Snowflake around governed warehouse data",
+          "text": "Start with your existing warehouse, roles and semantic definitions. Test Cortex Agents and semantic views without treating a preview ontology feature as a prerequisite for a useful pilot.",
+          "refs": [
+            "sf-compute",
+            "sf-governance",
+            "sf-agents",
+            "sf-semantics"
+          ]
+        },
+        {
+          "title": "Keep both when the boundaries are clear",
+          "text": "A shared table format or federation can reduce copying in supported paths. Decide who owns each dataset, metric and permission boundary, and include the cost of cross-platform operation.",
+          "refs": [
+            "db-federation",
+            "sf-iceberg"
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "label": "SQL and data engineering",
+          "a": "SQL warehouses support BI queries, notebooks and pipeline work on the lakehouse; the platform is not restricted to Spark coding.",
+          "b": "Virtual warehouses provide query compute. Dynamic tables and Snowpark add transformation and programmatic processing options beyond dashboards.",
+          "refs": [
+            "db-sql",
+            "sf-compute",
+            "sf-etl",
+            "sf-snowpark"
+          ]
+        },
+        {
+          "label": "Data access and interoperability",
+          "a": "Query federation and catalog federation connect external sources, with different execution paths and documented read/write limits.",
+          "b": "Iceberg support provides open-table options alongside Snowflake tables; check catalog, table and operation support for the chosen mode.",
+          "refs": [
+            "db-federation",
+            "sf-iceberg"
+          ]
+        },
+        {
+          "label": "Natural-language Data Agents",
+          "a": "Genie Agents use curated datasets, example queries and instructions to translate business questions into analytical queries.",
+          "b": "Cortex Agents orchestrate configured tools and data access. Validate the configured path from question through semantic context to executed answer.",
+          "refs": [
+            "db-genie",
+            "sf-agents"
+          ]
+        },
+        {
+          "label": "Reusable metric computation",
+          "a": "Unity Catalog metric views separate measures from grouping/filtering fields. New query-time joins and relationship constraints are Beta, distinct from the base metric-view capability.",
+          "b": "Semantic views define business entities, dimensions, facts and metrics that can be reused for querying and AI consumption.",
+          "refs": [
+            "db-metrics",
+            "db-beta",
+            "sf-semantics"
+          ]
+        },
+        {
+          "label": "Ontology availability",
+          "a": "Genie Ontology was announced GA on November 11, 2026, combining learned business context with human governance. Verify the capabilities and sources enabled in your workspace.",
+          "b": "Business Ontology is a preview capability. The getting-started guide says Private Preview while another developer article says Public Preview; confirm access in the target account and do not assume GA parity.",
+          "refs": [
+            "db-ontology",
+            "sf-ontology-guide",
+            "sf-ontology-blog",
+            "sf-ontology-engineering"
+          ]
+        },
+        {
+          "label": "Governance and identity",
+          "a": "Unity Catalog governs data and AI assets, access, lineage and auditing. Test the actual identities and objects used by the agent.",
+          "b": "Horizon Catalog organizes governance and context. Test the roles, data policies and execution rights on the actual agent and query path.",
+          "refs": [
+            "db-governance",
+            "sf-governance"
+          ]
+        },
+        {
+          "label": "Cost model",
+          "a": "Price by the selected product/SKU and cloud; DBUs are not interchangeable with Snowflake credits. Include infrastructure separately only where it is not already bundled.",
+          "b": "Estimate compute credits, storage and data-transfer costs, plus the selected AI or serverless services. A suspended query warehouse is not proof that every service is free.",
+          "refs": [
+            "db-price",
+            "sf-cost"
+          ]
+        },
+        {
+          "label": "Coexistence and migration",
+          "a": "Check federation permissions, supported writes, execution location and the cost of remote access. A foreign catalog does not copy every source policy into a new operating model.",
+          "b": "Check Iceberg catalog ownership, supported operations and Snowflake-specific objects before treating open storage as a drop-in platform replacement.",
+          "refs": [
+            "db-federation",
+            "sf-iceberg"
+          ]
+        }
+      ],
+      "workflow": {
+        "title": "One business task: explain a decline in net revenue",
+        "intro": "Finance asks why net revenue fell in the last closed month. Both pilots must use the same snapshot, refund/discount rules and order grain, while honoring the viewer’s regional access. A plausible chart is not enough: the answer must identify its metric, period and evidence.",
+        "lanes": [
+          {
+            "label": "A Databricks pilot",
+            "steps": [
+              "Finance question",
+              "User identity + governed context",
+              "Genie + approved metric view",
+              "SQL warehouse query",
+              "Evidence + explanation"
+            ],
+            "note": "Configure the datasets, examples and access path explicitly. Add ontology context where available; do not assume a catalog name alone supplies the correct business rule."
+          },
+          {
+            "label": "A Snowflake pilot",
+            "steps": [
+              "Finance question",
+              "Role + governed context",
+              "Cortex tools + semantic view",
+              "Authorized warehouse query",
+              "Evidence + explanation"
+            ],
+            "note": "Prepare the semantic definition and tool execution path. An approved business definition can be supplied without assuming preview Business Ontology is enabled."
+          }
+        ],
+        "caption": "Original application-design illustration, not a vendor benchmark or a claim that either platform automatically follows this exact sequence. The acceptance contract below is fictional, not a platform configuration file.",
+        "refs": [
+          "db-genie",
+          "db-metrics",
+          "sf-agents",
+          "sf-semantics"
+        ],
+        "code": "question: Explain net revenue change\nmetric: finance.net_revenue\nperiod: last_closed_month_vs_previous_closed_month\ngrain: one_row_per_order\ninclude: refunds_and_discounts\nchecks:\n  - authorized_regions_only\n  - no_duplicate_orders_after_joins\n  - cite_metric_definition_and_data_snapshot",
+        "codeLabel": "A common acceptance contract for both pilots",
+        "codeNote": "Agree these criteria before comparing latency or cost. A syntactically valid SQL statement can still use the wrong revenue definition or expose an unauthorized region."
+      },
+      "tradeoffs": [
+        {
+          "title": "Compare cost per accepted business answer",
+          "text": "Use the same freshness target, query mix and concurrency. Include pipelines, query compute, AI/model usage, storage, transfer, idle time and operating work. Use your actual region, SKU and contract rates; do not compare a DBU with a credit as if they bought the same work.",
+          "refs": [
+            "db-price",
+            "sf-cost"
+          ]
+        },
+        {
+          "title": "Keep computation separate from business meaning",
+          "text": "A metric expression computes a number; business context explains which number is appropriate and who approves it. Map the two explicitly. Neither an ontology label nor a generated SQL query guarantees agreement on refunds, period or grain.",
+          "refs": [
+            "db-metrics",
+            "sf-semantics",
+            "sf-ontology-guide"
+          ]
+        },
+        {
+          "title": "Treat feature status as a selection constraint",
+          "text": "Genie Ontology has a dated GA announcement. Snowflake’s Business Ontology materials have differing preview labels; plan for account-level access checks, not a promised GA equivalent. Separately, Databricks’ new metric-view joins are Beta and should not be conflated with all metric views.",
+          "refs": [
+            "db-ontology",
+            "sf-ontology-guide",
+            "sf-ontology-blog",
+            "db-beta",
+            "sf-ontology-engineering"
+          ]
+        },
+        {
+          "title": "Migrate the operating contract, not just the rows",
+          "text": "List SQL dialect differences, jobs, semantic definitions, identities, row/column policies, lineage and downstream consumers. Pilot one business process end to end and retain a reconciliation and rollback path. Open files alone do not preserve these contracts.",
+          "refs": [
+            "db-federation",
+            "sf-iceberg",
+            "db-governance",
+            "sf-governance"
+          ]
+        }
+      ],
+      "checks": [
+        "Freeze the data snapshot, metric grain, period, freshness and permission tests before running either pilot.",
+        "Test SQL-heavy reporting, one representative transformation, and the multi-step Agent task separately; both platforms cover more than one workload type.",
+        "Run comparable cold and warm queries under expected concurrency, then record accepted-answer rate, execution failures, latency and total metered work.",
+        "Include denied access, an ambiguous metric name, a duplicated join and an unavailable preview feature. Prefer clarification or refusal to an invented answer.",
+        "Reconcile the query result and its cited definition with a business owner, then estimate the ongoing cost of operating that exact workflow."
+      ],
+      "faqs": [
+        {
+          "question": "What is the main difference between Databricks and Snowflake today?",
+          "answer": "They overlap across SQL, data engineering and AI. Compare the compute and governance paths your team will actually operate, rather than treating one as only Spark and the other as only dashboards.",
+          "refs": [
+            "db-sql",
+            "sf-compute",
+            "sf-snowpark"
+          ]
+        },
+        {
+          "question": "Which platform is cheaper?",
+          "answer": "There is no workload-independent answer. Match data, freshness, query shape, concurrency and AI usage, then use region/SKU-specific contract rates and all cost components. A vendor’s selected benchmark is not your expected bill.",
+          "refs": [
+            "db-price",
+            "sf-cost"
+          ]
+        },
+        {
+          "question": "Can Snowflake do ETL and programmatic transformations?",
+          "answer": "Yes. Dynamic tables support declarative transformation pipelines, and Snowpark provides developer APIs. Check supported operations and operating requirements for your workload.",
+          "refs": [
+            "sf-etl",
+            "sf-snowpark"
+          ]
+        },
+        {
+          "question": "Can Databricks act as a SQL warehouse for BI users?",
+          "answer": "Yes. Databricks SQL provides SQL warehouses and interfaces for queries, dashboards, notebooks and related pipeline work; users do not have to express every task as Spark code.",
+          "refs": "db-sql"
+        },
+        {
+          "question": "Which is better for a Data Agent?",
+          "answer": "Evaluate the whole question-to-answer path: approved business context, metric computation, permissions, tools, execution and review. Genie Agents and Cortex Agents provide different product paths, but neither removes the need for a task-specific evaluation.",
+          "refs": [
+            "db-genie",
+            "sf-agents"
+          ]
+        },
+        {
+          "question": "Is an ontology the same thing as a semantic or metric view?",
+          "answer": "No. In this comparison, ontology concerns shared business meaning and relationships; metric and semantic views implement reusable computation. Test that the approved meaning points to the correct expression.",
+          "refs": [
+            "db-ontology",
+            "sf-ontology-guide",
+            "db-metrics",
+            "sf-semantics"
+          ]
+        },
+        {
+          "question": "Are both ontology products generally available?",
+          "answer": "No GA equivalence is established. Databricks announced Genie Ontology GA on November 11, 2026. Snowflake’s reviewed materials describe Business Ontology as Private or Public Preview. Confirm the target account’s access and latest status before depending on it.",
+          "refs": [
+            "db-ontology",
+            "sf-ontology-guide",
+            "sf-ontology-blog",
+            "sf-ontology-engineering"
+          ]
+        },
+        {
+          "question": "Can we use both without copying all the data?",
+          "answer": "Some supported federation and open-table paths avoid a full migration. Their read/write support, catalog ownership, credentials, execution location and transfer costs differ; “open format” does not guarantee every operation works in both.",
+          "refs": [
+            "db-federation",
+            "sf-iceberg"
+          ]
+        },
+        {
+          "question": "Are Databricks and Snowflake open-source platforms?",
+          "answer": "The commercial platforms are not interchangeable with their open-source components. Unity Catalog has an open-source implementation, while managed Databricks services have product pricing. Likewise, using Apache Iceberg does not make a Snowflake service an open-source distribution.",
+          "refs": [
+            "db-governance",
+            "db-price",
+            "sf-iceberg",
+            "sf-cost"
+          ]
+        },
+        {
+          "question": "What should we check before switching platforms?",
+          "answer": "Reconcile outputs and metric definitions, test permission-denied cases, inventory jobs and consumers, and price the resulting workflow. Start with one business process; keep coexistence or rollback available until those checks pass.",
+          "refs": [
+            "db-federation",
+            "sf-iceberg",
+            "db-governance",
+            "sf-governance"
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "title": "Databricks vs Snowflake：成本、治理与 Data Agent 选型",
+      "description": "对比 Databricks 与 Snowflake 的 SQL、成本、治理、语义层、本体开放状态、数据互通和迁移，结合业务任务解答 Data Agent 常见选型问题。",
+      "verdict": "围绕工作负载、已有数据资产和运行方式选择。Databricks 和 Snowflake 都覆盖 SQL 分析与 AI 场景，不能只靠“工程师用湖仓、分析师用仓库”的旧划分。对于 Data Agent，可信定义、授权执行和可重复评估，比一个平台级的胜负结论更有用。",
+      "scope": "这里比较商业平台中与有治理的 Data Agent 相关的能力。资料核对日期为 2026 年 12 月 9 日；平台本身已 GA，不代表每项本体、连接器或语义能力都已在所有账户中 GA。",
+      "scopeRefs": [
+        "db-sql",
+        "sf-compute",
+        "db-ontology",
+        "sf-ontology-guide"
+      ],
+      "choices": [
+        {
+          "title": "从既有工程工作流评估 Databricks",
+          "text": "从团队已经维护的 SQL、Notebook 和 Unity Catalog 资产出发，用实际业务问题与权限规则检查 Genie 和指标视图。",
+          "refs": [
+            "db-sql",
+            "db-governance",
+            "db-genie",
+            "db-metrics"
+          ]
+        },
+        {
+          "title": "围绕已有治理数据评估 Snowflake",
+          "text": "从现有仓库、角色和语义定义出发，测试 Cortex Agents 与语义视图；不要把预览中的本体能力当作开展有效试点的前提。",
+          "refs": [
+            "sf-compute",
+            "sf-governance",
+            "sf-agents",
+            "sf-semantics"
+          ]
+        },
+        {
+          "title": "边界清楚时也可以共存",
+          "text": "受支持的表格式与联邦路径可以减少复制，但仍要明确每份数据、指标和权限的归属，并核算跨平台运行的工作与成本。",
+          "refs": [
+            "db-federation",
+            "sf-iceberg"
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "label": "SQL 与数据工程",
+          "a": "SQL warehouse 支持湖仓上的 BI 查询、Notebook 和流水线工作，并不局限于编写 Spark 代码。",
+          "b": "虚拟仓库提供查询计算；动态表和 Snowpark 还提供转换及编程处理能力，并非只能做报表。",
+          "refs": [
+            "db-sql",
+            "sf-compute",
+            "sf-etl",
+            "sf-snowpark"
+          ]
+        },
+        {
+          "label": "数据访问与互通",
+          "a": "查询联邦和目录联邦可以连接外部来源，但执行位置及读写限制不同。",
+          "b": "除 Snowflake 表外，也有 Iceberg 开放表选项；需要按所选模式核对目录、表和操作支持范围。",
+          "refs": [
+            "db-federation",
+            "sf-iceberg"
+          ]
+        },
+        {
+          "label": "自然语言 Data Agent",
+          "a": "Genie Agents 使用整理过的数据集、示例查询和指令，把业务问题转换为分析查询。",
+          "b": "Cortex Agents 编排配置好的工具与数据访问，需要验证从问题、语义上下文到实际执行结果的路径。",
+          "refs": [
+            "db-genie",
+            "sf-agents"
+          ]
+        },
+        {
+          "label": "可复用的指标计算",
+          "a": "Unity Catalog 指标视图区分度量定义与分组、过滤字段；新增的查询时关联和关系约束为 Beta，不能与基础指标视图能力混为一谈。",
+          "b": "语义视图定义业务实体、维度、事实和指标，可供查询与 AI 复用。",
+          "refs": [
+            "db-metrics",
+            "db-beta",
+            "sf-semantics"
+          ]
+        },
+        {
+          "label": "本体能力的开放状态",
+          "a": "Genie Ontology 于 2026 年 11 月 11 日公告 GA，结合学习到的业务上下文与人工治理；仍需核对工作区实际启用的能力与来源。",
+          "b": "Business Ontology 属于预览能力：入门指南标为 Private Preview，另一篇开发者文章标为 Public Preview。应核对目标账户，不能按已 GA 的对等能力选型。",
+          "refs": [
+            "db-ontology",
+            "sf-ontology-guide",
+            "sf-ontology-blog",
+            "sf-ontology-engineering"
+          ]
+        },
+        {
+          "label": "治理与身份",
+          "a": "Unity Catalog 管理数据与 AI 资产、访问、血缘和审计；需测试 Agent 实际使用的身份与对象。",
+          "b": "Horizon Catalog 组织治理与上下文；需测试 Agent 和查询路径上的实际角色、数据策略与执行权限。",
+          "refs": [
+            "db-governance",
+            "sf-governance"
+          ]
+        },
+        {
+          "label": "成本模型",
+          "a": "按产品、SKU 和云环境定价；DBU 不能与 Snowflake credit 直接换算。底层基础设施仅在未包含于 SKU 时另行计入，避免重复计算。",
+          "b": "核算计算 credit、存储和数据传输，以及实际启用的 AI 或 serverless 服务；查询仓库暂停，不等于所有服务都停止收费。",
+          "refs": [
+            "db-price",
+            "sf-cost"
+          ]
+        },
+        {
+          "label": "共存与迁移边界",
+          "a": "核对联邦权限、写入支持、执行位置与远程访问成本；连接 foreign catalog 不等于已经迁移了来源系统的所有策略。",
+          "b": "核对 Iceberg 目录归属、操作支持和 Snowflake 特定对象；开放存储不能直接等同于平台可无差别替换。",
+          "refs": [
+            "db-federation",
+            "sf-iceberg"
+          ]
+        }
+      ],
+      "workflow": {
+        "title": "同一个业务任务：解释净收入为什么下滑",
+        "intro": "财务要了解最近一个已结账月的净收入下降原因。两侧试点都必须使用同一数据快照、退款折扣规则和订单粒度，并遵守查看者的地区权限。得到一张看似合理的图不够，还应说明指标、周期与依据。",
+        "lanes": [
+          {
+            "label": "Databricks 试点",
+            "steps": [
+              "财务问题",
+              "用户身份与治理上下文",
+              "Genie 与核准指标视图",
+              "SQL warehouse 查询",
+              "依据与解释"
+            ],
+            "note": "显式配置数据集、示例和访问路径；具备条件时补充本体上下文，不能认为目录中的名称本身就等于正确业务规则。"
+          },
+          {
+            "label": "Snowflake 试点",
+            "steps": [
+              "财务问题",
+              "角色与治理上下文",
+              "Cortex 工具与语义视图",
+              "授权仓库查询",
+              "依据与解释"
+            ],
+            "note": "准备语义定义与工具执行路径；即使预览本体未开通，也可以为应用提供经过确认的业务定义。"
+          }
+        ],
+        "caption": "本站整理的应用设计示意，不是厂商基准测试，也不代表产品默认会按这一顺序执行。下面的验收约定为虚构示例，并非平台配置文件。",
+        "refs": [
+          "db-genie",
+          "db-metrics",
+          "sf-agents",
+          "sf-semantics"
+        ],
+        "code": "问题: 解释净收入变化\n指标: finance.net_revenue\n周期: 最近已结账月与前一个已结账月\n粒度: 每个订单一行\n计入: 退款与折扣\n检查:\n  - 仅访问授权地区\n  - 关联后订单不重复\n  - 引用指标定义与数据快照",
+        "codeLabel": "为两侧试点预先约定同一组验收条件",
+        "codeNote": "先对齐这些条件，再比较延迟与成本。SQL 语法正确，仍可能使用了错误的净收入定义，或泄露未授权地区的数据。"
+      },
+      "tradeoffs": [
+        {
+          "title": "比较每个合格业务答案的成本",
+          "text": "对齐数据新鲜度、查询组合与并发，再纳入流水线、查询计算、AI／模型、存储、传输、空闲时间和运维。采用实际地区、SKU 与合同价格，不能把 DBU 和 credit 当成同一种工作量。",
+          "refs": [
+            "db-price",
+            "sf-cost"
+          ]
+        },
+        {
+          "title": "把业务意义与计算实现分别核对",
+          "text": "指标表达式负责计算，业务上下文说明应该使用哪个口径、由谁批准。需要把两者对应起来；仅有本体名称或生成的 SQL，并不能保证退款规则、周期和粒度一致。",
+          "refs": [
+            "db-metrics",
+            "sf-semantics",
+            "sf-ontology-guide"
+          ]
+        },
+        {
+          "title": "把功能状态纳入选型条件",
+          "text": "Genie Ontology 有明确的 GA 公告日期。Snowflake 的 Business Ontology 文档存在预览标签差异，应以账户可用性核对为前提，不能承诺 GA 等价。另一个独立状态是 Databricks 新增指标视图关联为 Beta，不代表所有指标视图都处于 Beta。",
+          "refs": [
+            "db-ontology",
+            "sf-ontology-guide",
+            "sf-ontology-blog",
+            "db-beta",
+            "sf-ontology-engineering"
+          ]
+        },
+        {
+          "title": "迁移运行约定，而不只是数据行",
+          "text": "列出 SQL 方言差异、任务、语义定义、身份、行列策略、血缘和下游使用方。先对一个业务流程做端到端试点，并保留对账与回退路径；开放文件本身无法保留这些约定。",
+          "refs": [
+            "db-federation",
+            "sf-iceberg",
+            "db-governance",
+            "sf-governance"
+          ]
+        }
+      ],
+      "checks": [
+        "运行前固定数据快照、指标粒度、周期、新鲜度目标与权限测试。",
+        "把 SQL 报表、一个代表性转换任务和多步 Agent 任务分开测试，避免把平台简化为单一工作负载。",
+        "在预计并发下分别进行可比较的冷、热查询，记录答案合格率、执行失败、延迟和完整计费工作量。",
+        "加入拒绝访问、指标同名歧义、join 重复计数和预览功能未开通的情况；应澄清或拒绝，而不是编造答案。",
+        "与业务负责人对账查询结果和引用定义，再估算持续运行这一工作流的成本。"
+      ],
+      "faqs": [
+        {
+          "question": "今天 Databricks 和 Snowflake 的主要区别是什么？",
+          "answer": "两者在 SQL、数据工程和 AI 上已经有大量重叠，应比较团队实际准备运行的计算与治理路径，不能把一个看作只有 Spark，另一个看作只有报表。",
+          "refs": [
+            "db-sql",
+            "sf-compute",
+            "sf-snowpark"
+          ]
+        },
+        {
+          "question": "哪个平台更便宜？",
+          "answer": "没有脱离工作负载的统一答案。先对齐数据、新鲜度、查询、并发与 AI 用量，再使用对应地区和 SKU 的合同价格核算全部成本。厂商选定的基准测试，不是你的预期账单。",
+          "refs": [
+            "db-price",
+            "sf-cost"
+          ]
+        },
+        {
+          "question": "Snowflake 可以做 ETL 和编程转换吗？",
+          "answer": "可以。动态表支持声明式转换流水线，Snowpark 提供开发接口。仍需按实际任务核对支持的操作与运行条件。",
+          "refs": [
+            "sf-etl",
+            "sf-snowpark"
+          ]
+        },
+        {
+          "question": "Databricks 能作为 BI 用户的 SQL 数据仓库吗？",
+          "answer": "可以。Databricks SQL 提供 SQL warehouse，以及查询、仪表盘、Notebook 和相关流水线接口；并非每个任务都必须编写 Spark 代码。",
+          "refs": "db-sql"
+        },
+        {
+          "question": "哪一个更适合 Data Agent？",
+          "answer": "评估完整的问题到答案路径：核准的业务上下文、指标计算、权限、工具、执行与审阅。Genie Agents 和 Cortex Agents 提供不同产品路径，但都不能省去针对业务任务的评估。",
+          "refs": [
+            "db-genie",
+            "sf-agents"
+          ]
+        },
+        {
+          "question": "本体和语义视图、指标视图是同一回事吗？",
+          "answer": "不是。在本页比较中，本体关注共享的业务意义与关系，指标／语义视图实现可复用计算。应测试批准的业务口径是否指向正确的计算表达式。",
+          "refs": [
+            "db-ontology",
+            "sf-ontology-guide",
+            "db-metrics",
+            "sf-semantics"
+          ]
+        },
+        {
+          "question": "两家的本体产品都已经 GA 了吗？",
+          "answer": "不能认定 GA 等价。Databricks 于 2026 年 11 月 11 日宣布 Genie Ontology GA；核对到的 Snowflake 资料仍将 Business Ontology 标为 Private 或 Public Preview。依赖它之前，需要确认目标账户和最新状态。",
+          "refs": [
+            "db-ontology",
+            "sf-ontology-guide",
+            "sf-ontology-blog",
+            "sf-ontology-engineering"
+          ]
+        },
+        {
+          "question": "可以共用两个平台，而不用复制全部数据吗？",
+          "answer": "部分受支持的联邦与开放表路径可以避免完整迁移，但读写支持、目录归属、凭据、执行位置和传输费用不同。“开放格式”不代表所有操作在两侧都可用。",
+          "refs": [
+            "db-federation",
+            "sf-iceberg"
+          ]
+        },
+        {
+          "question": "Databricks 和 Snowflake 都是开源平台吗？",
+          "answer": "不能把商业平台与其中的开源组件混为一谈。Unity Catalog 有开源实现，而 Databricks 托管服务有独立定价；同样，使用 Apache Iceberg，并不等于 Snowflake 服务本身是开源发行版。",
+          "refs": [
+            "db-governance",
+            "db-price",
+            "sf-iceberg",
+            "sf-cost"
+          ]
+        },
+        {
+          "question": "切换平台前应该检查什么？",
+          "answer": "对账结果和指标定义，测试拒绝访问的情况，盘点任务与下游使用方，再估算实际工作流成本。先迁移一个业务流程，在这些检查通过前保留共存或回退方式。",
+          "refs": [
+            "db-federation",
+            "sf-iceberg",
+            "db-governance",
+            "sf-governance"
+          ]
+        }
+      ]
+    }
   }
 }
