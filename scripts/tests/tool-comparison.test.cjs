@@ -12,13 +12,17 @@ test('shared shortlists accept only existing tools, remove duplicates and stop a
  assert.deepEqual(normalizeSelection(null,known),[]);
  assert.deepEqual(normalizeSelection('',known),[]);
 });
-test('comparison links carry only chosen tools and preserve their order in either language',()=>{
+test('only researched pairs get permalinks; arbitrary and three-tool comparisons retain parameter URLs',()=>{
+ const pairs=new Set(['cube-vs-dbt-semantic-layer','airbyte-vs-fivetran']);
  for(const path of ['/compare-tools','/zh/compare-tools']){
-  const url=new URL(comparisonUrl('https://agenticdatastack.org',path,['letta','mem0']));
-  assert.equal(url.pathname,path+'/letta-vs-mem0');assert.equal(url.search,'');
-  assert.equal(comparisonUrl('https://agenticdatastack.org',path,['mem0','letta']),url.href);
-  const triple=new URL(comparisonUrl('https://agenticdatastack.org',path,['mem0','letta','cube']));assert.equal(triple.searchParams.get('tools'),'mem0,letta,cube');
-  assert.equal(comparisonUrl('https://agenticdatastack.org',path,[]),'https://agenticdatastack.org'+path);
+  const canonical=comparisonUrl('https://agenticdatastack.org',path,['cube','dbt-semantic-layer'],pairs);
+  assert.equal(new URL(canonical).pathname,path+'/cube-vs-dbt-semantic-layer');
+  assert.equal(comparisonUrl('https://agenticdatastack.org',path,['dbt-semantic-layer','cube'],pairs),canonical);
+  for(const ids of [['basedash','gravitino'],['cube','mem0','letta']]){
+   const url=new URL(comparisonUrl('https://agenticdatastack.org',path,ids,pairs));assert.equal(url.pathname,path);assert.equal(url.searchParams.get('tools'),ids.join(','));
+  }
+  assert.equal(comparisonUrl('https://agenticdatastack.org',path,[] ,pairs),'https://agenticdatastack.org'+path);
+  assert.equal(new URL(comparisonUrl('https://agenticdatastack.org',path,['cube','dbt-semantic-layer'])).searchParams.get('tools'),'cube,dbt-semantic-layer');
  }
 });
 test('both designer exports retain all canonical profiles, localized evidence and working sources',()=>{

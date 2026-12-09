@@ -1,5 +1,4 @@
-"""Export one crawlable, order-independent page for every two-tool comparison."""
-from itertools import combinations
+"""Export only curated comparisons backed by measured keyword demand."""
 from pathlib import Path
 import html, json, re
 import dom
@@ -40,7 +39,26 @@ def add_comparison_pages(output: Path):
     keys = sorted(catalogs['en'])
     if set(keys) != set(catalogs['zh']): raise ValueError('Comparison catalog locales differ')
     if any(not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',k) or '-vs-' in k for k in keys): raise ValueError('Ambiguous comparison tool ID')
-    pairs = list(combinations(keys,2))
+    selection = json.loads((Path(__file__).resolve().parents[2] / 'content/comparison-pages.json').read_text())
+    pairs = []
+    for entry in selection['pairs']:
+        ids = entry['tools']
+        if len(ids) != 2 or len(set(ids)) != 2 or not set(ids).issubset(keys): raise ValueError('Invalid curated pair')
+        pair = tuple(sorted(ids))
+        if pair in pairs: raise ValueError('Duplicate curated pair')
+        if not entry.get('keyword') or not isinstance(entry.get('monthlySearches'), (int, float)) or entry['monthlySearches'] <= 0: raise ValueError('Curated pair requires positive measured search demand')
+        pairs.append(pair)
+    if not pairs: raise ValueError('At least one researched comparison is required')
+    # Reruns must not leave obsolete generated combinations accessible.
+    for prefix in ('', 'zh/'):
+        directory = output / (prefix + 'compare-tools')
+        if directory.exists():
+            for stale in directory.rglob('*.html'): stale.unlink()
+        hub = output / (prefix + 'compare-tools.html')
+        source = re.sub(r'<script id="comparison-permalink-data"[^>]*>[\s\S]*?</script>', '', hub.read_text())
+        payload = json.dumps([canonical_pair(pair) for pair in pairs])
+        source = source.replace('</main>', '<script id="comparison-permalink-data" type="application/json">' + payload + '</script></main>')
+        hub.write_text(source)
     entries = []
     def render(locale,title,description,path,body):
         prefix = '/zh' if locale == 'zh' else ''
@@ -78,12 +96,13 @@ def add_comparison_pages(output: Path):
             render(locale,title,('浏览两个工具的功能与接入方式对比，第 '+str(page+1)+' 页。' if zh else f'Browse feature and integration comparisons between two tools, page {page+1}.'),path,body)
         # A normal HTML entry lets people and crawlers discover the paginated list.
         hub=output/(prefix+'/compare-tools.html').lstrip('/')
-        text=hub.read_text();text=text.replace('<div class="site-width tool-comparison">',f'<div class="site-width tool-comparison"><p><a class="text-link" href="{local("/compare-tools/pairs")}">{"浏览所有两工具对比" if zh else "Browse two-tool comparisons"} →</a></p>',1);hub.write_text(text)
+        text=hub.read_text();text=text.replace('<div class="site-width tool-comparison">',f'<div class="site-width tool-comparison"><p><a class="text-link" href="{local("/compare-tools/pairs")}">{"浏览精选工具对比" if zh else "Browse selected comparisons"} →</a></p>',1);hub.write_text(text)
     sitemap=output/'sitemap.xml';xml=sitemap.read_text()
+    xml=re.sub(r'<url>\s*<loc>https://agenticdatastack\.org/(?:zh/)?compare-tools/[^<]+</loc>[\s\S]*?</url>', '', xml)
     additions=[]
     for path in entries:
         bare=path.removeprefix('/zh') if path.startswith('/zh/') else path
         additions.append(f'<url><loc>{ORIGIN}{path}</loc><xhtml:link rel="alternate" hreflang="en" href="{ORIGIN}{bare}"/><xhtml:link rel="alternate" hreflang="zh-CN" href="{ORIGIN}/zh{bare}"/></url>')
     xml=xml.replace('</urlset>',''.join(additions)+'</urlset>');sitemap.write_text(xml)
     (output/'comparison-pages-report.json').write_text(json.dumps({'tools':len(keys),'pairs':len(pairs),'localizedPages':len(entries),'paths':entries},indent=2)+'\n')
-    print(f'Exported {len(pairs)} unique two-tool comparisons in English and Chinese.')
+    print(f'Exported {len(pairs)} curated two-tool comparisons in English and Chinese.')

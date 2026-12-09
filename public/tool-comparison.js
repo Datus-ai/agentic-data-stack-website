@@ -5,9 +5,9 @@
       return known.has(id) && all.indexOf(id) === index;
     }).slice(0, 3);
   }
-  function comparisonUrl(origin, path, ids) {
+  function comparisonUrl(origin, path, ids, allowedPairs) {
     var url = new URL(path, origin);
-    if (ids.length === 2) url.pathname = path + '/' + ids.slice().sort().join('-vs-');
+    if (ids.length === 2 && allowedPairs && allowedPairs.has(ids.slice().sort().join('-vs-'))) url.pathname = path + '/' + ids.slice().sort().join('-vs-');
     else if (ids.length) url.searchParams.set('tools', ids.join(','));
     return url.href;
   }
@@ -27,6 +27,8 @@
     panel.querySelectorAll('.comparison-source').forEach(function (source) {sources.set(source.id.replace('comparison-source-', ''), source);});
   }
   var known = new Set(sources.keys());
+  var allowedPairs = new Set();
+  try { var listed = document.getElementById('comparison-permalink-data');if (listed) allowedPairs = new Set(JSON.parse(listed.textContent)); } catch { /* Keep all comparisons available through parameter URLs. */ }
   var selects = Array.from(panel.querySelectorAll('.comparison-controls select'));
   var form = panel.querySelector('.comparison-controls');
   var status = panel.querySelector('.comparison-status');
@@ -38,6 +40,8 @@
   var fallbackInput = panel.querySelector('.comparison-copy-url');
   var ids = normalizeSelection(new URLSearchParams(location.search).get('tools'), known);
   var path = zh ? '/zh/compare-tools' : '/compare-tools';
+  var alternate = zh ? '/compare-tools' : '/zh/compare-tools';
+  var languageLinks = Array.from(document.querySelectorAll('.site-header a')).filter(function (link) {return new URL(link.href, location.href).pathname === alternate;});
   var copyRevision = 0;
   function render(updateUrl) {
     copyRevision++;
@@ -64,11 +68,9 @@
     show.disabled = copy.disabled = ids.length < 2;
     status.textContent = ids.length < 2 ? (zh ? '选择至少两个工具开始对比。' : 'Choose at least two tools to start comparing.') : (zh ? '正在对比 ' + ids.length + ' 个候选工具。' : 'Comparing ' + ids.length + ' candidates.');
     table.classList.toggle('comparison-three', ids.length === 3);
-    var href = comparisonUrl(location.origin, path, ids);
     if (updateUrl) {var editable = new URL(path, location.origin);if (ids.length) editable.searchParams.set('tools',ids.join(','));history.replaceState(null,'',editable.pathname+editable.search+location.hash);}
-    var alternate = zh ? '/compare-tools' : '/zh/compare-tools';
-    document.querySelectorAll('.site-header a').forEach(function (link) {
-      if (new URL(link.href, location.href).pathname === alternate) link.href = comparisonUrl(location.origin, alternate, ids);
+    languageLinks.forEach(function (link) {
+      link.href = comparisonUrl(location.origin, alternate, ids, allowedPairs);
     });
   }
   form.addEventListener('change', function () {
@@ -79,7 +81,7 @@
   });
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    if (ids.length === 2) {location.assign(comparisonUrl(location.origin,path,ids));return;}
+    if (ids.length === 2 && allowedPairs.has(ids.slice().sort().join('-vs-'))) {location.assign(comparisonUrl(location.origin,path,ids,allowedPairs));return;}
     if (ids.length >= 2) {
       var heading = panel.querySelector('#comparison-title');
       heading.focus();heading.scrollIntoView({block: 'start'});
@@ -88,7 +90,7 @@
   form.addEventListener('reset', function (event) {event.preventDefault();ids=[];render(true);});
   copy.addEventListener('click', async function () {
     if (ids.length < 2) return;
-    var href = comparisonUrl(location.origin, path, ids), revision = copyRevision;
+    var href = comparisonUrl(location.origin, path, ids, allowedPairs), revision = copyRevision;
     try {
       if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText(href);
@@ -102,7 +104,7 @@
   window.addEventListener('popstate', function () {
     ids=normalizeSelection(new URLSearchParams(location.search).get('tools'),known);render(false);
   });
-  if(ids.length===2 && location.hash!=='#edit'){location.replace(comparisonUrl(location.origin,path,ids));return;}
+  if(ids.length===2 && allowedPairs.has(ids.slice().sort().join('-vs-')) && location.hash!=='#edit'){location.replace(comparisonUrl(location.origin,path,ids,allowedPairs));return;}
   render(false);
   panel.querySelector('.comparison-fallback').hidden=true;
   form.hidden=false;

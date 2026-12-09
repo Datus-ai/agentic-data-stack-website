@@ -1,0 +1,213 @@
+{
+  "reviewedAt": "2026-12-09",
+  "market": {
+    "locationCode": 2840,
+    "languageCode": "en",
+    "label": "United States / English"
+  },
+  "source": "OpenSEO get_keyword_metrics",
+  "researchFile": "comparison-keyword-research-2026-12-09.json",
+  "selection": "Positive measured demand plus relevant tool/workflow scope; curated first release, not every positive keyword. No automatic full-catalog combinations.",
+  "pairs": [
+    {
+      "tools": [
+        "langchain",
+        "langgraph"
+      ],
+      "keyword": "langchain vs langgraph",
+      "monthlySearches": 3600,
+      "keywordDifficulty": 12,
+      "fit": "Agent framework and graph runtime selection"
+    },
+    {
+      "tools": [
+        "databricks",
+        "snowflake"
+      ],
+      "keyword": "databricks vs snowflake",
+      "monthlySearches": 2400,
+      "keywordDifficulty": 11,
+      "fit": "Data platforms for governed agent access"
+    },
+    {
+      "tools": [
+        "langfuse",
+        "langsmith"
+      ],
+      "keyword": "langfuse vs langsmith",
+      "monthlySearches": 590,
+      "keywordDifficulty": 0,
+      "fit": "Agent tracing and evaluation"
+    },
+    {
+      "tools": [
+        "apache-airflow",
+        "dagster"
+      ],
+      "keyword": "dagster vs airflow",
+      "monthlySearches": 390,
+      "keywordDifficulty": 6,
+      "fit": "Data workflow orchestration"
+    },
+    {
+      "tools": [
+        "clickhouse",
+        "snowflake"
+      ],
+      "keyword": "clickhouse vs snowflake",
+      "monthlySearches": 320,
+      "keywordDifficulty": 0,
+      "fit": "Analytical query execution and deployment"
+    },
+    {
+      "tools": [
+        "crewai",
+        "langgraph"
+      ],
+      "keyword": "crewai vs langgraph",
+      "monthlySearches": 260,
+      "keywordDifficulty": 4,
+      "fit": "Agent workflow planning and execution"
+    },
+    {
+      "tools": [
+        "apache-iceberg",
+        "delta-lake"
+      ],
+      "keyword": "delta lake vs iceberg",
+      "monthlySearches": 260,
+      "keywordDifficulty": 16,
+      "fit": "Lake table format selection"
+    },
+    {
+      "tools": [
+        "apache-airflow",
+        "prefect"
+      ],
+      "keyword": "prefect vs airflow",
+      "monthlySearches": 210,
+      "keywordDifficulty": 0,
+      "fit": "Workflow execution and recovery"
+    },
+    {
+      "tools": [
+        "clickhouse",
+        "duckdb"
+      ],
+      "keyword": "duckdb vs clickhouse",
+      "monthlySearches": 170,
+      "keywordDifficulty": 0,
+      "fit": "Local versus server-side analytical query execution"
+    },
+    {
+      "tools": [
+        "apache-superset",
+        "metabase"
+      ],
+      "keyword": "metabase vs superset",
+      "monthlySearches": 170,
+      "keywordDifficulty": 0,
+      "fit": "BI access and analytical workflows"
+    },
+    {
+      "tools": [
+        "airbyte",
+        "fivetran"
+      ],
+      "keyword": "airbyte vs fivetran",
+      "monthlySearches": 140,
+      "keywordDifficulty": 0,
+      "fit": "Data ingestion tools"
+    },
+    {
+      "tools": [
+        "langgraph",
+        "pydanticai"
+      ],
+      "keyword": "pydantic ai vs langgraph",
+      "monthlySearches": 140,
+      "keywordDifficulty": 0,
+      "fit": "Agent implementation frameworks"
+    },
+    {
+      "tools": [
+        "dagster",
+        "prefect"
+      ],
+      "keyword": "dagster vs prefect",
+      "monthlySearches": 110,
+      "keywordDifficulty": 0,
+      "fit": "Workflow orchestration tools"
+    },
+    {
+      "tools": [
+        "pgvector",
+        "pinecone"
+      ],
+      "keyword": "pgvector vs pinecone",
+      "monthlySearches": 110,
+      "keywordDifficulty": 10,
+      "fit": "Vector retrieval deployment choices"
+    },
+    {
+      "tools": [
+        "dbt",
+        "sqlmesh"
+      ],
+      "keyword": "sqlmesh vs dbt",
+      "monthlySearches": 110,
+      "keywordDifficulty": 2,
+      "fit": "SQL transformation and change management"
+    },
+    {
+      "tools": [
+        "clickhouse",
+        "starrocks"
+      ],
+      "keyword": "starrocks vs clickhouse",
+      "monthlySearches": 110,
+      "keywordDifficulty": 0,
+      "fit": "Analytical database engines"
+    },
+    {
+      "tools": [
+        "braintrust",
+        "langfuse"
+      ],
+      "keyword": "braintrust vs langfuse",
+      "monthlySearches": 90,
+      "keywordDifficulty": 0,
+      "fit": "Agent evaluations and tracing"
+    },
+    {
+      "tools": [
+        "pinecone",
+        "qdrant"
+      ],
+      "keyword": "pinecone vs qdrant",
+      "monthlySearches": 70,
+      "keywordDifficulty": 0,
+      "fit": "Vector database selection"
+    },
+    {
+      "tools": [
+        "mem0",
+        "zep"
+      ],
+      "keyword": "mem0 vs zep",
+      "monthlySearches": 50,
+      "keywordDifficulty": 0,
+      "fit": "Persistent agent memory"
+    },
+    {
+      "tools": [
+        "cube",
+        "dbt-semantic-layer"
+      ],
+      "keyword": "cube vs dbt semantic layer",
+      "monthlySearches": 10,
+      "keywordDifficulty": null,
+      "fit": "Semantic layer selection"
+    }
+  ]
+}
