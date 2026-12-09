@@ -42,7 +42,7 @@
   var form = panel.querySelector('.comparison-controls');
   var status = panel.querySelector('.comparison-status');
   var results = panel.querySelector('.comparison-results');
-  var table = panel.querySelector('.comparison-table');
+  var table = results.querySelector('.comparison-table');
   var show = panel.querySelector('.comparison-show');
   var copy = panel.querySelector('.comparison-copy');
   var fallback = panel.querySelector('.comparison-copy-fallback');

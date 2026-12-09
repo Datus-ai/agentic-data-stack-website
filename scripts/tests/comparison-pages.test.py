@@ -26,7 +26,8 @@ class ComparisonPages(unittest.TestCase):
    if '-vs-' in path:
     main=root.root.find('main');self.assertEqual(len(main.find_all('td',cls='comparison-value')),16)
     self.assertNotIn('comparison-catalog-data',content);self.assertIn('comparison-table',content)
-    self.assertTrue(main.find('table').find('a'));self.assertNotIn(' hidden',main.find('table').outer_html())
+    reference=main.find(cls='comparison-results').find('table')
+    self.assertTrue(reference.find('a'));self.assertNotIn(' hidden',reference.outer_html())
     controls=main.find('form',cls='comparison-controls');self.assertIsNotNone(controls)
     panel=main.find(cls='tool-comparison');ids=panel.attrs['data-comparison-tools'].split(',')
     catalog_path=panel.attrs['data-comparison-catalog-url'].split('?')[0]
