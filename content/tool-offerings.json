@@ -291,6 +291,16 @@
       "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
     }
   },
+  "streamkap": {
+    "kind": "commercial",
+    "license": "Commercial platform; Elastic-2.0 tools",
+    "sourceUrl": "https://streamkap.com/pricing",
+    "reviewedAt": "2026-12-10",
+    "note": {
+      "en": "Streamkap is a commercial managed platform, including its free plan and BYOC. The published @streamkap/tools 0.11.0 CLI/MCP package uses Elastic-2.0; this is not an open-source license for the complete platform.",
+      "zh": "Streamkap 为商业托管平台，免费套餐和 BYOC 也属于该平台。已发布的 @streamkap/tools 0.11.0 CLI／MCP 包采用 Elastic-2.0；这不是完整平台的开源许可。"
+    }
+  },
   "apache-kafka": {
     "kind": "open-source",
     "license": "Apache-2.0",

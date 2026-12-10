@@ -1,4 +1,5 @@
 // Curated from the supplied market map and candidate list; verified against official sources.
+import {streamkap} from './streamkap';
 import type {Category, ComponentInfo} from './categories';
 import {catalogAdditions} from './catalog-additions';
 import {nvidiaAutoOntology} from './nvidia-auto-ontology';
@@ -208,6 +209,7 @@ export const additionalProjects: Record<string, ComponentInfo[]> = {
     }
   ],
   "etl-elt-tools": [
+    streamkap,
     {
       "name": "Unstructured",
       "slug": "unstructured",

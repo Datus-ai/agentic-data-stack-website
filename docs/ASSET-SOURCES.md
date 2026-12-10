@@ -30,6 +30,10 @@ Placement reference: owner-supplied `Agent需要怎样的 Data Stack？AgenticDa
 
 The owner clarified that the first article figure was a two-slide sequence hidden by the static article export. Added physical slide PDF page 6 (Databricks Genie Ontology) directly after page 5 (Snowflake), with separate, accurate bilingual captions. The recap now contains ten figures.
 
+## Streamkap tool logo (2026-12-10)
+
+Original icon from `https://streamkap.com/images/streamkap-icon.svg`, referenced on the official homepage. Stored unchanged at `public/images/projects/streamkap.svg` to identify the listed product. No generated or substituted brand mark.
+
 ## Complete Hangzhou slide download (owner-authorized, 2026-12-01)
 
 The owner subsequently requested that the complete meetup PDF be hosted in the public website repository. `public/downloads/hangzhou-2026-slides.pdf` is a byte-for-byte copy of the owner-supplied `ADS-hangzhou-ppt(1).pdf` (130 pages). It is now intentionally public through the fallback download and replaces the earlier private-storage plan. Earlier notes saying the complete PDF was not published describe the prior implementation.
