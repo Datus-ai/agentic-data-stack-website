@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
 const read=prefix=>readFileSync(`out/${prefix}resources/agent-memory.html`,'utf8');
-const tools=['agent-memory/evermind','agent-memory/mem0','agent-memory/letta','agent-memory/zep','data-agents/wrenai','data-agents/crewai','agent-memory/memsearch'];
+const tools=['agent-memory/evermind','agent-memory/mem0','agent-memory/letta','agent-memory/zep','data-agents/wrenai','data-agents/crewai','agent-memory/memsearch','agent-memory/graphiti'];
 const guide=html=>html.split('class="memory-agent-guide site-section"')[1]?.split('</main>')[0];
 
 test('both final category pages retain the curated canonical tool destinations and the localized memory guide',()=>{
@@ -20,7 +20,7 @@ test('both final category pages retain the curated canonical tool destinations a
     assert.equal(ids.length,new Set(ids).size,'unique anchors');
     for(const match of html.matchAll(/href="#(memory-[^"]+)"/g))assert(ids.includes(match[1]));
     assert.equal((content.match(/<caption>/g)||[]).length,2);
-    assert.equal((content.match(/scope="row"/g)||[]).length,9);
+    assert.equal((content.match(/scope="row"/g)||[]).length,10);
     assert.equal((content.match(/scope="col"/g)||[]).length,6);
     assert.equal((content.match(/<details class="faq-item"/g)||[]).length,2);
     assert(content.includes('role="region"')&&content.includes('tabindex="0"'));
@@ -76,8 +76,8 @@ test('local learning paths and voluntary newsletter signup remain usable in each
     assert(!content.includes('download=')&&!content.includes('resource-request-form'));
     for(const route of tools.filter(route=>route.startsWith('agent-memory/'))){
       const html=readFileSync(`out/${prefix}resources/${route}.html`,'utf8');
-      const panel=html.match(/<section class="aside-card tool-learning">[\s\S]*?<\/section>/)[0];
-      assert(panel.includes(`href="/${prefix}resources/agent-memory#memory-guide-title"`));
+      const panel=html.match(/<section class="(?:aside-card tool-learning|project-related)"[^>]*>[\s\S]*?<\/section>/g)||[];
+      assert(panel.some(section=>section.includes(`href="/${prefix}resources/agent-memory#memory-guide-title"`)));
     }
   }
 });

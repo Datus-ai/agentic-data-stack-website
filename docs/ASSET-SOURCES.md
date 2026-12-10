@@ -40,3 +40,7 @@ The owner subsequently requested that the complete meetup PDF be hosted in the p
 - OpenMetadata: original monogram from `open-metadata/OpenMetadata`, `openmetadata-ui/src/main/resources/ui/src/assets/svg/logo-monogram.svg`; stored as `public/images/projects/openmetadata.svg`.
 
 Both are used unchanged to identify the corresponding tools.
+
+## Graphiti (December 10, 2026)
+
+`public/images/projects/graphiti.png` is the unchanged Zep brand mark used by the official Graphiti README, not a newly invented separate Graphiti logo. Source: https://github.com/user-attachments/assets/119c5682-9654-4257-8922-56b7cb8ffd73 ; placement verified at https://github.com/getzep/graphiti/blob/main/README.md .

@@ -406,10 +406,10 @@ ul.guidelines li::before{content:"";top:29px;width:10px;height:2px;background:va
 .link-card{padding:22px 24px 24px;gap:6px}
 .link-card strong{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:var(--fs-16);font-weight:600;line-height:1.4}
 .link-card span:not(.arr){color:var(--muted);font-size:var(--fs-14);line-height:1.6}
-.tool-aside{position:sticky;top:calc(var(--header-h) + 24px);display:grid;gap:0;border-top:1px solid var(--line-strong)}
+.tool-aside{min-width:0;position:sticky;top:calc(var(--header-h) + 24px);display:grid;gap:0;border-top:1px solid var(--line-strong)}
 .aside-card{padding:22px 0 24px;border-bottom:1px solid var(--line)}
 .aside-card h3{margin-bottom:12px;color:var(--muted);font-family:var(--font-mono);font-size:var(--fs-12);font-weight:500;letter-spacing:.08em;text-transform:uppercase}
-.aside-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;font-size:15px;font-weight:500;text-decoration:none}
+.aside-link{min-width:0;overflow-wrap:anywhere;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;font-size:15px;font-weight:500;text-decoration:none}
 .aside-meta,.aside-card>p{color:var(--muted);font-size:var(--fs-14)}
 .aside-meta{margin-top:8px;font-family:var(--font-mono);letter-spacing:.02em}
 .aside-strong{font-weight:600}

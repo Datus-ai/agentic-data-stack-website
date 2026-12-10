@@ -1620,7 +1620,20 @@
         "note": "Custom ontology types are available on self-serve plans; even the previously closed-beta entity/edge hierarchies became generally available without an access request on November 10, 2026."
       },
       "status": "ga"
-    }
+    },
+    "relatedResources": [
+      {
+        "href": "/resources/agent-memory/graphiti",
+        "title": {
+          "en": "Explore the separate Graphiti framework",
+          "zh": "了解独立的 Graphiti 框架"
+        },
+        "description": {
+          "en": "Inspect open-source temporal graphs, custom types and the deployment responsibilities of the reference servers.",
+          "zh": "查看开源时间上下文图、自定义类型及参考服务的部署职责。"
+        }
+      }
+    ]
   },
   "e2b": {
     "reviewedAt": "2026-12-03",

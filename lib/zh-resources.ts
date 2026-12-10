@@ -54,6 +54,7 @@ export const categoryZh: Record<
 };
 export const componentZh: Record<string, string> = {
   ...additionalComponentZh,
+  graphiti: "构建随时间更新的上下文图，结合来源、混合检索与领域类型，为 Agent 提供可追溯记忆。",
   datahub: "连接元数据、血缘与业务定义，通过 MCP 向 Data Agent 提供目录上下文。",
   openmetadata: "连接资产、元数据历史与治理，提供内置 MCP 及 Beta 本体与知识图谱能力。",
   "nvidia-auto-ontology": "根据企业元数据生成并审阅本体，为 Data Agent 提供业务概念、数据映射与受治理的查询上下文。",
