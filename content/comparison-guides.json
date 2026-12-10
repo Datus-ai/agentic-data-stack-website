@@ -2108,5 +2108,750 @@
         }
       ]
     }
+  },
+  "apache-airflow-vs-dagster": {
+    "tools": [
+      "apache-airflow",
+      "dagster"
+    ],
+    "reviewedAt": "2026-12-10",
+    "sources": [
+      {
+        "id": "af-model",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html",
+        "label": {
+          "en": "Airflow architecture",
+          "zh": "Airflow 架构"
+        }
+      },
+      {
+        "id": "af-assets",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html",
+        "label": {
+          "en": "Airflow asset-aware scheduling",
+          "zh": "Airflow 资产感知调度"
+        }
+      },
+      {
+        "id": "af-backfill",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html",
+        "label": {
+          "en": "Airflow backfills",
+          "zh": "Airflow 回填"
+        }
+      },
+      {
+        "id": "af-practices",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+        "label": {
+          "en": "Airflow testing and task design",
+          "zh": "Airflow 测试与任务设计"
+        }
+      },
+      {
+        "id": "af-hitl",
+        "url": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/hitl.html",
+        "label": {
+          "en": "Airflow human-in-the-loop tasks",
+          "zh": "Airflow 人工审批任务"
+        }
+      },
+      {
+        "id": "af-agent",
+        "url": "https://airflow.apache.org/docs/apache-airflow-providers-common-ai/stable/operators/agent.html",
+        "label": {
+          "en": "Airflow Common AI agent operator",
+          "zh": "Airflow Common AI Agent 算子"
+        }
+      },
+      {
+        "id": "af-mcp",
+        "url": "https://airflow.apache.org/docs/apache-airflow-providers-common-ai/stable/connections/mcp.html",
+        "label": {
+          "en": "Airflow MCP client connections",
+          "zh": "Airflow MCP 客户端连接"
+        }
+      },
+      {
+        "id": "dg-assets",
+        "url": "https://dagster.io/docs/guides/build/assets/defining-assets",
+        "label": {
+          "en": "Dagster software-defined assets",
+          "zh": "Dagster 软件定义资产"
+        }
+      },
+      {
+        "id": "dg-automation",
+        "url": "https://dagster.io/docs/guides/automate/declarative-automation",
+        "label": {
+          "en": "Dagster declarative automation",
+          "zh": "Dagster 声明式自动化"
+        }
+      },
+      {
+        "id": "dg-backfill",
+        "url": "https://dagster.io/docs/guides/build/partitions-and-backfills/backfilling-data",
+        "label": {
+          "en": "Dagster partition backfills",
+          "zh": "Dagster 分区回填"
+        }
+      },
+      {
+        "id": "dg-checks",
+        "url": "https://dagster.io/docs/guides/test/asset-checks",
+        "label": {
+          "en": "Dagster asset checks and blocking",
+          "zh": "Dagster 资产检查与阻断"
+        }
+      },
+      {
+        "id": "dg-tests",
+        "url": "https://dagster.io/docs/guides/test/unit-testing-assets-and-ops",
+        "label": {
+          "en": "Dagster unit testing",
+          "zh": "Dagster 单元测试"
+        }
+      },
+      {
+        "id": "dg-concurrency",
+        "url": "https://dagster.io/docs/guides/operate/managing-concurrency",
+        "label": {
+          "en": "Dagster concurrency controls",
+          "zh": "Dagster 并发控制"
+        }
+      },
+      {
+        "id": "dg-mcp",
+        "url": "https://dagster.io/docs/getting-started/ai-tools/dagster-mcp",
+        "label": {
+          "en": "Dagster+ MCP server: Beta",
+          "zh": "Dagster+ MCP 服务：Beta"
+        }
+      },
+      {
+        "id": "dg-dbt",
+        "url": "https://dagster.io/docs/integrations/libraries/dbt",
+        "label": {
+          "en": "Dagster dbt integration",
+          "zh": "Dagster dbt 集成"
+        }
+      },
+      {
+        "id": "cosmos",
+        "url": "https://astronomer.github.io/astronomer-cosmos/",
+        "label": {
+          "en": "Cosmos: dbt workflows in Airflow",
+          "zh": "Cosmos：在 Airflow 中编排 dbt"
+        }
+      },
+      {
+        "id": "airlift",
+        "url": "https://dagster.io/docs/integrations/libraries/airlift",
+        "label": {
+          "en": "Airlift: Airflow and Dagster coexistence",
+          "zh": "Airlift：Airflow 与 Dagster 共存"
+        }
+      },
+      {
+        "id": "dg-deploy",
+        "url": "https://dagster.io/docs/deployment/oss/oss-deployment-architecture",
+        "label": {
+          "en": "Dagster OSS deployment architecture",
+          "zh": "Dagster 开源版部署架构"
+        }
+      },
+      {
+        "id": "dg-pricing",
+        "url": "https://dagster.io/pricing",
+        "label": {
+          "en": "Dagster+ plans and credit model",
+          "zh": "Dagster+ 服务计划与积分计费"
+        }
+      },
+      {
+        "id": "astro-pricing",
+        "url": "https://www.astronomer.io/pricing/",
+        "label": {
+          "en": "Astro managed Airflow pricing",
+          "zh": "Astro 托管 Airflow 定价"
+        }
+      },
+      {
+        "id": "dg-prefect",
+        "url": "https://dagster.io/prefect",
+        "label": {
+          "en": "Dagster and Prefect product continuity",
+          "zh": "Dagster 与 Prefect 的产品延续说明"
+        }
+      },
+      {
+        "id": "astro-mcp",
+        "url": "https://github.com/astronomer/agents/tree/main/astro-airflow-mcp",
+        "label": {
+          "en": "Astronomer-maintained Airflow MCP server",
+          "zh": "Astronomer 维护的 Airflow MCP 服务"
+        }
+      },
+      {
+        "id": "dg-ops",
+        "url": "https://dagster.io/docs/api/dagster/ops",
+        "label": {
+          "en": "Dagster ops and retry policies",
+          "zh": "Dagster op 与重试策略"
+        }
+      }
+    ],
+    "en": {
+      "title": "Dagster vs Airflow: Assets, Backfills & Data Agent Workflows",
+      "description": "Compare Dagster and Apache Airflow for Data Agent pipelines: asset scheduling, dbt, backfills, human approval, MCP roles, deployment costs and migration.",
+      "verdict": "Choose Airflow when your operating model is a set of scheduled tasks across existing systems. Choose Dagster when the main object you want to maintain is a graph of data products and their partitions. Test the same recovery and approval scenario before switching a working platform.",
+      "scope": "This comparison uses the Airflow 3.4 and Dagster 1.13 documentation reviewed on December 10, 2026. Airflow providers have their own releases and compatibility requirements. Open-source orchestration, Astro and Dagster+ are separate choices; managed-service features are identified below.",
+      "scopeRefs": [
+        "af-model",
+        "dg-assets",
+        "af-agent",
+        "dg-deploy"
+      ],
+      "choices": [
+        {
+          "title": "Keep or choose Airflow",
+          "text": "Your team already operates Airflow tasks, provider connections and deployment processes. You need to coordinate extraction, SQL jobs and external APIs without changing their execution contracts.",
+          "refs": [
+            "af-model"
+          ]
+        },
+        {
+          "title": "Choose Dagster",
+          "text": "You want tables, dbt models or retrieval indexes to be explicit assets, with their dependencies, materializations and quality results visible together.",
+          "refs": [
+            "dg-assets",
+            "dg-checks"
+          ]
+        },
+        {
+          "title": "Use a staged evaluation",
+          "text": "A working Airflow estate and a new asset-oriented project can coexist. Airlift can expose Airflow work in Dagster while you compare outputs and move bounded workloads.",
+          "refs": [
+            "airlift"
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "label": "Primary model",
+          "a": "A Dag describes tasks and the conditions and dependencies for executing them. Tasks can call other systems.",
+          "b": "An asset describes a persistent data artifact and its computation. Dagster also supports ops and jobs; assets are the focus here.",
+          "refs": [
+            "af-model",
+            "dg-assets",
+            "dg-ops"
+          ]
+        },
+        {
+          "label": "Scheduling and freshness",
+          "a": "Supports time schedules and asset-update-driven scheduling. Airflow 3 is not limited to cron-only pipelines.",
+          "b": "Schedules, sensors and AutomationCondition rules can request materialization as dependencies become ready. Define the freshness conditions you need.",
+          "refs": [
+            "af-assets",
+            "dg-automation"
+          ]
+        },
+        {
+          "label": "dbt workflows",
+          "a": "Cosmos is an additional open-source library for turning dbt workflows into Airflow Dags. Review its execution mode and dependencies.",
+          "b": "The dagster-dbt integration represents dbt resources in the asset graph and connects execution to those definitions.",
+          "refs": [
+            "cosmos",
+            "dg-dbt"
+          ]
+        },
+        {
+          "label": "Testing and quality gates",
+          "a": "Test Dag loading and task behavior, then add explicit validation tasks and failure dependencies before publishing outputs.",
+          "b": "Unit-test assets and ops; asset checks attach quality results to assets. A failed check blocks downstream materialization only when configured to do so.",
+          "refs": [
+            "af-practices",
+            "dg-tests",
+            "dg-checks"
+          ]
+        },
+        {
+          "label": "Backfills and concurrency",
+          "a": "Time-based Dag backfills select historical intervals and reprocessing behavior, with their own active-run limit. This is different from a task retry.",
+          "b": "Backfills select asset partitions. Use run queue, pool and executor limits to bound recovery work alongside current production runs.",
+          "refs": [
+            "af-backfill",
+            "dg-backfill",
+            "dg-concurrency"
+          ]
+        },
+        {
+          "label": "Agent and MCP access",
+          "a": "Common AI provides an MCP client for external tools. Separately, Astronomer maintains an Airflow MCP server backed by the Airflow API. Review the role, maintainer and credentials of each integration.",
+          "b": "The documented Dagster+ MCP server exposes deployment information and actions to an external agent. It is Dagster+-only and marked Beta; the pricing page labels it Preview.",
+          "refs": [
+            "af-agent",
+            "af-mcp",
+            "dg-mcp",
+            "dg-pricing",
+            "astro-mcp"
+          ]
+        },
+        {
+          "label": "Human decisions",
+          "a": "HITL functionality was added in Airflow 3.1. On 3.3+, an awaiting_input task waits without occupying a worker slot; provider compatibility still matters.",
+          "b": "For this design, store an authenticated reviewer decision outside the computation and only then launch the permitted downstream work. A data-quality check alone does not grant approval.",
+          "refs": [
+            "af-hitl",
+            "dg-checks"
+          ]
+        },
+        {
+          "label": "Operating boundary",
+          "a": "Self-managed Airflow requires operating its scheduler, API server, metadata database and execution environment. Astro is one separate managed offering.",
+          "b": "Self-managed Dagster has webserver, daemon, code-location and execution responsibilities. Dagster+ offers managed deployment options with plan-specific features.",
+          "refs": [
+            "af-model",
+            "dg-deploy",
+            "astro-pricing",
+            "dg-pricing"
+          ]
+        }
+      ],
+      "workflow": {
+        "title": "Example: repair a daily revenue pipeline before a Data Agent uses it",
+        "intro": "A finance team asks why yesterday’s revenue is missing for one region. The Agent may inspect metadata and propose a one-day repair. The warehouse stores orders and payments; a semantic layer owns the revenue definition. The orchestrator runs the approved repair and records its outcome. Keep the same metric definition, input snapshot and publication rule in both designs.",
+        "lanes": [
+          {
+            "label": "Apache Airflow: execute an approved repair Dag",
+            "steps": [
+              "Inspect the failed run",
+              "Propose the date and region",
+              "Wait for human approval",
+              "Reprocess and validate",
+              "Publish the approved result"
+            ],
+            "note": "Use explicit task dependencies and a supported HITL step. Choose a configured backfill only when the Dag’s schedule and date semantics fit the repair; otherwise launch a narrowly scoped repair run."
+          },
+          {
+            "label": "Dagster: rematerialize the approved asset partition",
+            "steps": [
+              "Inspect the affected asset",
+              "Propose the partition",
+              "Record reviewer approval",
+              "Materialize and check",
+              "Release the validated asset"
+            ],
+            "note": "The approval signal and restricted launch are application design choices. Configure blocking quality checks where required; a successful materialization by itself is not proof that the revenue is correct."
+          }
+        ],
+        "caption": "Original design illustration using a fictional finance incident. The Agent proposes; the reviewer authorizes; the orchestrator executes; data and semantic systems supply the facts. These steps have not been run as a product benchmark.",
+        "refs": [
+          "af-hitl",
+          "af-backfill",
+          "dg-backfill",
+          "dg-checks"
+        ],
+        "codeLabel": "Acceptance contract for both designs",
+        "code": "scope = one approved date + region\nmetric_definition = unchanged revenue definition\ninputs = recorded snapshot or extraction checkpoint\nwrite_policy = idempotent output for the approved scope\nrelease = validation passed AND approval recorded\nevidence = input reference + code version + run ID + reviewer decision",
+        "codeNote": "A design checklist, not executable configuration. Implement and test each condition in the selected deployment."
+      },
+      "tradeoffs": [
+        {
+          "title": "Budget the operating system as well as the service",
+          "text": "Self-hosting either project still costs compute, storage, database operations, upgrades and engineering time. For Astro, quote the chosen deployment and resource configuration. For Dagster+, model plan fees, execution credits and the infrastructure that runs your code. Include retries and backfills; a headline plan price cannot determine the cheaper option.",
+          "refs": [
+            "af-model",
+            "dg-deploy",
+            "astro-pricing",
+            "dg-pricing"
+          ]
+        },
+        {
+          "title": "Keep approvals and credentials at the execution boundary",
+          "text": "Give a diagnostic Agent read access first. Use separate authorization for launching work, changing definitions or writing results. The provider’s SQL example explicitly distinguishes an allowlist from database grants. Test rejected actions and expired approvals as well as successful runs.",
+          "refs": [
+            "af-agent",
+            "af-hitl",
+            "dg-mcp"
+          ]
+        },
+        {
+          "title": "Migrate a bounded workflow and compare evidence",
+          "text": "Inventory connections, secrets, custom operators, date intervals and external side effects. Run an isolated pipeline in parallel, reconcile outputs, then cut over its trigger. Airlift can help observe and migrate Airflow work, but it does not remove application tests or rollback planning.",
+          "refs": [
+            "airlift",
+            "af-practices"
+          ]
+        },
+        {
+          "title": "Check product support separately from architecture",
+          "text": "Dagster’s current announcement says it is part of Prefect and continues under its own name, open-source license and hosted offering. Review current support commitments and contracts; the announcement is not evidence that Dagster and Prefect have identical APIs.",
+          "refs": [
+            "dg-prefect"
+          ]
+        }
+      ],
+      "checks": [
+        "Define the same date interval, metric grain and input checkpoint for both candidates.",
+        "Retry a failed write and verify that no duplicate business output is produced.",
+        "Repair one approved historical scope while measuring impact on current scheduled work.",
+        "Fail a data-quality test and verify that publication stops in the intended place.",
+        "Reject or expire approval and verify that no privileged write or repair is launched.",
+        "Record model/tool calls separately from orchestration run IDs so you can follow both traces.",
+        "Compare total infrastructure, service and operational effort under the same workload; record your own measurements."
+      ],
+      "faqs": [
+        {
+          "question": "Is Dagster better than Airflow?",
+          "answer": "It depends on the object your team operates: task execution or a graph of data products. Both can run production pipelines. Prefer evidence from the same failure, backfill and deployment exercise over a universal winner claim.",
+          "refs": [
+            "af-model",
+            "dg-assets"
+          ]
+        },
+        {
+          "question": "Does Airflow support assets and event-driven scheduling?",
+          "answer": "Yes. Its asset-aware scheduling can run a downstream Dag after upstream asset updates. Compare the specific scheduling and metadata behavior you need; an older tasks-versus-assets slogan misses current capabilities.",
+          "refs": [
+            "af-assets"
+          ]
+        },
+        {
+          "question": "Which is better for dbt?",
+          "answer": "Dagster integrates dbt resources with its asset graph. Airflow can use the open-source Cosmos integration to orchestrate dbt workflows. Test model selection, failure isolation, execution environment and ownership alongside your non-dbt work.",
+          "refs": [
+            "dg-dbt",
+            "cosmos"
+          ]
+        },
+        {
+          "question": "Are these tools replacements for an interactive Agent framework?",
+          "answer": "Treat the pipeline boundary and the Agent reasoning loop as distinct design decisions. Airflow’s Common AI provider can run a multi-turn tool-calling agent inside a task. Decide where conversational state lives, how to cancel it and which execution actions need review.",
+          "refs": [
+            "af-agent",
+            "af-model"
+          ]
+        },
+        {
+          "question": "Do both products expose the same kind of MCP integration?",
+          "answer": "There are multiple integrations. Common AI consumes external MCP tools as a client; Astronomer also maintains a separate Airflow MCP server. The cited Dagster+ server requires Dagster+ and is Beta in docs / Preview on pricing. Check direction, maintainer, permissions and supported versions for the component you actually install.",
+          "refs": [
+            "af-mcp",
+            "dg-mcp",
+            "dg-pricing",
+            "astro-mcp"
+          ]
+        },
+        {
+          "question": "Can a person approve an Agent’s repair before execution?",
+          "answer": "Airflow documents HITL tasks, including version-specific waiting behavior. The Dagster lane here uses an external reviewer decision and restricted materialization launch. In either design, make the approved scope explicit and ensure retries cannot bypass it.",
+          "refs": [
+            "af-hitl",
+            "dg-checks"
+          ]
+        },
+        {
+          "question": "Is a backfill the same as retrying a failed task?",
+          "answer": "No. A retry repeats an execution attempt. A backfill requests historical work: time intervals for an applicable Airflow Dag, or selected Dagster asset partitions. Reprocessing rules, concurrency and idempotent writes affect the outcome.",
+          "refs": [
+            "af-backfill",
+            "dg-backfill"
+          ]
+        },
+        {
+          "question": "Which option is cheaper?",
+          "answer": "There is no workload-independent winner. Separate open-source operating costs from managed-service fees, then include execution resources, recovery work and the people maintaining the platform. Use current vendor quotes and your measured workload.",
+          "refs": [
+            "astro-pricing",
+            "dg-pricing",
+            "dg-deploy"
+          ]
+        },
+        {
+          "question": "Do we need to rewrite every Airflow Dag to try Dagster?",
+          "answer": "A staged evaluation is possible. Airlift is designed to connect existing Airflow work with Dagster and support progressive migration. Start with observation or one isolated workload; verify compatibility, output parity and rollback before moving more.",
+          "refs": [
+            "airlift"
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "title": "Dagster vs Airflow：数据资产、回填与 Data Agent 工作流选型",
+      "description": "对比 Dagster 与 Apache Airflow 在 Data Agent 流水线中的资产调度、dbt、历史回填、人工审批、MCP 角色、部署成本与迁移取舍。",
+      "verdict": "如果团队主要管理跨系统的定时任务及其执行依赖，可以优先评估 Airflow；如果主要维护一组数据产品、依赖关系和分区，可以优先评估 Dagster。替换已稳定运行的平台前，先用同一个恢复与审批场景验证差异。",
+      "scope": "本文依据 2026 年 12 月 10 日核对的 Airflow 3.4 与 Dagster 1.13 文档。Airflow provider 独立发布，需要核对版本兼容性。开源编排框架、Astro 与 Dagster+ 是不同的产品选择；涉及托管服务的能力会在下文标明。",
+      "scopeRefs": [
+        "af-model",
+        "dg-assets",
+        "af-agent",
+        "dg-deploy"
+      ],
+      "choices": [
+        {
+          "title": "继续使用或选择 Airflow",
+          "text": "团队已经维护 Airflow 任务、provider 连接与发布流程，需要协调数据抽取、SQL 作业和外部 API，并希望沿用这些任务的执行约定。",
+          "refs": [
+            "af-model"
+          ]
+        },
+        {
+          "title": "选择 Dagster",
+          "text": "希望将表、dbt 模型或检索索引作为明确的数据资产，在同一视图查看依赖、物化记录和质量检查结果。",
+          "refs": [
+            "dg-assets",
+            "dg-checks"
+          ]
+        },
+        {
+          "title": "分阶段验证",
+          "text": "现有 Airflow 系统可以与新的资产导向项目共存。Airlift 可将 Airflow 工作映射到 Dagster，在核对结果后逐步迁移边界明确的工作负载。",
+          "refs": [
+            "airlift"
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "label": "核心抽象",
+          "a": "Dag 描述任务以及执行条件和依赖关系；任务可以调用其他系统。",
+          "b": "资产描述持久化的数据产物及其计算过程。Dagster 也支持 op 和 job；本文聚焦资产模型。",
+          "refs": [
+            "af-model",
+            "dg-assets",
+            "dg-ops"
+          ]
+        },
+        {
+          "label": "调度与新鲜度",
+          "a": "支持时间调度，也支持依据资产更新触发下游 Dag。Airflow 3 并非只能按 cron 运行。",
+          "b": "可以用 schedule、sensor 和 AutomationCondition，在依赖就绪时请求物化；需明确所需的新鲜度条件。",
+          "refs": [
+            "af-assets",
+            "dg-automation"
+          ]
+        },
+        {
+          "label": "dbt 工作流",
+          "a": "Cosmos 是额外的开源集成库，用于将 dbt 工作流转为 Airflow Dag；需核对执行模式与依赖。",
+          "b": "dagster-dbt 将 dbt 资源表示为资产图中的节点，并关联相应执行。",
+          "refs": [
+            "cosmos",
+            "dg-dbt"
+          ]
+        },
+        {
+          "label": "测试与质量关卡",
+          "a": "测试 Dag 加载和任务行为，并在发布产物前安排明确的校验任务与失败依赖。",
+          "b": "可单元测试资产和 op，并将质量结果附着到资产。检查失败是否阻止下游物化，需要显式配置。",
+          "refs": [
+            "af-practices",
+            "dg-tests",
+            "dg-checks"
+          ]
+        },
+        {
+          "label": "回填与并发",
+          "a": "基于时间调度的 Dag 可选择历史区间和重处理策略，并设置回填自身的并发运行限制；回填与任务重试不同。",
+          "b": "回填选择资产分区；可结合运行队列、并发池和 executor 限制，让恢复任务与当前生产任务共享资源。",
+          "refs": [
+            "af-backfill",
+            "dg-backfill",
+            "dg-concurrency"
+          ]
+        },
+        {
+          "label": "Agent 与 MCP 接入",
+          "a": "Common AI 提供连接外部工具的 MCP 客户端；另外，Astronomer 维护通过 Airflow API 接入的 MCP 服务。需分别核对角色、维护方与凭据。",
+          "b": "所引用的 Dagster+ MCP 服务供外部 Agent 查询部署信息及执行操作，仅限 Dagster+。文档标注为 Beta，定价页标注为 Preview。",
+          "refs": [
+            "af-agent",
+            "af-mcp",
+            "dg-mcp",
+            "dg-pricing",
+            "astro-mcp"
+          ]
+        },
+        {
+          "label": "人工决策",
+          "a": "Airflow 3.1 引入 HITL；3.3 及以上版本以 awaiting_input 状态等待，不占用 worker slot，同时需核对 provider 兼容性。",
+          "b": "本文方案在计算之外保存经身份验证的审批决定，再启动获得授权的下游物化。数据质量检查本身不能替代审批授权。",
+          "refs": [
+            "af-hitl",
+            "dg-checks"
+          ]
+        },
+        {
+          "label": "运行与服务边界",
+          "a": "自建需要运维 scheduler、API server、元数据库和执行环境；Astro 是独立的托管产品之一。",
+          "b": "自建涉及 webserver、daemon、代码位置和执行环境；Dagster+ 提供托管部署，能力随服务计划而异。",
+          "refs": [
+            "af-model",
+            "dg-deploy",
+            "astro-pricing",
+            "dg-pricing"
+          ]
+        }
+      ],
+      "workflow": {
+        "title": "业务示例：在 Data Agent 使用收入数据前修复每日流水线",
+        "intro": "财务团队发现昨天某地区的收入缺失。Agent 可以读取元数据，提出仅修复一天数据的建议。订单与支付保存在数仓，收入定义由语义层维护；编排器执行获批的修复并记录结果。两种方案采用相同指标定义、输入快照和发布条件。",
+        "lanes": [
+          {
+            "label": "Apache Airflow：执行获得批准的修复 Dag",
+            "steps": [
+              "检查失败运行",
+              "提出日期和地区范围",
+              "等待人工审批",
+              "重处理并校验",
+              "发布获批结果"
+            ],
+            "note": "用明确的任务依赖与兼容版本的 HITL 步骤连接流程。只有 Dag 的调度和日期语义适用时，才采用其回填机制；否则启动范围受限的修复运行。"
+          },
+          {
+            "label": "Dagster：重新物化获得批准的资产分区",
+            "steps": [
+              "检查受影响资产",
+              "提出分区范围",
+              "记录审批决定",
+              "物化并执行检查",
+              "开放已验证资产"
+            ],
+            "note": "审批信号与受限启动属于应用方案设计。需要阻断发布时应配置对应的质量检查；物化成功本身不代表收入计算正确。"
+          }
+        ],
+        "caption": "本站绘制的虚构财务故障方案：Agent 提议，人员授权，编排器执行，数据与语义系统提供事实。未将这些步骤作为已运行的产品性能测试。",
+        "refs": [
+          "af-hitl",
+          "af-backfill",
+          "dg-backfill",
+          "dg-checks"
+        ],
+        "codeLabel": "两种方案共用的验收约定",
+        "code": "处理范围 = 获批的日期 + 地区\n指标定义 = 沿用既有收入定义\n输入依据 = 已记录的快照或抽取检查点\n写入策略 = 对获批范围执行幂等写入\n发布条件 = 校验通过 且 审批已记录\n留存证据 = 输入引用 + 代码版本 + 运行 ID + 审批决定",
+        "codeNote": "这是方案核对清单，不是可直接执行的配置；每一项都需要在选定部署中实现并验证。"
+      },
+      "tradeoffs": [
+        {
+          "title": "一起计算平台运维与服务费用",
+          "text": "两者的自建方案都需要计算、存储、数据库维护、升级和工程时间。Astro 应按选定部署与资源配置询价；Dagster+ 应结合计划费用、执行积分及运行代码的基础设施估算。将重试和回填计入，不能仅凭最低套餐价格判断哪一种更便宜。",
+          "refs": [
+            "af-model",
+            "dg-deploy",
+            "astro-pricing",
+            "dg-pricing"
+          ]
+        },
+        {
+          "title": "将审批和凭据落实到执行边界",
+          "text": "先给诊断 Agent 只读权限；启动任务、修改定义和写入结果分别授权。Common AI 的 SQL 示例也明确区分工具允许列表与数据库实际权限。除成功路径外，还应验证拒绝操作和过期审批。",
+          "refs": [
+            "af-agent",
+            "af-hitl",
+            "dg-mcp"
+          ]
+        },
+        {
+          "title": "按工作流边界迁移并核对证据",
+          "text": "先清点连接、密钥、自定义算子、时间区间和外部副作用。将一个隔离流水线并行运行，对账后再切换触发器。Airlift 可协助观察和迁移 Airflow 工作，但仍需要应用测试与回退方案。",
+          "refs": [
+            "airlift",
+            "af-practices"
+          ]
+        },
+        {
+          "title": "分别核对产品支持与架构",
+          "text": "Dagster 当前公告说明其已加入 Prefect，并保留产品名称、开源许可和托管服务。应核对当下支持承诺和合同；这不代表 Dagster 与 Prefect 已经使用相同 API。",
+          "refs": [
+            "dg-prefect"
+          ]
+        }
+      ],
+      "checks": [
+        "两组候选方案使用相同的日期区间、指标粒度和输入检查点。",
+        "重试一次失败写入，验证不会产生重复业务结果。",
+        "只修复一个获批历史范围，同时观察对当前定时任务的影响。",
+        "让质量检查失败，验证发布会在预期位置停止。",
+        "拒绝审批或使其过期，验证不会启动有特权的写入或修复。",
+        "分别记录模型／工具调用轨迹与编排运行 ID，确保能够追溯两条链路。",
+        "在相同负载下比较基础设施、托管费用及运维投入，并记录实际测量值。"
+      ],
+      "faqs": [
+        {
+          "question": "Dagster 比 Airflow 更好吗？",
+          "answer": "取决于团队主要管理的是任务执行，还是数据产品及其依赖图。两者都能运行生产流水线。选型时，应优先比较同一故障恢复、回填与部署练习的证据。",
+          "refs": [
+            "af-model",
+            "dg-assets"
+          ]
+        },
+        {
+          "question": "Airflow 支持数据资产与事件驱动调度吗？",
+          "answer": "支持。资产感知调度可在上游资产更新后运行下游 Dag。需要核对的是具体调度和元数据行为，不能沿用旧版对比中“任务与资产二选一”的说法。",
+          "refs": [
+            "af-assets"
+          ]
+        },
+        {
+          "question": "编排 dbt 应选哪一个？",
+          "answer": "Dagster 可将 dbt 资源关联到资产图；Airflow 可通过开源 Cosmos 集成编排 dbt 工作流。应测试模型选择、失败隔离、执行环境与责任归属，并结合非 dbt 任务判断。",
+          "refs": [
+            "dg-dbt",
+            "cosmos"
+          ]
+        },
+        {
+          "question": "它们能替代交互式 Agent 框架吗？",
+          "answer": "流水线边界与 Agent 推理循环需要分别设计。Airflow 的 Common AI provider 可在任务中运行多轮工具调用 Agent；仍需决定对话状态保存位置、取消方式，以及哪些执行操作必须经过审批。",
+          "refs": [
+            "af-agent",
+            "af-model"
+          ]
+        },
+        {
+          "question": "两者的 MCP 接入是同一种能力吗？",
+          "answer": "这里有多种集成。Common AI 以客户端调用外部 MCP 工具；Astronomer 另行维护 Airflow MCP 服务。所引用的 Dagster+ 服务需要 Dagster+，文档为 Beta、定价页为 Preview。需按实际安装的组件核对调用方向、维护方、权限与兼容版本。",
+          "refs": [
+            "af-mcp",
+            "dg-mcp",
+            "dg-pricing",
+            "astro-mcp"
+          ]
+        },
+        {
+          "question": "能在 Agent 修复数据前要求人工批准吗？",
+          "answer": "Airflow 提供 HITL 任务，等待行为与版本有关。本文 Dagster 方案采用外部审批决定和受限物化启动。无论采用哪一种，都应明确获批范围，并验证重试不能绕过审批。",
+          "refs": [
+            "af-hitl",
+            "dg-checks"
+          ]
+        },
+        {
+          "question": "历史回填与失败任务重试是一回事吗？",
+          "answer": "不是。重试重复某次执行尝试；回填请求历史工作：适用的 Airflow Dag 按时间区间重处理，Dagster 按选择的资产分区运行。重处理策略、并发限制及幂等写入都会影响结果。",
+          "refs": [
+            "af-backfill",
+            "dg-backfill"
+          ]
+        },
+        {
+          "question": "哪一种成本更低？",
+          "answer": "没有适用于所有负载的答案。先区分开源版运维成本与托管服务费用，再计入执行资源、恢复任务和平台维护人员投入，并使用当前报价与自己的负载测量值。",
+          "refs": [
+            "astro-pricing",
+            "dg-pricing",
+            "dg-deploy"
+          ]
+        },
+        {
+          "question": "尝试 Dagster 必须重写所有 Airflow Dag 吗？",
+          "answer": "可以分阶段评估。Airlift 用于将既有 Airflow 工作与 Dagster 连接并逐步迁移。先观察或迁移一个隔离工作负载，核对兼容性、输出一致性及回退，再扩大范围。",
+          "refs": [
+            "airlift"
+          ]
+        }
+      ]
+    }
   }
 }
