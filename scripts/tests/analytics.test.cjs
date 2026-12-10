@@ -29,7 +29,7 @@ function form({resource = false, consent = false, placement = 'footer', valid = 
     tagName: 'FORM', action,
     checkValidity: () => valid,
     classList: {contains: value => resource && value === 'resource-request-form'},
-    closest: selector => ({footer: 'footer', hero: '.home-hero', article: 'article'}[placement] === selector ? {} : null),
+    closest: selector => ({footer: 'footer', hero: '.home-hero', article: 'article', tool_sidebar: '.tool-aside', tool_intro: '.tool-subscribe-mobile'}[placement] === selector ? {} : null),
     querySelector: selector => {
       assert.equal(selector, 'input[type="checkbox"][name="metadata__newsletter_consent"]');
       return {checked: consent};
@@ -112,7 +112,7 @@ test('a tagged preview remains silent and a tagged page does not create a signup
 });
 
 test('newsletter attempts record placement and locale without interfering with native submission', () => {
-  for (const placement of ['footer', 'hero', 'article', 'page']) {
+  for (const placement of ['footer', 'hero', 'article', 'page', 'tool_sidebar', 'tool_intro']) {
     const b = browser({locale: 'zh-CN'});
     const event = {target: form({placement}), defaultPrevented: false,
       preventDefault() { throw Error('Tracking must not block Buttondown'); }};
@@ -172,7 +172,7 @@ test('invalid, unrelated and cancelled forms are not counted', () => {
   assert.equal(b.calls().filter(call => call[0] === 'event').length, 0);
 });
 
-test('all final exported pages load exactly one shared tracker and export its asset', () => {
+test('published content loads one shared tracker while retired comparison-index redirects do not track', () => {
   function htmlFiles(dir) {
     return fs.readdirSync(dir, {withFileTypes: true}).flatMap(entry => {
       const file = path.join(dir, entry.name);
@@ -183,6 +183,13 @@ test('all final exported pages load exactly one shared tracker and export its as
   assert(files.length > 200);
   for (const file of files) {
     const html = fs.readFileSync(file, 'utf8');
+    if (['out/compare-tools/pairs.html', 'out/zh/compare-tools/pairs.html'].includes(file)) {
+      const target = file.includes('/zh/') ? '/zh/agentic-data-tools' : '/agentic-data-tools';
+      assert(html.includes('name="robots" content="noindex, follow"'), file);
+      assert(html.includes('http-equiv="refresh" content="0; url=' + target + '"'), file);
+      assert(!html.includes('/analytics.js'), file + ' redirect must not add a second pageview');
+      continue;
+    }
     assert.equal((html.match(/src="\/analytics.js\?v=[a-f0-9]+"/g) || []).length, 1, file);
     assert(html.includes('data-measurement-id="' + settings.measurementId + '"'), file);
     assert(html.includes('data-newsletter="agentic-data-stack"'), file);
