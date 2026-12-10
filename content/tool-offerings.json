@@ -676,6 +676,16 @@
       "sourceUrl": "https://www.letta.com/pricing"
     }
   },
+  "graphiti": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/getzep/graphiti/blob/v0.32.1/LICENSE",
+    "reviewedAt": "2026-12-10",
+    "note": {
+      "en": "The label describes the Apache-2.0 Graphiti framework. Zep is a separate commercial platform; its existence does not make this framework a commercial edition. Graph databases and model services have their own terms and costs.",
+      "zh": "标签对应 Apache-2.0 的 Graphiti 框架。Zep 是独立商业平台，不据此把框架标记为商业版；图数据库与模型服务另有条款与费用。"
+    }
+  },
   "zep": {
     "kind": "commercial",
     "license": "Commercial service / Apache-2.0 Graphiti",

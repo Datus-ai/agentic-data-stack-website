@@ -289,6 +289,26 @@
     "skillsVerified": true,
     "runtimeTested": false
   },
+  "graphiti": {
+    "reviewedAt": "2026-12-10",
+    "sourceUrls": [
+      "https://github.com/getzep/graphiti",
+      "https://github.com/getzep/graphiti/releases/tag/v0.32.1",
+      "https://github.com/getzep/graphiti/blob/v0.32.1/examples/quickstart/quickstart_neo4j.py",
+      "https://help.getzep.com/graphiti/core-concepts/custom-entity-and-edge-types",
+      "https://help.getzep.com/graphiti/working-with-data/searching",
+      "https://help.getzep.com/graphiti/core-concepts/graph-namespacing",
+      "https://github.com/getzep/graphiti/blob/main/mcp_server/README.md",
+      "https://github.com/getzep/graphiti#reference-mcp-and-rest-servers",
+      "https://github.com/getzep/graphiti/releases/tag/v1.0.0rc1",
+      "https://github.com/getzep/graphiti/blob/v0.32.1/pyproject.toml",
+      "https://github.com/getzep/graphiti/blob/v0.32.1/LICENSE"
+    ],
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
   "zep": {
     "reviewedAt": "2026-12-03",
     "sourceUrls": [

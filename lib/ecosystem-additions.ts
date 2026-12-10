@@ -3,6 +3,7 @@ import type {Category, ComponentInfo} from './categories';
 import {catalogAdditions} from './catalog-additions';
 import {rill} from './rill';
 import {nvidiaAutoOntology} from './nvidia-auto-ontology';
+import {graphiti} from './graphiti';
 
 export const additionalProjects: Record<string, ComponentInfo[]> = {
   "data-agents": [
@@ -294,6 +295,7 @@ export const additionalProjects: Record<string, ComponentInfo[]> = {
     }
   ],
   "agent-memory": [
+    graphiti,
     {
       "name": "Zep",
       "slug": "zep",
