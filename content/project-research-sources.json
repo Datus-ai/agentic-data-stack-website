@@ -232,6 +232,32 @@
     "skillsVerified": false,
     "runtimeTested": false
   },
+  "temporal": {
+    "reviewedAt": "2026-12-10",
+    "sourceUrls": [
+      "https://docs.temporal.io/ai",
+      "https://docs.temporal.io/workflows",
+      "https://docs.temporal.io/activity-definition#idempotency",
+      "https://docs.temporal.io/encyclopedia/retry-policies",
+      "https://docs.temporal.io/design-patterns/approval",
+      "https://docs.temporal.io/develop/python/integrations/openai-agents",
+      "https://docs.temporal.io/cli/setup-cli",
+      "https://docs.temporal.io/cli/command-reference/server",
+      "https://github.com/temporalio/temporal-mcp",
+      "https://docs.temporal.io/with-ai",
+      "https://temporal.io/cloud",
+      "https://github.com/temporalio/api",
+      "https://github.com/temporalio/skill-temporal-developer/blob/main/SKILL.md",
+      "https://github.com/temporalio/skill-temporal-cloud/blob/main/SKILL.md",
+      "https://github.com/temporalio/cli/releases/tag/v1.10.2",
+      "https://github.com/temporalio/cli/blob/v1.10.2/internal/temporalcli/commands.server.go",
+      "https://github.com/temporalio/cli/blob/v1.10.2/internal/temporalcli/commands.gen.go"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": true,
+    "runtimeTested": false
+  },
   "prefect": {
     "reviewedAt": "2026-12-03",
     "sourceUrls": [

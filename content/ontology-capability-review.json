@@ -1186,6 +1186,22 @@
       ]
     },
     {
+      "id": "scheduler/temporal",
+      "reviewedAt": "2026-12-10",
+      "decision": "not_verified",
+      "reason": "Reviewed Workflows, Activities, execution state and agent integrations establish durable execution. They do not establish a domain ontology model; execution history and an integration with an external memory service are separate capabilities.",
+      "sources": [
+        {
+          "url": "https://docs.temporal.io/ai",
+          "detail": "Official durable execution scope for long-running agents and pipelines."
+        },
+        {
+          "url": "https://docs.temporal.io/workflows",
+          "detail": "Workflow execution and state, rather than business concept/relationship modeling."
+        }
+      ]
+    },
+    {
       "id": "scheduler/prefect",
       "decision": "not_verified",
       "reason": "工作流及依赖图描述执行过程；所查官方资料未给出业务本体建模或专用本体集成证据。",

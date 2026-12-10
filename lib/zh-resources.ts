@@ -68,6 +68,7 @@ export const componentZh: Record<string, string> = {
   modal: "提供云端计算与沙箱，运行 Agent 生成的代码和不受信任的程序。",
   langfuse: "面向大模型与 Agent 应用的开源追踪、评估和提示词管理平台。",
   "arize-phoenix": "面向大模型应用与 Agent 工作流的源码可见可观测性与评估工具。",
+  temporal: "为长期 Agent 与数据任务提供持久工作流、故障恢复和人工确认，并提供 CLI 与官方 Skills。",
   "apache-polaris":
     "Apache Iceberg 的开源目录，提供基于 REST 的跨引擎互操作能力。",
   "unity-catalog": "面向数据与 AI 的开源统一目录，支持多格式、多引擎治理。",

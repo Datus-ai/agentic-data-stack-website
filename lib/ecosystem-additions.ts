@@ -1,5 +1,6 @@
 // Curated from the supplied market map and candidate list; verified against official sources.
 import type {Category, ComponentInfo} from './categories';
+import {temporal} from './temporal';
 import {catalogAdditions} from './catalog-additions';
 import {rill} from './rill';
 import {nvidiaAutoOntology} from './nvidia-auto-ontology';
@@ -315,6 +316,7 @@ export const additionalProjects: Record<string, ComponentInfo[]> = {
     }
   ],
   "scheduler": [
+    temporal,
     {
       "name": "Prefect",
       "slug": "prefect",
