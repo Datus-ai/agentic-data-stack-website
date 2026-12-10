@@ -69,6 +69,22 @@
       ]
     },
     {
+      "id": "agent-memory/graphiti",
+      "reviewedAt": "2026-12-10",
+      "decision": "include",
+      "reason": "Official Graphiti documentation and the released SDK describe custom Pydantic entity/edge ontologies with entity-pair mappings. Keep the unmapped-predicate behavior and separate 1.0 RC migration visible.",
+      "sources": [
+        {
+          "url": "https://help.getzep.com/graphiti/core-concepts/custom-entity-and-edge-types",
+          "detail": "Custom entity and edge types, typed attributes, relationship mappings and the unmatched-pair behavior."
+        },
+        {
+          "url": "https://github.com/getzep/graphiti/releases/tag/v0.32.1",
+          "detail": "Stable release baseline; not a managed-service GA assertion."
+        }
+      ]
+    },
+    {
       "id": "agent-memory/zep",
       "decision": "include",
       "reason": "Zep offers custom domain entity/edge definitions, attributes and source/target restrictions through project/graph ontology APIs, plus hierarchies and strict ontology extraction.",
@@ -1610,6 +1626,18 @@
         {
           "url": "https://zilliztech.github.io/memsearch/architecture/",
           "detail": "Reviewed Markdown capture, hybrid retrieval, incremental indexing and cross-platform plugins; no qualifying ontology capability was verified."
+        }
+      ]
+    },
+    {
+      "id": "ontology/nvidia-auto-ontology",
+      "reviewedAt": "2026-12-09",
+      "decision": "include",
+      "reason": "Existing reviewed profile documents ontology generation, reviewed business concepts and source mappings; released v1.3.0 does not imply managed-service GA.",
+      "sources": [
+        {
+          "url": "https://github.com/NVIDIA/auto-ontology",
+          "detail": "Carry forward the explicit native ontology evidence already recorded in lib/nvidia-auto-ontology.ts on 2026-12-09; no new feature assertion."
         }
       ]
     }

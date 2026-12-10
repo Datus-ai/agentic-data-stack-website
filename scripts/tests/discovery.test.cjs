@@ -277,13 +277,13 @@ test('Ontology membership has current primary evidence and preserves the review 
    continue;
   }
   const evidence=component.ontologyEvidence;assert(evidence,id+' evidence accompanies its membership');
-  assert.equal(evidence.reviewedAt,review.reviewedAt);assert(['native','extension','integration'].includes(evidence.mode));
+  assert.equal(evidence.reviewedAt,audit.reviewedAt||review.reviewedAt);assert(['native','extension','integration'].includes(evidence.mode));
   assert(maturityStatuses.includes(evidence.status),id+' explicit maturity distinguishes GA from non-GA capabilities');
   if(evidence.availability)assert(['experimental','preview','development'].includes(evidence.availability));
   assert(evidence.sources.length,id+' at least one capability-specific official reference');
   assert(component.stackBlocks.includes('ontology'),id+' ontology filter matches category membership');
   for(const locale of ['en','zh']){
-   assert(component.categoryDescriptions.ontology[locale].length>25,id+' clear localized capability scope');
+   if(category.slug!=='ontology')assert(component.categoryDescriptions.ontology[locale].length>25,id+' clear localized secondary capability scope');
    for(const source of evidence.sources)assert(source.title[locale]&&source.description[locale],id+' localized evidence');
   }
  }

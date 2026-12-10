@@ -519,6 +519,16 @@
     "sourceHash": "1429e825e38b5986f88955a83b1aefff3aa66a713103bdfe60aefd6f51daf4a7",
     "pngHash": "1e50e78fb1a1f813a95dac51115140161077803032bbef6b14acc1a8b26173db"
   },
+  "/resources/agent-memory/graphiti": {
+    "image": "/images/tool-profiles/graphiti-en.png",
+    "sourceHash": "a5abb1954b083a90993a90c37cad23b456325cb042a4d125877e334e3020eed4",
+    "pngHash": "9060c7209a76cf3094867bc6f299a2e8cd43e9a1d697e133a6f41627f34c7dfd"
+  },
+  "/zh/resources/agent-memory/graphiti": {
+    "image": "/images/tool-profiles/graphiti-zh.png",
+    "sourceHash": "780542bb6579f23eaf99cbfe64f99ea3e35f15a8bfec29ece51464422820bce2",
+    "pngHash": "dc80106577ecc92edfcc0567f998903a4e57116bca6941880f5ca5edf2531551"
+  },
   "/resources/agent-memory/zep": {
     "image": "/images/tool-profiles/zep-en.png",
     "sourceHash": "aa122fe97a97fd03a33f3114866eb69e3f457b755f48c3227cba453658451157",

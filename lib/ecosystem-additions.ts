@@ -1,6 +1,7 @@
 // Curated from the supplied market map and candidate list; verified against official sources.
 import type {Category, ComponentInfo} from './categories';
 import {nvidiaAutoOntology} from './nvidia-auto-ontology';
+import {graphiti} from './graphiti';
 
 export const additionalProjects: Record<string, ComponentInfo[]> = {
   "data-agents": [
@@ -290,6 +291,7 @@ export const additionalProjects: Record<string, ComponentInfo[]> = {
     }
   ],
   "agent-memory": [
+    graphiti,
     {
       "name": "Zep",
       "slug": "zep",
