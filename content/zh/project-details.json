@@ -735,6 +735,63 @@
       }
     ]
   },
+  "rill": {
+    "mainFeatures": [
+      "用可版本管理的 YAML／SQL 项目文件维护连接器、SQL 模型、指标视图与仪表盘。",
+      "在单个底层模型或表之上定义度量、维度与时间序列，并在不同分析入口复用同一套定义。",
+      "通过 Explore 与 Canvas 仪表盘交互分析；Rill Cloud 另提供产品内 AI Chat。",
+      "通过原生 MCP 向外部 Agent 提供指标；本地、Cloud 单项目和 Cloud 统一入口分别满足不同接入范围。",
+      "将指标视图策略用于仪表盘、MCP 与 Metrics SQL API 的指标查询；直接 SQL API 需单独配置访问规则。",
+      "通过 rill init --agent 生成真实的 Agent Skills 与 MCP 配置，供外部编程 Agent 维护项目文件。",
+      "区分本地 Rill Developer 与商业 Rill Cloud 的协作、部署及按方案提供的 AI／API 配额。"
+    ],
+    "externalLinks": [
+      {
+        "title": "指标视图与语义层",
+        "description": "度量、维度、时间序列及单个底层模型／表的关系。"
+      },
+      {
+        "title": "原生 MCP 服务",
+        "description": "本地、单项目与统一入口，以及身份验证与可用工具。"
+      },
+      {
+        "title": "数据访问策略",
+        "description": "仪表盘、MCP 与 API 中的指标、行及可见字段权限。"
+      },
+      {
+        "title": "安装生成的 Agent Skills",
+        "description": "生成支持的 Agent 格式；向已有项目添加时会替换对应的生成指令文件。"
+      },
+      {
+        "title": "Agent Skills 参考",
+        "description": "开发、分析及资源 Skills 的用途与生成路径。"
+      },
+      {
+        "title": "Agent 开发快速开始",
+        "description": "初始化项目、启动 Rill Developer 并连接编程 Agent。"
+      },
+      {
+        "title": "Rill Developer 与 Rill Cloud",
+        "description": "本地项目开发与 Cloud 共享部署、协作的职责。"
+      },
+      {
+        "title": "Rill Cloud 方案",
+        "description": "商业服务、计算及 AI／API 配额边界，以当前方案为准。"
+      },
+      {
+        "title": "已发布的 0.93.0 版本",
+        "description": "本条目核对的稳定源码及 CLI 基线。"
+      },
+      {
+        "title": "Cloud Admin API",
+        "description": "用于组织、项目与部署管理，与 Runtime 指标查询分开。"
+      },
+      {
+        "title": "Runtime 自定义 API",
+        "description": "Metrics SQL API 继承指标策略；直接 SQL API 需配置自己的访问规则。"
+      }
+    ]
+  },
   "redash": {
     "mainFeatures": [
       "提供支持 Schema 浏览和自动补全的 SQL／NoSQL 查询编辑器",

@@ -319,6 +319,16 @@
     "sourceHash": "2849303c312d00cb9c22469c0bcae0ca530822a0492351012f0f7fbdf736b00f",
     "pngHash": "89baab5ad798ff5cb57af4db29fdcc7747bbe098ed71981e61ea427e47bd0272"
   },
+  "/resources/bi-tools/rill": {
+    "image": "/images/tool-profiles/rill-en.png",
+    "sourceHash": "e4b3232521401527dad029788059d70aa43458d0a401e3ed70dcd769f98ee6ac",
+    "pngHash": "fb219aa33d4abd2e569f2d68eca3558109ef0e4be282c86c3477bede52a3cafe"
+  },
+  "/zh/resources/bi-tools/rill": {
+    "image": "/images/tool-profiles/rill-zh.png",
+    "sourceHash": "fa3a41c9585c9dbd4afc8150cb6401b7b40e5245c181c99e2df094be9a87677f",
+    "pngHash": "11b75d27bebf4ac67508b73bdeae69c167103e43ffa7791c608e10d33c4cbcb1"
+  },
   "/resources/bi-tools/hex": {
     "image": "/images/tool-profiles/hex-en.png",
     "sourceHash": "8f58b6e3c210205025d32d3bb166e06842907fb49f06020ffe9b9f11820eca8e",

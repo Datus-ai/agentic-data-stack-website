@@ -15,7 +15,9 @@ test('both final category pages retain every tool and one complete localized sem
       assert(readFileSync(`out/${prefix}resources/semantic-layer/${slug}.html`,'utf8').includes('<h1'));
     }
     const guide=html.split('class="semantic-agent-guide site-section"')[1].split('</main>')[0];
-    assert.equal((guide.match(/scope="row"/g)||[]).length,5);
+    assert(guide.includes(`href="/${prefix}resources/bi-tools/rill"`),'Rill uses its canonical BI profile from the semantic guide');
+    assert(!guide.includes(`href="/${prefix}resources/semantic-layer/rill"`),'no duplicate profile URL');
+    assert.equal((guide.match(/scope="row"/g)||[]).length,6);
     assert.equal((guide.match(/<details class="faq-item"/g)||[]).length,3);
     assert.equal((guide.match(/<ol class="semantic-request-flow"/g)||[]).length,1);
     assert(guide.includes('bi-table-wrap')&&guide.includes('scope="col"'));

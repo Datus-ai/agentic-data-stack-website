@@ -13,7 +13,7 @@ test('BI category export keeps the designer tool grid and adds one complete loca
     assert(html.includes(prefix?'用同一套任务检验每个候选工具':'Evaluate every candidate with the same task'));
     assert(html.includes('bi-table-wrap')&&html.includes('scope="col"')&&html.includes('scope="row"'));
     assert(html.includes('tool-grid')||html.includes('topic-grid'));
-    for(const slug of ['metabase','lightdash','apache-superset','redash']) {
+    for(const slug of ['metabase','lightdash','apache-superset','redash','rill']) {
       const target=prefix+'resources/bi-tools/'+slug+'.html';
       assert(html.includes('href="/'+prefix+'resources/bi-tools/'+slug+'"'));
       assert(readFileSync('out/'+target,'utf8').includes('<h1'));

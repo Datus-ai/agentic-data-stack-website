@@ -136,6 +136,31 @@
     "skillsVerified": false,
     "runtimeTested": false
   },
+  "rill": {
+    "reviewedAt": "2026-12-10",
+    "sourceUrls": [
+      "https://docs.rilldata.com/developers/build/metrics-view/what-are-metrics-views",
+      "https://docs.rilldata.com/guide/ai/mcp",
+      "https://docs.rilldata.com/developers/build/metrics-view/security",
+      "https://docs.rilldata.com/developers/agent-skills/install",
+      "https://docs.rilldata.com/developers/agent-skills/skills",
+      "https://docs.rilldata.com/developers/get-started/ai-quickstart",
+      "https://docs.rilldata.com/developers/deploy/cloud-vs-developer",
+      "https://www.rilldata.com/pricing",
+      "https://github.com/rilldata/rill/releases/tag/v0.93.0",
+      "https://docs.rilldata.com/api/admin",
+      "https://github.com/rilldata/rill/blob/v0.93.0/LICENSE.md",
+      "https://github.com/rilldata/rill/blob/v0.93.0/runtime/ai/instructions/claude.go",
+      "https://github.com/rilldata/rill/blob/v0.93.0/runtime/ai/instructions/data/development.md",
+      "https://github.com/rilldata/rill/blob/v0.93.0/runtime/ai/instructions/data/analysis.md",
+      "https://github.com/rilldata/rill/blob/v0.93.0/runtime/ai/instructions/data/resources/metrics_view.md",
+      "https://docs.rilldata.com/developers/build/custom-apis"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": true,
+    "runtimeTested": false
+  },
   "hex": {
     "reviewedAt": "2026-12-03",
     "sourceUrls": [
