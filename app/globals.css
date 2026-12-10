@@ -489,6 +489,22 @@ a, button, input, summary { -webkit-tap-highlight-color: transparent; }
 .blog-sidebar .toc>ol,.blog-sidebar .toc>ul { max-height:30vh; overflow:auto; border-left:1px solid var(--line,#cbd6d8); padding-left:0; }
 .blog-sidebar .toc li { list-style:none; }
 .blog-sidebar .toc h4 { font-size:12px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:12px; color:var(--muted); }
+.tool-subscribe-box { padding:16px; border:1px solid var(--line,#cbd6d8); background:var(--surface,#e8eeed); border-radius:4px; }
+.tool-subscribe-box h3 { margin:0; color:var(--fg,#132b38); font-family:var(--font-sans,Arial,sans-serif); font-size:18px; line-height:1.3; font-weight:600; letter-spacing:-.01em; text-transform:none; }
+.tool-subscribe-box>p { margin:10px 0 14px; color:var(--muted); font-size:13px; line-height:1.6; }
+.tool-subscribe-box .compact-subscribe { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+.tool-subscribe-box .subscribe-email-label { min-width:0; }
+.tool-subscribe-box .subscribe-input { width:100%; min-width:0; height:40px; padding:10px; background:white; color:#132b38; border:1px solid var(--line,#cbd6d8); font-size:14px; }
+.tool-subscribe-box .button { margin-top:0; min-height:38px; padding:8px 12px; font-size:13px; }
+.tool-subscribe-box .subscribe-credit { margin:0; font-size:10px; }
+.tool-subscribe-mobile { display:none; }
+@media(max-width:950px){
+ .tool-subscribe-mobile { display:block; margin-bottom:20px; }
+ .tool-subscribe-mobile .tool-subscribe-box { max-width:760px; }
+ .tool-subscribe-mobile .compact-subscribe { grid-template-columns:minmax(0,1fr) auto; align-items:start; }
+ .tool-subscribe-mobile .subscribe-credit { grid-column:1/-1; }
+ .tool-aside .tool-subscribe-aside { display:none; }
+}
 .blog-subscribe-box { padding:18px; border:1px solid var(--line,#cbd6d8); background:var(--surface,#e8eeed); border-radius:4px; }
 .blog-sidebar .blog-subscribe-box { margin-top:20px; }
 .blog-subscribe-box h2 { font-size:18px; line-height:1.3; margin:0; letter-spacing:-.01em; }

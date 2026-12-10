@@ -17,7 +17,7 @@ Both the Next.js prototype and the final designer export load the same
 | `semantic_definition_download` | A reader requested the current example definition download. |
 | `share` | A reader copied the example link or opened LinkedIn's sharing dialog. |
 
-Submission events include `form_location` (`hero`, `article`, `footer`, `page`),
+Submission events include `form_location` (`hero`, `article`, `footer`, `page`, `tool_sidebar`, `tool_intro`),
 `form_kind` (`newsletter`, `resources`), `site_language` (`en`, `zh`) and `newsletter_opt_in` (boolean). They do not read
 email, name, company or job title. Page location uses the published canonical
 URL without query strings or fragments; referrer uses only the origin.
@@ -144,7 +144,7 @@ adds four hidden fields on production only:
 | --- | --- |
 | `website_source` | Last recognized public link label in this tab: `linkedin`, `dbt_community`, `locally_optimistic`, `datatalks_club`, `data_engineering_weekly`, `reader_share`; otherwise `unattributed`. |
 | `website_campaign` | The fixed campaign for that label: `metabase_guide`, `semantic_layer_example`, `tool_profiles`; otherwise `none`. |
-| `website_form_location` | The submitting form's placement: `hero`, `article`, `footer`, `page`. |
+| `website_form_location` | The submitting form's placement: `hero`, `article`, `footer`, `page`, `tool_sidebar`, `tool_intro`. |
 | `website_form_kind` | `newsletter` or `resources`. This does not express newsletter consent. |
 
 The fields describe the **most recent website submission** recorded for an
@@ -202,3 +202,9 @@ write, email delivery or confirmed attribution; verify those after owner merge
 with the agreed test address.
 
 Reference: [Buttondown HTML embeds and hidden subscriber metadata](https://docs.buttondown.com/building-your-subscriber-base).
+
+## Tool-profile newsletter entry points
+
+Tool profiles offer a native newsletter form in the desktop sidebar (`tool_sidebar`) and an early mobile form (`tool_intro`). CSS exposes one of these placements at a time. Both retain explicit newsletter consent and the page language. The same bounded location is attached to GA4 submission events and Buttondown last-submission metadata, without forwarding email or other personal fields to analytics. These are attempts, not confirmed subscriber growth; repeated submissions can update the last location.
+
+GA4 key-event registration is a separate account setting. Zero key events do not establish zero submissions if the newsletter event has not been registered. Register `newsletter_signup_submit` as an intent-level key event and `form_location` as an event-scoped custom dimension in GA4 to compare these entry points after deployment. This code does not change the GA4 account configuration or backfill historical events. Effective newsletter growth still comes from confirmed Buttondown subscribers with explicit consent.
