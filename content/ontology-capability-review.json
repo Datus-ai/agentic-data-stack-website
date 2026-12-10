@@ -593,6 +593,18 @@
       ]
     },
     {
+      "id": "data-agents/querio",
+      "reviewedAt": "2026-12-10",
+      "decision": "not_verified",
+      "reason": "已核实目录、连接关系、业务定义及 Notebook 分析。上下文中的表关系和规则指导不单独证明专用业务本体建模或可执行语义指标服务。",
+      "sources": [
+        {
+          "url": "https://docs.querio.ai/reference/context",
+          "detail": "目录与连接描述、知识和规则的加载边界；不从普通关系推断本体。"
+        }
+      ]
+    },
+    {
       "id": "data-agents/langchain",
       "decision": "include",
       "reason": "Official API references expose RDF/OWL SPARQL question-answering and an Ontotext GraphDB wrapper accepting an ontology query or local RDF file.",

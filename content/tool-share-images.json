@@ -399,6 +399,16 @@
     "sourceHash": "b1ee031908e5f8fdcbaad8feac8543368fada311d4f8199a837cc0210d7c5f65",
     "pngHash": "fab1a58f88a791aa623a7a39edc28d5cb48a1096a4af5a1fc1c40aee5923fab1"
   },
+  "/resources/data-agents/querio": {
+    "image": "/images/tool-profiles/querio-en.png",
+    "sourceHash": "8234f638450c1c0ed3a30d6bb49e74c6ef6a931bb1a7e516610ba08e99022549",
+    "pngHash": "580d9dd0a69d95b988e4914b3a72a288a40f9247a16fd591c2542c26f2015135"
+  },
+  "/zh/resources/data-agents/querio": {
+    "image": "/images/tool-profiles/querio-zh.png",
+    "sourceHash": "8aee9a12b91df3c95a2d26974f95ea191268425cdcbd556feef901ee468a3395",
+    "pngHash": "0f462da1c738b13fdd68fd31867438e1a7584f8db0f73938577d24392ffbe55e"
+  },
   "/resources/data-agents/textql": {
     "image": "/images/tool-profiles/textql-en.png",
     "sourceHash": "5a4a5d5f3c8a821defe26e385477e2bcaac4735ddd75f2d0375f59f971693c60",

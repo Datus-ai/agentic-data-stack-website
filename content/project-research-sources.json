@@ -192,6 +192,34 @@
     "skillsVerified": false,
     "runtimeTested": false
   },
+  "querio": {
+    "reviewedAt": "2026-12-10",
+    "sourceUrls": [
+      "https://docs.querio.ai/understand/analysis",
+      "https://docs.querio.ai/reference/notebooks",
+      "https://docs.querio.ai/understand/context",
+      "https://docs.querio.ai/reference/context",
+      "https://docs.querio.ai/guides/build-dashboards",
+      "https://docs.querio.ai/reference/mcp",
+      "https://docs.querio.ai/reference/cli",
+      "https://github.com/Querio-App/cli",
+      "https://docs.querio.ai/guides/git-sync",
+      "https://docs.querio.ai/reference/files-versions",
+      "https://docs.querio.ai/guides/team-setup",
+      "https://docs.querio.ai/reference/execution",
+      "https://querio.ai/pricing",
+      "https://github.com/Querio-App/workspace-template/blob/main/skills/apply-data-rules/SKILL.md",
+      "https://github.com/Querio-App/workspace-template/blob/main/skills/compare-periods/SKILL.md",
+      "https://github.com/Querio-App/workspace-template/blob/main/skills/validate-answer/SKILL.md"
+    ],
+    "sourceCommit": "ed1d1626806324da4513714878bbd5b0e4354e51",
+    "logoSourceUrl": "https://querio.ai/_astro/footer-logo.qN_YWaHp.svg",
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": true,
+    "runtimeTested": false,
+    "verificationNote": "Official product/docs plus public CLI release v0.0.4, installer and three real workspace-template SKILL.md files reviewed. CLI distribution repository has no detected license; it does not establish platform open source. Current reference syntax takes precedence over stale quickstart init/workspace use examples. No CLI execution, authentication, warehouse query, model call or hosted notebook run."
+  },
   "textql": {
     "reviewedAt": "2026-12-03",
     "sourceUrls": [

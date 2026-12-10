@@ -490,6 +490,16 @@
       "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
     }
   },
+  "querio": {
+    "kind": "commercial",
+    "license": "Commercial",
+    "sourceUrl": "https://querio.ai/pricing",
+    "reviewedAt": "2026-12-10",
+    "note": {
+      "en": "Querio is a commercial analytics platform with free and paid plans. The public CLI installer/releases and workspace template are separate artifacts; this review did not establish an open-source license for the complete service.",
+      "zh": "Querio 为商业分析平台，提供免费和付费套餐。公开的 CLI 安装脚本／发行程序和工作区模板是独立资料，本次未核实完整服务采用开源许可。"
+    }
+  },
   "textql": {
     "kind": "commercial",
     "license": "Commercial",
