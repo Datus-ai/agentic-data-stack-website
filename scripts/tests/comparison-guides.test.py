@@ -21,7 +21,7 @@ class ComparisonGuides(unittest.TestCase):
         selection = json.loads((ROOT / 'content/comparison-pages.json').read_text())
         curated = {'-vs-'.join(sorted(pair['tools'])) for pair in selection['pairs']}
         guides = load_guides(curated)
-        self.assertEqual(set(guides), {'langchain-vs-langgraph', 'langfuse-vs-langsmith', 'clickhouse-vs-duckdb', 'databricks-vs-snowflake'})
+        self.assertEqual(set(guides), {'langchain-vs-langgraph', 'langfuse-vs-langsmith', 'clickhouse-vs-duckdb', 'databricks-vs-snowflake', 'apache-airflow-vs-dagster'})
         for slug, guide in guides.items():
             for locale in ('en', 'zh'):
                 with self.subTest(slug=slug, locale=locale):
@@ -61,6 +61,23 @@ class ComparisonGuides(unittest.TestCase):
             self.assertIn('Private Preview', copy['dimensions'][4]['b'])
             self.assertIn('Public Preview', copy['dimensions'][4]['b'])
             self.assertIn('Beta', copy['dimensions'][3]['a'])
+
+    def test_orchestration_guide_preserves_approval_and_mcp_boundaries(self):
+        for locale in ('en', 'zh'):
+            prefix = 'zh/' if locale == 'zh' else ''
+            root = parse_output(ROOT / 'out' / (prefix + 'compare-tools/apache-airflow-vs-dagster.html'))
+            article = root.find('article', cls='comparison-guide')
+            rows = article.find(cls='comparison-guide-matrix').find_all('tr')[1:]
+            self.assertEqual(len(rows), 8)
+            self.assertIn('Common AI', rows[5].t())
+            self.assertIn('Astronomer', rows[5].t())
+            self.assertIn('Beta', rows[5].t())
+            self.assertIn('Preview', rows[5].t())
+            self.assertIn('awaiting_input', rows[6].t())
+            self.assertEqual(len(article.find(cls='comparison-guide-faq').find_all('details')), 9)
+            source_section = root.find(pred=lambda n: n.attrs.get('id') == 'comparison-sources')
+            self.assertTrue(any(a.attrs.get('href') == 'https://github.com/astronomer/agents/tree/main/astro-airflow-mcp' for a in source_section.find_all('a')))
+            self.assertTrue(any(a.attrs.get('href') == 'https://airflow.apache.org/docs/apache-airflow/stable/tutorial/hitl.html' for a in source_section.find_all('a')))
 
     def test_non_editorial_comparisons_remain_directory_references(self):
         for prefix in ('', 'zh/'):
