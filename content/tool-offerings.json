@@ -527,6 +527,23 @@
       "sourceUrl": "https://dagster.io/pricing"
     }
   },
+  "temporal": {
+    "kind": "open-source",
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Temporal Cloud",
+      "sourceUrl": "https://temporal.io/cloud"
+    },
+    "license": "MIT",
+    "sourceUrl": "https://github.com/temporalio/temporal/blob/main/LICENSE",
+    "reviewedAt": "2026-12-10",
+    "note": {
+      "en": "The MIT label describes the Temporal server and CLI. Temporal Cloud is a separate commercial managed service. Check individual SDK/integration licenses and Cloud feature terms; a source license does not provide a Cloud subscription.",
+      "zh": "MIT 标签对应 Temporal 服务端与 CLI；Temporal Cloud 是独立商业托管服务。各 SDK／集成的许可与 Cloud 功能条款需分别核对，源码许可不提供 Cloud 订阅。"
+    }
+  },
   "prefect": {
     "kind": "open-source",
     "license": "Apache-2.0",

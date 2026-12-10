@@ -1648,6 +1648,68 @@
       }
     ]
   },
+  "temporal": {
+    "mainFeatures": [
+      "通过确定性的 Workflow 与已记录的 Event History，在 Worker 中断后恢复执行状态。",
+      "将模型调用、网络请求和易失败的工具操作放入 Activity，并配置超时与重试策略。",
+      "回放时复用已记录的 Activity 完成结果；未记录完成状态的 Activity 仍可能再次执行，外部写入需要幂等设计。",
+      "通过应用的 Workflow 消息与审批逻辑，持久等待外部事件及人工确认。",
+      "将受支持的 Agent SDK 集成运行在持久化 Workflow 与 Activity 上，由应用配置模型选择和业务策略。",
+      "区分 Temporal Service、应用 Worker 与 Task Queue；启动开发服务器不会自动运行应用 Worker。",
+      "通过预发行的运维 MCP 服务检查已配置后端：默认提供读取，启动指定 Workflow 需显式开启。",
+      "可自行使用 MIT 许可的服务端与 CLI，或选择商业 Temporal Cloud；SDK、集成与托管功能需分别核对配置和发行状态。"
+    ],
+    "externalLinks": [
+      {
+        "title": "Durable AI 架构",
+        "description": "Agent 循环、处理流水线与共享执行基础设施。"
+      },
+      {
+        "title": "Workflow 与执行状态",
+        "description": "Workflow 代码、运行实例及其已记录状态。"
+      },
+      {
+        "title": "Activity 与幂等性",
+        "description": "Activity 未确认完成后可能再次执行的原因，以及外部副作用的处理。"
+      },
+      {
+        "title": "重试策略语义",
+        "description": "区分 Activity 重试与 Workflow 执行重试；非确定性操作应放入 Activity。"
+      },
+      {
+        "title": "人工审批模式",
+        "description": "持久等待、外部审批事件与应用定义的决策。"
+      },
+      {
+        "title": "Python OpenAI Agents 集成",
+        "description": "受支持的 SDK 集成，需核对当前迁移与注册要求。"
+      },
+      {
+        "title": "安装 Temporal CLI",
+        "description": "各平台安装及客户端配置。"
+      },
+      {
+        "title": "本地开发服务器",
+        "description": "实际服务启动、SQLite 持久状态与开发用途边界。"
+      },
+      {
+        "title": "运维 MCP（预发行）",
+        "description": "默认读取、可选的指定 Workflow 启动、后端配置与部署说明。"
+      },
+      {
+        "title": "编程 Skills 与文档 MCP",
+        "description": "真实 Skills、文档检索与独立运维 MCP 服务的区别。"
+      },
+      {
+        "title": "Temporal Cloud",
+        "description": "商业托管 Temporal Service 及其部署边界。"
+      },
+      {
+        "title": "服务 API 定义",
+        "description": "Temporal 服务客户端的协议定义，与模型或数仓 API 分开。"
+      }
+    ]
+  },
   "prefect": {
     "mainFeatures": [
       "使用 Python 函数与任务定义工作流",

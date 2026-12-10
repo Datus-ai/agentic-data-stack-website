@@ -429,6 +429,16 @@
     "sourceHash": "4ab5a3134a92a649df97222a2e6171ad0349e7369f38c7f5951307bec2dbe539",
     "pngHash": "822760934fe60d2c579efde4478a60250dfb2bb6e23eca7637b50edad50a407f"
   },
+  "/resources/scheduler/temporal": {
+    "image": "/images/tool-profiles/temporal-en.png",
+    "sourceHash": "8afed9360c2fa4a071478d642bab8d5abd28093930cfa66fd76cff9c82ae923b",
+    "pngHash": "1543f6eb9d6bf41278e555830e7319ab338f86400e535650fae45f3816e2c299"
+  },
+  "/zh/resources/scheduler/temporal": {
+    "image": "/images/tool-profiles/temporal-zh.png",
+    "sourceHash": "f05b07c21f3c45533ea9a5695909d0b008b24c6c4acbd99b6af025a302120a4d",
+    "pngHash": "6c102e04d4d9fd6728642d48d6b58443d5098bf7ef29b6d830e52015c90c3412"
+  },
   "/resources/scheduler/prefect": {
     "image": "/images/tool-profiles/prefect-en.png",
     "sourceHash": "fc0a222098551d82c62ba2aa8d06c385832f6f77caf89b2836ef33bb3aed5609",
