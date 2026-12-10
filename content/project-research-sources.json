@@ -97,6 +97,30 @@
     "skillsVerified": true,
     "runtimeTested": false
   },
+  "streamkap": {
+    "reviewedAt": "2026-12-10",
+    "sourceUrls": [
+      "https://docs.streamkap.com/",
+      "https://docs.streamkap.com/snapshots",
+      "https://docs.streamkap.com/schema-evolution-support",
+      "https://docs.streamkap.com/transforms",
+      "https://docs.streamkap.com/agents",
+      "https://docs.streamkap.com/mcp-server",
+      "https://docs.streamkap.com/project-keys",
+      "https://docs.streamkap.com/cli",
+      "https://www.npmjs.com/package/@streamkap/tools/v/0.11.0",
+      "https://docs.streamkap.com/streaming-agents",
+      "https://docs.streamkap.com/streaming-agents-build",
+      "https://docs.streamkap.com/bring-your-own-cloud-byoc",
+      "https://streamkap.com/pricing"
+    ],
+    "logoSourceUrl": "https://streamkap.com/images/streamkap-icon.svg",
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": false,
+    "runtimeTested": false,
+    "verificationNote": "Official documentation and published tools 0.11.0 source review only. CLI/MCP binaries, platform, cloud credentials, Kafka, models and Streaming Agents were not executed. Published package engines require Node >=22.12.0 despite CLI docs saying Node 20+. Streaming Agents is Beta; operational MCP differs from documentation MCP."
+  },
   "apache-kafka": {
     "reviewedAt": "2026-12-03",
     "sourceUrls": [

@@ -229,6 +229,16 @@
     "sourceHash": "619b56d3037658548422af5cc64067f1e72a6d86afd9ae665c0567dba7efaa2f",
     "pngHash": "d235cf474c5dd53cc087c24f245f2ebab57418dcd0e9126f101660f42cff58eb"
   },
+  "/resources/etl-elt-tools/streamkap": {
+    "image": "/images/tool-profiles/streamkap-en.png",
+    "sourceHash": "d378019f14a12e55828ac6c093e3e1b1f57e229c67d2d76348d6d28e636a0733",
+    "pngHash": "972c43f75f44213b5a72ee008dbe6426c0f995ebe2659731ec6e740f7eb2be7b"
+  },
+  "/zh/resources/etl-elt-tools/streamkap": {
+    "image": "/images/tool-profiles/streamkap-zh.png",
+    "sourceHash": "d1c84dfad8cf82ba1bf9b12af248e4b5bdcea4daf55d030c074330a12e175017",
+    "pngHash": "49423cbc2be87857075d53b9d9e2287336c1f2f56153ed389ad763b86f777126"
+  },
   "/resources/etl-elt-tools/unstructured": {
     "image": "/images/tool-profiles/unstructured-en.png",
     "sourceHash": "b6f3fcc39b10a7dfb1b7fc7482d6f3031bdfc42ecb345389e9f342b534ff79d3",

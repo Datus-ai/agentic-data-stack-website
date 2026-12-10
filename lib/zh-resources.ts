@@ -87,6 +87,7 @@ export const componentZh: Record<string, string> = {
   "dbt-semantic-layer": "集成 dbt 生态、由 MetricFlow 驱动的治理型指标语义层。",
   airbyte: "源码可见的数据集成平台，为 ELT 流水线提供丰富连接器。",
   dbt: "以 SQL 为核心的转换工作流，让分析工程师在数仓中构建数据模型。",
+  "streamkap": "商业实时 CDC 与流式流水线平台，提供运维 MCP 和 CLI；处理流式记录的 Streaming Agents 为 Beta。",
   "apache-flink": "面向实时流水线与事件驱动应用的流处理框架。",
   "apache-superset": "支持丰富图表的数据探索与可视化平台。",
   metabase: "开源商业智能平台，提供仪表盘、Metabot AI、原生 MCP 与 Agent API，支持 Data Agent 的分析工作流。",

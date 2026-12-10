@@ -921,6 +921,18 @@
       ]
     },
     {
+      "id": "etl-elt-tools/streamkap",
+      "reviewedAt": "2026-12-10",
+      "decision": "not_verified",
+      "reason": "已核实 CDC、流式转换与 Beta Streaming Agents；记录输出 Schema、Schema Registry 或向量库集成不作为业务本体建模能力。",
+      "sources": [
+        {
+          "url": "https://docs.streamkap.com/streaming-agents",
+          "detail": "核对流式记录处理及 Beta 状态，不从相邻能力推断业务本体。"
+        }
+      ]
+    },
+    {
       "id": "etl-elt-tools/llamaparse",
       "decision": "not_verified",
       "reason": "文档解析及按 JSON Schema 提取结构化字段不等于业务本体建模；不能把独立 LlamaIndex Framework 的知识图能力归给 LlamaParse。",

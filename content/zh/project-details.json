@@ -1430,6 +1430,72 @@
       }
     ]
   },
+  "streamkap": {
+    "mainFeatures": [
+      "捕获数据库变更并送入受支持的数仓、湖仓、对象存储或 Kafka 目标；连接器要求与交付语义因目标而异。",
+      "通过源端快照回填历史记录，增量、阻塞与并行选项取决于连接器及主键等条件。",
+      "按目标端支持范围传播 Schema 变化；新增列的历史值可能需要另行快照回填。",
+      "通过已提供的转换类型过滤、富化、连接和路由记录；Un Nesting 与 Toast Handling 仍标为即将推出。",
+      "通过经过身份验证的 REST、CLI、Terraform 或运维 MCP 查看及管理资源、日志、延迟、Schema 与用量；直接访问 Kafka 使用独立凭据。",
+      "Streaming Agents（Beta）消费一个输入 topic，调用模型／工具，可校验输出 Schema，并将失败记录送往死信 topic。",
+      "部署前可用一条记录预览 Beta Agent；预览真实调用模型和工具，而记忆及 Script 工具仅在部署后执行。",
+      "可选择商业 Streamkap Cloud 或 BYOC；BYOC 在用户云账户中放置受管理的数据平面，控制平面仍由 Streamkap 托管。"
+    ],
+    "externalLinks": [
+      {
+        "title": "连接器与平台文档",
+        "description": "源和目标的配置、前提条件与受支持的集成。"
+      },
+      {
+        "title": "快照与历史回填",
+        "description": "快照模式、主键要求及历史数据的回填行为。"
+      },
+      {
+        "title": "Schema 演进",
+        "description": "不同目标对列新增、删除、重命名和类型变化的处理。"
+      },
+      {
+        "title": "流式转换与可用状态",
+        "description": "区分已提供的转换和仍标为即将推出的能力。"
+      },
+      {
+        "title": "外部 Agent 的接入方式",
+        "description": "区分平台运维与处理记录的 Streaming Agents。"
+      },
+      {
+        "title": "运维 MCP 与文档 MCP",
+        "description": "OAuth、API 凭据、工具限制及独立的只读文档端点。"
+      },
+      {
+        "title": "Project Key 与服务端工具范围",
+        "description": "API 角色、MCP 工具配置与独立的 Kafka 访问能力。"
+      },
+      {
+        "title": "Streamkap CLI",
+        "description": "身份验证、读取命令、JSON 输出与非交互模式下的破坏性操作行为。"
+      },
+      {
+        "title": "已发布的 0.11.0 工具包",
+        "description": "包版本、Node 要求、可执行程序名称和 Elastic-2.0 工具许可。"
+      },
+      {
+        "title": "Streaming Agents（Beta）",
+        "description": "Kafka 记录处理、模型／工具循环、输出校验与当前成熟度。"
+      },
+      {
+        "title": "构建与预览流式 Agent",
+        "description": "输入字段、工具选择、标量输出 Schema 及预览与部署的差异。"
+      },
+      {
+        "title": "BYOC 架构",
+        "description": "托管控制平面与用户云账户中的受管理数据平面。"
+      },
+      {
+        "title": "商业套餐与服务边界",
+        "description": "免费及付费服务套餐；配额和部署选项取决于套餐。"
+      }
+    ]
+  },
   "apache-kafka": {
     "mainFeatures": [
       "发布与消费可持久化的事件流",
