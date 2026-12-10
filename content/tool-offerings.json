@@ -893,5 +893,40 @@
       "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
       "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
     }
+  },
+  "datahub": {
+    "kind": "open-source",
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "DataHub Cloud",
+      "sourceUrl": "https://docs.datahub.com/docs/managed-datahub/managed-datahub-overview"
+    },
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/datahub-project/datahub/blob/master/LICENSE",
+    "reviewedAt": "2026-12-10",
+    "note": {
+      "en": "DataHub Core is Apache-2.0. DataHub Cloud is the managed commercial offering; its additional services and preview features are not implied by the Core license.",
+      "zh": "DataHub Core 采用 Apache-2.0；DataHub Cloud 是商业托管服务，其附加服务及预览功能不由 Core 许可自动涵盖。"
+    }
+  },
+  "openmetadata": {
+    "kind": "open-source",
+    "additionalKinds": [
+      "source-available",
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Collate (separate managed platform)",
+      "sourceUrl": "https://www.getcollate.io/comparison"
+    },
+    "license": "Apache-2.0 (core); Collate Community License (ingestion)",
+    "sourceUrl": "https://github.com/open-metadata/OpenMetadata/blob/main/LICENSE",
+    "reviewedAt": "2026-12-10",
+    "note": {
+      "en": "OpenMetadata core is Apache-2.0. The ingestion/CLI package uses the source-available Collate Community License. The commercial label refers to the separate Collate managed platform; its Ontology Studio is not implied by the core license.",
+      "zh": "OpenMetadata 核心采用 Apache-2.0；采集／CLI 包使用源码可见的 Collate Community License。商业标签指独立的 Collate 托管平台，其 Ontology Studio 不由核心许可自动涵盖。"
+    }
   }
 }

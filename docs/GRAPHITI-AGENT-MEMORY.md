@@ -19,7 +19,7 @@ The directory has one canonical profile in each language under `/resources/agent
 - The framework is Apache-2.0. Zep is a separate commercial platform; graph and model services have separate licenses/terms.
 - The official Graphiti README uses the Zep brand mark. The profile uses that unchanged source asset, with provenance in `docs/ASSET-SOURCES.md`.
 
-Sources are recorded in `content/project-research-sources.json`. The ontology registry preserves per-project review dates and carries forward the existing NVIDIA profile's recorded December 9 evidence, previously absent from the registry.
+Sources are recorded in `content/project-research-sources.json`. The ontology registry records the review date for this entry.
 
 ## Verification
 

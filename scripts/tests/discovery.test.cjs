@@ -8,7 +8,7 @@ const taxonomy=JSON.parse(fs.readFileSync('content/stack-taxonomy.json'));
 const modules={};
 function load(file){file=path.resolve(file);if(modules[file])return modules[file].exports;const module={exports:{}};modules[file]=module;new Function('require','exports','module',ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText)(name=>{const target=name.startsWith('@/')?path.resolve(name.slice(2)):name.startsWith('.')?path.resolve(path.dirname(file),name):null;return !target?require(name):target.endsWith('.json')?require(target):load(target+'.ts');},module.exports,module);return module.exports;}
 const {categories,getCategoryProjects,projectCategorySlugs}=load('lib/categories.ts');
-const maturityStatuses=['ga','released','public-preview','private-preview','early-access','experimental','development','unconfirmed','archived'];
+const maturityStatuses=['ga','released','beta','public-preview','private-preview','early-access','experimental','development','unconfirmed','archived'];
 test('taxonomy has stable unique homepage layers and blocks',()=>{
  assert.equal(taxonomy.layers.length,3);assert(taxonomy.blocks.length>=27);
  assert.equal(new Set(taxonomy.blocks.map(b=>b.id)).size,taxonomy.blocks.length);
@@ -164,14 +164,14 @@ test('Ontology membership allows evidenced GA and non-GA capabilities with an ex
   for(const locale of ['en','zh']){
    const label=ontologyStatusLabel(status,locale);assert.equal(typeof label,'string');assert(label.trim(),status+' localized maturity');
    if(status!=='ga')assert.notEqual(label,ontologyStatusLabel('ga',locale),status+' is not presented as GA');
-   if(['public-preview','private-preview','early-access','experimental','development'].includes(status))
+   if(['beta','public-preview','private-preview','early-access','experimental','development'].includes(status))
     assert(label.includes(locale==='en'?'not GA':'非 GA'),status+' explicitly states it is not GA');
    if(status==='unconfirmed')assert(/unconfirmed|待核实/.test(label),'unconfirmed maturity never becomes a GA assertion');
    if(status==='released')assert(!label.includes('GA'),'a public release alone does not assert GA');
    if(status==='archived')assert(/archived|归档/.test(label),'archived integration status remains visible');
   }
  }
- for(const status of [undefined,'','beta','not-a-status']){
+ for(const status of [undefined,'','BETA','not-a-status']){
   const component={...base,ontologyEvidence:{status,mode:'native',reviewedAt:'2026-12-07',sources}};
   assert.throws(()=>projectCategorySlugs(category,component),/status|maturity/i,'missing or unknown maturity must not silently become GA');
  }

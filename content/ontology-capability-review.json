@@ -1630,6 +1630,30 @@
       ]
     },
     {
+      "id": "catalog-service/datahub",
+      "reviewedAt": "2026-12-10",
+      "decision": "not_verified",
+      "reason": "本轮核查的 Core／Cloud、MCP 与业务术语资料说明元数据上下文能力；尚未以这些资料核实专用业务本体建模，不从术语表或一般关系推断本体。",
+      "sources": [
+        {
+          "url": "https://docs.datahub.com/docs/features/feature-guides/mcp",
+          "detail": "核对元数据、血缘、术语与 Agent 接口边界。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-service/openmetadata",
+      "reviewedAt": "2026-12-10",
+      "decision": "include",
+      "reason": "2.1.x 官方文档明确提供本体实体、概念与类型化关系 API，并将 RDF 图与 Ontology Explorer 标为 Beta；Collate Studio 是独立商业附加能力。",
+      "sources": [
+        {
+          "url": "https://docs.open-metadata.org/v2.1.x/how-to-guides/ontology",
+          "detail": "本体模型、关系、版本、RDF 默认关闭及 Beta 状态的官方说明。"
+        }
+      ]
+    },
+    {
       "id": "ontology/nvidia-auto-ontology",
       "reviewedAt": "2026-12-09",
       "decision": "include",

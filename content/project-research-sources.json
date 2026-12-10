@@ -605,5 +605,42 @@
     "skillsVerified": true,
     "runtimeTested": false,
     "verificationNote": "Documentation review. No application deployment, model API or database connection was executed. Main documentation may evolve beyond v1.3.0."
+  },
+  "datahub": {
+    "reviewedAt": "2026-12-10",
+    "sourceUrls": [
+      "https://docs.datahub.com/docs/features",
+      "https://docs.datahub.com/docs/features/feature-guides/mcp",
+      "https://docs.datahub.com/docs/dev-guides/agent-context/agent-context",
+      "https://docs.datahub.com/docs/features/feature-guides/lineage",
+      "https://docs.datahub.com/docs/quickstart",
+      "https://docs.datahub.com/docs/cli",
+      "https://docs.datahub.com/docs/managed-datahub/managed-datahub-overview",
+      "https://docs.datahub.com/docs/metadata-ingestion/as-a-library"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "openmetadata": {
+    "reviewedAt": "2026-12-10",
+    "sourceUrls": [
+      "https://docs.open-metadata.org/v2.1.x",
+      "https://docs.open-metadata.org/v2.1.x/how-to-guides/mcp",
+      "https://docs.open-metadata.org/v2.1.x/api-reference",
+      "https://docs.open-metadata.org/v2.1.x/how-to-guides/guide-for-data-users/versions",
+      "https://docs.open-metadata.org/v2.1.x/how-to-guides/ontology",
+      "https://docs.open-metadata.org/v2.1.x/quick-start/local-docker-deployment",
+      "https://github.com/open-metadata/OpenMetadata/releases/tag/2.1.1-release",
+      "https://www.getcollate.io/comparison",
+      "https://github.com/open-metadata/OpenMetadata/blob/2.1.1-release/ingestion/pyproject.toml",
+      "https://github.com/open-metadata/OpenMetadata/blob/2.1.1-release/ingestion/src/metadata/cmd.py",
+      "https://github.com/open-metadata/OpenMetadata/blob/2.1.1-release/ingestion/LICENSE"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": false,
+    "runtimeTested": false
   }
 }

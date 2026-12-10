@@ -34,6 +34,13 @@ The owner clarified that the first article figure was a two-slide sequence hidde
 
 The owner subsequently requested that the complete meetup PDF be hosted in the public website repository. `public/downloads/hangzhou-2026-slides.pdf` is a byte-for-byte copy of the owner-supplied `ADS-hangzhou-ppt(1).pdf` (130 pages). It is now intentionally public through the fallback download and replaces the earlier private-storage plan. Earlier notes saying the complete PDF was not published describe the prior implementation.
 
+## Catalog tool logos (2026-12-10)
+
+- DataHub: original SVG from `datahub-project/datahub`, `datahub-web-react/public/assets/logos/datahublogo.svg`; stored as `public/images/projects/datahub.svg`.
+- OpenMetadata: original monogram from `open-metadata/OpenMetadata`, `openmetadata-ui/src/main/resources/ui/src/assets/svg/logo-monogram.svg`; stored as `public/images/projects/openmetadata.svg`.
+
+Both are used unchanged to identify the corresponding tools.
+
 ## Graphiti (December 10, 2026)
 
 `public/images/projects/graphiti.png` is the unchanged Zep brand mark used by the official Graphiti README, not a newly invented separate Graphiti logo. Source: https://github.com/user-attachments/assets/119c5682-9654-4257-8922-56b7cb8ffd73 ; placement verified at https://github.com/getzep/graphiti/blob/main/README.md .
