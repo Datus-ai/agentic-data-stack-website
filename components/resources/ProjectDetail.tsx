@@ -9,6 +9,7 @@ import ToolUpdates from '@/components/resources/ToolUpdates';
 import OntologyStatus from '@/components/resources/OntologyStatus';
 import ToolShare from './ToolShare';
 import ToolOffering from './ToolOffering';
+import {getToolComparisons} from '@/lib/tool-comparisons';
 function shortUrl(url:string){try{const parsed=new URL(url);return parsed.hostname.replace(/^www\./,'')+(parsed.hostname==='github.com'?parsed.pathname:'')}catch{return url}}
 export default function ProjectDetail({component,category,locale}:{component:ComponentInfo;category:Category;locale:Locale}){
  const zh=locale==='zh';const {features,links}=projectDetails(component,locale);const setup=cliSetup(component,locale);
@@ -17,12 +18,14 @@ export default function ProjectDetail({component,category,locale}:{component:Com
  const memberships=projectCategorySlugs(category,component);
  const updates=getProjectUpdates(`${category.slug}/${component.slug}`,locale);
  const learningLinks=getToolLearningLinks(category.slug,component.relatedResources);
+ const comparisons=getToolComparisons(component.slug);
  const navigation=[
   {id:'tool-features',label:zh?'技术特性':'Key features',show:features.length>0},
   {id:'tool-commands',label:zh?'安装与使用':'Installation & usage',show:!!component.commandExamples?.length},
   {id:'tool-references',label:zh?'官方与第三方资料':'External links',show:links.length>0},
   {id:'tool-updates',label:zh?'最新动态':'Latest updates',show:updates.length>0},
   {id:'tool-related',label:zh?'相关指南':'Related guides',show:!!component.relatedResources?.length},
+  {id:'tool-comparisons',label:zh?'工具对比':'Tool comparisons',show:comparisons.length>0},
   {id:'tool-share',label:zh?'分享条目':'Share profile',show:true},
   {id:'tool-integrations',label:zh?'项目与集成':'Links & integrations',show:true},
  ].filter(section=>section.show);
@@ -36,6 +39,7 @@ export default function ProjectDetail({component,category,locale}:{component:Com
    {links.length>0&&<section className="project-references" id="tool-references"><h2 className="subheading">{zh?'官方与第三方资料':'External Links'}</h2><div className="link-cards">{links.map(link=><a className="link-card" key={link.url} href={link.url} target="_blank" rel="noopener noreferrer"><strong>{link.title}<span className="arr" aria-hidden="true">↗</span></strong><span>{link.description}</span></a>)}</div>{component.reviewedAt&&<p className="project-review-date">{zh?'资料核对日期':'Sources reviewed'} · {component.reviewedAt}</p>}{component.ontologyEvidence&&<p className="project-review-date">{zh?'本体能力核查日期':'Ontology capability reviewed'} · {component.ontologyEvidence.reviewedAt}</p>}</section>}
    <ToolUpdates updates={updates} locale={locale}/>
    {!!component.relatedResources?.length&&<section className="project-related" id="tool-related"><h2 className="subheading">{zh?'相关指南与动态':'Related guides & updates'}</h2><div className="link-cards">{component.relatedResources.map(link=><a className="link-card" key={link.href} href={localPath(link.href,locale)}><strong>{link.title[locale]}<span className="arr" aria-hidden="true">→</span></strong><span>{link.description[locale]}</span></a>)}</div></section>}
+   {comparisons.length>0&&<section className="project-comparisons" id="tool-comparisons" aria-labelledby="tool-comparisons-heading"><h2 className="subheading" id="tool-comparisons-heading">{zh?'工具对比':'Tool comparisons'}</h2><div className="link-cards">{comparisons.map(comparison=><a className="link-card" key={comparison.href} href={localPath(comparison.href,locale)}><strong>{comparison.title}<span className="arr" aria-hidden="true">→</span></strong><span>{zh?'对照能力范围、接入方式与官方资料，评估工作流中的适用性。':'Compare capabilities, integration paths and official sources for your workflow.'}</span></a>)}</div></section>}
    <ToolShare category={category} component={component} locale={locale}/>
    <a className="text-link back-link" href={localPath(`/resources/${category.slug}`,locale)}>← {zh?'返回':'Back to'} {zh?categoryZh[category.slug].title:category.title}</a>
   </div><aside className="tool-aside" id="tool-integrations" aria-label={zh?'项目链接与集成信息':'Project links and integrations'}>
