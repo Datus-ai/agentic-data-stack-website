@@ -355,6 +355,8 @@ a, button, input, summary { -webkit-tap-highlight-color: transparent; }
 .project-page-nav a:hover{text-decoration:underline;text-decoration-color:var(--signal,#ff6234);text-underline-offset:5px}
 .project-content-section{padding-top:28px;padding-bottom:56px;border-top:0}
 .project-content-section .tool-layout{gap:48px}
+.project-content-section .tool-aside{min-width:0}
+.project-content-section .aside-link{min-width:0;overflow-wrap:anywhere}
 .project-content-section .tool-main>section+section{margin-top:32px}
 .project-content-section .tool-main>section>.subheading{margin-top:0;margin-bottom:14px}
 .project-content-section .guidelines li{padding-top:13px;padding-bottom:13px}

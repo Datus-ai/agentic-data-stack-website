@@ -1,12 +1,13 @@
 import type {Locale} from './community';
 
 export type OntologyMaturity =
-  | 'ga' | 'released' | 'public-preview' | 'private-preview' | 'early-access'
+  | 'ga' | 'released' | 'beta' | 'public-preview' | 'private-preview' | 'early-access'
   | 'experimental' | 'development' | 'unconfirmed' | 'archived';
 
 const labels: Record<OntologyMaturity, Record<Locale, string>> = {
   ga: {en: 'Ontology · GA', zh: '本体能力 · GA'},
   released: {en: 'Ontology · Released', zh: '本体能力 · 已发布'},
+  beta: {en: 'Ontology · Beta (not GA)', zh: '本体能力 · Beta（非 GA）'},
   'public-preview': {en: 'Ontology · Public preview (not GA)', zh: '本体能力 · 公开预览（非 GA）'},
   'private-preview': {en: 'Ontology · Private preview (not GA)', zh: '本体能力 · 私有预览（非 GA）'},
   'early-access': {en: 'Ontology · Early access (not GA)', zh: '本体能力 · 早期试用（非 GA）'},

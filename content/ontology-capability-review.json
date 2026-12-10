@@ -69,6 +69,22 @@
       ]
     },
     {
+      "id": "agent-memory/graphiti",
+      "reviewedAt": "2026-12-10",
+      "decision": "include",
+      "reason": "Official Graphiti documentation and the released SDK describe custom Pydantic entity/edge ontologies with entity-pair mappings. Keep the unmapped-predicate behavior and separate 1.0 RC migration visible.",
+      "sources": [
+        {
+          "url": "https://help.getzep.com/graphiti/core-concepts/custom-entity-and-edge-types",
+          "detail": "Custom entity and edge types, typed attributes, relationship mappings and the unmatched-pair behavior."
+        },
+        {
+          "url": "https://github.com/getzep/graphiti/releases/tag/v0.32.1",
+          "detail": "Stable release baseline; not a managed-service GA assertion."
+        }
+      ]
+    },
+    {
       "id": "agent-memory/zep",
       "decision": "include",
       "reason": "Zep offers custom domain entity/edge definitions, attributes and source/target restrictions through project/graph ontology APIs, plus hierarchies and strict ontology extraction.",
@@ -270,6 +286,18 @@
         {
           "url": "https://github.com/jhisse/metabase-sparql-driver",
           "detail": "Provides RDF class/property discovery and optional SHACL schema mapping, but is community-maintained rather than a native or official extension."
+        }
+      ]
+    },
+    {
+      "id": "bi-tools/rill",
+      "reviewedAt": "2026-12-10",
+      "decision": "not_verified",
+      "reason": "Reviewed metrics views define measures, dimensions, time series and access policies. These establish a semantic/metrics layer but do not by themselves establish a distinct domain ontology contract.",
+      "sources": [
+        {
+          "url": "https://docs.rilldata.com/developers/build/metrics-view/what-are-metrics-views",
+          "detail": "Official description identifies the single-model/table metric abstraction and reuse across dashboards and reports."
         }
       ]
     },
@@ -893,6 +921,18 @@
       ]
     },
     {
+      "id": "etl-elt-tools/streamkap",
+      "reviewedAt": "2026-12-10",
+      "decision": "not_verified",
+      "reason": "已核实 CDC、流式转换与 Beta Streaming Agents；记录输出 Schema、Schema Registry 或向量库集成不作为业务本体建模能力。",
+      "sources": [
+        {
+          "url": "https://docs.streamkap.com/streaming-agents",
+          "detail": "核对流式记录处理及 Beta 状态，不从相邻能力推断业务本体。"
+        }
+      ]
+    },
+    {
       "id": "etl-elt-tools/llamaparse",
       "decision": "not_verified",
       "reason": "文档解析及按 JSON Schema 提取结构化字段不等于业务本体建模；不能把独立 LlamaIndex Framework 的知识图能力归给 LlamaParse。",
@@ -1154,6 +1194,22 @@
         {
           "url": "https://dagster.io/docs/api/dagster/definitions",
           "detail": "已查官方资产、资源、依赖、调度与 Definitions API；未核实业务本体功能。"
+        }
+      ]
+    },
+    {
+      "id": "scheduler/temporal",
+      "reviewedAt": "2026-12-10",
+      "decision": "not_verified",
+      "reason": "Reviewed Workflows, Activities, execution state and agent integrations establish durable execution. They do not establish a domain ontology model; execution history and an integration with an external memory service are separate capabilities.",
+      "sources": [
+        {
+          "url": "https://docs.temporal.io/ai",
+          "detail": "Official durable execution scope for long-running agents and pipelines."
+        },
+        {
+          "url": "https://docs.temporal.io/workflows",
+          "detail": "Workflow execution and state, rather than business concept/relationship modeling."
         }
       ]
     },
@@ -1610,6 +1666,42 @@
         {
           "url": "https://zilliztech.github.io/memsearch/architecture/",
           "detail": "Reviewed Markdown capture, hybrid retrieval, incremental indexing and cross-platform plugins; no qualifying ontology capability was verified."
+        }
+      ]
+    },
+    {
+      "id": "catalog-service/datahub",
+      "reviewedAt": "2026-12-10",
+      "decision": "not_verified",
+      "reason": "本轮核查的 Core／Cloud、MCP 与业务术语资料说明元数据上下文能力；尚未以这些资料核实专用业务本体建模，不从术语表或一般关系推断本体。",
+      "sources": [
+        {
+          "url": "https://docs.datahub.com/docs/features/feature-guides/mcp",
+          "detail": "核对元数据、血缘、术语与 Agent 接口边界。"
+        }
+      ]
+    },
+    {
+      "id": "catalog-service/openmetadata",
+      "reviewedAt": "2026-12-10",
+      "decision": "include",
+      "reason": "2.1.x 官方文档明确提供本体实体、概念与类型化关系 API，并将 RDF 图与 Ontology Explorer 标为 Beta；Collate Studio 是独立商业附加能力。",
+      "sources": [
+        {
+          "url": "https://docs.open-metadata.org/v2.1.x/how-to-guides/ontology",
+          "detail": "本体模型、关系、版本、RDF 默认关闭及 Beta 状态的官方说明。"
+        }
+      ]
+    },
+    {
+      "id": "ontology/nvidia-auto-ontology",
+      "reviewedAt": "2026-12-09",
+      "decision": "include",
+      "reason": "Existing reviewed profile documents ontology generation, reviewed business concepts and source mappings; released v1.3.0 does not imply managed-service GA.",
+      "sources": [
+        {
+          "url": "https://github.com/NVIDIA/auto-ontology",
+          "detail": "Carry forward the explicit native ontology evidence already recorded in lib/nvidia-auto-ontology.ts on 2026-12-09; no new feature assertion."
         }
       ]
     }

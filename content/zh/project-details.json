@@ -735,6 +735,63 @@
       }
     ]
   },
+  "rill": {
+    "mainFeatures": [
+      "用可版本管理的 YAML／SQL 项目文件维护连接器、SQL 模型、指标视图与仪表盘。",
+      "在单个底层模型或表之上定义度量、维度与时间序列，并在不同分析入口复用同一套定义。",
+      "通过 Explore 与 Canvas 仪表盘交互分析；Rill Cloud 另提供产品内 AI Chat。",
+      "通过原生 MCP 向外部 Agent 提供指标；本地、Cloud 单项目和 Cloud 统一入口分别满足不同接入范围。",
+      "将指标视图策略用于仪表盘、MCP 与 Metrics SQL API 的指标查询；直接 SQL API 需单独配置访问规则。",
+      "通过 rill init --agent 生成真实的 Agent Skills 与 MCP 配置，供外部编程 Agent 维护项目文件。",
+      "区分本地 Rill Developer 与商业 Rill Cloud 的协作、部署及按方案提供的 AI／API 配额。"
+    ],
+    "externalLinks": [
+      {
+        "title": "指标视图与语义层",
+        "description": "度量、维度、时间序列及单个底层模型／表的关系。"
+      },
+      {
+        "title": "原生 MCP 服务",
+        "description": "本地、单项目与统一入口，以及身份验证与可用工具。"
+      },
+      {
+        "title": "数据访问策略",
+        "description": "仪表盘、MCP 与 API 中的指标、行及可见字段权限。"
+      },
+      {
+        "title": "安装生成的 Agent Skills",
+        "description": "生成支持的 Agent 格式；向已有项目添加时会替换对应的生成指令文件。"
+      },
+      {
+        "title": "Agent Skills 参考",
+        "description": "开发、分析及资源 Skills 的用途与生成路径。"
+      },
+      {
+        "title": "Agent 开发快速开始",
+        "description": "初始化项目、启动 Rill Developer 并连接编程 Agent。"
+      },
+      {
+        "title": "Rill Developer 与 Rill Cloud",
+        "description": "本地项目开发与 Cloud 共享部署、协作的职责。"
+      },
+      {
+        "title": "Rill Cloud 方案",
+        "description": "商业服务、计算及 AI／API 配额边界，以当前方案为准。"
+      },
+      {
+        "title": "已发布的 0.93.0 版本",
+        "description": "本条目核对的稳定源码及 CLI 基线。"
+      },
+      {
+        "title": "Cloud Admin API",
+        "description": "用于组织、项目与部署管理，与 Runtime 指标查询分开。"
+      },
+      {
+        "title": "Runtime 自定义 API",
+        "description": "Metrics SQL API 继承指标策略；直接 SQL API 需配置自己的访问规则。"
+      }
+    ]
+  },
   "redash": {
     "mainFeatures": [
       "提供支持 Schema 浏览和自动补全的 SQL／NoSQL 查询编辑器",
@@ -1373,6 +1430,72 @@
       }
     ]
   },
+  "streamkap": {
+    "mainFeatures": [
+      "捕获数据库变更并送入受支持的数仓、湖仓、对象存储或 Kafka 目标；连接器要求与交付语义因目标而异。",
+      "通过源端快照回填历史记录，增量、阻塞与并行选项取决于连接器及主键等条件。",
+      "按目标端支持范围传播 Schema 变化；新增列的历史值可能需要另行快照回填。",
+      "通过已提供的转换类型过滤、富化、连接和路由记录；Un Nesting 与 Toast Handling 仍标为即将推出。",
+      "通过经过身份验证的 REST、CLI、Terraform 或运维 MCP 查看及管理资源、日志、延迟、Schema 与用量；直接访问 Kafka 使用独立凭据。",
+      "Streaming Agents（Beta）消费一个输入 topic，调用模型／工具，可校验输出 Schema，并将失败记录送往死信 topic。",
+      "部署前可用一条记录预览 Beta Agent；预览真实调用模型和工具，而记忆及 Script 工具仅在部署后执行。",
+      "可选择商业 Streamkap Cloud 或 BYOC；BYOC 在用户云账户中放置受管理的数据平面，控制平面仍由 Streamkap 托管。"
+    ],
+    "externalLinks": [
+      {
+        "title": "连接器与平台文档",
+        "description": "源和目标的配置、前提条件与受支持的集成。"
+      },
+      {
+        "title": "快照与历史回填",
+        "description": "快照模式、主键要求及历史数据的回填行为。"
+      },
+      {
+        "title": "Schema 演进",
+        "description": "不同目标对列新增、删除、重命名和类型变化的处理。"
+      },
+      {
+        "title": "流式转换与可用状态",
+        "description": "区分已提供的转换和仍标为即将推出的能力。"
+      },
+      {
+        "title": "外部 Agent 的接入方式",
+        "description": "区分平台运维与处理记录的 Streaming Agents。"
+      },
+      {
+        "title": "运维 MCP 与文档 MCP",
+        "description": "OAuth、API 凭据、工具限制及独立的只读文档端点。"
+      },
+      {
+        "title": "Project Key 与服务端工具范围",
+        "description": "API 角色、MCP 工具配置与独立的 Kafka 访问能力。"
+      },
+      {
+        "title": "Streamkap CLI",
+        "description": "身份验证、读取命令、JSON 输出与非交互模式下的破坏性操作行为。"
+      },
+      {
+        "title": "已发布的 0.11.0 工具包",
+        "description": "包版本、Node 要求、可执行程序名称和 Elastic-2.0 工具许可。"
+      },
+      {
+        "title": "Streaming Agents（Beta）",
+        "description": "Kafka 记录处理、模型／工具循环、输出校验与当前成熟度。"
+      },
+      {
+        "title": "构建与预览流式 Agent",
+        "description": "输入字段、工具选择、标量输出 Schema 及预览与部署的差异。"
+      },
+      {
+        "title": "BYOC 架构",
+        "description": "托管控制平面与用户云账户中的受管理数据平面。"
+      },
+      {
+        "title": "商业套餐与服务边界",
+        "description": "免费及付费服务套餐；配额和部署选项取决于套餐。"
+      }
+    ]
+  },
   "apache-kafka": {
     "mainFeatures": [
       "发布与消费可持久化的事件流",
@@ -1648,6 +1771,68 @@
       }
     ]
   },
+  "temporal": {
+    "mainFeatures": [
+      "通过确定性的 Workflow 与已记录的 Event History，在 Worker 中断后恢复执行状态。",
+      "将模型调用、网络请求和易失败的工具操作放入 Activity，并配置超时与重试策略。",
+      "回放时复用已记录的 Activity 完成结果；未记录完成状态的 Activity 仍可能再次执行，外部写入需要幂等设计。",
+      "通过应用的 Workflow 消息与审批逻辑，持久等待外部事件及人工确认。",
+      "将受支持的 Agent SDK 集成运行在持久化 Workflow 与 Activity 上，由应用配置模型选择和业务策略。",
+      "区分 Temporal Service、应用 Worker 与 Task Queue；启动开发服务器不会自动运行应用 Worker。",
+      "通过预发行的运维 MCP 服务检查已配置后端：默认提供读取，启动指定 Workflow 需显式开启。",
+      "可自行使用 MIT 许可的服务端与 CLI，或选择商业 Temporal Cloud；SDK、集成与托管功能需分别核对配置和发行状态。"
+    ],
+    "externalLinks": [
+      {
+        "title": "Durable AI 架构",
+        "description": "Agent 循环、处理流水线与共享执行基础设施。"
+      },
+      {
+        "title": "Workflow 与执行状态",
+        "description": "Workflow 代码、运行实例及其已记录状态。"
+      },
+      {
+        "title": "Activity 与幂等性",
+        "description": "Activity 未确认完成后可能再次执行的原因，以及外部副作用的处理。"
+      },
+      {
+        "title": "重试策略语义",
+        "description": "区分 Activity 重试与 Workflow 执行重试；非确定性操作应放入 Activity。"
+      },
+      {
+        "title": "人工审批模式",
+        "description": "持久等待、外部审批事件与应用定义的决策。"
+      },
+      {
+        "title": "Python OpenAI Agents 集成",
+        "description": "受支持的 SDK 集成，需核对当前迁移与注册要求。"
+      },
+      {
+        "title": "安装 Temporal CLI",
+        "description": "各平台安装及客户端配置。"
+      },
+      {
+        "title": "本地开发服务器",
+        "description": "实际服务启动、SQLite 持久状态与开发用途边界。"
+      },
+      {
+        "title": "运维 MCP（预发行）",
+        "description": "默认读取、可选的指定 Workflow 启动、后端配置与部署说明。"
+      },
+      {
+        "title": "编程 Skills 与文档 MCP",
+        "description": "真实 Skills、文档检索与独立运维 MCP 服务的区别。"
+      },
+      {
+        "title": "Temporal Cloud",
+        "description": "商业托管 Temporal Service 及其部署边界。"
+      },
+      {
+        "title": "服务 API 定义",
+        "description": "Temporal 服务客户端的协议定义，与模型或数仓 API 分开。"
+      }
+    ]
+  },
   "prefect": {
     "mainFeatures": [
       "使用 Python 函数与任务定义工作流",
@@ -1769,6 +1954,56 @@
       {
         "title": "产品概览",
         "description": "官方产品定位与功能概览。"
+      }
+    ]
+  },
+  "graphiti": {
+    "mainFeatures": [
+      "从文本或 JSON Episode 增量构建上下文图，并保留提取事实到原始 Episode 的来源关联。",
+      "记录事实的有效时间与写入时间，对被新信息替代的关系标记失效，并保留历史上下文。",
+      "结合语义、关键词与图关系检索，并按任务选择检索配置和重排方式。",
+      "通过 Pydantic 定义实体、边类型及实体对的关系映射；未映射的实体对仍可能保留提取的谓词，但不应用自定义边 Schema。",
+      "通过图命名空间限定数据范围；外围应用仍需对读写使用的 Group 标识执行授权。",
+      "将 Python 框架与受支持的图存储、推理及嵌入模型接入；这些依赖需分别配置和运维。",
+      "使用 MCP 或 REST 参考服务进行本地集成实验；参考实现不提供生产所需的身份验证、授权或提示词注入防护。",
+      "区分已发布的 0.32.1 SDK 与 1.0.0rc1；候选版包含 API 变更，升级前需核对迁移说明。"
+    ],
+    "externalLinks": [
+      {
+        "title": "官方框架与 Zep 边界",
+        "description": "框架范围、图存储依赖及其与托管 Zep 平台的职责差异。"
+      },
+      {
+        "title": "0.32.1 稳定发行版",
+        "description": "核对固定版本安装示例的发行行为与兼容性。"
+      },
+      {
+        "title": "快速开始与 Python 示例",
+        "description": "与版本匹配的 Episode、数据库连接及检索示例。"
+      },
+      {
+        "title": "自定义实体与边类型",
+        "description": "Pydantic 本体类型与实体对映射；未匹配的实体对可保留提取谓词，但不应用自定义边 Schema。"
+      },
+      {
+        "title": "检索与重排",
+        "description": "混合检索及可配置策略；升级 1.0 时需核对 API 差异。"
+      },
+      {
+        "title": "图命名空间与授权",
+        "description": "应用需对命名空间执行授权；Group 过滤本身不验证调用者身份。"
+      },
+      {
+        "title": "MCP 参考实现",
+        "description": "实验性 MCP 的配置及参考服务明确列出的限制。"
+      },
+      {
+        "title": "参考服务的部署边界",
+        "description": "身份验证、授权与输入控制仍需由应用负责。"
+      },
+      {
+        "title": "1.0 候选版与迁移",
+        "description": "包含 API 破坏性变更的预发行版；页面示例不使用此版本。"
       }
     ]
   },
@@ -2384,6 +2619,100 @@
       {
         "title": "源码许可与发布版本",
         "description": "已发布 v1.3.0；部署前核对对应源码许可与版本配置。"
+      }
+    ]
+  },
+  "datahub": {
+    "mainFeatures": [
+      "结合负责人、文档与业务术语发现数据集、仪表盘等资产。",
+      "沿表级与列级血缘理解数据依赖和变更影响。",
+      "通过自建 MCP 服务接入 DataHub Core，或选择 DataHub Cloud 托管端点。",
+      "通过 MCP 工具或 Python Agent Context Kit 为 Agent 提供 Schema 与查询上下文。",
+      "显式开启所需目录修改工具，并按 Agent 使用的身份限定权限。",
+      "使用 datahub CLI 和 API 运行元数据采集与常见目录任务。",
+      "区分 Core 和 Cloud 专属服务；定制作用域 MCP 服务属于 Context Platform 私有 Beta。"
+    ],
+    "externalLinks": [
+      {
+        "title": "DataHub 概念",
+        "description": "数据资产、业务上下文、负责人和发现能力。"
+      },
+      {
+        "title": "MCP 服务指南",
+        "description": "Core 自建、Cloud 托管、身份验证与读写工具边界。"
+      },
+      {
+        "title": "Agent Context Kit",
+        "description": "在 Python Agent 框架中使用元数据工具。"
+      },
+      {
+        "title": "DataHub 血缘",
+        "description": "查看表级和列级的上游、下游依赖。"
+      },
+      {
+        "title": "CLI 与本地快速开始",
+        "description": "安装 CLI 并启动本地 Docker 评估环境。"
+      },
+      {
+        "title": "CLI 参考",
+        "description": "CLI 配置、命名连接、采集和元数据操作。"
+      },
+      {
+        "title": "Core 与 Cloud 边界",
+        "description": "区分开源项目与商业托管功能。"
+      },
+      {
+        "title": "Python 元数据 API",
+        "description": "程序化元数据集成与写入接口。"
+      }
+    ]
+  },
+  "openmetadata": {
+    "mainFeatures": [
+      "在统一目录中连接表、仪表盘、流水线等资产的元数据。",
+      "以元数据版本记录资产 Schema、描述、标签与负责人的变化。",
+      "通过内置 MCP 服务提供目录上下文；交互式接入可用 OAuth，无人值守 Agent 使用 Bot 令牌。",
+      "通过 REST API 与客户端 SDK 集成发现、血缘与治理工作流。",
+      "通过本体实体表示业务概念、类型化关系与版本发行；Ontology Explorer 处于 Beta。",
+      "Beta RDF 知识图谱将目录元数据投影到 Fuseki；RDF 默认关闭，全目录图查询 MCP 工具依赖该能力。",
+      "区分 Apache-2.0 核心、独立许可的采集／CLI 包及 Collate 商业版 Ontology Studio 工作区。"
+    ],
+    "externalLinks": [
+      {
+        "title": "OpenMetadata 官方文档",
+        "description": "对应版本的采集、发现、质量与治理说明。"
+      },
+      {
+        "title": "内置 MCP 服务",
+        "description": "通过 OAuth、个人令牌或 Bot 身份接入。"
+      },
+      {
+        "title": "API 与客户端 SDK",
+        "description": "REST 接口及受支持的 SDK 安装方式。"
+      },
+      {
+        "title": "资产版本历史",
+        "description": "Schema、描述、标签和负责人的元数据变更历史。"
+      },
+      {
+        "title": "本体与知识图谱",
+        "description": "本体实体及 Beta RDF 图／Explorer；Collate Studio 单独提供。"
+      },
+      {
+        "title": "本地 Docker 部署",
+        "description": "基于 Compose 的评估环境及其运行前提。"
+      },
+      {
+        "title": "OpenMetadata 2.1.1 发行",
+        "description": "启动示例引用的正式 Compose 文件与发行产物。"
+      },
+      {
+        "title": "OpenMetadata 与 Collate",
+        "description": "厂商对开源项目和商业托管附加能力的区分。"
+      },
+      {
+        "title": "采集与 CLI 组件许可",
+        "description": "采集／CLI 包采用 Collate Community License，与 Apache-2.0 核心分开。"
       }
     ]
   }

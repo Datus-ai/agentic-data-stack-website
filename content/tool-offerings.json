@@ -291,6 +291,16 @@
       "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
     }
   },
+  "streamkap": {
+    "kind": "commercial",
+    "license": "Commercial platform; Elastic-2.0 tools",
+    "sourceUrl": "https://streamkap.com/pricing",
+    "reviewedAt": "2026-12-10",
+    "note": {
+      "en": "Streamkap is a commercial managed platform, including its free plan and BYOC. The published @streamkap/tools 0.11.0 CLI/MCP package uses Elastic-2.0; this is not an open-source license for the complete platform.",
+      "zh": "Streamkap 为商业托管平台，免费套餐和 BYOC 也属于该平台。已发布的 @streamkap/tools 0.11.0 CLI／MCP 包采用 Elastic-2.0；这不是完整平台的开源许可。"
+    }
+  },
   "apache-kafka": {
     "kind": "open-source",
     "license": "Apache-2.0",
@@ -353,6 +363,23 @@
     "commercialEdition": {
       "name": "Metabase Cloud / Pro / Enterprise",
       "sourceUrl": "https://www.metabase.com/pricing/"
+    }
+  },
+  "rill": {
+    "kind": "open-source",
+    "additionalKinds": [
+      "commercial"
+    ],
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/rilldata/rill/blob/v0.93.0/LICENSE.md",
+    "reviewedAt": "2026-12-10",
+    "commercialEdition": {
+      "name": "Rill Cloud",
+      "sourceUrl": "https://www.rilldata.com/pricing"
+    },
+    "note": {
+      "en": "The Rill project is Apache-2.0. Rill Cloud is the commercial deployment and collaboration service, with plan-specific infrastructure, AI and API usage. The source license does not grant a hosted service subscription.",
+      "zh": "Rill 项目采用 Apache-2.0；Rill Cloud 为商业部署与协作服务，计算、AI 及 API 使用受对应方案约束。源码许可不包含托管服务订阅。"
     }
   },
   "redash": {
@@ -527,6 +554,23 @@
       "sourceUrl": "https://dagster.io/pricing"
     }
   },
+  "temporal": {
+    "kind": "open-source",
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Temporal Cloud",
+      "sourceUrl": "https://temporal.io/cloud"
+    },
+    "license": "MIT",
+    "sourceUrl": "https://github.com/temporalio/temporal/blob/main/LICENSE",
+    "reviewedAt": "2026-12-10",
+    "note": {
+      "en": "The MIT label describes the Temporal server and CLI. Temporal Cloud is a separate commercial managed service. Check individual SDK/integration licenses and Cloud feature terms; a source license does not provide a Cloud subscription.",
+      "zh": "MIT 标签对应 Temporal 服务端与 CLI；Temporal Cloud 是独立商业托管服务。各 SDK／集成的许可与 Cloud 功能条款需分别核对，源码许可不提供 Cloud 订阅。"
+    }
+  },
   "prefect": {
     "kind": "open-source",
     "license": "Apache-2.0",
@@ -657,6 +701,16 @@
     "commercialEdition": {
       "name": "Letta Cloud",
       "sourceUrl": "https://www.letta.com/pricing"
+    }
+  },
+  "graphiti": {
+    "kind": "open-source",
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/getzep/graphiti/blob/v0.32.1/LICENSE",
+    "reviewedAt": "2026-12-10",
+    "note": {
+      "en": "The label describes the Apache-2.0 Graphiti framework. Zep is a separate commercial platform; its existence does not make this framework a commercial edition. Graph databases and model services have their own terms and costs.",
+      "zh": "标签对应 Apache-2.0 的 Graphiti 框架。Zep 是独立商业平台，不据此把框架标记为商业版；图数据库与模型服务另有条款与费用。"
     }
   },
   "zep": {
@@ -882,6 +936,41 @@
     "note": {
       "en": "The label describes the listed product or project; check the linked official terms for the edition you use.",
       "zh": "此标签对应条目所介绍的产品或项目；具体版本以所链接的官方条款为准。"
+    }
+  },
+  "datahub": {
+    "kind": "open-source",
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "DataHub Cloud",
+      "sourceUrl": "https://docs.datahub.com/docs/managed-datahub/managed-datahub-overview"
+    },
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/datahub-project/datahub/blob/master/LICENSE",
+    "reviewedAt": "2026-12-10",
+    "note": {
+      "en": "DataHub Core is Apache-2.0. DataHub Cloud is the managed commercial offering; its additional services and preview features are not implied by the Core license.",
+      "zh": "DataHub Core 采用 Apache-2.0；DataHub Cloud 是商业托管服务，其附加服务及预览功能不由 Core 许可自动涵盖。"
+    }
+  },
+  "openmetadata": {
+    "kind": "open-source",
+    "additionalKinds": [
+      "source-available",
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Collate (separate managed platform)",
+      "sourceUrl": "https://www.getcollate.io/comparison"
+    },
+    "license": "Apache-2.0 (core); Collate Community License (ingestion)",
+    "sourceUrl": "https://github.com/open-metadata/OpenMetadata/blob/main/LICENSE",
+    "reviewedAt": "2026-12-10",
+    "note": {
+      "en": "OpenMetadata core is Apache-2.0. The ingestion/CLI package uses the source-available Collate Community License. The commercial label refers to the separate Collate managed platform; its Ontology Studio is not implied by the core license.",
+      "zh": "OpenMetadata 核心采用 Apache-2.0；采集／CLI 包使用源码可见的 Collate Community License。商业标签指独立的 Collate 托管平台，其 Ontology Studio 不由核心许可自动涵盖。"
     }
   }
 }

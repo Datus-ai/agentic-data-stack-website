@@ -6,6 +6,7 @@ function load(file){file=path.resolve(file);if(cache[file])return cache[file].ex
 const {categories}=load('lib/categories.ts');
 const {componentZh}=load('lib/zh-resources.ts');
 const {projectDetails}=load('lib/project-details.ts');
+const comparisonTools=new Set(require('../../content/comparison-pages.json').pairs.flatMap(pair=>pair.tools));
 const translated=JSON.parse(fs.readFileSync('content/zh/project-details.json','utf8'));
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll("'",'&#x27;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const plain=s=>s.replace(/<[^>]*>/g,'').replace(/&#x([\da-f]+);/gi,(_,hex)=>String.fromCodePoint(parseInt(hex,16))).replace(/&#(\d+);/g,(_,number)=>String.fromCodePoint(Number(number))).replace(/&(amp|quot|apos|lt|gt|nbsp);/g,(_,name)=>({amp:'&',quot:'"',apos:"'",lt:'<',gt:'>',nbsp:' '})[name]).replace(/\s+/g,' ').trim();
@@ -88,6 +89,7 @@ test('every bilingual tool page offers only working page anchors for its actual 
    project.externalLinks?.length?'tool-references':null,
    html.includes('class="project-updates"')?'tool-updates':null,
    project.relatedResources?.length?'tool-related':null,
+   comparisonTools.has(project.slug)?'tool-comparisons':null,
    'tool-share',
    'tool-integrations',
   ].filter(Boolean);

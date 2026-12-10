@@ -1,6 +1,11 @@
 // Curated from the supplied market map and candidate list; verified against official sources.
+import {streamkap} from './streamkap';
 import type {Category, ComponentInfo} from './categories';
+import {temporal} from './temporal';
+import {catalogAdditions} from './catalog-additions';
+import {rill} from './rill';
 import {nvidiaAutoOntology} from './nvidia-auto-ontology';
+import {graphiti} from './graphiti';
 
 export const additionalProjects: Record<string, ComponentInfo[]> = {
   "data-agents": [
@@ -72,6 +77,7 @@ export const additionalProjects: Record<string, ComponentInfo[]> = {
     }
   ],
   "bi-tools": [
+    rill,
     {
       "name": "Hex",
       "slug": "hex",
@@ -119,6 +125,7 @@ export const additionalProjects: Record<string, ComponentInfo[]> = {
     }
   ],
   "catalog-service": [
+    ...catalogAdditions,
     {
       "name": "Atlan",
       "slug": "atlan",
@@ -206,6 +213,7 @@ export const additionalProjects: Record<string, ComponentInfo[]> = {
     }
   ],
   "etl-elt-tools": [
+    streamkap,
     {
       "name": "Unstructured",
       "slug": "unstructured",
@@ -290,6 +298,7 @@ export const additionalProjects: Record<string, ComponentInfo[]> = {
     }
   ],
   "agent-memory": [
+    graphiti,
     {
       "name": "Zep",
       "slug": "zep",
@@ -309,6 +318,7 @@ export const additionalProjects: Record<string, ComponentInfo[]> = {
     }
   ],
   "scheduler": [
+    temporal,
     {
       "name": "Prefect",
       "slug": "prefect",

@@ -97,6 +97,30 @@
     "skillsVerified": true,
     "runtimeTested": false
   },
+  "streamkap": {
+    "reviewedAt": "2026-12-10",
+    "sourceUrls": [
+      "https://docs.streamkap.com/",
+      "https://docs.streamkap.com/snapshots",
+      "https://docs.streamkap.com/schema-evolution-support",
+      "https://docs.streamkap.com/transforms",
+      "https://docs.streamkap.com/agents",
+      "https://docs.streamkap.com/mcp-server",
+      "https://docs.streamkap.com/project-keys",
+      "https://docs.streamkap.com/cli",
+      "https://www.npmjs.com/package/@streamkap/tools/v/0.11.0",
+      "https://docs.streamkap.com/streaming-agents",
+      "https://docs.streamkap.com/streaming-agents-build",
+      "https://docs.streamkap.com/bring-your-own-cloud-byoc",
+      "https://streamkap.com/pricing"
+    ],
+    "logoSourceUrl": "https://streamkap.com/images/streamkap-icon.svg",
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": false,
+    "runtimeTested": false,
+    "verificationNote": "Official documentation and published tools 0.11.0 source review only. CLI/MCP binaries, platform, cloud credentials, Kafka, models and Streaming Agents were not executed. Published package engines require Node >=22.12.0 despite CLI docs saying Node 20+. Streaming Agents is Beta; operational MCP differs from documentation MCP."
+  },
   "apache-kafka": {
     "reviewedAt": "2026-12-03",
     "sourceUrls": [
@@ -134,6 +158,31 @@
     "mcpRole": "unverified",
     "cliVerified": true,
     "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "rill": {
+    "reviewedAt": "2026-12-10",
+    "sourceUrls": [
+      "https://docs.rilldata.com/developers/build/metrics-view/what-are-metrics-views",
+      "https://docs.rilldata.com/guide/ai/mcp",
+      "https://docs.rilldata.com/developers/build/metrics-view/security",
+      "https://docs.rilldata.com/developers/agent-skills/install",
+      "https://docs.rilldata.com/developers/agent-skills/skills",
+      "https://docs.rilldata.com/developers/get-started/ai-quickstart",
+      "https://docs.rilldata.com/developers/deploy/cloud-vs-developer",
+      "https://www.rilldata.com/pricing",
+      "https://github.com/rilldata/rill/releases/tag/v0.93.0",
+      "https://docs.rilldata.com/api/admin",
+      "https://github.com/rilldata/rill/blob/v0.93.0/LICENSE.md",
+      "https://github.com/rilldata/rill/blob/v0.93.0/runtime/ai/instructions/claude.go",
+      "https://github.com/rilldata/rill/blob/v0.93.0/runtime/ai/instructions/data/development.md",
+      "https://github.com/rilldata/rill/blob/v0.93.0/runtime/ai/instructions/data/analysis.md",
+      "https://github.com/rilldata/rill/blob/v0.93.0/runtime/ai/instructions/data/resources/metrics_view.md",
+      "https://docs.rilldata.com/developers/build/custom-apis"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": true,
     "runtimeTested": false
   },
   "hex": {
@@ -207,6 +256,32 @@
     "skillsVerified": false,
     "runtimeTested": false
   },
+  "temporal": {
+    "reviewedAt": "2026-12-10",
+    "sourceUrls": [
+      "https://docs.temporal.io/ai",
+      "https://docs.temporal.io/workflows",
+      "https://docs.temporal.io/activity-definition#idempotency",
+      "https://docs.temporal.io/encyclopedia/retry-policies",
+      "https://docs.temporal.io/design-patterns/approval",
+      "https://docs.temporal.io/develop/python/integrations/openai-agents",
+      "https://docs.temporal.io/cli/setup-cli",
+      "https://docs.temporal.io/cli/command-reference/server",
+      "https://github.com/temporalio/temporal-mcp",
+      "https://docs.temporal.io/with-ai",
+      "https://temporal.io/cloud",
+      "https://github.com/temporalio/api",
+      "https://github.com/temporalio/skill-temporal-developer/blob/main/SKILL.md",
+      "https://github.com/temporalio/skill-temporal-cloud/blob/main/SKILL.md",
+      "https://github.com/temporalio/cli/releases/tag/v1.10.2",
+      "https://github.com/temporalio/cli/blob/v1.10.2/internal/temporalcli/commands.server.go",
+      "https://github.com/temporalio/cli/blob/v1.10.2/internal/temporalcli/commands.gen.go"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": true,
+    "runtimeTested": false
+  },
   "prefect": {
     "reviewedAt": "2026-12-03",
     "sourceUrls": [
@@ -262,6 +337,26 @@
     "mcpRole": "server",
     "cliVerified": true,
     "skillsVerified": true,
+    "runtimeTested": false
+  },
+  "graphiti": {
+    "reviewedAt": "2026-12-10",
+    "sourceUrls": [
+      "https://github.com/getzep/graphiti",
+      "https://github.com/getzep/graphiti/releases/tag/v0.32.1",
+      "https://github.com/getzep/graphiti/blob/v0.32.1/examples/quickstart/quickstart_neo4j.py",
+      "https://help.getzep.com/graphiti/core-concepts/custom-entity-and-edge-types",
+      "https://help.getzep.com/graphiti/working-with-data/searching",
+      "https://help.getzep.com/graphiti/core-concepts/graph-namespacing",
+      "https://github.com/getzep/graphiti/blob/main/mcp_server/README.md",
+      "https://github.com/getzep/graphiti#reference-mcp-and-rest-servers",
+      "https://github.com/getzep/graphiti/releases/tag/v1.0.0rc1",
+      "https://github.com/getzep/graphiti/blob/v0.32.1/pyproject.toml",
+      "https://github.com/getzep/graphiti/blob/v0.32.1/LICENSE"
+    ],
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": false,
     "runtimeTested": false
   },
   "zep": {
@@ -585,5 +680,42 @@
     "skillsVerified": true,
     "runtimeTested": false,
     "verificationNote": "Documentation review. No application deployment, model API or database connection was executed. Main documentation may evolve beyond v1.3.0."
+  },
+  "datahub": {
+    "reviewedAt": "2026-12-10",
+    "sourceUrls": [
+      "https://docs.datahub.com/docs/features",
+      "https://docs.datahub.com/docs/features/feature-guides/mcp",
+      "https://docs.datahub.com/docs/dev-guides/agent-context/agent-context",
+      "https://docs.datahub.com/docs/features/feature-guides/lineage",
+      "https://docs.datahub.com/docs/quickstart",
+      "https://docs.datahub.com/docs/cli",
+      "https://docs.datahub.com/docs/managed-datahub/managed-datahub-overview",
+      "https://docs.datahub.com/docs/metadata-ingestion/as-a-library"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "openmetadata": {
+    "reviewedAt": "2026-12-10",
+    "sourceUrls": [
+      "https://docs.open-metadata.org/v2.1.x",
+      "https://docs.open-metadata.org/v2.1.x/how-to-guides/mcp",
+      "https://docs.open-metadata.org/v2.1.x/api-reference",
+      "https://docs.open-metadata.org/v2.1.x/how-to-guides/guide-for-data-users/versions",
+      "https://docs.open-metadata.org/v2.1.x/how-to-guides/ontology",
+      "https://docs.open-metadata.org/v2.1.x/quick-start/local-docker-deployment",
+      "https://github.com/open-metadata/OpenMetadata/releases/tag/2.1.1-release",
+      "https://www.getcollate.io/comparison",
+      "https://github.com/open-metadata/OpenMetadata/blob/2.1.1-release/ingestion/pyproject.toml",
+      "https://github.com/open-metadata/OpenMetadata/blob/2.1.1-release/ingestion/src/metadata/cmd.py",
+      "https://github.com/open-metadata/OpenMetadata/blob/2.1.1-release/ingestion/LICENSE"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": false,
+    "runtimeTested": false
   }
 }

@@ -1,0 +1,351 @@
+{
+  "reviewedAt": "2026-12-10",
+  "market": {
+    "locationCode": 2840,
+    "languageCode": "en",
+    "device": "desktop"
+  },
+  "method": "Public US/en Google snapshots via OpenSEO. Positions are observations, not ranking forecasts. No private analytics included.",
+  "queries": [
+    {
+      "keyword": "dagster vs airflow",
+      "organic": [
+        {
+          "position": 1,
+          "title": "For those who have worked with Airflow and Dagster. Is ...",
+          "domain": null
+        },
+        {
+          "position": 2,
+          "title": "Dagster vs. Airflow - Matt Weingarten",
+          "domain": null
+        },
+        {
+          "position": 3,
+          "title": "Dagster vs Airflow: Feature Comparison",
+          "domain": "dagster.io"
+        },
+        {
+          "position": 4,
+          "title": "Airflow vs. Dagster: 2026 Comparison",
+          "domain": "astronomer.io"
+        },
+        {
+          "position": 5,
+          "title": "Upgrade to Airflow 3, or Migrate Once?",
+          "domain": "dagster.io"
+        },
+        {
+          "position": 6,
+          "title": "Dabbling with Dagster vs. Airflow",
+          "domain": "news.ycombinator.com"
+        },
+        {
+          "position": 7,
+          "title": "Airflow 3.0 Vs. Dagster+",
+          "domain": null
+        },
+        {
+          "position": 8,
+          "title": "Best Data Pipeline Tools 2026: Airflow, Bruin, Dagster, Prefect ...",
+          "domain": "getbruin.com"
+        },
+        {
+          "position": 9,
+          "title": "Airflow, Dagster, or Prefect: Which Scheduler Fits Your Team",
+          "domain": "dzone.com"
+        },
+        {
+          "position": 10,
+          "title": "Dagster vs. Airflow: a comprehensive comparison",
+          "domain": "modal.com"
+        }
+      ],
+      "peopleAlsoAsk": []
+    },
+    {
+      "keyword": "dagster vs airflow ai agents",
+      "organic": [
+        {
+          "position": 1,
+          "title": "Dagster vs. Airflow - Matt Weingarten",
+          "domain": null
+        },
+        {
+          "position": 2,
+          "title": "Airflow vs. Dagster: 2026 Comparison",
+          "domain": "astronomer.io"
+        },
+        {
+          "position": 3,
+          "title": "For those who have worked with Airflow and Dagster. Is ...",
+          "domain": null
+        },
+        {
+          "position": 4,
+          "title": "Dagster vs Airflow: Feature Comparison",
+          "domain": "dagster.io"
+        },
+        {
+          "position": 5,
+          "title": "Airflow 3.0 Vs. Dagster+",
+          "domain": null
+        },
+        {
+          "position": 6,
+          "title": "Dabbling with Dagster vs. Airflow",
+          "domain": "news.ycombinator.com"
+        },
+        {
+          "position": 7,
+          "title": "Apache Airflow vs Dagster: Comparing Data Orchestration ...",
+          "domain": "getorchestra.io"
+        },
+        {
+          "position": 8,
+          "title": "Dagster vs. Airflow: a comprehensive comparison",
+          "domain": "modal.com"
+        },
+        {
+          "position": 9,
+          "title": "Dagster vs Airflow: Comparing Top Data Orchestration ...",
+          "domain": "datacamp.com"
+        },
+        {
+          "position": 10,
+          "title": "Airflow, Dagster, or Prefect: Which Scheduler Fits Your Team",
+          "domain": "dzone.com"
+        }
+      ],
+      "peopleAlsoAsk": []
+    }
+  ],
+  "keywordEvidence": {
+    "source": "content/comparison-keyword-research-2026-12-09.json",
+    "keyword": "dagster vs airflow",
+    "monthlySearches": 390,
+    "keywordDifficulty": 6,
+    "reverseVariant": {
+      "keyword": "airflow vs dagster",
+      "monthlySearches": 140,
+      "keywordDifficulty": 0
+    },
+    "note": "Reverse-order estimates are not added together. Agent-specific variant demand not measured."
+  },
+  "rankedCoverage": [
+    {
+      "url": "https://dagster.io/vs/dagster-vs-airflow",
+      "owner": "Dagster",
+      "observed": "Vendor-authored comparison and migration pitch; covers Airflow 3 upgrade, assets, quality and incremental migration. The ranked #3 blog and #5 migration result belong to the same vendor; this page was read to verify current vendor positioning."
+    },
+    {
+      "url": "https://dagster.io/blog/dagster-airflow",
+      "owner": "Dagster",
+      "organicPosition": 3,
+      "observed": "Ranked feature-comparison article; historical publication, re-check current documentation before reusing capability differences."
+    },
+    {
+      "url": "https://www.astronomer.io/astro-vs-dagster/",
+      "owner": "Astronomer",
+      "organicPosition": 4,
+      "observed": "Task/asset model, dbt, testing, ecosystem, managed deployment, pricing and FAQs. It mixes Apache Airflow with Astro service capabilities; their product boundaries must remain separate."
+    }
+  ],
+  "contentDecision": "Enrich the existing allowlisted EN/ZH pair. Cover current scheduling, dbt, recovery, approval, client/server MCP boundaries and cost inputs with first-party documentation, plus an original finance-repair workflow and acceptance contract. No new combinations, fabricated benchmark or product runtime test.",
+  "caveats": [
+    "Neither SERP returned People Also Ask questions; FAQs are editorial selections supported by official docs and questions on ranked pages, not claimed PAA frequency.",
+    "Community snippets appeared in results but were not used as technical evidence.",
+    "No private Search Console or Analytics data is committed."
+  ],
+  "officialSources": [
+    {
+      "id": "af-model",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/overview.html",
+      "label": {
+        "en": "Airflow architecture",
+        "zh": "Airflow 架构"
+      }
+    },
+    {
+      "id": "af-assets",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/asset-scheduling.html",
+      "label": {
+        "en": "Airflow asset-aware scheduling",
+        "zh": "Airflow 资产感知调度"
+      }
+    },
+    {
+      "id": "af-backfill",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html",
+      "label": {
+        "en": "Airflow backfills",
+        "zh": "Airflow 回填"
+      }
+    },
+    {
+      "id": "af-practices",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+      "label": {
+        "en": "Airflow testing and task design",
+        "zh": "Airflow 测试与任务设计"
+      }
+    },
+    {
+      "id": "af-hitl",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/hitl.html",
+      "label": {
+        "en": "Airflow human-in-the-loop tasks",
+        "zh": "Airflow 人工审批任务"
+      }
+    },
+    {
+      "id": "af-agent",
+      "url": "https://airflow.apache.org/docs/apache-airflow-providers-common-ai/stable/operators/agent.html",
+      "label": {
+        "en": "Airflow Common AI agent operator",
+        "zh": "Airflow Common AI Agent 算子"
+      }
+    },
+    {
+      "id": "af-mcp",
+      "url": "https://airflow.apache.org/docs/apache-airflow-providers-common-ai/stable/connections/mcp.html",
+      "label": {
+        "en": "Airflow MCP client connections",
+        "zh": "Airflow MCP 客户端连接"
+      }
+    },
+    {
+      "id": "dg-assets",
+      "url": "https://dagster.io/docs/guides/build/assets/defining-assets",
+      "label": {
+        "en": "Dagster software-defined assets",
+        "zh": "Dagster 软件定义资产"
+      }
+    },
+    {
+      "id": "dg-automation",
+      "url": "https://dagster.io/docs/guides/automate/declarative-automation",
+      "label": {
+        "en": "Dagster declarative automation",
+        "zh": "Dagster 声明式自动化"
+      }
+    },
+    {
+      "id": "dg-backfill",
+      "url": "https://dagster.io/docs/guides/build/partitions-and-backfills/backfilling-data",
+      "label": {
+        "en": "Dagster partition backfills",
+        "zh": "Dagster 分区回填"
+      }
+    },
+    {
+      "id": "dg-checks",
+      "url": "https://dagster.io/docs/guides/test/asset-checks",
+      "label": {
+        "en": "Dagster asset checks and blocking",
+        "zh": "Dagster 资产检查与阻断"
+      }
+    },
+    {
+      "id": "dg-tests",
+      "url": "https://dagster.io/docs/guides/test/unit-testing-assets-and-ops",
+      "label": {
+        "en": "Dagster unit testing",
+        "zh": "Dagster 单元测试"
+      }
+    },
+    {
+      "id": "dg-concurrency",
+      "url": "https://dagster.io/docs/guides/operate/managing-concurrency",
+      "label": {
+        "en": "Dagster concurrency controls",
+        "zh": "Dagster 并发控制"
+      }
+    },
+    {
+      "id": "dg-mcp",
+      "url": "https://dagster.io/docs/getting-started/ai-tools/dagster-mcp",
+      "label": {
+        "en": "Dagster+ MCP server: Beta",
+        "zh": "Dagster+ MCP 服务：Beta"
+      }
+    },
+    {
+      "id": "dg-dbt",
+      "url": "https://dagster.io/docs/integrations/libraries/dbt",
+      "label": {
+        "en": "Dagster dbt integration",
+        "zh": "Dagster dbt 集成"
+      }
+    },
+    {
+      "id": "cosmos",
+      "url": "https://astronomer.github.io/astronomer-cosmos/",
+      "label": {
+        "en": "Cosmos: dbt workflows in Airflow",
+        "zh": "Cosmos：在 Airflow 中编排 dbt"
+      }
+    },
+    {
+      "id": "airlift",
+      "url": "https://dagster.io/docs/integrations/libraries/airlift",
+      "label": {
+        "en": "Airlift: Airflow and Dagster coexistence",
+        "zh": "Airlift：Airflow 与 Dagster 共存"
+      }
+    },
+    {
+      "id": "dg-deploy",
+      "url": "https://dagster.io/docs/deployment/oss/oss-deployment-architecture",
+      "label": {
+        "en": "Dagster OSS deployment architecture",
+        "zh": "Dagster 开源版部署架构"
+      }
+    },
+    {
+      "id": "dg-pricing",
+      "url": "https://dagster.io/pricing",
+      "label": {
+        "en": "Dagster+ plans and credit model",
+        "zh": "Dagster+ 服务计划与积分计费"
+      }
+    },
+    {
+      "id": "astro-pricing",
+      "url": "https://www.astronomer.io/pricing/",
+      "label": {
+        "en": "Astro managed Airflow pricing",
+        "zh": "Astro 托管 Airflow 定价"
+      }
+    },
+    {
+      "id": "dg-prefect",
+      "url": "https://dagster.io/prefect",
+      "label": {
+        "en": "Dagster and Prefect product continuity",
+        "zh": "Dagster 与 Prefect 的产品延续说明"
+      }
+    },
+    {
+      "id": "astro-mcp",
+      "url": "https://github.com/astronomer/agents/tree/main/astro-airflow-mcp",
+      "label": {
+        "en": "Astronomer-maintained Airflow MCP server",
+        "zh": "Astronomer 维护的 Airflow MCP 服务"
+      }
+    },
+    {
+      "id": "dg-ops",
+      "url": "https://dagster.io/docs/api/dagster/ops",
+      "label": {
+        "en": "Dagster ops and retry policies",
+        "zh": "Dagster op 与重试策略"
+      }
+    }
+  ],
+  "sourceChecks": {
+    "checkedAt": "2026-12-10",
+    "checked": 23,
+    "status200": 23
+  }
+}

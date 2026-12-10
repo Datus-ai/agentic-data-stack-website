@@ -10,6 +10,10 @@ Existing community logo and architecture illustrations are retained from the rep
 
 - Homepage reference architecture: SVG captured from the public `https://agenticdatastack.org/` homepage on 2026-11-11, with the label “Agentic Data Stack reference architecture”. Preserved without changes to its content in `public/images/agentic-data-stack-reference.svg`; retained as a source reference. The “What is Agentic Data Stack” section explains its four-layer hierarchy through bilingual scroll-driven narrative and responsive HTML/CSS visuals in `ArchitectureDiagram.tsx`. The hero retains its original animated three-layer illustration.
 
+## Rill (December 10, 2026)
+
+`public/images/projects/rill.svg` is the unchanged official Rill light-theme logo from the reviewed release: https://github.com/rilldata/rill/blob/v0.93.0/docs/static/img/rill-logo-light.svg .
+
 ## Illustrative community scenes
 
 The owner requested synthetic activity photos for the homepage community introduction and About meeting section. `public/images/community/meetup-*-illustration.jpg` are AI-generated fictional technical meetup scenes, not photographs of an actual event. The owner requested removing the visible illustration note. Image alt text and the source metadata still identify the assets as AI-generated illustrations. These assets are never used in event recaps. Replace their entries in `components/community/CommunityPhotos.tsx` with approved real photos when available and remove `illustrative: true` only for real photographs.
@@ -30,6 +34,25 @@ Placement reference: owner-supplied `Agent需要怎样的 Data Stack？AgenticDa
 
 The owner clarified that the first article figure was a two-slide sequence hidden by the static article export. Added physical slide PDF page 6 (Databricks Genie Ontology) directly after page 5 (Snowflake), with separate, accurate bilingual captions. The recap now contains ten figures.
 
+## Streamkap tool logo (2026-12-10)
+
+Original icon from `https://streamkap.com/images/streamkap-icon.svg`, referenced on the official homepage. Stored unchanged at `public/images/projects/streamkap.svg` to identify the listed product. No generated or substituted brand mark.
+
 ## Complete Hangzhou slide download (owner-authorized, 2026-12-01)
 
 The owner subsequently requested that the complete meetup PDF be hosted in the public website repository. `public/downloads/hangzhou-2026-slides.pdf` is a byte-for-byte copy of the owner-supplied `ADS-hangzhou-ppt(1).pdf` (130 pages). It is now intentionally public through the fallback download and replaces the earlier private-storage plan. Earlier notes saying the complete PDF was not published describe the prior implementation.
+
+## Temporal (December 10, 2026)
+
+`public/images/projects/temporal.png` is the unchanged official organization mark used by the Temporal server README. Source: https://avatars.githubusercontent.com/u/56493103?s=320 ; placement verified at https://github.com/temporalio/temporal/blob/main/README.md .
+
+## Catalog tool logos (2026-12-10)
+
+- DataHub: original SVG from `datahub-project/datahub`, `datahub-web-react/public/assets/logos/datahublogo.svg`; stored as `public/images/projects/datahub.svg`.
+- OpenMetadata: original monogram from `open-metadata/OpenMetadata`, `openmetadata-ui/src/main/resources/ui/src/assets/svg/logo-monogram.svg`; stored as `public/images/projects/openmetadata.svg`.
+
+Both are used unchanged to identify the corresponding tools.
+
+## Graphiti (December 10, 2026)
+
+`public/images/projects/graphiti.png` is the unchanged Zep brand mark used by the official Graphiti README, not a newly invented separate Graphiti logo. Source: https://github.com/user-attachments/assets/119c5682-9654-4257-8922-56b7cb8ffd73 ; placement verified at https://github.com/getzep/graphiti/blob/main/README.md .
