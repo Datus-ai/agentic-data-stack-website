@@ -2386,5 +2386,99 @@
         "description": "已发布 v1.3.0；部署前核对对应源码许可与版本配置。"
       }
     ]
+  },
+  "datahub": {
+    "mainFeatures": [
+      "结合负责人、文档与业务术语发现数据集、仪表盘等资产。",
+      "沿表级与列级血缘理解数据依赖和变更影响。",
+      "通过自建 MCP 服务接入 DataHub Core，或选择 DataHub Cloud 托管端点。",
+      "通过 MCP 工具或 Python Agent Context Kit 为 Agent 提供 Schema 与查询上下文。",
+      "显式开启所需目录修改工具，并按 Agent 使用的身份限定权限。",
+      "使用 datahub CLI 和 API 运行元数据采集与常见目录任务。",
+      "区分 Core 和 Cloud 专属服务；定制作用域 MCP 服务属于 Context Platform 私有 Beta。"
+    ],
+    "externalLinks": [
+      {
+        "title": "DataHub 概念",
+        "description": "数据资产、业务上下文、负责人和发现能力。"
+      },
+      {
+        "title": "MCP 服务指南",
+        "description": "Core 自建、Cloud 托管、身份验证与读写工具边界。"
+      },
+      {
+        "title": "Agent Context Kit",
+        "description": "在 Python Agent 框架中使用元数据工具。"
+      },
+      {
+        "title": "DataHub 血缘",
+        "description": "查看表级和列级的上游、下游依赖。"
+      },
+      {
+        "title": "CLI 与本地快速开始",
+        "description": "安装 CLI 并启动本地 Docker 评估环境。"
+      },
+      {
+        "title": "CLI 参考",
+        "description": "CLI 配置、命名连接、采集和元数据操作。"
+      },
+      {
+        "title": "Core 与 Cloud 边界",
+        "description": "区分开源项目与商业托管功能。"
+      },
+      {
+        "title": "Python 元数据 API",
+        "description": "程序化元数据集成与写入接口。"
+      }
+    ]
+  },
+  "openmetadata": {
+    "mainFeatures": [
+      "在统一目录中连接表、仪表盘、流水线等资产的元数据。",
+      "以元数据版本记录资产 Schema、描述、标签与负责人的变化。",
+      "通过内置 MCP 服务提供目录上下文；交互式接入可用 OAuth，无人值守 Agent 使用 Bot 令牌。",
+      "通过 REST API 与客户端 SDK 集成发现、血缘与治理工作流。",
+      "通过本体实体表示业务概念、类型化关系与版本发行；Ontology Explorer 处于 Beta。",
+      "Beta RDF 知识图谱将目录元数据投影到 Fuseki；RDF 默认关闭，全目录图查询 MCP 工具依赖该能力。",
+      "区分 Apache-2.0 核心、独立许可的采集／CLI 包及 Collate 商业版 Ontology Studio 工作区。"
+    ],
+    "externalLinks": [
+      {
+        "title": "OpenMetadata 官方文档",
+        "description": "对应版本的采集、发现、质量与治理说明。"
+      },
+      {
+        "title": "内置 MCP 服务",
+        "description": "通过 OAuth、个人令牌或 Bot 身份接入。"
+      },
+      {
+        "title": "API 与客户端 SDK",
+        "description": "REST 接口及受支持的 SDK 安装方式。"
+      },
+      {
+        "title": "资产版本历史",
+        "description": "Schema、描述、标签和负责人的元数据变更历史。"
+      },
+      {
+        "title": "本体与知识图谱",
+        "description": "本体实体及 Beta RDF 图／Explorer；Collate Studio 单独提供。"
+      },
+      {
+        "title": "本地 Docker 部署",
+        "description": "基于 Compose 的评估环境及其运行前提。"
+      },
+      {
+        "title": "OpenMetadata 2.1.1 发行",
+        "description": "启动示例引用的正式 Compose 文件与发行产物。"
+      },
+      {
+        "title": "OpenMetadata 与 Collate",
+        "description": "厂商对开源项目和商业托管附加能力的区分。"
+      },
+      {
+        "title": "采集与 CLI 组件许可",
+        "description": "采集／CLI 包采用 Collate Community License，与 Apache-2.0 核心分开。"
+      }
+    ]
   }
 }

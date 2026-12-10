@@ -54,6 +54,8 @@ export const categoryZh: Record<
 };
 export const componentZh: Record<string, string> = {
   ...additionalComponentZh,
+  datahub: "连接元数据、血缘与业务定义，通过 MCP 向 Data Agent 提供目录上下文。",
+  openmetadata: "连接资产、元数据历史与治理，提供内置 MCP 及 Beta 本体与知识图谱能力。",
   "nvidia-auto-ontology": "根据企业元数据生成并审阅本体，为 Data Agent 提供业务概念、数据映射与受治理的查询上下文。",
   dosi: "原生支持 Apache Ossie 的语义层，将统一指标编译为 SQL，并通过 CLI、MCP、REST 和 Python 服务 Agent。",
   evermind: "面向 AI Agent 的记忆基础设施，旗下 EverOS 提供跨会话、模型与平台的持久记忆。",
