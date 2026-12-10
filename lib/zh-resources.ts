@@ -80,6 +80,7 @@ export const componentZh: Record<string, string> = {
   "apache-spark": "统一的大规模数据处理引擎，覆盖 SQL、流处理与机器学习。",
   starrocks: "面向大规模实时与批量分析的高性能分析数据库。",
   clickhouse: "面向 PB 级实时分析的高性能列式 OLAP 数据库。",
+  querio: "商业数据分析 Agent 工作区，提供可检查的 SQL／Python Notebook、业务上下文、看板、MCP、CLI 与 Git 审阅流程。",
   cube: "提供一致指标、支持构建数据应用的通用语义层。",
   "dbt-semantic-layer": "集成 dbt 生态、由 MetricFlow 驱动的治理型指标语义层。",
   airbyte: "源码可见的数据集成平台，为 ELT 流水线提供丰富连接器。",

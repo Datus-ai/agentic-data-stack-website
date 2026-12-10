@@ -16,6 +16,10 @@ The owner requested synthetic activity photos for the homepage community introdu
 
 - Speaker portraits `hejingke.png` and `limin.png`: supplied by the owner on 2026-11-15 and assigned to the named speakers. Original image contents retained; the existing website CSS displays them as circular avatars.
 
+## Querio tool logo (2026-12-10)
+
+`public/images/projects/querio.svg` is the unchanged blue official mark from `https://querio.ai/_astro/footer-logo.qN_YWaHp.svg`, referenced by the product homepage. The official white variant was not used on the light card background.
+
 ## Hangzhou event recap (2026-12-01)
 
 Seven event photographs supplied by the site owner: bonjour.jpg, starrocks.jpg, 何京珂.jpg, 合照.jpg, 现场答疑.jpg, 赵恒.jpg, 张晨.jpeg. Web copies in public/images/events/hangzhou-2026 are resized/compressed originals, without generated content. Photo-to-speaker mapping follows the owner's filenames.

@@ -1,3 +1,4 @@
+import {querio} from './querio';
 // Curated from the supplied market map and candidate list; verified against official sources.
 import type {Category, ComponentInfo} from './categories';
 import {catalogAdditions} from './catalog-additions';
@@ -5,6 +6,7 @@ import {nvidiaAutoOntology} from './nvidia-auto-ontology';
 
 export const additionalProjects: Record<string, ComponentInfo[]> = {
   "data-agents": [
+    querio,
     {
       "name": "Basedash",
       "slug": "basedash",

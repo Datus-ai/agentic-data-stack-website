@@ -20,7 +20,7 @@ test('Data Agents capability review covers every canonical agent without duplica
  const all=categories.flatMap(c=>c.components);
  assert.equal(new Set(all.map(p=>p.slug)).size,all.length);
  assert.deepEqual(review.projects.map(p=>p.slug).sort(),agents.components.map(p=>p.slug).sort());
- assert.equal(review.newMemberships,16);
+ assert.equal(review.newMemberships,17);
  assert.equal(review.projects.reduce((sum,p)=>sum+p.addedCategories.length,0),review.newMemberships);
  for(const item of review.projects){
   const p=agents.components.find(p=>p.slug===item.slug);
