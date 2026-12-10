@@ -355,6 +355,23 @@
       "sourceUrl": "https://www.metabase.com/pricing/"
     }
   },
+  "rill": {
+    "kind": "open-source",
+    "additionalKinds": [
+      "commercial"
+    ],
+    "license": "Apache-2.0",
+    "sourceUrl": "https://github.com/rilldata/rill/blob/v0.93.0/LICENSE.md",
+    "reviewedAt": "2026-12-10",
+    "commercialEdition": {
+      "name": "Rill Cloud",
+      "sourceUrl": "https://www.rilldata.com/pricing"
+    },
+    "note": {
+      "en": "The Rill project is Apache-2.0. Rill Cloud is the commercial deployment and collaboration service, with plan-specific infrastructure, AI and API usage. The source license does not grant a hosted service subscription.",
+      "zh": "Rill 项目采用 Apache-2.0；Rill Cloud 为商业部署与协作服务，计算、AI 及 API 使用受对应方案约束。源码许可不包含托管服务订阅。"
+    }
+  },
   "redash": {
     "kind": "open-source",
     "license": "BSD-2-Clause",

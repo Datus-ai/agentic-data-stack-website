@@ -274,6 +274,18 @@
       ]
     },
     {
+      "id": "bi-tools/rill",
+      "reviewedAt": "2026-12-10",
+      "decision": "not_verified",
+      "reason": "Reviewed metrics views define measures, dimensions, time series and access policies. These establish a semantic/metrics layer but do not by themselves establish a distinct domain ontology contract.",
+      "sources": [
+        {
+          "url": "https://docs.rilldata.com/developers/build/metrics-view/what-are-metrics-views",
+          "detail": "Official description identifies the single-model/table metric abstraction and reuse across dashboards and reports."
+        }
+      ]
+    },
+    {
       "id": "bi-tools/redash",
       "decision": "include",
       "reason": "Current core README lists SPARQL, core changelog documents the eccenca connector, and official integration/backend docs establish SPARQL querying of an RDF/OWL ontology-capable Corporate Memory graph.",

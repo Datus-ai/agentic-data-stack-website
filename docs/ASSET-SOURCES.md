@@ -10,6 +10,10 @@ Existing community logo and architecture illustrations are retained from the rep
 
 - Homepage reference architecture: SVG captured from the public `https://agenticdatastack.org/` homepage on 2026-11-11, with the label “Agentic Data Stack reference architecture”. Preserved without changes to its content in `public/images/agentic-data-stack-reference.svg`; retained as a source reference. The “What is Agentic Data Stack” section explains its four-layer hierarchy through bilingual scroll-driven narrative and responsive HTML/CSS visuals in `ArchitectureDiagram.tsx`. The hero retains its original animated three-layer illustration.
 
+## Rill (December 10, 2026)
+
+`public/images/projects/rill.svg` is the unchanged official Rill light-theme logo from the reviewed release: https://github.com/rilldata/rill/blob/v0.93.0/docs/static/img/rill-logo-light.svg .
+
 ## Illustrative community scenes
 
 The owner requested synthetic activity photos for the homepage community introduction and About meeting section. `public/images/community/meetup-*-illustration.jpg` are AI-generated fictional technical meetup scenes, not photographs of an actual event. The owner requested removing the visible illustration note. Image alt text and the source metadata still identify the assets as AI-generated illustrations. These assets are never used in event recaps. Replace their entries in `components/community/CommunityPhotos.tsx` with approved real photos when available and remove `illustrative: true` only for real photographs.
