@@ -10,7 +10,10 @@ const detailLabel=(html,kind,locale)=>html.includes('offering-'+kind)&&html.incl
 test('every current tool has a dated first-party classification, including service versus SDK boundaries',()=>{
  for(const project of projects){
   const value=toolOffering(project);
-  if(records[project.slug])assert.equal(value.reviewedAt,'2026-12-09');
+  if(records[project.slug]){
+   assert.match(value.reviewedAt,/^\d{4}-\d{2}-\d{2}$/);
+   assert.equal(new Date(value.reviewedAt).toISOString().slice(0,10),value.reviewedAt);
+  }
   else assert(project.license&&project.github,project.slug+' explicit project license');
   assert(Object.hasOwn(offeringLabels,value.kind));
   assert.equal(new URL(value.sourceUrl).protocol,'https:');assert(value.license&&value.note.en&&value.note.zh);

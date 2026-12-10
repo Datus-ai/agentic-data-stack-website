@@ -718,5 +718,25 @@
     "image": "/images/tool-profiles/nvidia-auto-ontology-zh.png",
     "sourceHash": "473385d2e2ef906c2b696f4101fa04ba30dfaf55a4333ec189395dc5a1c3ceb0",
     "pngHash": "2f23a06da466f0081d1289984a150878d11169697c736b071aacda40e7a5a3c3"
+  },
+  "/resources/catalog-service/datahub": {
+    "image": "/images/tool-profiles/datahub-en.png",
+    "sourceHash": "6fc75f5491a870babd046e4bfd99158d838c6a11d111d776a5fa77597a10aefe",
+    "pngHash": "287eaaf1e11b5299cf08f1bd7b6a151391e22e506b7fe601c0851def145e2de8"
+  },
+  "/zh/resources/catalog-service/datahub": {
+    "image": "/images/tool-profiles/datahub-zh.png",
+    "sourceHash": "0dd44395f3de99620a3714d5b600179398e178ec5e3bb29b42d268c6bf937843",
+    "pngHash": "bb50475439331853b31837766eefb9e9cb5fa08259428af4190092668dc3edc4"
+  },
+  "/resources/catalog-service/openmetadata": {
+    "image": "/images/tool-profiles/openmetadata-en.png",
+    "sourceHash": "0c7ad5adc8b0705eab24d4c8fe65044e853b09c09973a32980b42cd5f23a2530",
+    "pngHash": "8471f885dd0d8573182766159557871fd8c399c0bd868b4ce40b9ffd2e453a86"
+  },
+  "/zh/resources/catalog-service/openmetadata": {
+    "image": "/images/tool-profiles/openmetadata-zh.png",
+    "sourceHash": "c6e6fac6cba78e9d6995f0e85ee3a5d846ca2fe065c3d03243653dabda503f10",
+    "pngHash": "5cd106f547ad2c36dbc989546494614d442321c638208abe60e4589412cc4005"
   }
 }
