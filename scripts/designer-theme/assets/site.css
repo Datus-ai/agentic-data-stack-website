@@ -950,7 +950,7 @@ ul.guidelines li::before{content:"";top:29px;width:10px;height:2px;background:va
 .event-recap-hero .eyebrow{margin-top:24px;text-transform:none;letter-spacing:0}
 .event-recap-hero .content-language{color:var(--muted)}
 .event-recap-content h2,.recap-resource-card h2,.archive-agenda-width>h2,.resource-form-panel h2,.resource-collection h2,.event-material-card h2{font-size:var(--fs-28);line-height:1.4}
-.recap-longform{max-width:800px;margin:48px 0 0}
+.recap-longform{max-width:none;margin:48px 0 0}
 .recap-longform h2{margin:48px 0 24px}
 .archive-agenda-width{max-width:none}
 .recap-group-photo{margin:0 0 32px}
