@@ -60,3 +60,11 @@ Both are used unchanged to identify the corresponding tools.
 ## Hangzhou resource package preview (December 11, 2026)
 
 `public/images/events/hangzhou-2026/slides-preview.webp` combines physical pages 1, 9, 32, 55, 88 and 107 of the owner-supplied, repository-hosted `public/downloads/hangzhou-2026-slides.pdf`. The six original talk covers are rendered proportionally without content edits, on the website surface color with a collection label. The complete collection contains 130 Chinese-language pages. This preview replaces the event group photograph on the resource request page; it does not provide a direct download action.
+
+## English localization of Hangzhou recap slides (December 11, 2026)
+
+The ten English recap figures correspond to physical pages 5, 6, 22, 42, 74, 81, 90, 111, 121 and 4 of the supplied `hangzhou-2026-slides.pdf`, in article order. Eight English WebP siblings live in `public/images/events/hangzhou-2026/recap/`; the two memory figures reuse the existing translations in `public/images/guides/agent-memory/`. Chinese article images and the complete source PDF remain unchanged.
+
+Only Chinese text is localized. Editable PDF pages retain their vector objects, background images, embedded architecture diagrams, logos, code and numbers; English text occupies the original positions with type scaled to fit. On the rasterized MirrorShip page, translations cover defined text regions while the SQL, table-pruning graph, connectors and logos stay intact. For the NebulaGraph computation slide, Chinese UI text is translated within the three original screenshot images; screenshot placement, result rows, code, parameter values and the remaining pixels are preserved. Original screenshot occlusion remains.
+
+The line-by-line translation manifests and reproducible authoring utility are `scripts/assets/recap-slide-translations.json`, `scripts/assets/recap-raster-translations.json` and `scripts/translate-recap-slides.py`. It requires PyMuPDF, the installed Arial fonts and the website's existing Sharp dependency. Normal site builds consume the checked-in WebP files and do not need the authoring dependencies. Generated-redrawing trials were rejected; none are used on the website.

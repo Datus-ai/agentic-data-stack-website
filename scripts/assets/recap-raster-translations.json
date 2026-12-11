@@ -1,0 +1,688 @@
+[
+  {
+    "target": "pruning",
+    "rect": [
+      268,
+      122,
+      1195,
+      178
+    ],
+    "english": "Table Pruning: generate Inline SQL from the supporting subtree",
+    "size": 34,
+    "color": "#293D50",
+    "background": "#FFFFFF",
+    "bold": true
+  },
+  {
+    "target": "pruning",
+    "rect": [
+      414,
+      258,
+      718,
+      298
+    ],
+    "english": "SV relationship graph + bound fields",
+    "size": 24,
+    "color": "#273AB1",
+    "background": "#F2F4FC",
+    "bold": true
+  },
+  {
+    "target": "pruning",
+    "rect": [
+      340,
+      504,
+      453,
+      539
+    ],
+    "english": "Mark referenced\ntables",
+    "size": 16,
+    "color": "#273AB1",
+    "background": "#F2F4FC",
+    "bold": true
+  },
+  {
+    "target": "pruning",
+    "rect": [
+      517,
+      504,
+      610,
+      539
+    ],
+    "english": "Complete\npaths",
+    "size": 16,
+    "color": "#273AB1",
+    "background": "#F2F4FC",
+    "bold": true
+  },
+  {
+    "target": "pruning",
+    "rect": [
+      682,
+      504,
+      781,
+      539
+    ],
+    "english": "Prune\nbranches",
+    "size": 16,
+    "color": "#273AB1",
+    "background": "#F2F4FC",
+    "bold": true
+  },
+  {
+    "target": "pruning",
+    "rect": [
+      456,
+      731,
+      729,
+      780
+    ],
+    "english": "8 → 5 tables",
+    "size": 40,
+    "color": "#273AB1",
+    "background": "#FFFFFF",
+    "bold": true
+  },
+  {
+    "target": "pruning",
+    "rect": [
+      455,
+      789,
+      724,
+      830
+    ],
+    "english": "7 → 4 JOINs",
+    "size": 32,
+    "color": "#273AB1",
+    "background": "#FFFFFF",
+    "bold": true
+  },
+  {
+    "target": "pruning",
+    "rect": [
+      408,
+      852,
+      807,
+      886
+    ],
+    "english": "Reduce scans and joins to lower query overhead",
+    "size": 22,
+    "color": "#293D50",
+    "background": "#FFFFFF",
+    "bold": false
+  },
+  {
+    "target": "pruning",
+    "rect": [
+      909,
+      256,
+      1347,
+      294
+    ],
+    "english": "Inline SQL · core structure",
+    "size": 27,
+    "color": "#273AB1",
+    "background": "#F2F4FC",
+    "bold": true
+  },
+  {
+    "target": "pruning",
+    "rect": [
+      914,
+      702,
+      1640,
+      772
+    ],
+    "english": "Each LEFT JOIN equates all columns of a unique key (UK) on the right, so each input row on the left produces exactly one output row; unmatched right-side values become NULL.",
+    "size": 22,
+    "color": "#293D50",
+    "background": "#F2F4FC",
+    "bold": false
+  },
+  {
+    "target": "pruning",
+    "rect": [
+      913,
+      808,
+      1580,
+      849
+    ],
+    "english": "StarRocks optimizer and execution engine",
+    "size": 27,
+    "color": "#273AB1",
+    "background": "#F2F4FC",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      87.96056072536265,
+      51.85456741068165,
+      337.96056072536265,
+      80.14543330881394
+    ],
+    "english": "Describe intent",
+    "size": 24,
+    "color": "#273D50",
+    "background": "#FFFFFF",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      23.999999516666673,
+      102.00000010000001,
+      253.99999951666666,
+      122.00000009999995
+    ],
+    "english": "Business requirement",
+    "size": 14,
+    "color": "#6B7C90",
+    "background": "#FFFFFF",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      44.00000549999987,
+      149.99999985999995,
+      1244.0000054999998,
+      175.99999986
+    ],
+    "english": "I want to verify multi-borrowing within the bank, focusing on multiple borrowers or groups of borrowers.",
+    "size": 16,
+    "color": "#273D50",
+    "background": "#FFFFFF",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      24.000000959999994,
+      327.99999990000003,
+      284.00000095999997,
+      349.99999990000003
+    ],
+    "english": "Start with common algorithms",
+    "size": 14,
+    "color": "#6B7C90",
+    "background": "#FFFFFF",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      37.9680570519683,
+      383.88341438615964,
+      99.9680570519683,
+      404.11658680284665
+    ],
+    "english": "Degree centrality",
+    "size": 11,
+    "color": "#167A83",
+    "background": "#FFFFFF",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      132.0000007333333,
+      383.99999993333336,
+      224.0000007333333,
+      403.99999993333336
+    ],
+    "english": "Community detection LPA",
+    "size": 11,
+    "color": "#167A83",
+    "background": "#FFFFFF",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      255.90468969150504,
+      383.4835166724035,
+      349.90468969150504,
+      404.516483286173
+    ],
+    "english": "Weighted shortest path",
+    "size": 11,
+    "color": "#167A83",
+    "background": "#FFFFFF",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      378.0000007999999,
+      386.00000017499997,
+      456.0000007999999,
+      404.000000175
+    ],
+    "english": "Triangle count",
+    "size": 11,
+    "color": "#167A83",
+    "background": "#FFFFFF",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      569.9729201838053,
+      383.89106168065786,
+      649.9729201838053,
+      406.1089381149839
+    ],
+    "english": "Strongly connected components",
+    "size": 11,
+    "color": "#167A83",
+    "background": "#FFFFFF",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      77.96604456335479,
+      507.8605948851078,
+      327.9660445633548,
+      536.1394053862064
+    ],
+    "english": "Run progress",
+    "size": 24,
+    "color": "#273D50",
+    "background": "#FFFFFF",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      38.00000075,
+      645.9999998833333,
+      250.00000075,
+      667.9999998833333
+    ],
+    "english": "Read business ontology",
+    "size": 16,
+    "color": "#273D50",
+    "background": "#FFFFFF",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      37.99999903333335,
+      670.0000001000001,
+      249.99999903333335,
+      690.0000001000001
+    ],
+    "english": "Analyze reference algorithms and papers",
+    "size": 16,
+    "color": "#273D50",
+    "background": "#FFFFFF",
+    "bold": false
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      296.0000009833333,
+      645.9999998833333,
+      506.0000009833333,
+      667.9999998833333
+    ],
+    "english": "Build sandbox validation environment",
+    "size": 13,
+    "color": "#273D50",
+    "background": "#F7FAFF",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      554.0000014399999,
+      645.99999994,
+      766.0000014399999,
+      663.99999994
+    ],
+    "english": "Generate GQL Procedure",
+    "size": 13,
+    "color": "#273D50",
+    "background": "#F7FAFF",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      810.0000006800001,
+      646.0000001799999,
+      1022.0000006800001,
+      668.0000001799999
+    ],
+    "english": "Run validation and correct",
+    "size": 13,
+    "color": "#273D50",
+    "background": "#F7FAFF",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      37.99999900000002,
+      722.00000012,
+      217.999999,
+      742.00000012
+    ],
+    "english": "View detailed logs",
+    "size": 14,
+    "color": "#6B7C90",
+    "background": "#FFFFFF",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      26.000001783333293,
+      753.9999999166666,
+      516.0000017833333,
+      771.9999999166666
+    ],
+    "english": "GMT+8 10:33:52 Read business ontology",
+    "size": 14,
+    "color": "#8A9CB4",
+    "background": "#FFFFFF",
+    "bold": false
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      25.99999821666671,
+      782.0000000833334,
+      515.9999982166667,
+      800.0000000833334
+    ],
+    "english": "GMT+8 10:33:53 Read business ontology",
+    "size": 14,
+    "color": "#8A9CB4",
+    "background": "#FFFFFF",
+    "bold": false
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      24.0000028428571,
+      809.9999999142857,
+      1064.0000028428572,
+      829.9999999142857
+    ],
+    "english": "GMT+8 10:33:53 Analyze reference algorithms and papers · Analyze reference algorithms and papers",
+    "size": 14,
+    "color": "#8A9CB4",
+    "background": "#FFFFFF",
+    "bold": false
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      1067.9802125369342,
+      645.9027644217628,
+      1279.9802125369342,
+      668.0972357810157
+    ],
+    "english": "Clean up sandbox",
+    "size": 13,
+    "color": "#273D50",
+    "background": "#F7FAFF",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      1203.9814744631003,
+      327.93597143895477,
+      1296.9814744631003,
+      350.0640298724875
+    ],
+    "english": "Generating...",
+    "size": 13,
+    "color": "#FFFFFF",
+    "background": "#99ACC3",
+    "bold": true
+  },
+  {
+    "target": "image-725",
+    "rect": [
+      1220.0000006833334,
+      503.9999998999999,
+      1318.0000006833334,
+      523.9999998999999
+    ],
+    "english": "Elapsed: 4 sec",
+    "size": 14,
+    "color": "#6B7C90",
+    "background": "#FFFFFF",
+    "bold": false
+  },
+  {
+    "target": "image-726",
+    "rect": [
+      27,
+      19,
+      1355,
+      73
+    ],
+    "english": "Count borrowers, components connected by shared evidence, banks and borrower-bank details. Groups form through shared devices, phones, addresses or guarantees. Compute bank statistics before exporting grouped rows. Component labels decrease monotonically until stable, without a fixed iteration cap that could stop early.",
+    "size": 15,
+    "color": "#242F3D",
+    "background": "#FFFFFF",
+    "bold": false
+  },
+  {
+    "target": "image-726",
+    "rect": [
+      50,
+      106,
+      330,
+      132
+    ],
+    "english": "Reference algorithms and papers",
+    "size": 18,
+    "color": "#242F3D",
+    "background": "#F6FAFF",
+    "bold": true
+  },
+  {
+    "target": "image-726",
+    "rect": [
+      50,
+      139,
+      1340,
+      240
+    ],
+    "english": "This is a heterogeneous, directed lending graph with no direct Borrower-to-Borrower edges. First filter approved or active loans, banks and outstanding balances by time window and loan status, then build borrower-loan/bank relations to count loans and banks per person. Convert shared devices, phones, addresses or guarantees into borrower links carrying evidence type, time and confidence to analyze concentrated borrowing among people or groups. Standard degree centrality and k-core can take O(V+E); HANP normally scans nodes and edges each round, taking about O(I(V+E)) for I rounds. Shared-attribute projections may create many pairs for frequent devices or addresses and require limits or downweighting. Shared links and community results are risk signals and cannot alone establish collusion or fraud.",
+    "size": 15,
+    "color": "#242F3D",
+    "background": "#F6FAFF",
+    "bold": false
+  },
+  {
+    "target": "image-726",
+    "rect": [
+      50,
+      263,
+      1340,
+      339
+    ],
+    "english": "Screen individual multi-borrowing: degree in a filtered borrower-active-loan graph approximates the number of active loans. Count connections in a deduplicated borrower-bank graph to find people borrowing from several banks. Assume accurate approval, status and bank data; handle duplicate applications, settled loans and time windows by business definitions. Complexity is O(V+E). Degree in the original heterogeneous graph mixes applications, devices and other relations and cannot directly represent loan or bank counts; construct separate graphs or count by relationship type.",
+    "size": 15,
+    "color": "#506574",
+    "background": "#F6FAFF",
+    "bold": true
+  },
+  {
+    "target": "image-726",
+    "rect": [
+      50,
+      363,
+      1340,
+      436
+    ],
+    "english": "Find borrower groups connected by shared devices, phones or addresses. Convert evidence into weighted borrower links, applying evidence confidence, recency and shared-object rarity before running HANP. Downweight or exclude very common objects. Each round scans nodes and edges; I rounds take about O(I(V+E)). This catalog uses a weighted synchronous variant with fixed parameters and finite iterations, with no guarantee of convergence or of reproducing every paper variant. Projection rules, weights and parameters affect communities; shared devices or addresses can also have innocent explanations.",
+    "size": 15,
+    "color": "#506574",
+    "background": "#F6FAFF",
+    "bold": true
+  },
+  {
+    "target": "image-726",
+    "rect": [
+      280,
+      334,
+      1130,
+      365
+    ],
+    "english": "Generation and validation complete. Review the basis (business rules, algorithms and papers)",
+    "size": 23,
+    "color": "#B91C1C",
+    "background": "#F6FAFF",
+    "bold": true
+  },
+  {
+    "target": "image-726",
+    "rect": [
+      50,
+      574,
+      1340,
+      652
+    ],
+    "english": "Use the borrower-link graph to find tightly connected groups with multiple relationships and cross-check them against HANP communities. Prefer a graph processed for evidence type, time window and frequent shared objects. Standard k-core decomposition takes O(V+E), but this catalog peels a fixed k and does not produce a complete decomposition. A core indicates high graph connectivity, not established borrowing risk or a confirmed group; an isolated individual borrowing from several banks may not enter a high k-core.",
+    "size": 15,
+    "color": "#506574",
+    "background": "#F6FAFF",
+    "bold": true
+  },
+  {
+    "target": "image-726",
+    "rect": [
+      52,
+      807,
+      1360,
+      833
+    ],
+    "english": "COMMENT \"Count loans by borrower, shared-evidence group, bank and borrower-bank. Include only Loan.status = valid_loan_status; group_id is the representative borrower business key.\"",
+    "size": 14,
+    "color": "#E6EDF7",
+    "background": "#111C2C",
+    "bold": false
+  },
+  {
+    "target": "image-727",
+    "rect": [
+      74,
+      42,
+      360,
+      70
+    ],
+    "english": "Run on target graph",
+    "size": 24,
+    "color": "#273D50",
+    "background": "#F6FCFD",
+    "bold": true
+  },
+  {
+    "target": "image-727",
+    "rect": [
+      28,
+      87,
+      1190,
+      112
+    ],
+    "english": "On confirmation, copy MultiBorrowingRiskGraph_56ff9f to a read-only in-memory graph and run there. These are the computation results; original data stays unchanged. Larger graphs take longer to copy.",
+    "size": 14,
+    "color": "#506574",
+    "background": "#F6FCFD",
+    "bold": false
+  },
+  {
+    "target": "image-727",
+    "rect": [
+      48,
+      121,
+      160,
+      142
+    ],
+    "english": "Parameters",
+    "size": 14,
+    "color": "#506574",
+    "background": "#FFFFFF",
+    "bold": true
+  },
+  {
+    "target": "image-727",
+    "rect": [
+      44,
+      226,
+      320,
+      280
+    ],
+    "english": "Required. Count only loans whose Loan.status equals this value. No time window or additional application-status filter is set.",
+    "size": 13,
+    "color": "#506574",
+    "background": "#FFFFFF",
+    "bold": false
+  },
+  {
+    "target": "image-727",
+    "rect": [
+      330,
+      226,
+      604,
+      280
+    ],
+    "english": "Mark multi-borrowing at this loan-count threshold. Use total loans for individuals and bank-specific loans for borrower-bank details. Default: 2.",
+    "size": 13,
+    "color": "#506574",
+    "background": "#FFFFFF",
+    "bold": false
+  },
+  {
+    "target": "image-727",
+    "rect": [
+      44,
+      318,
+      107,
+      343
+    ],
+    "english": "Run",
+    "size": 17,
+    "color": "#FFFFFF",
+    "background": "#0868B6",
+    "bold": true
+  },
+  {
+    "target": "image-727",
+    "rect": [
+      133,
+      317,
+      460,
+      346
+    ],
+    "english": "Complete: 12 rows, 183 ms",
+    "size": 15,
+    "color": "#506574",
+    "background": "#FFFFFF",
+    "bold": false
+  },
+  {
+    "target": "image-727",
+    "rect": [
+      49,
+      385,
+      350,
+      409
+    ],
+    "english": "Target graph results · 12 rows · 183 ms",
+    "size": 16,
+    "color": "#273D50",
+    "background": "#F6FAFF",
+    "bold": true
+  }
+]
