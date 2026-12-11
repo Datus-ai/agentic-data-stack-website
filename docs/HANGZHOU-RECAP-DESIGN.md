@@ -11,6 +11,6 @@ The event detail and recap routes reuse the same archived-event content and the 
 
 Verified in EN/ZH at 1440, 768, 390 and 360px: dark event identity on both routes, intact brand phrase, main h2 sizes, desktop alignment, no horizontal document overflow and native form fields. On the 390px Chinese resource page, the name input begins around 518px from the document top. The form still posts to Buttondown with the existing language/consent fields; no real submission was made.
 
-This change does not resolve the separately reported missing verified portrait for Ran Panfeng.
+The separately reported portrait inconsistency is resolved in a follow-up with the owner-supplied portrait, shared by the homepage, speaker page and agenda.
 
 The resource request page uses a single montage of the six original talk covers instead of the event group photograph. The preview is not a download link; the existing email request flow remains unchanged.

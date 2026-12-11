@@ -3,7 +3,7 @@
     "slug": "zhao-heng",
     "name": {
       "zh": "赵恒",
-      "en": "Zhao Heng"
+      "en": "Harrison Zhao"
     },
     "organization": "DatusAI",
     "role": {
@@ -12,7 +12,8 @@
     },
     "aliases": [
       "赵恒",
-      "Zhao Heng"
+      "Zhao Heng",
+      "Harrison Zhao"
     ],
     "photo": "/images/speakers/zhaoheng.png",
     "scenePhoto": false,
@@ -38,8 +39,8 @@
       "冉攀峰",
       "Ran Panfeng"
     ],
-    "photo": "/images/events/hangzhou-2026/starrocks.jpg",
-    "scenePhoto": true,
+    "photo": "/images/speakers/ran-panfeng.webp",
+    "scenePhoto": false,
     "socialLinks": []
   },
   {

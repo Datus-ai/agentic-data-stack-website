@@ -61,7 +61,7 @@
         "speaker_zh": "赵恒",
         "photo": "zhaoheng",
         "role_zh": "Datus.AI 创始人",
-        "speaker_en": "Zhao Heng",
+        "speaker_en": "Harrison Zhao",
         "role_en": "Founder, Datus.AI",
         "points_zh": [
           "从 Snowflake、Databricks、Palantir 看 Data Agent 的发展；",
@@ -71,7 +71,7 @@
         ]
       },
       "speaker": {
-        "en": "Zhao Heng",
+        "en": "Harrison Zhao",
         "zh": "赵恒"
       },
       "speakerId": "zhao-heng"
@@ -373,7 +373,7 @@
     ],
     "seoDescription": {
       "zh": "赵恒回顾 Agentic Data Stack 杭州站：从 Modern Data Stack 到以 Agent 为核心的数据基础设施，串联 StarRocks 语义层、Datus 业务上下文、NebulaGraph 本体与图、Bonjour 业务一致性和 Zilliz Agent Memory 实践。",
-      "en": "Zhao Heng reflects on the Hangzhou Agentic Data Stack meetup: semantic layers, business context, ontology, graphs, business alignment and agent memory."
+      "en": "Harrison Zhao reflects on the Hangzhou Agentic Data Stack meetup: semantic layers, business context, ontology, graphs, business alignment and agent memory."
     },
     "article": {
       "author": "赵恒",
