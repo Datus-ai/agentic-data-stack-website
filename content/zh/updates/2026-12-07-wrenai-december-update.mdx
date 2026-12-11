@@ -1,0 +1,6 @@
+---
+title: "WrenAI：加强聚合与 SQL 作用域检查"
+summary: "WrenAI 0.18.1 修复了对 CTE 与派生表导致聚合重复的检查，并改进 ClickHouse 作用域和列校验。"
+---
+
+[WrenAI 0.18.1](https://github.com/Canner/WrenAI/releases/tag/wren-v0.18.1) 修复了对 CTE 与派生表导致聚合重复的检查，并改进 ClickHouse 作用域和列校验。这是一次维护版本，但对 Data Agent 很重要：SQL 能执行成功，不代表连接或中间结果放大贡献后，业务答案仍然正确。

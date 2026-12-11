@@ -1,0 +1,15 @@
+---
+title: "NVIDIA Auto Ontology 1.4 connects conversations, data and answer checks"
+summary: "Version 1.4 adds a BigQuery connector, stronger foreign-key inference and checks for inflated aggregates, empty results and unsupported citations."
+date: "2026-12-09"
+kind: "open-source-update"
+organizations: [{"id": "nvidia-auto-ontology", "name": "NVIDIA Auto Ontology"}]
+projectIds: ["ontology/nvidia-auto-ontology"]
+stackBlocks: ["ontology", "data-analytic-agents", "quality-testing"]
+categorySlug: "ontology"
+sourceUrl: "https://github.com/NVIDIA/auto-ontology/releases/tag/v1.4.0"
+digestSlug: "data-agent-ontology-memory-evaluation-digest-december-2026-part-1"
+draft: false
+---
+
+[Version 1.4](https://github.com/NVIDIA/auto-ontology/releases/tag/v1.4.0) adds a BigQuery connector, stronger foreign-key inference and checks for inflated aggregates, empty results and unsupported citations. Its optional conversation search can retrieve decisions from ingested transcripts. That capability is disabled by default and enabled per API request; the chat UI does not enable it. The combination is useful to examine when an answer depends on both database facts and the decisions behind them.

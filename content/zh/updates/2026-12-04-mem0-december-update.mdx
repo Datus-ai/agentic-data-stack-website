@@ -1,0 +1,6 @@
+---
+title: "Mem0：调整被纠正记忆的默认检索行为"
+summary: "Mem0 Platform search 默认隐藏已被替代的记忆，并将命中的旧版本替换为当前有效版本。"
+---
+
+[Mem0 Platform search](https://docs.mem0.ai/changelog/platform) 默认隐藏已被替代的记忆，并将命中的旧版本替换为当前有效版本。应用可通过 `latest_only=false` 请求历史内容；get 的行为保持原样。记忆测试需要分别覆盖获取最新纠正结果与查看完整历史这两类操作。

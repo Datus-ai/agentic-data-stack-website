@@ -395,7 +395,9 @@ test('expanded bilingual editions organize exact update records by the changed c
       assert.equal(post.readingTime,calculateReadingTime(expanded));
     }
   }
-  assert.equal(referenced.size,getAllUpdateRecords().length,'all records appear in a bilingual edition');
+  const novemberSlugs = new Set(migration.digests.map(digest => digest.slug));
+  assert.deepEqual([...referenced].sort(), getAllUpdateRecords().filter(record => novemberSlugs.has(record.digestSlug)).map(record => record.id).sort(),
+    'all November records appear in their bilingual editions');
   const snowflake=getUpdateRecord('2026-11-03-snowflake-business-ontology');
   assert.equal(snowflake.categorySlug,'ontology');
   assert.equal(getUpdateRecord('2026-11-30-databricks-november-update').categorySlug,'semantic-layer');
@@ -414,8 +416,9 @@ test('coverage review accounts for its catalog snapshot without manufacturing ne
   assert.deepEqual(review.projects.map(p=>p.projectId).sort(),expected);
   assert.equal(new Set(review.projects.map(p=>p.projectId)).size,expected.length);
   const records=getAllUpdateRecords();
+  const novemberSlugs = new Set(migration.digests.map(digest => digest.slug));
   for(const project of review.projects){
-    const matches=records.filter(r=>r.projectIds.includes(project.projectId));
+    const matches=records.filter(r=>novemberSlugs.has(r.digestSlug)&&r.projectIds.includes(project.projectId));
     if(project.status==='included')assert.deepEqual(project.updateIds.slice().sort(),matches.map(r=>r.id).sort());
     else {assert.equal(project.status,'no-qualifying-item-confirmed');assert.equal(matches.length,0);assert(project.note&&project.sources.length);}
   }

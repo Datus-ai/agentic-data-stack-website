@@ -1,0 +1,15 @@
+---
+title: "Mem0 changes how corrected memories appear in search"
+summary: "Mem0 Platform search now hides superseded memories by default and replaces a superseded hit with its latest active version."
+date: "2026-12-04"
+kind: "product-update"
+organizations: [{"id": "mem0", "name": "Mem0"}]
+projectIds: ["agent-memory/mem0"]
+stackBlocks: ["agent-memory"]
+categorySlug: "agent-memory"
+sourceUrl: "https://docs.mem0.ai/changelog/platform"
+digestSlug: "data-agent-ontology-memory-evaluation-digest-december-2026-part-1"
+draft: false
+---
+
+[Mem0 Platform search](https://docs.mem0.ai/changelog/platform) now hides superseded memories by default and replaces a superseded hit with its latest active version. Applications can request historical results with `latest_only=false`; get behavior is unchanged. This deserves attention in memory tests: retrieving the latest correction and inspecting the full history are different operations.

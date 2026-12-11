@@ -1,0 +1,1054 @@
+{
+  "reviewedAt": "2026-12-11",
+  "scope": "2026-12-01/2026-12-11",
+  "digestSlug": "data-agent-ontology-memory-evaluation-digest-december-2026-part-1",
+  "sourcePolicy": "Primary sources; distinguish feature maturity, announcement dates, release dates and technical demonstrations. No confirmed update does not imply no development.",
+  "projects": [
+    {
+      "projectId": "catalog-service/apache-polaris",
+      "name": "Apache Polaris",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "公开下载页最近为 1.9.1，日期 11 月 29 日；不把旧版本当作 12 月发布。",
+      "sources": [
+        "https://polaris.apache.org/downloads/1.9.1/",
+        "https://polaris.apache.org/downloads/1.9.0/",
+        "https://polaris.apache.org/downloads/",
+        "https://github.com/apache/polaris/releases/tag/apache-polaris-1.9.1"
+      ]
+    },
+    {
+      "projectId": "catalog-service/unity-catalog",
+      "name": "Unity Catalog",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "0.8.0 于 12 月 10 日发布；S3 兼容存储、GCS 凭据和数据库迁移等。",
+      "sources": [
+        "https://unitycatalog.io/blogs/",
+        "https://unitycatalog.io/blogs/uc-volumes/",
+        "https://unitycatalog.io/",
+        "https://github.com/unitycatalog/unitycatalog/releases/tag/v0.8.0"
+      ]
+    },
+    {
+      "projectId": "catalog-service/gravitino",
+      "name": "Apache Gravitino",
+      "status": "included",
+      "updateIds": [
+        "2026-12-07-gravitino-december-update"
+      ],
+      "note": "Dec 7 · Released。Apache Gravitino 2.0 brings business meaning into the catalog",
+      "sources": [
+        "https://gravitino.apache.org/blog/gravitino-2-0-0-release-notes/",
+        "https://gravitino.apache.org/blog/gravitino-mcp-gateway-0-1-0-release-notes/",
+        "https://gravitino.apache.org/docs/2.0.0/migration-guide/",
+        "https://github.com/apache/gravitino/releases/tag/v2.0.0"
+      ]
+    },
+    {
+      "projectId": "catalog-service/hive-metastore",
+      "name": "Hive Metastore",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "搜索命中 4.2.1 与安全修复介绍，但未核实到 12 月 1–11 日的新发布日期。",
+      "sources": [
+        "https://hive.apache.org/general/downloads/",
+        "https://hive.apache.org/docs/latest/changelog/",
+        "https://hive.apache.org/"
+      ]
+    },
+    {
+      "projectId": "catalog-service/datahub",
+      "name": "DataHub",
+      "status": "included",
+      "updateIds": [
+        "2026-12-09-datahub-cloud-2-5",
+        "2026-12-10-datahub-core-mcp"
+      ],
+      "note": "Dec 9 & 10 · Cloud release / Core RC。DataHub connects catalog context, execution tools and evaluation",
+      "sources": [
+        "https://docs.datahub.com/docs/managed-datahub/release-notes/v_2_5_0",
+        "https://datahub.com/blog/datahub-core-1-10-mcp-server/",
+        "https://github.com/datahub-project/datahub/releases/tag/v1.10.0rc2",
+        "https://docs.datahub.com/docs/managed-datahub/release-notes/v_2_4_0"
+      ]
+    },
+    {
+      "projectId": "catalog-service/openmetadata",
+      "name": "OpenMetadata",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "公开产品页最近为 2.1.1（11 月 25 日）。",
+      "sources": [
+        "https://docs.open-metadata.org/v2.1.x/releases/2.1-release",
+        "https://docs.open-metadata.org/v2.1.x/releases",
+        "https://open-metadata.org/product-updates",
+        "https://github.com/open-metadata/OpenMetadata/releases/tag/1.12.15-release"
+      ]
+    },
+    {
+      "projectId": "catalog-service/atlan",
+      "name": "Atlan",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "官方部署说明指向 Shipped 与应用内更新；公开搜索未核实到本期具体产品发布。",
+      "sources": [
+        "https://docs.atlan.com/get-started/faqs/how-are-product-updates-deployed"
+      ]
+    },
+    {
+      "projectId": "catalog-service/alation",
+      "name": "Alation",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "公开 customer-managed 发布说明最近为 11 月；Cloud 文档渠道另行维护，不能据此断言无更新。",
+      "sources": [
+        "https://docs.alation.com/en/latest/releases/releasenotes/2026AlationCustomerManagedReleaseNotes.html",
+        "https://docs.alation.com/en/latest/OpenConnectorFramework/OCFReleaseNotes/index.html",
+        "https://docs.alation.com/en/latest/OpenConnectorFramework/OCFReleaseNotes/DependencyUpdates.html"
+      ]
+    },
+    {
+      "projectId": "lake-format/apache-iceberg",
+      "name": "Apache Iceberg",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "Java 1.12.0 为 9 月发布；Iceberg Go 0.8 的文章为 11 月 27 日。",
+      "sources": [
+        "https://iceberg.apache.org/blog/apache-iceberg-1.12.0-release/",
+        "https://iceberg.apache.org/releases/",
+        "https://iceberg.apache.org/blog/category/release/",
+        "https://github.com/apache/iceberg/releases/tag/apache-iceberg-1.12.0"
+      ]
+    },
+    {
+      "projectId": "lake-format/delta-lake",
+      "name": "Delta Lake",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "官方搜索结果与最近 GitHub releases 未核实到窗口内发布。",
+      "sources": [
+        "https://delta.io/blog/2026-08-20-simplifying-your-open-lakehouse-with-the-delta-kernel-and-the-uc-delta-apis/",
+        "https://docs.delta.io/releases/",
+        "https://delta.io/blog/2026-06-22-delta-4-3-release/",
+        "https://github.com/delta-io/delta/releases/tag/v4.4.1"
+      ]
+    },
+    {
+      "projectId": "lake-format/apache-hudi",
+      "name": "Apache Hudi",
+      "status": "included",
+      "updateIds": [
+        "2026-12-01-apache-hudi-december-update"
+      ],
+      "note": "Dec 1 · Technical walkthrough。Hudi demonstrates direct writes to Iceberg V3 tables",
+      "sources": [
+        "https://hudi.apache.org/blog/2026/12/01/hudi-pluggable-table-format-iceberg-v3-on-aws/",
+        "https://hudi.apache.org/blog/2026/12/08/spark-native-bundle-comet-hudi-rs/",
+        "https://hudi.apache.org/releases/download/",
+        "https://github.com/apache/hudi/releases/tag/release-1.1.2"
+      ]
+    },
+    {
+      "projectId": "lake-format/apache-paimon",
+      "name": "Apache Paimon",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "发现 2.1.0 与 vector-index 页面，未核实到窗口内发布日期。",
+      "sources": [
+        "https://paimon.apache.org/releases/2.1.0/",
+        "https://paimon.apache.org/releases/",
+        "https://paimon.apache.org/docs/vector-index/releases.html",
+        "https://github.com/apache/paimon/releases/tag/release-2.1.1"
+      ]
+    },
+    {
+      "projectId": "sql-engine/trino",
+      "name": "Trino",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "公开 release notes 最近为 484（10 月 15 日）。",
+      "sources": [
+        "https://trino.io/docs/current/release/release-484.html",
+        "https://trino.io/docs/current/release.html",
+        "https://trino.io/docs/current/release/release-483.html",
+        "https://github.com/trinodb/trino/releases/tag/484"
+      ]
+    },
+    {
+      "projectId": "sql-engine/duckdb",
+      "name": "DuckDB",
+      "status": "included",
+      "updateIds": [
+        "2026-12-01-duckdb-december-update"
+      ],
+      "note": "Dec 1 · Preview / announced roadmap。DuckDB moves into managed, scale-out execution",
+      "sources": [
+        "https://www.duckdb.org/2026/12/01/duckdb-scales",
+        "https://duckdb.org/2026/11/20/announcing-duckdb-201",
+        "https://duckdb.org/release_calendar",
+        "https://github.com/duckdb/duckdb/releases/tag/v2.0.1"
+      ]
+    },
+    {
+      "projectId": "sql-engine/apache-spark",
+      "name": "Apache Spark",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "4.3.0 为 10 月 30 日；3.5.10 为 11 月 22 日。",
+      "sources": [
+        "https://spark.apache.org/releases/spark-release-4-3-0.html",
+        "https://spark.apache.org/news/",
+        "https://spark.apache.org/news/spark-4-3-0-released.html"
+      ]
+    },
+    {
+      "projectId": "sql-engine/starrocks",
+      "name": "StarRocks",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "GitHub 4.2.0 条目上传于 12 月 11 日，正文 Release Date 为 11 月 27 日；4.0.18 正文为 11 月 13 日。",
+      "sources": [
+        "https://docs.starrocks.io/docs/release_notes/release-4.1/",
+        "https://docs.starrocks.io/docs/release_notes/",
+        "https://docs.starrocks.io/docs/4.0/release_notes/release-4.0/",
+        "https://github.com/StarRocks/starrocks/releases/tag/4.2.0",
+        "https://github.com/StarRocks/starrocks/releases/tag/4.0.18"
+      ]
+    },
+    {
+      "projectId": "sql-engine/clickhouse",
+      "name": "ClickHouse",
+      "status": "included",
+      "updateIds": [
+        "2026-12-07-clickhouse-december-update"
+      ],
+      "note": "Dec 7 · GA / product updates。ClickHouse Cloud improves query routing and CDC type mapping",
+      "sources": [
+        "https://clickhouse.com/docs/resources/changelogs/cloud/2026",
+        "https://clickhouse.com/blog/clickhouse-release-26-11",
+        "https://clickhouse.com/docs/resources/changelogs/oss/2026",
+        "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.11.16.15-stable",
+        "https://github.com/ClickHouse/ClickHouse/releases/tag/v26.10.27.16-stable"
+      ]
+    },
+    {
+      "projectId": "semantic-layer/dosi",
+      "name": "DOSI",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "发现 0.2.3 新查询规划器等内容，但发布记录缺少可核实的具体日期。",
+      "sources": [
+        "https://dosi.datus.ai/release-notes/",
+        "https://dosi.datus.ai/extension-versions/",
+        "https://dosi.datus.ai/zh/release-notes/"
+      ]
+    },
+    {
+      "projectId": "semantic-layer/cube",
+      "name": "Cube",
+      "status": "included",
+      "updateIds": [
+        "2026-12-10-cube-automations",
+        "2026-12-04-cube-content-governance"
+      ],
+      "note": "Dec 4 & 10 · Product launches。Cube Automations turns production signals into proposed model changes",
+      "sources": [
+        "https://cube.dev/blog/cube-automations",
+        "https://cube.dev/changelog/2026-12-04-changelog-certification-and-governance",
+        "https://cube.dev/changelog",
+        "https://cube.dev/blog",
+        "https://github.com/cube-js/cube/releases/tag/v1.8.38",
+        "https://github.com/cube-js/cube/releases/tag/v1.8.37"
+      ]
+    },
+    {
+      "projectId": "semantic-layer/dbt-semantic-layer",
+      "name": "dbt Semantic Layer",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "dbt-mcp 2.10.4 在窗口内发布；未核实到独立的语义层重大产品发布。",
+      "sources": [
+        "https://docs.getdbt.com/docs/dbt-versions/release-notes.md",
+        "https://docs.getdbt.com/docs/dbt-versions/dbt-platform-release-notes-gen",
+        "https://docs.getdbt.com/blog",
+        "https://github.com/dbt-labs/dbt-mcp/releases/tag/v2.10.4"
+      ]
+    },
+    {
+      "projectId": "semantic-layer/honeydew",
+      "name": "Honeydew",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "公开 release notes 最新分组为 11 月；不把模型列表更新时间当作本期新发布。",
+      "sources": [
+        "https://honeydew.ai/docs/release-notes",
+        "https://honeydew.ai/docs/llms.txt",
+        "https://honeydew.ai/blog/"
+      ]
+    },
+    {
+      "projectId": "semantic-layer/relationalai",
+      "name": "RelationalAI",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "12 月 8 日 PyRel 2.5.0：触发已部署模型刷新；12 月 9 日 Native App 修复递归查询。",
+      "sources": [
+        "https://docs.relational.ai/release-notes/",
+        "https://docs.relational.ai/",
+        "https://docs.relational.ai/release-notes/native-app/"
+      ]
+    },
+    {
+      "projectId": "etl-elt-tools/airbyte",
+      "name": "Airbyte",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "2.6 发布于 11 月 25 日；公开 Cloud release notes 未显示已核实的 12 月条目。",
+      "sources": [
+        "https://docs.airbyte.com/release_notes/self-managed/v-2.6",
+        "https://docs.airbyte.com/release_notes/cloud",
+        "https://docs.airbyte.com/release_notes",
+        "https://github.com/airbytehq/airbyte/releases/tag/v2.0.0"
+      ]
+    },
+    {
+      "projectId": "etl-elt-tools/dbt",
+      "name": "dbt",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "Core 2.0.15 于 12 月 3 日发布；月度平台记录有 Wizard 和 lineage 更新，但部分没有单独日期。",
+      "sources": [
+        "https://docs.getdbt.com/docs/dbt-versions/release-notes",
+        "https://github.com/dbt-labs/dbt/releases/tag/v2.0.15",
+        "https://github.com/dbt-labs/dbt/releases/tag/v2.0.15-test-pypi"
+      ]
+    },
+    {
+      "projectId": "etl-elt-tools/apache-flink",
+      "name": "Apache Flink",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "2.3.1（12 月 5 日）与 2.2.2（12 月 9 日）修复安全、checkpoint 和正确性问题。",
+      "sources": [
+        "https://flink.apache.org/2026/12/05/apache-flink-2.3.1-release-announcement/",
+        "https://flink.apache.org/2026/12/09/apache-flink-2.2.2-release-announcement/",
+        "https://flink.apache.org/downloads/"
+      ]
+    },
+    {
+      "projectId": "etl-elt-tools/streamkap",
+      "name": "Streamkap",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "MCP launch 搜索命中为 3 月；Terraform v3 文档未提供本期发布日期。",
+      "sources": [
+        "https://status.streamkap.com/maintenance",
+        "https://docs.streamkap.com/terraform-resources",
+        "https://streamkap.com/resources-and-guides/streamkap-mcp-server-launch"
+      ]
+    },
+    {
+      "projectId": "etl-elt-tools/unstructured",
+      "name": "Unstructured",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "12 月 2 日 The Agent Loop We Actually Use 为工程文章；Transform 与图表描述功能分别是 10 月、11 月内容。",
+      "sources": [
+        "https://unstructured.io/blog/unstructured-transform-faster-more-accurate-for-your-hardest-documents",
+        "https://unstructured.io/blog/making-the-charts-in-your-documents-searchable",
+        "https://unstructured.io/blog"
+      ]
+    },
+    {
+      "projectId": "etl-elt-tools/fivetran",
+      "name": "Fivetran",
+      "status": "included",
+      "updateIds": [
+        "2026-12-07-fivetran-december-update"
+      ],
+      "note": "Dec 7 announcement · Public Preview。Fivetran opens pipeline management and data context to agents",
+      "sources": [
+        "https://www.fivetran.com/blog/product-update",
+        "https://fivetran.com/docs/mcp-server/changelog",
+        "https://fivetran.com/docs/changelog/2026/december-2026"
+      ]
+    },
+    {
+      "projectId": "etl-elt-tools/apache-kafka",
+      "name": "Apache Kafka",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "4.4.0 与 4.3.2 的公开发布在 10 月。",
+      "sources": [
+        "https://kafka.apache.org/blog/2026/10/22/apache-kafka-4.4.0-release-announcement/",
+        "https://kafka.apache.org/community/downloads/",
+        "https://kafka.apache.org/blog/2026/10/23/apache-kafka-4.3.2-release-announcement/"
+      ]
+    },
+    {
+      "projectId": "etl-elt-tools/llamaparse",
+      "name": "LlamaParse",
+      "status": "included",
+      "updateIds": [
+        "2026-12-09-llamaparse-december-update"
+      ],
+      "note": "Dec 9 · Launched。LlamaParse Evaluate brings document-specific quality checks into the workflow",
+      "sources": [
+        "https://www.llamaindex.ai/blog/introducing-evaluate-run-your-own-document-ai-evals",
+        "https://www.llamaindex.ai/blog",
+        "https://developers.llamaindex.ai/llamaparse/changelog/"
+      ]
+    },
+    {
+      "projectId": "etl-elt-tools/sqlmesh",
+      "name": "SQLMesh",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "官方搜索主要返回文档与迁移实现页，未核实到本期产品发布。",
+      "sources": [
+        "https://sqlmesh.readthedocs.io/en/stable/",
+        "https://sqlmesh.readthedocs.io/en/latest/_readthedocs/html/sqlmesh/migrations/v0088_warn_about_variable_python_env_diffs.html",
+        "https://sqlmesh.readthedocs.io/en/stable/reference/cli/"
+      ]
+    },
+    {
+      "projectId": "bi-tools/apache-superset",
+      "name": "Apache Superset",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "窗口内发现 Helm chart 0.23.0 / 0.23.1，不等同于 Superset 核心重大功能发布。",
+      "sources": [
+        "https://superset.apache.org/admin-docs/installation/docker-builds/",
+        "https://superset.apache.org/developer-docs/contributing/release-process/",
+        "https://superset.apache.org/developer-docs/",
+        "https://github.com/apache/superset/releases/tag/superset-helm-chart-0.23.1",
+        "https://github.com/apache/superset/releases/tag/superset-helm-chart-0.23.0"
+      ]
+    },
+    {
+      "projectId": "bi-tools/metabase",
+      "name": "Metabase",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "窗口内有 0.66.0-beta 与 0.65.9 等补丁；不可把 Beta 版本写成 GA。",
+      "sources": [
+        "https://www.metabase.com/changelog",
+        "https://www.metabase.com/releases",
+        "https://www.metabase.com/releases/metabase-65",
+        "https://github.com/metabase/metabase/releases/tag/v0.65.9",
+        "https://github.com/metabase/metabase/releases/tag/v0.64.11"
+      ]
+    },
+    {
+      "projectId": "bi-tools/redash",
+      "name": "Redash",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "公开搜索主要返回历史 release；最近 GitHub releases 未核实到本期发布。",
+      "sources": [
+        "https://redash.io/help/open-source/admin-guide/how-to-upgrade/",
+        "https://version.redash.io/",
+        "https://redash.io/product/",
+        "https://github.com/getredash/redash/releases/tag/v26.9.0"
+      ]
+    },
+    {
+      "projectId": "bi-tools/lightdash",
+      "name": "Lightdash",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "12 月 8 日发布 12 月 6 日攻击的事件报告；另有一组修复版本，须与功能发布分开呈现。",
+      "sources": [
+        "https://changelog.lightdash.com/",
+        "https://www.lightdash.com/blog/incident-report-december-6",
+        "https://changelog.lightdash.com/faster-dashboards-and-lower-warehouse-costs-with-results-caching-351405",
+        "https://github.com/lightdash/lightdash/releases/tag/3.553.9",
+        "https://github.com/lightdash/lightdash/releases/tag/3.553.8"
+      ]
+    },
+    {
+      "projectId": "bi-tools/rill",
+      "name": "Rill",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "窗口内有 0.93.x 补丁；0.93 产品文章标注 11 月 30 日，不算新 12 月功能发布。",
+      "sources": [
+        "https://docs.rilldata.com/notes/0.93",
+        "https://docs.rilldata.com/notes/0.92",
+        "https://docs.rilldata.com/notes",
+        "https://github.com/rilldata/rill/releases/tag/v0.93.3",
+        "https://github.com/rilldata/rill/releases/tag/v0.93.2"
+      ]
+    },
+    {
+      "projectId": "bi-tools/hex",
+      "name": "Hex",
+      "status": "included",
+      "updateIds": [
+        "2026-12-08-hex-december-update"
+      ],
+      "note": "Dec 8 · Available。Hex turns real analytical questions into recurring evaluations",
+      "sources": [
+        "https://learn.hex.tech/changelog/2026-12-08",
+        "https://learn.hex.tech/changelog",
+        "https://learn.hex.tech/docs/hex-4-0/beta-roadmap"
+      ]
+    },
+    {
+      "projectId": "bi-tools/deepnote",
+      "name": "Deepnote",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "Agentic Apps 文章为 11 月 19 日；搜索未核实到本期新发布。",
+      "sources": [
+        "https://deepnote.com/changelog",
+        "https://deepnote.com/changelog/2026-10-30",
+        "https://deepnote.com/blog/apps"
+      ]
+    },
+    {
+      "projectId": "data-agents/datusai",
+      "name": "DatusAI",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "已检查公开博客、release notes 与 GitHub releases；没有核实到窗口内的新版本说明。",
+      "sources": [
+        "https://datus.ai/blog/",
+        "https://datus.ai/blog/semantic-layer-lod-ontology/",
+        "https://docs.datus.ai/dev/release_notes/",
+        "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.6"
+      ]
+    },
+    {
+      "projectId": "data-agents/wrenai",
+      "name": "WrenAI",
+      "status": "included",
+      "updateIds": [
+        "2026-12-07-wrenai-december-update"
+      ],
+      "note": "Dec 7–8 · Maintenance release。WrenAI tightens checks around aggregates and SQL scope",
+      "sources": [
+        "https://github.com/Canner/WrenAI/releases/tag/wren-v0.18.1",
+        "https://docs.getwren.ai/cp/releases/0.66.0",
+        "https://docs.getwren.ai/cp/releases",
+        "https://www.getwren.ai/en/post/wren-ai-cloud-claude-gemini-models"
+      ]
+    },
+    {
+      "projectId": "data-agents/langchain",
+      "name": "LangChain",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "窗口内有 LangChain 1.6.0 等库版本；主稿另以 LangSmith Managed Agents 覆盖该厂商运行时进展。",
+      "sources": [
+        "https://docs.langchain.com/langsmith/changelog",
+        "https://docs.langchain.com/langsmith/self-hosted-changelog",
+        "https://docs.langchain.com/langsmith/fleet/changelog",
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain%3D%3D1.6.0",
+        "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.4"
+      ]
+    },
+    {
+      "projectId": "data-agents/crewai",
+      "name": "CrewAI",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "1.15.48–1.15.51 在本期发布；包含 approval resume 与 SQLite 状态历史等，主稿暂未展开。",
+      "sources": [
+        "https://docs.crewai.com/v1.15.51/en/changelog",
+        "https://docs.crewai.com/v1.15.50/en/changelog",
+        "https://docs.crewai.com/edge/pt-BR/changelog",
+        "https://github.com/crewAIInc/crewAI/releases/tag/1.15.51",
+        "https://github.com/crewAIInc/crewAI/releases/tag/1.15.50"
+      ]
+    },
+    {
+      "projectId": "data-agents/basedash",
+      "name": "Basedash",
+      "status": "included",
+      "updateIds": [
+        "2026-12-08-basedash-december-update"
+      ],
+      "note": "Dec 8 · Available。Basedash extends basic security controls to every plan",
+      "sources": [
+        "https://www.basedash.com/blog/introducing-security-for-every-team",
+        "https://www.basedash.com/changelog/2026-12-04",
+        "https://www.basedash.com/changelog"
+      ]
+    },
+    {
+      "projectId": "data-agents/julius-ai",
+      "name": "Julius AI",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "公开 changelog 搜索结果为空壳；未核实到本期具体日期与变更。",
+      "sources": [
+        "https://julius.ai/changelog",
+        "https://julius.ai/articles/teams-migration-to-business",
+        "https://julius.ai/blog"
+      ]
+    },
+    {
+      "projectId": "data-agents/textql",
+      "name": "TextQL",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "产品记录按 12 月 7–13 日分组，涵盖 Ontology 文件夹权限；该周跨过本期截止日，未核实到各项具体日期，暂不写进正文。",
+      "sources": [
+        "https://docs.textql.com/product/changelog",
+        "https://docs.textql.com/helm-charts/changelog",
+        "https://textql.com/blog"
+      ]
+    },
+    {
+      "projectId": "scheduler/apache-airflow",
+      "name": "Apache Airflow",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "Dec 8 · Commercial-platform update。Astro connects agent steps with durable data pipelines",
+      "sources": [
+        "https://www.astronomer.io/press-releases/driven-by-customer-demand-astronomer-expands-product-investments-supporting-ai-workloads/",
+        "https://airflow.apache.org/docs/apache-airflow/stable/release_notes.html",
+        "https://airflow.apache.org/docs/apache-airflow-providers-common-ai/stable/changelog.html",
+        "https://airflow.apache.org/docs/apache-airflow-providers-microsoft-azure/stable/changelog.html",
+        "https://github.com/apache/airflow/releases/tag/ts-sdk/1.0.0"
+      ]
+    },
+    {
+      "projectId": "scheduler/dagster",
+      "name": "Dagster",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "1.13.32（12 月 4 日）与 1.13.33（12 月 10 日）；SSH host-key 默认校验与 backfill/run 提交性能改进。",
+      "sources": [
+        "https://dagster.io/docs/about/changelog",
+        "https://dagster.io/releases",
+        "https://dagster.io/blog/dagster-snowflake-marketplace",
+        "https://github.com/dagster-io/dagster/releases/tag/1.13.33",
+        "https://github.com/dagster-io/dagster/releases/tag/1.13.32"
+      ]
+    },
+    {
+      "projectId": "scheduler/temporal",
+      "name": "Temporal",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "12 月 1 日 Nexus 迁移工程文章；Server 1.30.10 / 1.31.6 / 1.32.3 在本期发布。",
+      "sources": [
+        "https://temporal.io/changelog",
+        "https://temporal.io/changelog/projects-temporal-cloud-public-preview",
+        "https://temporal.io/blog/how-temporal-cloud-replaced-cross-namespace-activities-with-nexus",
+        "https://github.com/temporalio/temporal/releases/tag/v1.30.10",
+        "https://github.com/temporalio/temporal/releases/tag/v1.32.3"
+      ]
+    },
+    {
+      "projectId": "scheduler/prefect",
+      "name": "Prefect",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "12 月 9 日 Q4 roadmap recap 主要回顾已发布能力与规划；不当作该日新功能全部上线。",
+      "sources": [
+        "https://www.prefect.io/changelog",
+        "https://www.prefect.io/blog/prefect-q4-2026-roadmap-recap",
+        "https://www.prefect.io/docs/v3/release-notes/oss/version-3-9"
+      ]
+    },
+    {
+      "projectId": "graph-database/neo4j",
+      "name": "Neo4j",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "公开 release index 列出 2026.11.0（12 月 10 日）与 5.26.35（12 月 8 日）；需进一步选取具体能力再扩写。",
+      "sources": [
+        "https://neo4j.com/release-notes/",
+        "https://neo4j.com/release-notes/database/neo4j-5-26-35/",
+        "https://neo4j.com/current-neo4j-versions/",
+        "https://github.com/neo4j/neo4j/releases/tag/3.3.0-beta01"
+      ]
+    },
+    {
+      "projectId": "graph-database/tigergraph",
+      "name": "TigerGraph",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "4.2.7 LTS 于 12 月 7 日发布；4.3.0-rc2 为 10 月预览。",
+      "sources": [
+        "https://www.tigergraph.com/docs/tigergraph-server/4.2/release-notes/",
+        "https://www.tigergraph.com/docs/home/index.md",
+        "https://www.tigergraph.com/docs/tigergraph-server/4.3/release-notes/"
+      ]
+    },
+    {
+      "projectId": "graph-database/puppygraph",
+      "name": "PuppyGraph",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "1.22.0（12 月 2 日）修复多标签节点 / 关系的 Cypher 聚合、DISTINCT 与混合类型行为。",
+      "sources": [
+        "https://docs.puppygraph.com/releases/",
+        "https://www.puppygraph.com/blog",
+        "https://docs.puppygraph.com/ai/puppygraph-ai/"
+      ]
+    },
+    {
+      "projectId": "graph-database/nebulagraph",
+      "name": "NebulaGraph",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "Developer Edition 为 11 月 6 日；Enterprise 5.3 的文章为 7 月 6 日。",
+      "sources": [
+        "https://nebula-graph.io/posts/nebulagraph-database-developer-edition-is-now-available-built-for-development-and-testing",
+        "https://nebula-graph.io/posts/nebulagraph-enterprise-v5.3-graph-native-intelligence-for-the-ontology-driven-ai-era",
+        "https://nebula-graph.io/posts",
+        "https://github.com/vesoft-inc/nebula/releases/tag/v3.8.0"
+      ]
+    },
+    {
+      "projectId": "agent-memory/evermind",
+      "name": "EverMind",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "EverOS 公开 changelog 最近为 11 月 20 日；v1 API 退出在 11 月。",
+      "sources": [
+        "https://docs.evermind.ai/changelog/release-notes",
+        "https://docs.evermind.ai/api-reference/v1-sunset",
+        "https://docs.evermind.ai/api-reference/sdk-migration",
+        "https://github.com/EverMind-AI/EverOS/releases/tag/v1.8.0"
+      ]
+    },
+    {
+      "projectId": "agent-memory/memsearch",
+      "name": "memsearch",
+      "status": "included",
+      "updateIds": [
+        "2026-12-07-memsearch-december-update"
+      ],
+      "note": "Dec 7 · Released。memsearch adds Pi support for portable Markdown memory",
+      "sources": [
+        "https://github.com/zilliztech/memsearch/releases/tag/v0.4.28",
+        "https://zilliztech.github.io/memsearch/",
+        "https://zilliztech.github.io/memsearch/troubleshooting/",
+        "https://zilliztech.github.io/memsearch/faq/"
+      ]
+    },
+    {
+      "projectId": "agent-memory/mem0",
+      "name": "Mem0",
+      "status": "included",
+      "updateIds": [
+        "2026-12-04-mem0-december-update"
+      ],
+      "note": "Dec 4 · Hosted-platform behavior change。Mem0 changes how corrected memories appear in search",
+      "sources": [
+        "https://docs.mem0.ai/changelog/platform",
+        "https://docs.mem0.ai/changelog/highlights",
+        "https://docs.mem0.ai/changelog/sdk",
+        "https://github.com/mem0ai/mem0/releases/tag/v2.2.1"
+      ]
+    },
+    {
+      "projectId": "agent-memory/letta",
+      "name": "Letta",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "12 月 9 日公开 BYOK 凭据相关安全事件说明；与新产品能力分开追踪。",
+      "sources": [
+        "https://www.letta.com/blog/",
+        "https://docs.letta.com/reference/changelog",
+        "https://www.letta.com/blog/december-2026-security-incident/",
+        "https://github.com/letta-ai/letta/releases/tag/0.16.8"
+      ]
+    },
+    {
+      "projectId": "agent-memory/graphiti",
+      "name": "Graphiti",
+      "status": "included",
+      "updateIds": [
+        "2026-12-09-graphiti-december-update"
+      ],
+      "note": "Dec 9 · Release candidate。Graphiti prepares for 1.0 with type hierarchies and API changes",
+      "sources": [
+        "https://github.com/getzep/graphiti/releases/tag/v1.0.0rc1",
+        "https://help.getzep.com/graphiti/getting-started/migrating-to-1-0",
+        "https://help.getzep.com/graphiti/getting-started/overview",
+        "https://help.getzep.com/graphiti/getting-started/quick-start"
+      ]
+    },
+    {
+      "projectId": "agent-memory/zep",
+      "name": "Zep",
+      "status": "included",
+      "updateIds": [
+        "2026-12-08-zep-december-update"
+      ],
+      "note": "Dec 8 · Launched。Zep Setup Agent builds and tests a context graph from business data",
+      "sources": [
+        "https://www.getzep.com/blog/context-graph-setup-agent/",
+        "https://www.getzep.com/blog/tag/product/",
+        "https://help.getzep.com/v4/changelog",
+        "https://help.getzep.com/changelog/2026/11/30"
+      ]
+    },
+    {
+      "projectId": "agent-sandbox/e2b",
+      "name": "E2B",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "SSO 发布于 11 月 30 日；Workload Identity 为 11 月 3 日。",
+      "sources": [
+        "https://docs.e2b.dev/changelog",
+        "https://e2b.dev/product-updates",
+        "https://e2b.dev/resources/introducing-sso-for-e2b-workspaces",
+        "https://github.com/e2b-dev/E2B/releases/tag/e2b%402.67.1"
+      ]
+    },
+    {
+      "projectId": "agent-sandbox/modal",
+      "name": "Modal",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "12 月 1 日开放通过 CLI / Python SDK 1.7.0 访问 Audit Logs。",
+      "sources": [
+        "https://modal.com/changelog",
+        "https://modal.com/changelog/audit-logs-cli-and-sdk-access",
+        "https://modal.com/docs/sdk/py/releases.md"
+      ]
+    },
+    {
+      "projectId": "agent-observability/langfuse",
+      "name": "Langfuse",
+      "status": "included",
+      "updateIds": [
+        "2026-12-10-langfuse-december-update"
+      ],
+      "note": "Dec 10 · Beta。Langfuse makes trace-evaluation rules manageable through API and MCP",
+      "sources": [
+        "https://langfuse.com/changelog/2026-12-10-trace-evaluations-api-mcp",
+        "https://langfuse.com/changelog/2026-12-09-dashboard-widgets-and-agents",
+        "https://langfuse.com/changelog",
+        "https://github.com/langfuse/langfuse/releases/tag/v4.97.0",
+        "https://github.com/langfuse/langfuse/releases/tag/v4.96.0"
+      ]
+    },
+    {
+      "projectId": "agent-observability/arize-phoenix",
+      "name": "Arize Phoenix",
+      "status": "included",
+      "updateIds": [
+        "2026-12-08-arize-phoenix-december-update"
+      ],
+      "note": "Dec 8 · Released。Phoenix expands multi-criteria evaluation and developer workflows",
+      "sources": [
+        "https://arize.com/docs/phoenix/release-notes/12-2026/12-08-2026-multi-criteria-classification-evaluators",
+        "https://arize.com/docs/phoenix/release-notes",
+        "https://arize.com/docs/phoenix/release-notes/2026",
+        "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-client-v4.0.0",
+        "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v22.3.0"
+      ]
+    },
+    {
+      "projectId": "agent-observability/braintrust",
+      "name": "Braintrust",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "12 月分组列出 PII redaction / Protected fields、Loop in Slack 等 Public Preview，但没有各条具体日期，暂不写进正文。",
+      "sources": [
+        "https://docs.braintrust.dev/changelog",
+        "https://docs.braintrust.dev/data-plane-changelog",
+        "https://www.braintrust.dev/blog/pii-redaction-and-protected-fields"
+      ]
+    },
+    {
+      "projectId": "agent-observability/ragas",
+      "name": "Ragas",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "发现 0.4 迁移文档，但不能据文档页面判断其在本期发布。",
+      "sources": [
+        "https://docs.ragas.io/en/stable/howtos/migrations/migrate_from_v03_to_v04/",
+        "https://newsletter.ragas.io/",
+        "https://blog.ragas.io/"
+      ]
+    },
+    {
+      "projectId": "agent-observability/langsmith",
+      "name": "LangSmith",
+      "status": "included",
+      "updateIds": [
+        "2026-12-09-langsmith-december-update"
+      ],
+      "note": "Dec 9 · Announced。LangSmith Managed Agents packages persistent agent infrastructure",
+      "sources": [
+        "https://www.langchain.com/blog/langsmith-managed-agents",
+        "https://docs.langchain.com/langsmith/changelog",
+        "https://docs.langchain.com/langsmith/self-hosted-changelog",
+        "https://docs.langchain.com/langsmith/fleet/changelog"
+      ]
+    },
+    {
+      "projectId": "data-platforms/snowflake",
+      "name": "Snowflake",
+      "status": "included",
+      "updateIds": [
+        "2026-12-11-snowflake-composable-semantic-views",
+        "2026-12-09-snowflake-cortex-sense"
+      ],
+      "note": "Dec 9 & 11 · Public Preview / Preview。Snowflake expands semantic reuse and agent context",
+      "sources": [
+        "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-11-semantic-views-composability-preview",
+        "https://docs.snowflake.com/en/release-notes/2026/other/2026-12-09-cortex-sense-preview",
+        "https://docs.snowflake.com/en/release-notes/new-features",
+        "https://docs.snowflake.com/en/release-notes/all-release-notes"
+      ]
+    },
+    {
+      "projectId": "data-platforms/databricks",
+      "name": "Databricks",
+      "status": "included",
+      "updateIds": [
+        "2026-12-03-databricks-composable-metrics",
+        "2026-12-10-databricks-genie-industries"
+      ],
+      "note": "Dec 3 & 10 · Beta / GA。Databricks makes governed metrics composable at query time",
+      "sources": [
+        "https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents",
+        "https://docs.databricks.com/aws/en/release-notes/product/2026/december",
+        "https://docs.databricks.com/aws/en/release-notes/product/",
+        "https://docs.databricks.com/aws/en/release-notes/"
+      ]
+    },
+    {
+      "projectId": "data-platforms/motherduck",
+      "name": "MotherDuck",
+      "status": "included",
+      "updateIds": [
+        "2026-12-10-motherduck-december-update"
+      ],
+      "note": "Dec 3 & 10 · Released。MotherDuck adds DuckDB 2.0 storage capabilities and shared agent context",
+      "sources": [
+        "https://motherduck.com/docs/about-motherduck/release-notes/",
+        "https://community.motherduck.com/x/announcements/msg_UmGftK2S5eKT/motherduck-release-duckdb-20-support-idp-role-sync",
+        "https://motherduck.com/blog/even-faster-ducks-duckdb-2-0-on-motherduck/"
+      ]
+    },
+    {
+      "projectId": "ontology/nvidia-auto-ontology",
+      "name": "NVIDIA Auto Ontology",
+      "status": "included",
+      "updateIds": [
+        "2026-12-09-nvidia-auto-ontology-december-update"
+      ],
+      "note": "Dec 9 · Released。NVIDIA Auto Ontology 1.4 connects conversations, data and answer checks",
+      "sources": [
+        "https://github.com/NVIDIA/auto-ontology/releases/tag/v1.4.0",
+        "https://github.com/NVIDIA/auto-ontology/releases",
+        "https://catalog.ngc.nvidia.com/orgs/nvidia/-/helm-charts/auto-ontology/1.4.0/version-history"
+      ]
+    },
+    {
+      "projectId": "vector-databases/qdrant",
+      "name": "Qdrant",
+      "status": "included",
+      "updateIds": [
+        "2026-12-01-qdrant-1-20-3",
+        "2026-12-02-qdrant-sparse-query-cutting"
+      ],
+      "note": "Dec 1–2 · Released。Qdrant improves sparse retrieval and addresses data-integrity issues",
+      "sources": [
+        "https://qdrant.tech/changelog/",
+        "https://qdrant.tech/articles/sparse-query-cutting/",
+        "https://qdrant.tech/documentation/private-cloud/changelog/"
+      ]
+    },
+    {
+      "projectId": "vector-databases/pgvector",
+      "name": "pgvector",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "官方 changelog / GitHub releases 未核实到窗口内新版本；不把单个 workflow 或 commit 当正式发布。",
+      "sources": [
+        "https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md",
+        "https://github.com/pgvector/pgvector/actions",
+        "https://github.com/pgvector/pgvector/commit/f5d139b2052503770cbf7afd2d49a8947a9cfb2b"
+      ]
+    },
+    {
+      "projectId": "vector-databases/pinecone",
+      "name": "Pinecone",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "12 月 4 日 pg_pinecone 示例；12 月 8 日 Render、12 月 10 日 Dokploy / CapRover 部署模板。厂商性能比较不能推广为普遍结论。",
+      "sources": [
+        "https://docs.pinecone.io/release-notes/2026",
+        "https://www.pinecone.io/blog/pg-pinecone-dokploy-caprover/",
+        "https://www.pinecone.io/blog/pg-pinecone-render/"
+      ]
+    },
+    {
+      "projectId": "vector-databases/weaviate",
+      "name": "Weaviate",
+      "status": "included",
+      "updateIds": [
+        "2026-12-10-weaviate-december-update"
+      ],
+      "note": "Dec 10 · Integration walkthrough。Weaviate explores decision models as rerankers",
+      "sources": [
+        "https://weaviate.io/blog/decision-models-as-rerankers-in-weaviate",
+        "https://docs.weaviate.io/weaviate/release-notes",
+        "https://newsletter.weaviate.io/p/in-place-embedding-migrations-agent-ready-docs-and-a-dec-8-webinar"
+      ]
+    },
+    {
+      "projectId": "agent-frameworks/langgraph",
+      "name": "LangGraph",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "1.3.2 于 12 月 10 日发布；TranscriptChannel、subgraph resume 等变更。",
+      "sources": [
+        "https://docs.langchain.com/langsmith/agent-server-changelog",
+        "https://docs.langchain.com/langsmith/changelog",
+        "https://docs.langchain.com/langsmith/self-hosted-changelog"
+      ]
+    },
+    {
+      "projectId": "agent-frameworks/pydanticai",
+      "name": "PydanticAI",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "2.80.0（12 月 8–9 日）修复 Browser egress-policy 绕过问题；2.79.0 含文件读取大小控制。",
+      "sources": [
+        "https://github.com/pydantic/pydantic-ai/releases/tag/v2.80.0",
+        "https://github.com/pydantic/pydantic-ai/releases",
+        "https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0"
+      ]
+    },
+    {
+      "projectId": "tool-integrations/composio",
+      "name": "Composio",
+      "status": "not-selected",
+      "updateIds": [],
+      "note": "12 月 8 日 SDK 更新加入 Convex 组件与工具调用 continuation；release request 的发布状态需与实际 SDK 包核对。",
+      "sources": [
+        "https://docs.composio.dev/llms.mdx/docs/changelog/2026/12/08",
+        "https://docs.composio.dev/llms.mdx/docs/changelog",
+        "https://docs.composio.dev/llms.mdx/docs/changelog/2026/12/01"
+      ]
+    },
+    {
+      "projectId": "tool-integrations/arcade",
+      "name": "Arcade",
+      "status": "included",
+      "updateIds": [
+        "2026-12-03-arcade-december-update"
+      ],
+      "note": "Dec 3 · Toolkit released。Arcade expands agents from finding files to working inside them",
+      "sources": [
+        "https://www.arcade.dev/blog/onedrive-toolkit/",
+        "https://releases.arcade.dev/releases/1.13.1/",
+        "https://releases.arcade.dev/releases/1.13.0/"
+      ]
+    }
+  ]
+}

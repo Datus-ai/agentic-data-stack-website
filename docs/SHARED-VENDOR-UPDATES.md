@@ -30,6 +30,7 @@ Chinese frontmatter supplies `title` and `summary`; the remaining canonical meta
 
 ## Editorial rules
 
+- Keep announcement headlines as plain text. Attach official announcement links to informative product or capability phrases inside the body, rather than linking the headline or appending a generic source-link paragraph. Figure captions retain the product credit; full-size figure links open the local original.
 - Set `date` to the development's documented announcement/publication date, not the digest's website publication date. When that date is genuinely unknown, omit it. The UI then explicitly labels the digest inclusion date; it does not invent a release date.
 - Choose an accurate `kind`: `product-announcement`, `product-release`, `product-update`, `framework-update`, `platform-announcement`, `research`, `demonstration`, `open-source-update` or `architecture`. A demonstration or architectural account should retain that distinction.
 - Organizations identify the vendor, foundation or open-source project. They are not automatic tool-page matches. `projectIds` explicitly names existing `category-slug/tool-slug` pairs. Unknown IDs fail validation. Use an empty array when the subject has no corresponding tool page.

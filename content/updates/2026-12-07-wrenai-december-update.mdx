@@ -1,0 +1,15 @@
+---
+title: "WrenAI tightens checks around aggregates and SQL scope"
+summary: "WrenAI 0.18.1 includes a fix to flag aggregates multiplied by CTEs and derived tables, alongside ClickHouse scope and column-validation fixes."
+date: "2026-12-07"
+kind: "open-source-update"
+organizations: [{"id": "wrenai", "name": "WrenAI"}]
+projectIds: ["data-agents/wrenai"]
+stackBlocks: ["data-analytic-agents", "quality-testing"]
+categorySlug: "data-agents"
+sourceUrl: "https://github.com/Canner/WrenAI/releases/tag/wren-v0.18.1"
+digestSlug: "data-agent-ontology-memory-evaluation-digest-december-2026-part-1"
+draft: false
+---
+
+[WrenAI 0.18.1](https://github.com/Canner/WrenAI/releases/tag/wren-v0.18.1) includes a fix to flag aggregates multiplied by CTEs and derived tables, alongside ClickHouse scope and column-validation fixes. This is a smaller release, but a relevant one for data agents: a query that executes successfully can still produce a misleading business answer when joins or intermediate results multiply contributions.
