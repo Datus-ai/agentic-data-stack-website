@@ -68,3 +68,12 @@ The ten English recap figures correspond to physical pages 5, 6, 22, 42, 74, 81,
 Only Chinese text is localized. Editable PDF pages retain their vector objects, background images, embedded architecture diagrams, logos, code and numbers; English text occupies the original positions with type scaled to fit. On the rasterized MirrorShip page, translations cover defined text regions while the SQL, table-pruning graph, connectors and logos stay intact. For the NebulaGraph computation slide, Chinese UI text is translated within the three original screenshot images; screenshot placement, result rows, code, parameter values and the remaining pixels are preserved. Original screenshot occlusion remains.
 
 The line-by-line translation manifests and reproducible authoring utility are `scripts/assets/recap-slide-translations.json`, `scripts/assets/recap-raster-translations.json` and `scripts/translate-recap-slides.py`. It requires PyMuPDF, the installed Arial fonts and the website's existing Sharp dependency. Normal site builds consume the checked-in WebP files and do not need the authoring dependencies. Generated-redrawing trials were rejected; none are used on the website.
+
+## December 2026 biweekly digest (December 11, 2026)
+
+Four original, unmodified PNG product figures are stored in `public/images/blog/biweekly-digest/`. Both article languages use the original English product interfaces with localized alt text and captions. Full-size links open the local originals; announcement links are attached to relevant words in body prose. Exact upstream image URLs, dimensions and SHA-256 values are recorded in `content/digest-image-sources.json`.
+
+- `2026-12-databricks-composable-metrics.png`: Databricks — https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents
+- `2026-12-cube-certified-content.png`: Cube — https://cube.dev/changelog/2026-12-04-changelog-certification-and-governance
+- `2026-12-hex-evals.png`: Hex — https://learn.hex.tech/changelog/2026-12-08
+- `2026-12-llamaparse-evaluate.png`: LlamaParse — https://www.llamaindex.ai/blog/introducing-evaluate-run-your-own-document-ai-evals

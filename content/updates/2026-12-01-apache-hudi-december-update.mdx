@@ -1,0 +1,15 @@
+---
+title: "Hudi demonstrates direct writes to Iceberg V3 tables"
+summary: "Hudi published a detailed walkthrough of its Pluggable Table Format approach on AWS."
+date: "2026-12-01"
+kind: "demonstration"
+organizations: [{"id": "apache-hudi", "name": "Apache Hudi"}]
+projectIds: ["lake-format/apache-hudi"]
+stackBlocks: ["data-lake"]
+categorySlug: "lake-format"
+sourceUrl: "https://hudi.apache.org/blog/2026/12/01/hudi-pluggable-table-format-iceberg-v3-on-aws/"
+digestSlug: "data-agent-ontology-memory-evaluation-digest-december-2026-part-1"
+draft: false
+---
+
+Hudi published a detailed walkthrough of its [Pluggable Table Format approach on AWS](https://hudi.apache.org/blog/2026/12/01/hudi-pluggable-table-format-iceberg-v3-on-aws/). An Apache XTable plugin writes Iceberg metadata as part of each Hudi commit, allowing Hudi’s storage engine to write standard Iceberg tables directly. This is distinct from converting metadata after the write. The interoperability question is practical: can different query engines consume one governed copy of data?

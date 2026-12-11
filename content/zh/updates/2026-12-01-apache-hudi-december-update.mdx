@@ -1,0 +1,6 @@
+---
+title: "Hudi：演示直接写入 Iceberg V3 表"
+summary: "Hudi 发布了在 AWS 上使用可插拔表格式的技术演示。"
+---
+
+Hudi 发布了在 AWS 上使用[可插拔表格式的技术演示](https://hudi.apache.org/blog/2026/12/01/hudi-pluggable-table-format-iceberg-v3-on-aws/)。Apache XTable 插件在每次 Hudi 提交时写入 Iceberg 元数据，让 Hudi 存储引擎直接写出标准 Iceberg 表，与写入后再转换元数据的方式不同。这回应了一个实际互操作问题：不同查询引擎能否消费同一份受治理的数据？
