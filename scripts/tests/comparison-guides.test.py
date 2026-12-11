@@ -21,7 +21,7 @@ class ComparisonGuides(unittest.TestCase):
         selection = json.loads((ROOT / 'content/comparison-pages.json').read_text())
         curated = {'-vs-'.join(sorted(pair['tools'])) for pair in selection['pairs']}
         guides = load_guides(curated)
-        self.assertEqual(set(guides), {'langchain-vs-langgraph', 'langfuse-vs-langsmith', 'clickhouse-vs-duckdb', 'databricks-vs-snowflake', 'apache-airflow-vs-dagster'})
+        self.assertEqual(set(guides), {'langchain-vs-langgraph', 'langfuse-vs-langsmith', 'clickhouse-vs-duckdb', 'databricks-vs-snowflake', 'apache-airflow-vs-dagster', 'apache-superset-vs-metabase'})
         for slug, guide in guides.items():
             for locale in ('en', 'zh'):
                 with self.subTest(slug=slug, locale=locale):
@@ -78,6 +78,26 @@ class ComparisonGuides(unittest.TestCase):
             source_section = root.find(pred=lambda n: n.attrs.get('id') == 'comparison-sources')
             self.assertTrue(any(a.attrs.get('href') == 'https://github.com/astronomer/agents/tree/main/astro-airflow-mcp' for a in source_section.find_all('a')))
             self.assertTrue(any(a.attrs.get('href') == 'https://airflow.apache.org/docs/apache-airflow/stable/tutorial/hitl.html' for a in source_section.find_all('a')))
+
+    def test_bi_guide_keeps_each_tools_identity_and_sql_boundaries_in_its_own_column(self):
+        for prefix in ('', 'zh/'):
+            root = parse_output(ROOT / 'out' / (prefix + 'compare-tools/apache-superset-vs-metabase.html'))
+            article = root.find('article', cls='comparison-guide')
+            rows = article.find(cls='comparison-guide-matrix').find_all('tr')[1:]
+            self.assertEqual(len(rows), 8)
+            headers = article.find(cls='comparison-guide-matrix').find_all('th')[:3]
+            self.assertEqual([cell.t() for cell in headers[1:]], ['Apache Superset', 'Metabase'])
+            sql_cells = rows[3].find_all('td')
+            self.assertIn('RLS_IN_SQLLAB', sql_cells[0].t())
+            self.assertNotIn('RLS_IN_SQLLAB', sql_cells[1].t())
+            agent_cells = rows[4].find_all('td')
+            self.assertIn('MCP_RBAC_ENABLED', agent_cells[0].t())
+            self.assertIn('/api/metabase-mcp', agent_cells[1].t())
+            self.assertIn('OAuth', agent_cells[1].t())
+            workflow = article.find('figure', cls='comparison-flow')
+            self.assertIn('2026-11-16', workflow.t())
+            self.assertIn('2026-11-23', workflow.t())
+            self.assertEqual(len(article.find(cls='comparison-guide-faq').find_all('details')), 10)
 
     def test_non_editorial_comparisons_remain_directory_references(self):
         for prefix in ('', 'zh/'):
