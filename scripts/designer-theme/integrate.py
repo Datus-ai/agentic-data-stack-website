@@ -20,9 +20,14 @@ try:
     build.build()
     (output/'assets/local-overrides.css').write_text(overrides)
     (output/'assets/local-overrides.js').write_text('// Community and architecture use the designer interaction in site.js.\n')
+
     add_static_routes(output)
     add_comparison_pages(output)
 except Exception:
     if output.exists():shutil.rmtree(output)
     shutil.copytree(source,output)
     raise
+
+# Keep final HTML available for regeneration if coverage fails.
+import subprocess, sys
+subprocess.run([sys.executable, str(ROOT/'scripts/source-han-font.py'), '--check'], check=True)
