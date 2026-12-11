@@ -1,5 +1,7 @@
 # Agentic Data Stack Website
 
+Before UI work, read [AGENTS.md](AGENTS.md) and the current [website design standards](docs/DESIGN-STANDARDS.md). They describe the production designer baseline; historical prototype styling is not the reference for new pages.
+
 Community-driven content platform exploring how modern data stacks evolve to serve AI agents. Targeting data engineers and data team leaders.
 
 **Live site**: https://agenticdatastack.org
@@ -100,7 +102,7 @@ Sources for finding real skills: `github.com/dbt-labs/dbt-agent-skills`, `github
 - **Content loading**: `lib/*.ts` files read from `content/` using `fs` + `gray-matter`. Follow `lib/resources.ts` pattern for new content types.
 - **Static generation**: All pages use `generateStaticParams()` for static export. No runtime server.
 - **SEO**: Each page has `generateMetadata()`. Structured data (JSON-LD) for blog posts (`BlogPosting`) and tools (`SoftwareApplication`). Global OG/Twitter metadata in `app/layout.tsx`.
-- **Dark theme**: CSS variables in `globals.css` — `--background: #030712`, `--accent: #7c3aed` (violet). Gradient accents: violet-to-blue.
+- **Visual design**: Use the supplied designer theme and shared ink/paper/signal/tint tokens in `scripts/designer-theme/assets/site.css`, with the integrated overrides documented in [the design standards](docs/DESIGN-STANDARDS.md). Validate the final designer export.
 - **Markdown format detection**: Blog/newsletter track file extension (`.md` vs `.mdx`) via `format` field. Pass to `MDXRemote` options to avoid JSX parsing errors in plain markdown.
 
 ## Adding Content

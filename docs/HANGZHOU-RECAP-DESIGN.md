@@ -1,5 +1,7 @@
 # Hangzhou archive design baseline
 
+Page-specific application of the [website design standards](DESIGN-STANDARDS.md). Read the shared standards first; the event hero and ticket are archive-page conventions.
+
 The event detail and recap routes reuse the same archived-event content and the original designer ink hero, skyline/timeline and ticket. The completed-event ticket points to resource requests. The group photograph remains in the article; recording, article figures, agenda and speaker links are retained.
 
 - Keep Agentic Data Stack together in the heading; use stepped 56/44/36px hero sizes and the existing 28px token for main-page secondary headings.

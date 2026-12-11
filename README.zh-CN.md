@@ -43,6 +43,8 @@ Agentic Data Stack 指面向 AI Agent 设计和演进的数据技术栈，使 Ag
 
 ## 参与网站开发
 
+新建或修改页面前，请先阅读 [Agent 指引](AGENTS.md)和[网站设计规范](docs/DESIGN-STANDARDS.md)。
+
 本仓库保存社区网站的源文件，使用 Next.js 静态导出，再应用设计师提供的主题。需要 Node.js、npm，以及 Python 3.9 或以上版本的标准库。
 
 ```sh
