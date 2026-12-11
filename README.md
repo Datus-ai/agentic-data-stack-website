@@ -43,6 +43,8 @@ Prefer a feed reader? Subscribe to [all English Insights](https://agenticdatasta
 
 ## Work on the website
 
+Before changing UI, read [the agent guide](AGENTS.md) and [website design standards](docs/DESIGN-STANDARDS.md).
+
 This repository contains the community website. It uses Next.js with a static export and a supplied designer theme. You need Node.js and npm, plus Python 3.9 or later with its standard library.
 
 ```sh
