@@ -282,7 +282,7 @@ def ticket(loc):
     return f'''<aside class="ticket" aria-label="{'活动信息' if zh else 'Event pass'}">
   <div class="ticket-top">{G.logo_mark('ticket-mark', 24)}</div>
   <p class="ticket-city">{'杭州' if zh else 'Hangzhou'}</p>
-  <p class="ticket-date">2026.11.28 <span>{EVENT['weekday_en'].upper()}</span></p>
+  <p class="ticket-date">{EVENT['date_zh'] if zh else EVENT['date_en']} <span>{EVENT['weekday_zh'] if zh else EVENT['weekday_en']}</span></p>
   <dl class="ticket-facts">{''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in rows)}</dl>
   <div class="ticket-stub"><a class="button button-signal" href="{('/zh' if zh else '') + '/resources/events/hangzhou/2026' if ended else '#register'}">{('获取活动资料' if zh else 'Get event resources') if ended else ('报名参加活动' if zh else 'Register to attend')}<span class="arr" aria-hidden="true">↓</span></a></div>
 </aside>'''
@@ -356,7 +356,7 @@ def transform(main, rel):
     if kind == 'home':
         hv = main.find('div', 'hero-visual')
         if hv: dom.set_inner(hv, G.hero_diagram(loc))
-    if kind == 'event' and main.find('dl', 'event-facts') is not None:
+    if (kind == 'event' and main.find('dl', 'event-facts') is not None) or main.find('section', 'event-recap-hero') is not None:
         hero = main.find('section', 'page-hero')
         wrap = Node('div', {'class': 'event-hero-main'}); wrap.children = hero.children
         for c in wrap.children:
@@ -366,15 +366,16 @@ def transform(main, rel):
         outer = Node('div', {'class': 'event-hero', 'data-theme': 'ink'}, main); hero.parent = outer
         outer.children = [hero, Raw(f'<div class="event-hero-art">{skyline()}</div>')]
         main.children[i] = outer
-        for div in main.find('dl', 'event-facts').kids('div'):
+        facts = main.find('dl', 'event-facts')
+        for div in facts.kids('div') if facts is not None else []:
             dt, dd = div.find('dt'), div.find('dd'); k = dt.t()
             if k in ('地点', 'Location'): dd.children = [EVENT['venue_zh'] if zh else EVENT['venue_en']]
             if k in ('日期', 'Date'): dd.children = [f"{EVENT['date_zh']}（{EVENT['weekday_zh']}）" if zh else f"{EVENT['date_en']} ({EVENT['weekday_en']})"]
             if k in ICONS: dt.children.insert(0, Raw(G.icon(ICONS[k], 20)))
         ap = main.find('aside', 'agenda-panel')
-        for n in ap.find_all('div', 'agenda-item'): dom.remove(n)
-        for n in [c for c in ap.kids('p') if c.has('muted-copy')]: dom.remove(n)
-        ap.children.append(Raw(agenda_html(loc)))
+        for n in ap.find_all('div', 'agenda-item') if ap is not None else []: dom.remove(n)
+        for n in [c for c in ap.kids('p') if c.has('muted-copy')] if ap is not None else []: dom.remove(n)
+        if ap is not None: ap.children.append(Raw(agenda_html(loc)))
         btn = wrap.find('a', 'button')
         main.children.append(Raw(f'<a class="sticky-cta" href="{('/zh' if zh else '') + '/resources/events/hangzhou/2026' if _event_ended() else '#register'}">{E(("获取活动资料" if zh else "Get event resources") if _event_ended() else btn.t().rstrip(" ↓"))}<span class="arr" aria-hidden="true">↓</span></a>'))
     archive = main.find('section', 'event-archive-agenda')
