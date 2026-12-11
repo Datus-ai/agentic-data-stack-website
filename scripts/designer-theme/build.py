@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, '..', '..', '.designer-source')
 OUT = os.path.join(HERE, '..', '..', 'out')
 NEWSLETTER = json.load(open(os.path.join(HERE, '..', '..', 'content', 'newsletter-settings.json'), encoding='utf-8'))
+SPEAKERS = {speaker['slug']: speaker for speaker in json.load(open(os.path.join(HERE, '..', '..', 'content', 'speakers.json'), encoding='utf-8'))}
 BUTTONDOWN_USERNAME = NEWSLETTER['buttondownUsername']
 SEMANTIC_EXAMPLE_VERSION = sha256(b''.join(open(os.path.join(HERE, '..', '..', 'public', f), 'rb').read() for f in ('semantic-layer-example.mjs', 'semantic-layer-example-model.mjs'))).hexdigest()[:12]
 ONTOLOGY_EXAMPLE_VERSION = sha256(b''.join(open(os.path.join(HERE, '..', '..', 'public', f), 'rb').read() for f in ('ontology-example.mjs', 'ontology-example-data.json'))).hexdigest()[:12]
@@ -294,7 +295,9 @@ def agenda_html(loc):
             out.append(f'<li class="agenda-item is-break"><time>{a["time"]}</time><div class="agenda-body"><h3>{E(title)}</h3><p>{E(a["note_zh"] if zh else a["note_en"])}</p></div></li>'); continue
         name = a['speaker_zh'] if zh else a['speaker_en']; role = a['role_zh'] if zh else a['role_en']
         initial = a['speaker_zh'][0] if zh else ''.join(w[0] for w in a['speaker_en'].split())[:2]
-        av = f'<img class="avatar avatar-photo" src="/images/speakers/{a["photo"]}.png" alt="" width="56" height="56" loading="lazy" decoding="async"/>' if a.get('photo') else f'<span class="avatar" aria-hidden="true">{E(initial)}</span>'
+        speaker = SPEAKERS.get(a.get('speakerId'), {})
+        portrait = speaker.get('photo') or (f'/images/speakers/{a["photo"]}.png' if a.get('photo') else None)
+        av = f'<img class="avatar avatar-photo" src="{E(portrait)}" alt="" width="56" height="56" loading="lazy" decoding="async"/>' if portrait else f'<span class="avatar" aria-hidden="true">{E(initial)}</span>'
         linked_name = f'<a href="{('/zh' if zh else '')}/speakers/{E(a["speakerId"])}">{E(name)}</a>' if a.get('speakerId') else E(name)
         sp = f'<p class="agenda-speaker">{av}<span><strong>{linked_name}</strong>{("<span>" + E(role) + "</span>") if role else ""}</span></p>'
         det = ''

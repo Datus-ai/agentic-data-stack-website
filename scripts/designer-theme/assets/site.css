@@ -987,3 +987,6 @@ ul.guidelines li::before{content:"";top:29px;width:10px;height:2px;background:va
  .recap-intro{gap:32px}
  .recap-longform{margin-top:32px}
 }
+
+/* Use the supplied portrait from its top edge in every circular speaker frame. */
+.speaker-profile img[src="/images/speakers/ran-panfeng.webp"],.speaker-page-intro>img[src="/images/speakers/ran-panfeng.webp"],.avatar-photo[src="/images/speakers/ran-panfeng.webp"]{object-position:center top}
