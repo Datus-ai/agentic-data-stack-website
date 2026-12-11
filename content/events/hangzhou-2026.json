@@ -578,7 +578,7 @@
             "figures": [
               {
                 "afterParagraph": 1,
-                "src": "/images/events/hangzhou-2026/recap/snowflake-context.webp",
+                "src": "/images/events/hangzhou-2026/recap/snowflake-context-en.webp",
                 "caption": {
                   "zh": "Snowflake Business Ontology：业务含义与计算分工",
                   "en": "Snowflake Business Ontology: business meaning and calculation responsibilities"
@@ -589,7 +589,7 @@
               },
               {
                 "afterParagraph": 1,
-                "src": "/images/events/hangzhou-2026/recap/databricks-genie-ontology.webp",
+                "src": "/images/events/hangzhou-2026/recap/databricks-genie-ontology-en.webp",
                 "caption": {
                   "zh": "Databricks Genie Ontology：Agent 构建，人来治理",
                   "en": "Databricks Genie Ontology: agents build knowledge, humans govern it"
@@ -610,7 +610,7 @@
             "figures": [
               {
                 "afterParagraph": 2,
-                "src": "/images/events/hangzhou-2026/recap/semantic-view-pruning.webp",
+                "src": "/images/events/hangzhou-2026/recap/semantic-view-pruning-en.webp",
                 "caption": {
                   "zh": "MirrorShip Semantic View Table Pruning",
                   "en": "MirrorShip Semantic View: table pruning"
@@ -633,7 +633,7 @@
             "figures": [
               {
                 "afterParagraph": 1,
-                "src": "/images/events/hangzhou-2026/recap/ontology-derived-concept.webp",
+                "src": "/images/events/hangzhou-2026/recap/ontology-derived-concept-en.webp",
                 "caption": {
                   "zh": "Apache Ossie Ontology 派生概念示例",
                   "en": "Apache Ossie Ontology: a derived concept"
@@ -654,7 +654,7 @@
             "figures": [
               {
                 "afterParagraph": 0,
-                "src": "/images/events/hangzhou-2026/recap/ontoreason.webp",
+                "src": "/images/events/hangzhou-2026/recap/ontoreason-en.webp",
                 "caption": {
                   "zh": "OntoReason 推理层与图数据库的分工",
                   "en": "The division of responsibilities between OntoReason and the graph database"
@@ -665,7 +665,7 @@
               },
               {
                 "afterParagraph": 1,
-                "src": "/images/events/hangzhou-2026/recap/graph-computation.webp",
+                "src": "/images/events/hangzhou-2026/recap/graph-computation-en.webp",
                 "caption": {
                   "zh": "NebulaGraph 本体计算实践",
                   "en": "NebulaGraph ontology computation in practice"
@@ -685,7 +685,7 @@
             "figures": [
               {
                 "afterParagraph": 0,
-                "src": "/images/events/hangzhou-2026/recap/occupation-definitions.webp",
+                "src": "/images/events/hangzhou-2026/recap/occupation-definitions-en.webp",
                 "caption": {
                   "zh": "同一个职业字段的六种业务解释",
                   "en": "Six business interpretations of the same occupation field"
@@ -706,7 +706,7 @@
             "figures": [
               {
                 "afterParagraph": 0,
-                "src": "/images/events/hangzhou-2026/recap/agent-memory-paths.webp",
+                "src": "/images/guides/agent-memory/agent-memory-paths-en.webp",
                 "caption": {
                   "zh": "Agent Memory 的在线召回与离线整理",
                   "en": "Agent memory: online recall and offline consolidation"
@@ -717,7 +717,7 @@
               },
               {
                 "afterParagraph": 1,
-                "src": "/images/events/hangzhou-2026/recap/memsearch.webp",
+                "src": "/images/guides/agent-memory/memsearch-en.webp",
                 "caption": {
                   "zh": "memsearch 跨 Agent 的长期记忆",
                   "en": "memsearch: long-term memory across agents"
@@ -741,7 +741,7 @@
             "figures": [
               {
                 "afterParagraph": 1,
-                "src": "/images/events/hangzhou-2026/recap/ossie-ontology.webp",
+                "src": "/images/events/hangzhou-2026/recap/ossie-ontology-en.webp",
                 "caption": {
                   "zh": "Apache Ossie Ontology：Mapping、Rules、Relation",
                   "en": "Apache Ossie Ontology: Mapping, Rules and Relation"

@@ -1,0 +1,722 @@
+[
+  {
+    "page": 5,
+    "name": "snowflake-context",
+    "lines": [
+      {
+        "original": "Snowflake：业务含义与计算分工",
+        "english": "Snowflake: business meaning and calculation responsibilities",
+        "maxWidth": 863.9830017089844,
+        "bold": true
+      },
+      {
+        "original": "Cortex Sense 发现上下文，Business Ontology 确认含义，Semantic Views 执行计算",
+        "english": "Cortex Sense discovers context, Business Ontology confirms meaning, Semantic Views computes metrics",
+        "maxWidth": 863.9830017089844,
+        "bold": false
+      },
+      {
+        "original": "Cortex Sense：发现上下文",
+        "english": "Cortex Sense: discover context",
+        "maxWidth": 380.739990234375,
+        "bold": true
+      },
+      {
+        "original": "从Schema、历史查询、看板与转换逻辑中",
+        "english": "Infer concepts and relationships from schemas, past queries,",
+        "maxWidth": 380.739990234375,
+        "bold": false
+      },
+      {
+        "original": "推断概念与关系，为本体提供候选知识。",
+        "english": "dashboards and transformation logic as ontology candidates.",
+        "maxWidth": 380.739990234375,
+        "bold": false
+      },
+      {
+        "original": "Business Ontology：确认业务含义",
+        "english": "Business Ontology: confirm business meaning",
+        "maxWidth": 380.739990234375,
+        "bold": true
+      },
+      {
+        "original": "概念、类型化关系与业务域明确含义。",
+        "english": "Concepts, typed relationships and domains define meaning.",
+        "maxWidth": 380.739990234375,
+        "bold": false
+      },
+      {
+        "original": "归属、审批和版本记录使定义可治理。",
+        "english": "Ownership, approval and version history govern definitions.",
+        "maxWidth": 380.739990234375,
+        "bold": false
+      },
+      {
+        "original": "Semantic Views：执行指标计算",
+        "english": "Semantic Views: compute metrics",
+        "maxWidth": 380.739990234375,
+        "bold": true
+      },
+      {
+        "original": "承载关联、维度和指标的计算口径。",
+        "english": "Define calculations for joins, dimensions and metrics.",
+        "maxWidth": 380.739990234375,
+        "bold": false
+      },
+      {
+        "original": "本体通过Representation 引用实现资产。",
+        "english": "The ontology references implementation assets via Representation.",
+        "maxWidth": 380.739990234375,
+        "bold": false
+      },
+      {
+        "original": "Apache Ossie：开放语义交换",
+        "english": "Apache Ossie: open semantic exchange",
+        "maxWidth": 380.739990234375,
+        "bold": true
+      },
+      {
+        "original": "通过开放YAML 规范导入、导出Semantic Views。",
+        "english": "Import and export Semantic Views through an open YAML specification.",
+        "maxWidth": 380.739990234375,
+        "bold": false
+      },
+      {
+        "original": "相关接口处于Preview，支持语义模型复用。",
+        "english": "The interfaces are in Preview and support semantic model reuse.",
+        "maxWidth": 380.739990234375,
+        "bold": false
+      }
+    ]
+  },
+  {
+    "page": 6,
+    "name": "databricks-genie-ontology",
+    "lines": [
+      {
+        "original": "Databricks：Agent 构建，人来治理",
+        "english": "Databricks: agents build, humans govern",
+        "maxWidth": 863.9830017089844,
+        "bold": true
+      },
+      {
+        "original": "两类知识共同提供上下文，OntoRank 为当前问题选择合适的知识",
+        "english": "Two knowledge types provide context; OntoRank selects knowledge for the current question",
+        "maxWidth": 863.9830017089844,
+        "bold": false
+      },
+      {
+        "original": "从SQL、Dashboard、Notebook 和BI 模型",
+        "english": "Automatically extract Ontology Snippets from SQL,",
+        "maxWidth": 346.20001220703125,
+        "bold": false
+      },
+      {
+        "original": "自动提取Ontology Snippets。",
+        "english": "dashboards, notebooks and BI models.",
+        "maxWidth": 346.20001220703125,
+        "bold": false
+      },
+      {
+        "original": "日常工作积累的知识成为可检索的上下文。",
+        "english": "Knowledge from daily work becomes retrievable context.",
+        "maxWidth": 346.20001220703125,
+        "bold": false
+      },
+      {
+        "original": "用Metric Views 定义关键业务指标，",
+        "english": "Define key business metrics with Metric Views,",
+        "maxWidth": 346.20001220703125,
+        "bold": false
+      },
+      {
+        "original": "通过Unity Catalog Domains / Pages",
+        "english": "and use Unity Catalog Domains / Pages",
+        "maxWidth": 346.20001220703125,
+        "bold": false
+      },
+      {
+        "original": "组织业务领域与权威定义。",
+        "english": "for business domains and authoritative definitions.",
+        "maxWidth": 346.20001220703125,
+        "bold": false
+      },
+      {
+        "original": "综合来源权威性、认证、人员专长、",
+        "english": "Consider source authority, certification and expertise,",
+        "maxWidth": 346.20001220703125,
+        "bold": false
+      },
+      {
+        "original": "相关性与时效性，选择当前问题的上下文。",
+        "english": "relevance and recency to select context for the question.",
+        "maxWidth": 346.20001220703125,
+        "bold": false
+      },
+      {
+        "original": "访问仍受用户权限约束。",
+        "english": "Access remains subject to user permissions.",
+        "maxWidth": 346.20001220703125,
+        "bold": false
+      },
+      {
+        "original": "供Genie、Agent Bricks 和外部Agent 使用",
+        "english": "For Genie, Agent Bricks and external agents",
+        "maxWidth": 346.20001220703125,
+        "bold": false
+      }
+    ]
+  },
+  {
+    "page": 42,
+    "name": "ontology-derived-concept",
+    "lines": [
+      {
+        "original": "本体如何定义规则？",
+        "english": "How does an ontology define rules?",
+        "maxWidth": 864.2070007324219,
+        "bold": true
+      },
+      {
+        "original": "恢复分析中的训练负荷信号：定义高负荷日，让DOSI 按规则查询",
+        "english": "Training-load signals for recovery: define high-load days and let DOSI query by the rules",
+        "maxWidth": 863.9830017089844,
+        "bold": true
+      },
+      {
+        "original": "fitness.ontology.yaml · ontology 列表中的概念节选",
+        "english": "fitness.ontology.yaml · concept excerpt from the ontology list",
+        "maxWidth": 848.9630012512207,
+        "bold": false
+      },
+      {
+        "original": "业务概念与继承",
+        "english": "Business concepts and inheritance",
+        "maxWidth": 265,
+        "bold": true
+      },
+      {
+        "original": "HighLoadDay：高负荷日",
+        "english": "HighLoadDay: a high-load day",
+        "maxWidth": 265,
+        "bold": false
+      },
+      {
+        "original": "是每日训练负荷的一种分类",
+        "english": "A classification of daily training load",
+        "maxWidth": 265,
+        "bold": false
+      },
+      {
+        "original": "可执行的分类条件",
+        "english": "Executable classification conditions",
+        "maxWidth": 265,
+        "bold": true
+      },
+      {
+        "original": "来源为COROS，且负荷比> 1.5",
+        "english": "Source is COROS and load ratio > 1.5",
+        "maxWidth": 265,
+        "bold": false
+      },
+      {
+        "original": "DOSI 将derived_by 编译为查询条件",
+        "english": "DOSI compiles derived_by into query conditions",
+        "maxWidth": 265,
+        "bold": false
+      },
+      {
+        "original": "概念含义与使用边界",
+        "english": "Meaning and boundaries of use",
+        "maxWidth": 265,
+        "bold": true
+      },
+      {
+        "original": "description 说明信号含义",
+        "english": "description explains what the signal means",
+        "maxWidth": 265,
+        "bold": false
+      },
+      {
+        "original": "仅用于恢复复核，不等于过度训练",
+        "english": "For recovery review, not an overtraining diagnosis",
+        "maxWidth": 265,
+        "bold": false
+      },
+      {
+        "original": "行动建议由Agent 提出、人确认",
+        "english": "Agents suggest actions; humans confirm",
+        "maxWidth": 265,
+        "bold": false
+      },
+      {
+        "original": "Ossie 标准字段：concept / type / extends / derived_by / description；已验证DOSI 编译。",
+        "english": "Ossie standard fields: concept / type / extends / derived_by / description; DOSI compilation verified.",
+        "maxWidth": 863.9830017089844,
+        "bold": false
+      }
+    ]
+  },
+  {
+    "page": 74,
+    "name": "ontoreason",
+    "lines": [
+      {
+        "original": "语义推理：为什么图数据库之上还需要推理层？",
+        "english": "Semantic reasoning: why add a reasoning layer above a graph database?",
+        "maxWidth": 760,
+        "bold": true
+      },
+      {
+        "original": "图查询能找到对象之间的路径；但是这些连接在业务上意味着什么，取决于判断规则。",
+        "english": "Graph queries find paths between objects; business rules determine what those connections mean.",
+        "maxWidth": 873.3190002441406,
+        "bold": false
+      },
+      {
+        "original": "规则与语义层：OntoReason",
+        "english": "Rule and semantic layer: OntoReason",
+        "maxWidth": 303,
+        "bold": true
+      },
+      {
+        "original": "OWL：承载本体语义与类型上下文",
+        "english": "OWL: ontology semantics and type context",
+        "maxWidth": 303,
+        "bold": false
+      },
+      {
+        "original": "Datalog：表达“条件→结论”",
+        "english": "Datalog: rules that express",
+        "maxWidth": 303,
+        "bold": false
+      },
+      {
+        "original": "的规则逻辑",
+        "english": "\"condition → conclusion\"",
+        "maxWidth": 303,
+        "bold": false
+      },
+      {
+        "original": "结果与事实依据",
+        "english": "Results and supporting facts",
+        "maxWidth": 113,
+        "bold": false
+      },
+      {
+        "original": "图数据库：NebulaGraph",
+        "english": "Graph database: NebulaGraph",
+        "maxWidth": 303,
+        "bold": true
+      },
+      {
+        "original": "节点、边和属性存放已知事实；",
+        "english": "Nodes, edges and properties hold known facts;",
+        "maxWidth": 303,
+        "bold": false
+      },
+      {
+        "original": "执行 GQL，返回本次结果与事实依据；",
+        "english": "execute GQL and return results with supporting facts;",
+        "maxWidth": 303,
+        "bold": false
+      },
+      {
+        "original": "源图保持只读",
+        "english": "the source graph stays read-only",
+        "maxWidth": 303,
+        "bold": false
+      },
+      {
+        "original": "推理层与图数据库分工",
+        "english": "Reasoning layer and graph database roles",
+        "maxWidth": 303,
+        "bold": true
+      },
+      {
+        "original": "两种推理执行方式",
+        "english": "Two ways to execute reasoning",
+        "maxWidth": 485.9100036621094,
+        "bold": true
+      },
+      {
+        "original": "方式一  ·  语义转化后查询",
+        "english": "Method 1 · transform semantics, then query",
+        "maxWidth": 485.9100036621094,
+        "bold": true
+      },
+      {
+        "original": "OWL 本体语义",
+        "english": "OWL semantics",
+        "maxWidth": 125,
+        "bold": true
+      },
+      {
+        "original": "Datalog 规则逻辑",
+        "english": "Datalog rules",
+        "maxWidth": 125,
+        "bold": true
+      },
+      {
+        "original": "推理层",
+        "english": "Reasoning layer",
+        "maxWidth": 80,
+        "bold": true
+      },
+      {
+        "original": "语义转化",
+        "english": "Transform semantics",
+        "maxWidth": 80,
+        "bold": true
+      },
+      {
+        "original": "规则查询",
+        "english": "Rule query",
+        "maxWidth": 80,
+        "bold": true
+      },
+      {
+        "original": "返回结果",
+        "english": "Return results",
+        "maxWidth": 80,
+        "bold": true
+      },
+      {
+        "original": "语义与规则转为 GQL，由图数据库执行",
+        "english": "Translate semantics and rules into GQL for the graph database",
+        "maxWidth": 485.9100036621094,
+        "bold": false
+      },
+      {
+        "original": "方式二  ·  取数后语义推导",
+        "english": "Method 2 · fetch data, then infer",
+        "maxWidth": 485.9100036621094,
+        "bold": true
+      },
+      {
+        "original": "OWL 本体语义",
+        "english": "OWL semantics",
+        "maxWidth": 125,
+        "bold": true
+      },
+      {
+        "original": "Datalog 规则逻辑",
+        "english": "Datalog rules",
+        "maxWidth": 125,
+        "bold": true
+      },
+      {
+        "original": "GQL 取数",
+        "english": "Fetch with GQL",
+        "maxWidth": 80,
+        "bold": true
+      },
+      {
+        "original": "点查 / 边查",
+        "english": "Node / edge lookup",
+        "maxWidth": 80,
+        "bold": true
+      },
+      {
+        "original": "推理层",
+        "english": "Reasoning layer",
+        "maxWidth": 80,
+        "bold": true
+      },
+      {
+        "original": "语义推导",
+        "english": "Semantic inference",
+        "maxWidth": 80,
+        "bold": true
+      },
+      {
+        "original": "返回结果",
+        "english": "Return results",
+        "maxWidth": 80,
+        "bold": true
+      },
+      {
+        "original": "取数后推导，性能较慢",
+        "english": "Inference after retrieval is slower",
+        "maxWidth": 485.9100036621094,
+        "bold": true
+      }
+    ]
+  },
+  {
+    "page": 90,
+    "name": "occupation-definitions",
+    "lines": [
+      {
+        "original": "同一个“职业”字段，怎样长出六种解释？",
+        "english": "How can one \"occupation\" field have six interpretations?",
+        "maxWidth": 863.9830017089844,
+        "bold": false
+      },
+      {
+        "original": "同一个人的职业，在不同年代、来源和分类体系里留下不同值",
+        "english": "One person’s occupation has different values across periods, sources and classification systems",
+        "maxWidth": 863.9830017089844,
+        "bold": false
+      },
+      {
+        "original": "社区名片",
+        "english": "Community profile",
+        "maxWidth": 255,
+        "bold": false
+      },
+      {
+        "original": "AI产品经理",
+        "english": "AI product manager",
+        "maxWidth": 255,
+        "bold": false
+      },
+      {
+        "original": "本人填写的身份认同",
+        "english": "Self-reported identity",
+        "maxWidth": 255,
+        "bold": false
+      },
+      {
+        "original": "简历解析",
+        "english": "Resume parsing",
+        "maxWidth": 255,
+        "bold": false
+      },
+      {
+        "original": "前端工程师",
+        "english": "Frontend engineer",
+        "maxWidth": 255,
+        "bold": false
+      },
+      {
+        "original": "最近一段实际工作经历",
+        "english": "Most recent actual work experience",
+        "maxWidth": 255,
+        "bold": false
+      },
+      {
+        "original": "求职设置",
+        "english": "Job search settings",
+        "maxWidth": 255,
+        "bold": false
+      },
+      {
+        "original": "产品负责人",
+        "english": "Product lead",
+        "maxWidth": 255,
+        "bold": false
+      },
+      {
+        "original": "下一份工作的目标职位",
+        "english": "Target role for the next job",
+        "maxWidth": 255,
+        "bold": false
+      },
+      {
+        "original": "模型画像",
+        "english": "Model profile",
+        "maxWidth": 255,
+        "bold": false
+      },
+      {
+        "original": "AI应用开发者",
+        "english": "AI application developer",
+        "maxWidth": 255,
+        "bold": false
+      },
+      {
+        "original": "根据项目与帖子归纳",
+        "english": "Inferred from projects and posts",
+        "maxWidth": 255,
+        "bold": false
+      },
+      {
+        "original": "历史数据库",
+        "english": "Historical database",
+        "maxWidth": 255,
+        "bold": false
+      },
+      {
+        "original": "软件工程师",
+        "english": "Software engineer",
+        "maxWidth": 255,
+        "bold": false
+      },
+      {
+        "original": "早期职业枚举中的宽泛分类",
+        "english": "Broad category in an early occupation enum",
+        "maxWidth": 255,
+        "bold": false
+      },
+      {
+        "original": "招聘筛选目录",
+        "english": "Recruiting filter catalog",
+        "maxWidth": 255,
+        "bold": false
+      },
+      {
+        "original": "技术研发",
+        "english": "Technical R&D",
+        "maxWidth": 255,
+        "bold": false
+      },
+      {
+        "original": "旧岗位目录的上级类别",
+        "english": "Parent category in the old job catalog",
+        "maxWidth": 255,
+        "bold": false
+      }
+    ]
+  },
+  {
+    "page": 4,
+    "name": "ossie-ontology",
+    "lines": [
+      {
+        "original": "Ontology：平台实践与开放规范",
+        "english": "Ontology: platform practices and open specifications",
+        "maxWidth": 840,
+        "bold": true
+      },
+      {
+        "original": "经审批的业务定义与资产映射，",
+        "english": "Approved business definitions and asset mappings",
+        "maxWidth": 398,
+        "bold": false
+      },
+      {
+        "original": "为Agent 提供可信的业务上下文。",
+        "english": "provide trusted business context for agents.",
+        "maxWidth": 398,
+        "bold": false
+      },
+      {
+        "original": "结合Learned 与Modeled Knowledge，",
+        "english": "Combine Learned and Modeled Knowledge:",
+        "maxWidth": 414,
+        "bold": false
+      },
+      {
+        "original": "让Agent 构建知识，由人治理关键定义。",
+        "english": "agents build knowledge; humans govern key definitions.",
+        "maxWidth": 414,
+        "bold": false
+      },
+      {
+        "original": "Apache Ossie Ontology：基于现有语义模型组织业务知识",
+        "english": "Apache Ossie Ontology: organize business knowledge with existing semantic models",
+        "maxWidth": 840,
+        "bold": true
+      },
+      {
+        "original": "Ontology 定义业务含义，Semantic Model 承载数据与计算，Mapping 连接二者。",
+        "english": "Ontology defines business meaning; Semantic Model holds data and computation; Mapping connects them.",
+        "maxWidth": 840,
+        "bold": false
+      },
+      {
+        "original": "将语义模型的字段值映射为概念对象与关系。",
+        "english": "Map semantic-model field values to concept objects and relationships.",
+        "maxWidth": 680,
+        "bold": false
+      },
+      {
+        "original": "业务定义与数据实现分开维护，分别复用。",
+        "english": "Maintain business definitions and data implementations separately; reuse each.",
+        "maxWidth": 680,
+        "bold": false
+      },
+      {
+        "original": "以requires 声明业务约束，以derived_by 定义派生逻辑。",
+        "english": "Declare business constraints with requires and derived logic with derived_by.",
+        "maxWidth": 680,
+        "bold": false
+      },
+      {
+        "original": "从已有概念与关系推导新的业务事实。",
+        "english": "Derive new business facts from existing concepts and relationships.",
+        "maxWidth": 680,
+        "bold": false
+      },
+      {
+        "original": "用业务关系连接概念，明确参与角色与多重性。",
+        "english": "Connect concepts through business relationships, specifying roles and multiplicity.",
+        "maxWidth": 680,
+        "bold": false
+      },
+      {
+        "original": "让关系承载业务含义，并支持约束与进一步推导。",
+        "english": "Let relationships carry business meaning, constraints and further inference.",
+        "maxWidth": 680,
+        "bold": false
+      }
+    ]
+  },
+  {
+    "page": 81,
+    "name": "graph-computation",
+    "lines": [
+      {
+        "original": "本体计算：将业务意图转为可验证的图计算",
+        "english": "Ontology computation: turn business intent into verifiable graph computation",
+        "maxWidth": 760,
+        "bold": true
+      },
+      {
+        "original": "效率｜案例耗时（约）",
+        "english": "Efficiency | case duration (approx.)",
+        "maxWidth": 220,
+        "bold": true
+      },
+      {
+        "original": "2 周 → 10 分钟",
+        "english": "2 weeks → 10 minutes",
+        "maxWidth": 220,
+        "bold": true
+      },
+      {
+        "original": "减少需求转译与编码等待，",
+        "english": "Reduce requirements translation and coding delays,",
+        "maxWidth": 220,
+        "bold": false
+      },
+      {
+        "original": "加快从业务问题到计算验证。",
+        "english": "speed up validation from business question to computation.",
+        "maxWidth": 220,
+        "bold": false
+      },
+      {
+        "original": "成本｜降低探索门槛",
+        "english": "Cost | lower the barrier to exploration",
+        "maxWidth": 220,
+        "bold": true
+      },
+      {
+        "original": "约 1 美元",
+        "english": "Approx. US$1",
+        "maxWidth": 220,
+        "bold": true
+      },
+      {
+        "original": "以更低成本验证计算方案，",
+        "english": "Validate computation approaches at lower cost,",
+        "maxWidth": 220,
+        "bold": false
+      },
+      {
+        "original": "支持小步试验、持续迭代。",
+        "english": "support small experiments and continuous iteration.",
+        "maxWidth": 220,
+        "bold": false
+      },
+      {
+        "original": "用户案例数据，非性能承诺",
+        "english": "User case data, not a performance guarantee",
+        "maxWidth": 220,
+        "bold": false
+      }
+    ]
+  }
+]
