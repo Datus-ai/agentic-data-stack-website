@@ -56,3 +56,7 @@ Both are used unchanged to identify the corresponding tools.
 ## Graphiti (December 10, 2026)
 
 `public/images/projects/graphiti.png` is the unchanged Zep brand mark used by the official Graphiti README, not a newly invented separate Graphiti logo. Source: https://github.com/user-attachments/assets/119c5682-9654-4257-8922-56b7cb8ffd73 ; placement verified at https://github.com/getzep/graphiti/blob/main/README.md .
+
+## Hangzhou resource package preview (December 11, 2026)
+
+`public/images/events/hangzhou-2026/slides-preview.webp` combines physical pages 1, 9, 32, 55, 88 and 107 of the owner-supplied, repository-hosted `public/downloads/hangzhou-2026-slides.pdf`. The six original talk covers are rendered proportionally without content edits, on the website surface color with a collection label. The complete collection contains 130 Chinese-language pages. This preview replaces the event group photograph on the resource request page; it does not provide a direct download action.
