@@ -1,0 +1,273 @@
+{
+  "checkedAt": "2026-12-11",
+  "scope": "Focused editorial improvement of an existing curated comparison; not a whole-site SEO audit.",
+  "metrics": {
+    "checkedAt": "2026-12-09",
+    "sourceFile": "content/comparison-keyword-research-2026-12-09.json",
+    "reusedWithin30Days": true,
+    "market": {
+      "locationCode": 2840,
+      "languageCode": "en"
+    },
+    "keywords": [
+      {
+        "keyword": "clickhouse vs snowflake",
+        "search_volume": 320,
+        "keyword_difficulty": 0,
+        "main_intent": "informational",
+        "cpc": 19.33,
+        "competition": 0.13,
+        "competition_level": "LOW"
+      },
+      {
+        "keyword": "crewai vs langgraph",
+        "search_volume": 260,
+        "keyword_difficulty": 4,
+        "main_intent": "commercial",
+        "cpc": 15.39,
+        "competition": 0.18,
+        "competition_level": "LOW"
+      },
+      {
+        "keyword": "metabase vs superset",
+        "search_volume": 170,
+        "keyword_difficulty": 0,
+        "main_intent": "informational",
+        "cpc": 12.16,
+        "competition": 0.04,
+        "competition_level": "LOW"
+      },
+      {
+        "keyword": "superset vs metabase",
+        "search_volume": 170,
+        "keyword_difficulty": 0,
+        "main_intent": "informational",
+        "cpc": 12.16,
+        "competition": 0.04,
+        "competition_level": "LOW"
+      }
+    ]
+  },
+  "serp": [
+    {
+      "keyword": "metabase vs superset",
+      "ok": true,
+      "market": {
+        "country": "United States",
+        "locationCode": 2840,
+        "language": "en",
+        "device": "desktop"
+      },
+      "items": [
+        {
+          "type": "ai_overview",
+          "position": null,
+          "title": null,
+          "domain": null
+        },
+        {
+          "type": "organic",
+          "position": 1,
+          "title": "Trying to decide between Apache Superset and Metabase",
+          "domain": null
+        },
+        {
+          "type": "organic",
+          "position": 2,
+          "title": "Metabase vs. Superset",
+          "domain": "metabase.com"
+        },
+        {
+          "type": "organic",
+          "position": 3,
+          "title": "Metabase vs Superset vs Redash",
+          "domain": null
+        },
+        {
+          "type": "people_also_ask",
+          "position": null,
+          "title": "What are the drawbacks of Metabase?",
+          "domain": null
+        },
+        {
+          "type": "people_also_ask",
+          "position": null,
+          "title": "Is Metabase better than PowerBI?",
+          "domain": null
+        },
+        {
+          "type": "people_also_ask",
+          "position": null,
+          "title": "What are the disadvantages of Apache Superset?",
+          "domain": null
+        },
+        {
+          "type": "people_also_ask",
+          "position": null,
+          "title": "What are some good alternatives to Metabase?",
+          "domain": null
+        },
+        {
+          "type": "organic",
+          "position": 4,
+          "title": "Metabase vs Apache Superset: Open-Source BI Compared ...",
+          "domain": "fastero.com"
+        },
+        {
+          "type": "organic",
+          "position": 5,
+          "title": "Metabase vs Apache Superset: Which is best for your team?",
+          "domain": null
+        },
+        {
+          "type": "organic",
+          "position": 6,
+          "title": "Apache Superset vs Metabase - Preset.io",
+          "domain": "preset.io"
+        },
+        {
+          "type": "organic",
+          "position": 7,
+          "title": "Self-Hosted Business Intelligence with Superset, Metabase ...",
+          "domain": "meetrix.io"
+        },
+        {
+          "type": "organic",
+          "position": 8,
+          "title": "Metabase vs Superset: Which Free BI Tool Holds Up?",
+          "domain": "querio.ai"
+        },
+        {
+          "type": "organic",
+          "position": 9,
+          "title": "Metabase vs Apache Superset (2026) compared",
+          "domain": "basedash.com"
+        },
+        {
+          "type": "organic",
+          "position": 10,
+          "title": "Has anyone tried both this and Metabase? I've used ...",
+          "domain": "news.ycombinator.com"
+        }
+      ]
+    },
+    {
+      "keyword": "clickhouse vs snowflake",
+      "ok": true,
+      "market": {
+        "country": "United States",
+        "locationCode": 2840,
+        "language": "en",
+        "device": "desktop"
+      },
+      "items": [
+        {
+          "type": "ai_overview",
+          "position": null,
+          "title": null,
+          "domain": null
+        },
+        {
+          "type": "organic",
+          "position": 1,
+          "title": "Snowflake vs Clickhouse",
+          "domain": null
+        },
+        {
+          "type": "people_also_ask",
+          "position": null,
+          "title": "Who is Databricks' biggest competitor?",
+          "domain": null
+        },
+        {
+          "type": "people_also_ask",
+          "position": null,
+          "title": "Why is ClickHouse growing so fast?",
+          "domain": null
+        },
+        {
+          "type": "people_also_ask",
+          "position": null,
+          "title": "Is Snowflake a data lake or lakehouse?",
+          "domain": null
+        },
+        {
+          "type": "people_also_ask",
+          "position": null,
+          "title": "What exactly is ClickHouse?",
+          "domain": null
+        },
+        {
+          "type": "organic",
+          "position": 2,
+          "title": "ClickHouse vs Snowflake",
+          "domain": "clickhouse.com"
+        },
+        {
+          "type": "organic",
+          "position": 3,
+          "title": "In-depth: ClickHouse vs Snowflake",
+          "domain": "posthog.com"
+        },
+        {
+          "type": "organic",
+          "position": 4,
+          "title": "ClickHouse vs Snowflake: 7 reasons for choosing one (2026)",
+          "domain": "flexera.com"
+        },
+        {
+          "type": "organic",
+          "position": 5,
+          "title": "ClickHouse Just Stole the One Thing Snowflake Was Good At",
+          "domain": null
+        },
+        {
+          "type": "organic",
+          "position": 6,
+          "title": "ClickHouse® vs Snowflake: Performance, pricing, and ...",
+          "domain": "tinybird.co"
+        },
+        {
+          "type": "organic",
+          "position": 7,
+          "title": "Efficient Snowflake Ingestion: Query-Ready Data at Scale",
+          "domain": "snowflake.com"
+        },
+        {
+          "type": "organic",
+          "position": 8,
+          "title": "ClickHouse vs Snowflake: Cost and Performance ...",
+          "domain": "dbpro.app"
+        },
+        {
+          "type": "organic",
+          "position": 9,
+          "title": "ClickHouse vs Snowflake (2026): Cost, Performance, and ...",
+          "domain": "bigdataboutique.com"
+        },
+        {
+          "type": "organic",
+          "position": 10,
+          "title": "ClickHouse vs Snowflake: Key Differences, Performance ...",
+          "domain": "estuary.dev"
+        }
+      ]
+    }
+  ],
+  "decision": {
+    "selected": "apache-superset-vs-metabase",
+    "reason": "The existing page has only directory fields. Current primary sources support a practical BI and data-agent comparison covering user identity, direct SQL, embedding and deployment.",
+    "runnerUp": "clickhouse-vs-snowflake",
+    "runnerUpDecision": "Higher estimated demand (320 versus 170), but a separate database workload and benchmarking brief; prioritize the bounded BI guide.",
+    "otherCandidate": "crewai-vs-langgraph",
+    "otherCandidateDecision": "260 estimated US searches/month; no new live SERP or source review for this implementation."
+  },
+  "notes": [
+    "Reverse-order variants describe the same comparison and are not added together.",
+    "US/English demand does not establish Chinese-language demand; the Chinese page is a complete localization.",
+    "Null SERP domains remain unresolved; no exact site ranking is inferred from them.",
+    "Search volume is not visits, and no traffic or subscription conversion rate is forecast.",
+    "Vendor comparison marketing is used for question discovery, while technical claims cite first-party product documentation.",
+    "No private analytics, subscriber records or credentials are included."
+  ]
+}

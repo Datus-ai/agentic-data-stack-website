@@ -2853,5 +2853,742 @@
         }
       ]
     }
+  },
+  "apache-superset-vs-metabase": {
+    "tools": [
+      "apache-superset",
+      "metabase"
+    ],
+    "reviewedAt": "2026-12-11",
+    "sources": [
+      {
+        "id": "ss-intro",
+        "url": "https://superset.apache.org/user-docs/intro/",
+        "label": {
+          "en": "Superset: exploration, SQL and semantic capabilities",
+          "zh": "Superset：探索、SQL 与语义能力"
+        }
+      },
+      {
+        "id": "mb-query",
+        "url": "https://www.metabase.com/docs/latest/questions/query-builder/editor",
+        "label": {
+          "en": "Metabase: visual query builder",
+          "zh": "Metabase：可视化查询构建器"
+        }
+      },
+      {
+        "id": "mb-models",
+        "url": "https://www.metabase.com/docs/latest/data-modeling/models/models",
+        "label": {
+          "en": "Metabase: reusable models and metadata",
+          "zh": "Metabase：可复用模型与元数据"
+        }
+      },
+      {
+        "id": "ss-security",
+        "url": "https://superset.apache.org/admin-docs/6.1.0/security/",
+        "label": {
+          "en": "Superset 6.1: roles, RLS and database security",
+          "zh": "Superset 6.1：角色、行级规则与数据库安全"
+        }
+      },
+      {
+        "id": "mb-security",
+        "url": "https://www.metabase.com/docs/latest/permissions/row-and-column-security",
+        "label": {
+          "en": "Metabase: row and column security and SQL limits",
+          "zh": "Metabase：行列权限及 SQL 限制"
+        }
+      },
+      {
+        "id": "ss-release",
+        "url": "https://github.com/apache/superset/releases/tag/6.1.0",
+        "label": {
+          "en": "Apache Superset 6.1.0 release",
+          "zh": "Apache Superset 6.1.0 正式版本"
+        }
+      },
+      {
+        "id": "ss-mcp",
+        "url": "https://superset.apache.org/admin-docs/6.1.0/configuration/mcp-server/",
+        "label": {
+          "en": "Superset 6.1: MCP process, authentication and RBAC",
+          "zh": "Superset 6.1：MCP 进程、认证与角色权限"
+        }
+      },
+      {
+        "id": "mb-mcp",
+        "url": "https://www.metabase.com/docs/latest/ai/mcp",
+        "label": {
+          "en": "Metabase: native MCP and OAuth permissions",
+          "zh": "Metabase：原生 MCP 与 OAuth 权限"
+        }
+      },
+      {
+        "id": "mb-api",
+        "url": "https://www.metabase.com/docs/latest/ai/agent-api",
+        "label": {
+          "en": "Metabase: versioned Agent API and identity",
+          "zh": "Metabase：版本化 Agent API 与身份"
+        }
+      },
+      {
+        "id": "mb-ai",
+        "url": "https://www.metabase.com/docs/latest/ai/metabot",
+        "label": {
+          "en": "Metabase: Metabot and reviewing generated questions",
+          "zh": "Metabase：Metabot 与生成查询的审阅"
+        }
+      },
+      {
+        "id": "ss-embed",
+        "url": "https://github.com/apache/superset/tree/6.1.0/superset-embedded-sdk",
+        "label": {
+          "en": "Superset 6.1: embedded SDK and guest tokens",
+          "zh": "Superset 6.1：嵌入 SDK 与访客令牌"
+        }
+      },
+      {
+        "id": "mb-guest",
+        "url": "https://www.metabase.com/docs/latest/embedding/guest-embedding",
+        "label": {
+          "en": "Metabase: guest embeds and signed resources",
+          "zh": "Metabase：访客嵌入与签名资源"
+        }
+      },
+      {
+        "id": "mb-parameters",
+        "url": "https://www.metabase.com/docs/latest/embedding/parameters",
+        "label": {
+          "en": "Metabase: locked parameters versus SSO permissions",
+          "zh": "Metabase：锁定参数与 SSO 权限的区别"
+        }
+      },
+      {
+        "id": "mb-embed-permissions",
+        "url": "https://www.metabase.com/docs/latest/permissions/embedding",
+        "label": {
+          "en": "Metabase: signed-in customer data isolation",
+          "zh": "Metabase：已登录客户的数据隔离"
+        }
+      },
+      {
+        "id": "ss-production",
+        "url": "https://superset.apache.org/admin-docs/6.1.0/configuration/configuring-superset/",
+        "label": {
+          "en": "Superset 6.1: production configuration and metadata database",
+          "zh": "Superset 6.1：生产配置与元数据数据库"
+        }
+      },
+      {
+        "id": "ss-compose",
+        "url": "https://superset.apache.org/docs/installation/installing-superset-using-docker-compose/",
+        "label": {
+          "en": "Superset: Docker Compose deployment limitations",
+          "zh": "Superset：Docker Compose 部署限制"
+        }
+      },
+      {
+        "id": "mb-appdb",
+        "url": "https://www.metabase.com/docs/latest/installation-and-operation/configuring-application-database",
+        "label": {
+          "en": "Metabase: production application database",
+          "zh": "Metabase：生产应用数据库"
+        }
+      },
+      {
+        "id": "ss-license",
+        "url": "https://github.com/apache/superset/blob/6.1.0/LICENSE.txt",
+        "label": {
+          "en": "Apache Superset: Apache License 2.0",
+          "zh": "Apache Superset：Apache License 2.0"
+        }
+      },
+      {
+        "id": "mb-license",
+        "url": "https://github.com/metabase/metabase/blob/master/LICENSE.txt",
+        "label": {
+          "en": "Metabase: AGPL and commercial source boundaries",
+          "zh": "Metabase：AGPL 与商业代码边界"
+        }
+      },
+      {
+        "id": "mb-plans",
+        "url": "https://www.metabase.com/pricing/",
+        "label": {
+          "en": "Metabase: current editions and plan inclusions",
+          "zh": "Metabase：当前版本与套餐范围"
+        }
+      }
+    ],
+    "en": {
+      "title": "Metabase vs Apache Superset: BI, Permissions & AI Agents",
+      "description": "Compare Metabase and Apache Superset for self-service BI and data agents: semantic context, MCP, row-level security, embedded analytics, deployment and cost.",
+      "verdict": "Start with Metabase when the priority is helping a mixed-skill team ask and review questions visually. Start with Apache Superset when a technical team wants extensible charts, SQL-oriented datasets and control of its BI deployment. For a data agent, test the identity and query path before choosing either.",
+      "scope": "Both sit at the analytics and interaction layer of an Agentic Data Stack, above the databases that store and execute queries. This guide distinguishes Apache Superset 6.1.0 from separately managed services, and Metabase open source from paid editions. Metabase references use its current documentation; match features to your deployed version.",
+      "scopeRefs": [
+        "ss-release",
+        "ss-intro",
+        "mb-plans"
+      ],
+      "choices": [
+        {
+          "title": "Choose Metabase for a shared question-building workflow",
+          "text": "Its visual query builder supports joins, filters and aggregation. Metabot can help draft questions; people can inspect the resulting query. Check the required edition before relying on advanced permissions or signed-in embedding.",
+          "refs": [
+            "mb-query",
+            "mb-ai",
+            "mb-plans"
+          ]
+        },
+        {
+          "title": "Choose Superset for a configurable analytics application",
+          "text": "Explore and SQL Lab support chart builders and SQL users. The project includes role permissions and dataset row filters; your team still owns production configuration and database access.",
+          "refs": [
+            "ss-intro",
+            "ss-security",
+            "ss-production"
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "label": "Everyday analysis",
+          "a": "Explore offers no-code chart creation; SQL Lab supports direct SQL. It is not a SQL-only tool.",
+          "b": "The visual query builder supports multi-step questions; the SQL editor and Metabot provide additional paths.",
+          "refs": [
+            "ss-intro",
+            "mb-query",
+            "mb-ai"
+          ]
+        },
+        {
+          "label": "Reusable business context",
+          "a": "Dataset dimensions and metrics form a lightweight semantic layer. Agree the business definitions before exposing them to an agent.",
+          "b": "Models curate reusable datasets and column metadata. Current docs also describe transforms as an alternative to models.",
+          "refs": [
+            "ss-intro",
+            "mb-models"
+          ]
+        },
+        {
+          "label": "Rows and identity",
+          "a": "Dataset RLS rules and role permissions are available in the Apache project. Use restricted database credentials as well.",
+          "b": "Attribute-based row and column security requires Pro or Enterprise; audit overlapping group permissions.",
+          "refs": [
+            "ss-security",
+            "mb-security"
+          ]
+        },
+        {
+          "label": "Direct SQL is a separate test",
+          "a": "In the cited 6.1 docs, SQL Lab row filtering requires RLS_IN_SQLLAB and applicable dataset rules. Do not infer raw SQL coverage from a working chart.",
+          "b": "Row and column security applies to query-builder access, not arbitrary native SQL. Use supported database-level controls or impersonation for SQL access.",
+          "refs": [
+            "ss-security",
+            "mb-security"
+          ]
+        },
+        {
+          "label": "External data agents",
+          "a": "The 6.1 MCP server runs as a separate process. Configure authentication and keep MCP_RBAC_ENABLED enabled for per-tool checks.",
+          "b": "The native /api/metabase-mcp endpoint uses OAuth and the signed-in person’s permissions. The versioned Agent API is another integration path.",
+          "refs": [
+            "ss-mcp",
+            "mb-mcp",
+            "mb-api"
+          ]
+        },
+        {
+          "label": "Customer-facing embeds",
+          "a": "The embedded SDK loads dashboards using guest tokens issued by a trusted backend; tokens can carry row-filter clauses.",
+          "b": "Guest embeds use server-signed tokens with locked parameters. Signed-in SSO embedding uses a different identity and permissions model.",
+          "refs": [
+            "ss-embed",
+            "mb-guest",
+            "mb-parameters",
+            "mb-embed-permissions"
+          ]
+        },
+        {
+          "label": "Production operations",
+          "a": "Run the application and a production metadata database; provision caches/workers for the features used. Treat the example Docker Compose setup as a starting point.",
+          "b": "Run the application with a production application database; PostgreSQL is recommended. Embedded H2 is for local use, not durable production content.",
+          "refs": [
+            "ss-production",
+            "ss-compose",
+            "mb-appdb"
+          ]
+        },
+        {
+          "label": "Software and service costs",
+          "a": "The Apache project uses Apache-2.0. Infrastructure, operations and any separate managed-service contract remain costs.",
+          "b": "Core source is AGPL; enterprise components and hosted offerings have commercial terms. Compare the edition needed for your workflow.",
+          "refs": [
+            "ss-license",
+            "mb-license",
+            "mb-plans"
+          ]
+        }
+      ],
+      "workflow": {
+        "title": "A tenant-scoped sales question, answered and reviewed",
+        "intro": "Consider a fictional SaaS support team. A manager for tenant North asks why net sales changed during 16–22 November 2026. Use one row per completed order, refunds already aggregated to that order, one currency, and the same UTC interval in both tools. The answer must include the metric definition, tenant scope and data timestamp before a person approves a customer-facing dashboard.",
+        "lanes": [
+          {
+            "label": "Apache Superset",
+            "steps": [
+              "Define a curated order dataset and a net-sales metric.",
+              "Authenticate the external agent to MCP as a restricted Superset user.",
+              "Query the approved dataset and inspect its effective row filters.",
+              "Review the answer, then deliver the dashboard with a separately issued guest token."
+            ],
+            "note": "A dashboard guest token is not an MCP login. Test SQL Lab separately if the agent can use direct SQL."
+          },
+          {
+            "label": "Metabase",
+            "steps": [
+              "Curate the order data and document the calculation and time field.",
+              "Connect the agent through OAuth MCP under the manager’s permissions.",
+              "Build the scoped question and inspect the generated query and result.",
+              "Review the answer, then choose a guest embed or a signed-in SSO embed."
+            ],
+            "note": "Guest embeds need locked parameters from the application backend; they do not inherit a signed-in person’s row and column security."
+          }
+        ],
+        "caption": "Original design illustration. Net sales = order total minus refunds, aggregated once per order. Use 2026-11-16 00:00 UTC inclusive to 2026-11-23 00:00 UTC exclusive. No execution results or performance advantage are implied.",
+        "refs": [
+          "ss-mcp",
+          "ss-security",
+          "ss-embed",
+          "mb-mcp",
+          "mb-security",
+          "mb-parameters"
+        ]
+      },
+      "tradeoffs": [
+        {
+          "title": "Budget for the deployment you will operate",
+          "text": "For self-hosting, include application capacity, the metadata/application database, backups, upgrades and the warehouse queries. Superset’s sample Compose deployment is not production-ready out of the box; Metabase’s default H2 database is not a production substitute.",
+          "refs": [
+            "ss-production",
+            "ss-compose",
+            "mb-appdb"
+          ]
+        },
+        {
+          "title": "Price the identity and embedding requirements",
+          "text": "Compare internal users, signed-in customer users, guest viewers, required security features and support. Metabase guest viewers are not signed-in users; paid embedding and governance capabilities have edition requirements. A commercial Superset hosting service is a separate product contract.",
+          "refs": [
+            "mb-guest",
+            "mb-plans",
+            "ss-license"
+          ]
+        },
+        {
+          "title": "Keep the application’s user identity intact",
+          "text": "Metabase API keys inherit a group’s permissions, not each end user’s identity. Superset MCP development mode uses a fixed user without authentication. Neither is an appropriate shortcut for per-customer authorization.",
+          "refs": [
+            "mb-api",
+            "ss-mcp"
+          ]
+        },
+        {
+          "title": "Migrate definitions and permissions, not just charts",
+          "text": "Treat dataset grain, calculated fields, time zones, filters and role mappings as acceptance criteria. Rebuild a representative dashboard and compare its results under two restricted identities before moving an entire reporting workflow.",
+          "refs": [
+            "ss-intro",
+            "ss-security",
+            "mb-models",
+            "mb-security"
+          ]
+        }
+      ],
+      "checks": [
+        "Run the same curated question with two tenant identities; each must see only its allowed records.",
+        "Check the order grain, refund handling, currency and UTC boundaries against a small known fixture.",
+        "Test chart exploration, native SQL and the chosen MCP/API tools separately; record their effective permissions.",
+        "Try a modified tenant filter and an expired embed token; verify the server rejects unauthorized access.",
+        "Record the data timestamp, cache behavior, database query time and human review needed for a correct answer.",
+        "Restore a backup and recheck one dashboard, one permission rule and the agent connection after an upgrade."
+      ],
+      "faqs": [
+        {
+          "question": "Is Metabase or Superset better for non-SQL users?",
+          "answer": "Both provide visual charting. Metabase’s visual query builder is a reasonable first trial for a mixed-skill team; Superset Explore also supports no-code charts. Have the intended users answer the same business question rather than deciding from a feature count.",
+          "refs": [
+            "ss-intro",
+            "mb-query"
+          ]
+        },
+        {
+          "question": "Are both tools free and open source?",
+          "answer": "Apache Superset is Apache-2.0 software. Metabase’s core is AGPL, while enterprise source and commercial services use separate terms. Free software still requires hosting and maintenance; check the edition needed for authentication, embedding and governance.",
+          "refs": [
+            "ss-license",
+            "mb-license",
+            "mb-plans"
+          ]
+        },
+        {
+          "question": "Can a data agent use both tools through MCP?",
+          "answer": "Yes, with the applicable version and configuration. Superset 6.1 documents a separate MCP process with authentication and role checks. Metabase exposes /api/metabase-mcp with OAuth; group-level tool controls require Pro or Enterprise. A connection alone does not validate the answer.",
+          "refs": [
+            "ss-release",
+            "ss-mcp",
+            "mb-mcp"
+          ]
+        },
+        {
+          "question": "Is Metabot the same thing as an MCP server?",
+          "answer": "No. Metabot is the assistant inside Metabase. MCP exposes tools to an external AI client, which brings its own model. The Agent API is a programmatic interface; its versioned responses and authentication options are separate integration decisions.",
+          "refs": [
+            "mb-ai",
+            "mb-mcp",
+            "mb-api"
+          ]
+        },
+        {
+          "question": "Is row-level security included in the free editions?",
+          "answer": "Superset includes dataset row filters in the Apache project. Metabase’s attribute-based row and column security requires Pro or Enterprise. Metabase guest embeds can instead restrict published content through locked parameters; that is not the signed-in permissions system.",
+          "refs": [
+            "ss-security",
+            "mb-security",
+            "mb-parameters"
+          ]
+        },
+        {
+          "question": "Do those row rules also protect every SQL query?",
+          "answer": "Do not assume that. The cited Superset 6.1 docs require RLS_IN_SQLLAB for applicable SQL Lab queries. Metabase’s query-builder row and column security does not secure arbitrary native SQL. Restrict database credentials and test the exact agent query path.",
+          "refs": [
+            "ss-security",
+            "mb-security"
+          ]
+        },
+        {
+          "question": "How do the embedded-dashboard tokens differ?",
+          "answer": "Superset’s SDK accepts a guest token obtained by a trusted backend with the required permission. Metabase guest embeds use a token signed by your backend with locked parameters. Both require your application to authorize the viewer before issuing a token.",
+          "refs": [
+            "ss-embed",
+            "mb-guest",
+            "mb-parameters"
+          ]
+        },
+        {
+          "question": "What are the main drawbacks of Metabase?",
+          "answer": "Some identity, row-security and embedding requirements need a paid edition. Query-builder security is not a blanket policy for native SQL, and API-key clients share the key’s group permissions. Check those boundaries before building a multi-tenant agent application.",
+          "refs": [
+            "mb-plans",
+            "mb-security",
+            "mb-api"
+          ]
+        },
+        {
+          "question": "What are the main drawbacks of Apache Superset?",
+          "answer": "Self-hosting requires an operator for application configuration, metadata persistence and upgrades. MCP adds an authentication and process boundary. Dataset row filters do not make Superset a database firewall; a working demo is not a production deployment.",
+          "refs": [
+            "ss-production",
+            "ss-compose",
+            "ss-mcp",
+            "ss-security"
+          ]
+        },
+        {
+          "question": "Which is faster, and can I migrate without rebuilding dashboards?",
+          "answer": "The result depends on the database, query, cache, concurrency and deployment. This guide does not establish a speed winner or a lossless dashboard converter. Pilot the same workload and reconcile metrics, filters and access before migrating.",
+          "refs": [
+            "ss-intro",
+            "ss-production",
+            "mb-appdb",
+            "mb-models"
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "title": "Metabase vs Apache Superset：BI、数据权限与 AI Agent 选型",
+      "description": "对比 Metabase 与 Apache Superset 的自助 BI、语义上下文、MCP、行级权限、嵌入分析及部署成本，结合租户隔离场景选择 Data Agent 分析入口。",
+      "verdict": "如果重点是让不同技术背景的团队成员通过可视化方式提问和检查结果，可以先试 Metabase。如果技术团队需要可扩展图表、面向 SQL 的数据集以及自主控制 BI 部署，可以先试 Apache Superset。面向 Data Agent 选型时，应先验证身份如何传递、查询实际经过哪些权限检查。",
+      "scope": "两者都位于 Agentic Data Stack 的分析与交互层，底层数据库仍承担存储与查询执行。本文将 Apache Superset 6.1.0 与独立的商业托管服务分开，也区分 Metabase 开源版本与付费版本。Metabase 依据当前官方文档整理，使用时需要匹配实际部署的版本。",
+      "scopeRefs": [
+        "ss-release",
+        "ss-intro",
+        "mb-plans"
+      ],
+      "choices": [
+        {
+          "title": "用 Metabase 建立团队共享的提问流程",
+          "text": "可视化查询构建器支持连接、筛选与聚合；Metabot 可以辅助生成问题，使用者仍可检查对应查询。依赖高级权限或已登录用户的嵌入功能前，需要核对套餐范围。",
+          "refs": [
+            "mb-query",
+            "mb-ai",
+            "mb-plans"
+          ]
+        },
+        {
+          "title": "用 Superset 构建可配置的分析应用",
+          "text": "Explore 与 SQL Lab 分别服务图表构建者和 SQL 使用者。Apache 项目提供角色权限与数据集行级规则，生产配置和数据库访问边界仍需要团队负责。",
+          "refs": [
+            "ss-intro",
+            "ss-security",
+            "ss-production"
+          ]
+        }
+      ],
+      "dimensions": [
+        {
+          "label": "日常分析方式",
+          "a": "Explore 支持无代码图表，SQL Lab 支持直接编写 SQL，并非只能写 SQL。",
+          "b": "可视化查询构建器支持多步骤问题，也提供 SQL 编辑器与 Metabot 等入口。",
+          "refs": [
+            "ss-intro",
+            "mb-query",
+            "mb-ai"
+          ]
+        },
+        {
+          "label": "可复用业务上下文",
+          "a": "数据集中的维度与指标构成轻量语义层；提供给 Agent 前，需要先统一业务定义。",
+          "b": "Models 整理可复用数据集与字段元数据；当前文档也介绍了作为替代方案的 Transforms。",
+          "refs": [
+            "ss-intro",
+            "mb-models"
+          ]
+        },
+        {
+          "label": "行级范围与身份",
+          "a": "Apache 项目提供数据集 RLS 行级规则和角色权限，仍需搭配受限的数据库凭据。",
+          "b": "基于用户属性的行列权限需要 Pro 或 Enterprise，也要检查用户所属多个组的权限叠加。",
+          "refs": [
+            "ss-security",
+            "mb-security"
+          ]
+        },
+        {
+          "label": "直接 SQL 需要单独验证",
+          "a": "所引 6.1 文档中，SQL Lab 的行级过滤需要启用 RLS_IN_SQLLAB，并匹配相应数据集规则，不能从图表有效推断所有 SQL 都受限。",
+          "b": "行列权限保护查询构建器路径，不会自动保护任意原生 SQL；SQL 访问需结合数据库侧权限或受支持的身份模拟。",
+          "refs": [
+            "ss-security",
+            "mb-security"
+          ]
+        },
+        {
+          "label": "外部 Data Agent 接入",
+          "a": "6.1 的 MCP 服务作为独立进程运行；需要配置认证，并保留 MCP_RBAC_ENABLED 的逐工具角色权限检查。",
+          "b": "原生 /api/metabase-mcp 使用 OAuth，并沿用登录者权限；版本化 Agent API 是另一种集成路径。",
+          "refs": [
+            "ss-mcp",
+            "mb-mcp",
+            "mb-api"
+          ]
+        },
+        {
+          "label": "面向客户的嵌入分析",
+          "a": "嵌入 SDK 通过可信后端签发的访客令牌加载仪表盘，令牌可以携带行级过滤条件。",
+          "b": "访客嵌入使用后端签名令牌与锁定参数；已登录的 SSO 嵌入采用另一套身份与权限机制。",
+          "refs": [
+            "ss-embed",
+            "mb-guest",
+            "mb-parameters",
+            "mb-embed-permissions"
+          ]
+        },
+        {
+          "label": "生产运维",
+          "a": "运行应用和生产元数据数据库，并按功能需要配置缓存与 Worker；示例 Docker Compose 只是起点。",
+          "b": "应用需要连接生产应用数据库，官方推荐 PostgreSQL；内置 H2 用于本地体验，不适合持久保存生产内容。",
+          "refs": [
+            "ss-production",
+            "ss-compose",
+            "mb-appdb"
+          ]
+        },
+        {
+          "label": "软件与服务成本",
+          "a": "Apache 项目采用 Apache-2.0；基础设施、运维和独立商业托管合同仍有成本。",
+          "b": "核心代码采用 AGPL，企业组件与托管服务另有商业条款，需要按实际工作流所需版本比较。",
+          "refs": [
+            "ss-license",
+            "mb-license",
+            "mb-plans"
+          ]
+        }
+      ],
+      "workflow": {
+        "title": "同一个租户销售问题，怎样回答并交给人审阅",
+        "intro": "以一个虚构的 SaaS 客服团队为例：North 租户的经理询问，为什么 2026 年 11 月 16—22 日的净销售额发生变化。两套方案都采用一笔已完成订单一行、退款已按订单汇总、同一币种与同一 UTC 时间区间的数据。答案必须带上指标定义、租户范围和数据时间，再由人审核是否发布为面向客户的仪表盘。",
+        "lanes": [
+          {
+            "label": "Apache Superset",
+            "steps": [
+              "整理订单数据集，定义净销售额指标。",
+              "让外部 Agent 以受限 Superset 用户身份通过 MCP 认证。",
+              "查询获准数据集，检查实际生效的行级范围。",
+              "由人审阅，再通过独立签发的访客令牌交付仪表盘。"
+            ],
+            "note": "仪表盘访客令牌不是 MCP 登录凭据；如果允许 Agent 直接写 SQL，还要单独验证 SQL Lab 路径。"
+          },
+          {
+            "label": "Metabase",
+            "steps": [
+              "整理订单数据，说明计算口径与时间字段。",
+              "Agent 通过 OAuth MCP 连接，沿用经理的权限。",
+              "构建限定范围的问题，检查生成查询与结果。",
+              "由人审阅，再选择访客嵌入或已登录的 SSO 嵌入。"
+            ],
+            "note": "访客嵌入需要应用后端提供锁定参数，不会继承已登录用户的行列权限。"
+          }
+        ],
+        "caption": "本站原创设计示意。净销售额＝订单总额－退款，每笔订单只汇总一次；时间区间为 2026-11-16 00:00 UTC（含）至 2026-11-23 00:00 UTC（不含）。示例不代表已经执行的结果或性能优势。",
+        "refs": [
+          "ss-mcp",
+          "ss-security",
+          "ss-embed",
+          "mb-mcp",
+          "mb-security",
+          "mb-parameters"
+        ]
+      },
+      "tradeoffs": [
+        {
+          "title": "按实际运行的部署计算成本",
+          "text": "自建需要计入应用资源、元数据／应用数据库、备份、升级和底层查询。Superset 示例 Compose 并非开箱即用的生产部署；Metabase 默认 H2 也不能代替生产应用数据库。",
+          "refs": [
+            "ss-production",
+            "ss-compose",
+            "mb-appdb"
+          ]
+        },
+        {
+          "title": "先列出身份与嵌入需求，再比较套餐",
+          "text": "分别计算内部用户、已登录客户、访客查看者、权限功能和支持需求。Metabase 访客不等于已登录用户，付费嵌入与治理功能有版本要求；商业 Superset 托管服务需要按独立合同评估。",
+          "refs": [
+            "mb-guest",
+            "mb-plans",
+            "ss-license"
+          ]
+        },
+        {
+          "title": "保留应用中的真实用户身份",
+          "text": "Metabase API Key 继承用户组权限，并不代表每位终端用户；Superset MCP 开发模式则使用固定用户且没有认证。两者都不能作为按客户授权的捷径。",
+          "refs": [
+            "mb-api",
+            "ss-mcp"
+          ]
+        },
+        {
+          "title": "迁移的不只是图表，还有口径与权限",
+          "text": "把数据粒度、计算字段、时区、筛选器和角色映射列为验收条件。先重建一个有代表性的仪表盘，用两个受限身份核对结果，再迁移整个报表流程。",
+          "refs": [
+            "ss-intro",
+            "ss-security",
+            "mb-models",
+            "mb-security"
+          ]
+        }
+      ],
+      "checks": [
+        "用两个租户身份执行同一个问题，确认各自只能看到获准记录。",
+        "用一份结果已知的小样本核对订单粒度、退款、币种与 UTC 时间边界。",
+        "分别测试图表探索、原生 SQL、所选 MCP／API 工具，并记录实际权限。",
+        "修改租户筛选器并尝试过期嵌入令牌，确认服务端拒绝未授权访问。",
+        "记录数据时间、缓存行为、数据库查询耗时，以及获得正确答案所需的人工审阅。",
+        "恢复一次备份，并在升级后复核一个仪表盘、一条权限规则与 Agent 连接。"
+      ],
+      "faqs": [
+        {
+          "question": "不熟悉 SQL 的团队应该选 Metabase 还是 Superset？",
+          "answer": "两者都有可视化图表功能。技术背景不同的团队可以先试 Metabase 查询构建器；Superset Explore 同样支持无代码图表。让实际使用者回答同一个业务问题，比比较功能数量更有帮助。",
+          "refs": [
+            "ss-intro",
+            "mb-query"
+          ]
+        },
+        {
+          "question": "两款工具都是免费开源的吗？",
+          "answer": "Apache Superset 采用 Apache-2.0；Metabase 核心采用 AGPL，企业代码与商业服务另有条款。免费软件仍需部署和维护，还要确认所需认证、嵌入与治理能力是否包含在对应版本中。",
+          "refs": [
+            "ss-license",
+            "mb-license",
+            "mb-plans"
+          ]
+        },
+        {
+          "question": "Data Agent 可以通过 MCP 使用两者吗？",
+          "answer": "可以，但需要匹配版本与配置。Superset 6.1 文档提供独立 MCP 进程、认证和角色权限检查；Metabase 的 /api/metabase-mcp 使用 OAuth，按组限制工具需要 Pro 或 Enterprise。能连接不代表答案已经通过验证。",
+          "refs": [
+            "ss-release",
+            "ss-mcp",
+            "mb-mcp"
+          ]
+        },
+        {
+          "question": "Metabot 和 MCP 服务是一回事吗？",
+          "answer": "不是。Metabot 是 Metabase 内的助手；MCP 向外部 AI 客户端提供工具，由客户端选择模型。Agent API 则是程序接口，其版本化响应与认证方式需要单独选择。",
+          "refs": [
+            "mb-ai",
+            "mb-mcp",
+            "mb-api"
+          ]
+        },
+        {
+          "question": "免费版本是否包含行级权限？",
+          "answer": "Superset 的 Apache 项目提供数据集行级过滤；Metabase 基于用户属性的行列权限需要 Pro 或 Enterprise。Metabase 访客嵌入也可通过锁定参数限制已发布内容，但这不等于已登录用户的权限系统。",
+          "refs": [
+            "ss-security",
+            "mb-security",
+            "mb-parameters"
+          ]
+        },
+        {
+          "question": "行级规则是否会保护所有 SQL 查询？",
+          "answer": "不能这样假设。所引 Superset 6.1 文档要求为相应 SQL Lab 查询启用 RLS_IN_SQLLAB；Metabase 查询构建器的行列权限不会保护任意原生 SQL。应限制数据库凭据，并测试 Agent 实际采用的查询路径。",
+          "refs": [
+            "ss-security",
+            "mb-security"
+          ]
+        },
+        {
+          "question": "两者的嵌入仪表盘令牌有什么区别？",
+          "answer": "Superset SDK 使用可信后端凭相应权限申请的访客令牌；Metabase 访客嵌入使用后端签名并包含锁定参数的令牌。两者都需要应用先确认查看者有权访问，再签发令牌。",
+          "refs": [
+            "ss-embed",
+            "mb-guest",
+            "mb-parameters"
+          ]
+        },
+        {
+          "question": "Metabase 的主要局限是什么？",
+          "answer": "部分身份、行级权限与嵌入需求需要付费版本；查询构建器权限不是原生 SQL 的统一策略，API Key 客户端也共享该 Key 的用户组权限。搭建多租户 Agent 应用前应先确认这些边界。",
+          "refs": [
+            "mb-plans",
+            "mb-security",
+            "mb-api"
+          ]
+        },
+        {
+          "question": "Apache Superset 的主要局限是什么？",
+          "answer": "自建需要负责应用配置、元数据持久化和升级，MCP 还增加了认证与进程边界。数据集行级规则不等于数据库防火墙，演示能运行也不等于已经完成生产部署。",
+          "refs": [
+            "ss-production",
+            "ss-compose",
+            "ss-mcp",
+            "ss-security"
+          ]
+        },
+        {
+          "question": "哪个更快？迁移时能否直接保留所有仪表盘？",
+          "answer": "结果取决于数据库、查询、缓存、并发与部署。本文没有得出通用速度排名，也没有验证无损仪表盘转换器。应先用同一工作负载试点，对齐指标、筛选器和访问权限，再决定迁移。",
+          "refs": [
+            "ss-intro",
+            "ss-production",
+            "mb-appdb",
+            "mb-models"
+          ]
+        }
+      ]
+    }
   }
 }
