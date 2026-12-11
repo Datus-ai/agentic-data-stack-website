@@ -206,12 +206,13 @@ export function Voices({ locale }: { locale: Locale }) {
     </section>
   );
 }
-function Upcoming({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
-  const upcomingEvents = getEvents()
-    .filter((e) => !isPast(e))
-    .slice(0, 3);
+function featuredEvents(compact: boolean) {
+  const upcomingEvents = getEvents().filter((e) => !isPast(e)).slice(0, 3);
   const fallback = compact && upcomingEvents.length === 0;
-  const events = fallback ? getEvents().filter(e => isPast(e)).slice(-1) : upcomingEvents;
+  return {fallback, events: fallback ? getEvents().filter(e => isPast(e)).slice(-1) : upcomingEvents};
+}
+function Upcoming({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
+  const {fallback, events} = featuredEvents(compact);
   return (
     <section className={`site-section ${compact ? "home-upcoming" : ""}`} id="upcoming">
       <div className="site-width">
@@ -246,8 +247,9 @@ function Upcoming({ locale, compact = false }: { locale: Locale; compact?: boole
   );
 }
 function Recaps({ locale }: { locale: Locale }) {
+  const featured = new Set(featuredEvents(true).events.map(event => event.slug));
   const events = getEvents()
-    .filter((e) => e.recap)
+    .filter((e) => e.recap && !featured.has(e.slug))
     .reverse();
   if (!events.length) return null;
   return (
