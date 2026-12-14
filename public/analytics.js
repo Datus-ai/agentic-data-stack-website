@@ -67,7 +67,7 @@
         action.pathname !== '/api/emails/embed-subscribe/' + newsletter) return;
     try {
       var source = signupSource();
-      var placement = form.closest('footer') ? 'footer' : form.closest('.home-hero') ? 'hero' : form.closest('article') ? 'article' : 'page';
+      var placement = form.closest('footer') ? 'footer' : form.closest('.home-hero') ? 'hero' : form.closest('.tool-aside') ? 'tool_sidebar' : form.closest('.tool-subscribe-mobile') ? 'tool_intro' : form.closest('article') ? 'article' : 'page';
       var values = {website_source: source.channel, website_campaign: source.campaign,
         website_form_location: placement, website_form_kind: resource ? 'resources' : 'newsletter'};
       Object.keys(values).forEach(function (name) {
@@ -133,7 +133,7 @@
     var resource = form.classList.contains('resource-request-form');
     var consent = form.querySelector('input[type="checkbox"][name="metadata__newsletter_consent"]');
     var placement = form.closest('footer') ? 'footer' :
-      form.closest('.home-hero') ? 'hero' : form.closest('article') ? 'article' : 'page';
+      form.closest('.home-hero') ? 'hero' : form.closest('.tool-aside') ? 'tool_sidebar' : form.closest('.tool-subscribe-mobile') ? 'tool_intro' : form.closest('article') ? 'article' : 'page';
     // These are attempts, not confirmed subscriptions or successful deliveries.
     // Never serialize FormData, input values, query strings or email addresses.
     var payload = {

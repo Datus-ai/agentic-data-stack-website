@@ -30,7 +30,7 @@ function form({resource=false,consent=false,locale='en',placement='page',valid=t
  ]);
  return {tagName:'FORM',action,fields,checkValidity:()=>valid,
   classList:{contains:name=>resource?name==='resource-request-form':own&&name==='compact-subscribe'},
-  closest:selector=>({footer:'footer',hero:'.home-hero',article:'article'}[placement]===selector?{}:null),
+  closest:selector=>({footer:'footer',hero:'.home-hero',article:'article', tool_sidebar: '.tool-aside', tool_intro: '.tool-subscribe-mobile'}[placement]===selector?{}:null),
   querySelector:selector=>{
    if(selector==='input[type="checkbox"][name="metadata__newsletter_consent"]')return resource?fields.get('metadata__newsletter_consent'):null;
    const match=selector.match(/^input\[name="(metadata__website_[a-z_]+)"\]$/);
@@ -71,6 +71,19 @@ test('resource-only requests remain resource-only; consent and language are unto
   const f=form({resource:true,consent,locale:'zh'});b.submit(f);
   assert.equal(data(f).metadata__website_form_kind,'resources');assert.equal(f.fields.get('metadata__newsletter_consent').checked,consent);
   assert.equal(f.fields.get('metadata__lang').value,'chinese');assert.equal(f.fields.get('metadata__name').value,'PRIVATE NAME');
+ }
+});
+test('tool entry points retain their distinct placement in both source metadata and GA4',()=>{
+ for(const placement of ['tool_sidebar','tool_intro'])for(const locale of ['en','zh']){
+  const b=browser({path:(locale==='zh'?'/zh':'')+'/resources/semantic-layer/cube',locale,id:'G-ZC8VS99QS0'});
+  const f=form({placement,locale});b.submit(f);
+  assert.equal(data(f).metadata__website_form_location,placement);
+  assert.equal(data(f).metadata__website_form_kind,'newsletter');
+  assert.equal(f.fields.get('metadata__lang').value,locale==='zh'?'chinese':'english');
+  assert.equal(f.fields.get('metadata__newsletter_consent').value,'agreed');
+  const calls=b.window.dataLayer.map(args=>Array.from(args)).filter(call=>call[1]==='newsletter_signup_submit');
+  assert.equal(calls.length,1);assert.equal(calls[0][2].form_location,placement);
+  assert.equal(calls[0][2].site_language,locale);assert(!b.calls().includes('PRIVATE NAME'));
  }
 });
 test('missing, expired, future, malformed and forged source values stay unattributed',()=>{
