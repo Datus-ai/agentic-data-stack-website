@@ -9,6 +9,7 @@ import ToolUpdates from '@/components/resources/ToolUpdates';
 import OntologyStatus from '@/components/resources/OntologyStatus';
 import ToolShare from './ToolShare';
 import ToolOffering from './ToolOffering';
+import FivetranGuide from './FivetranGuide';
 function shortUrl(url:string){try{const parsed=new URL(url);return parsed.hostname.replace(/^www\./,'')+(parsed.hostname==='github.com'?parsed.pathname:'')}catch{return url}}
 export default function ProjectDetail({component,category,locale}:{component:ComponentInfo;category:Category;locale:Locale}){
  const zh=locale==='zh';const {features,links}=projectDetails(component,locale);const setup=cliSetup(component,locale);
@@ -19,6 +20,9 @@ export default function ProjectDetail({component,category,locale}:{component:Com
  const learningLinks=getToolLearningLinks(category.slug,component.relatedResources);
  const navigation=[
   {id:'tool-features',label:zh?'技术特性':'Key features',show:features.length>0},
+  {id:'fivetran-workflow',label:zh?'Agent 数据准备':'Data preparation',show:component.slug==='fivetran'},
+  {id:'fivetran-agent-interfaces',label:zh?'Agent 接入方式':'Agent interfaces',show:component.slug==='fivetran'},
+  {id:'fivetran-faq',label:zh?'常见问题':'Questions & tradeoffs',show:component.slug==='fivetran'},
   {id:'tool-commands',label:zh?'安装与使用':'Installation & usage',show:!!component.commandExamples?.length},
   {id:'tool-references',label:zh?'官方与第三方资料':'External links',show:links.length>0},
   {id:'tool-updates',label:zh?'最新动态':'Latest updates',show:updates.length>0},
@@ -32,6 +36,7 @@ export default function ProjectDetail({component,category,locale}:{component:Com
   <nav className="project-page-nav site-width" aria-label={zh?'本页导航':'On this page'}><ul>{navigation.map(section=><li key={section.id}><a href={`#${section.id}`}>{section.label}</a></li>)}</ul></nav>
   <section className="site-section project-content-section"><div className="site-width tool-layout project-detail-body"><div className="tool-main">
    {features.length>0&&<section className="project-features" id="tool-features"><h2 className="subheading">{zh?'技术特性':'Key Features'}</h2><ul className="guidelines">{features.map(feature=><li key={feature}>{feature}</li>)}</ul></section>}
+   {component.slug==='fivetran'&&<FivetranGuide locale={locale}/>}
    {!!component.commandExamples?.length&&<section className="project-commands" id="tool-commands"><h2 className="subheading">{zh?'安装、服务启动与客户端使用':'Installation, server startup and client usage'}</h2>{component.commandExamples.map(example=><section className="project-command" key={example.code}><h3>{example.title[locale]}</h3><p className="muted-copy">{example.description[locale]}</p><div className="code-wrap"><pre className="code-block"><code>{example.code}</code></pre><button type="button" className="copy">{zh?'复制':'Copy'}</button></div><a className="text-link" href={example.sourceUrl} target="_blank" rel="noopener noreferrer">{zh?'对应官方文档':'Official reference'} ↗</a></section>)}</section>}
    {links.length>0&&<section className="project-references" id="tool-references"><h2 className="subheading">{zh?'官方与第三方资料':'External Links'}</h2><div className="link-cards">{links.map(link=><a className="link-card" key={link.url} href={link.url} target="_blank" rel="noopener noreferrer"><strong>{link.title}<span className="arr" aria-hidden="true">↗</span></strong><span>{link.description}</span></a>)}</div>{component.reviewedAt&&<p className="project-review-date">{zh?'资料核对日期':'Sources reviewed'} · {component.reviewedAt}</p>}{component.ontologyEvidence&&<p className="project-review-date">{zh?'本体能力核查日期':'Ontology capability reviewed'} · {component.ontologyEvidence.reviewedAt}</p>}</section>}
    <ToolUpdates updates={updates} locale={locale}/>

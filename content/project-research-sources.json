@@ -84,13 +84,18 @@
     "runtimeTested": false
   },
   "fivetran": {
-    "reviewedAt": "2026-12-03",
+    "reviewedAt": "2026-12-14",
     "sourceUrls": [
-      "https://fivetran.com/docs/fivetran-skills",
-      "https://fivetran.com/docs/getting-started",
-      "https://fivetran.com/docs/mcp-server",
+      "https://fivetran.com/docs/core-concepts",
       "https://fivetran.com/docs/rest-api",
-      "https://www.fivetran.com/"
+      "https://fivetran.com/docs/mcp-server",
+      "https://fivetran.com/docs/fivetran-skills",
+      "https://fivetran.com/docs/context-layer",
+      "https://fivetran.com/docs/context-layer/agent-context-mcp",
+      "https://www.fivetran.com/pricing",
+      "https://fivetran.com/docs/getting-started",
+      "https://github.com/fivetran/skills",
+      "https://github.com/fivetran/fivetran-mcp"
     ],
     "mcpRole": "server",
     "cliVerified": false,

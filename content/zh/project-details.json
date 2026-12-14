@@ -1402,31 +1402,45 @@
   },
   "fivetran": {
     "mainFeatures": [
-      "将业务数据源同步到分析系统",
-      "自动运行连接器并增量同步数据",
-      "使用 Connector SDK 构建自定义数据源",
-      "通过 API、MCP 与官方 Agent Skills 管理数据集成"
+      "通过托管连接器将源数据复制到分析目标；同步方式与计划限制因连接器而异。",
+      "使用目标端转换与兼容 dbt 的模型；关联方式与业务口径需要结合实际任务校验。",
+      "预置连接器无法覆盖数据源时，可使用 Connector SDK 构建自定义集成。",
+      "通过 Remote MCP Server（公开预览）操作管线，使用 OAuth，并受账号级 MCP scope 与当前用户权限限制。",
+      "构建 Context Layer 并通过 Agent Context MCP（公开预览）访问；需要符合目标端、区域与计划要求。",
+      "使用开源 Fivetran Skills（公开预览）对已同步数据开展领域分析，访问权限来自你配置的目标端凭据。"
     ],
     "externalLinks": [
       {
-        "title": "Fivetran 官方文档",
-        "description": "产品概念、开始使用与支持工作流的官方说明。"
+        "title": "Fivetran 工作原理",
+        "description": "ELT、Schema、转换与共同责任模型。"
       },
       {
-        "title": "API 与 SDK 参考",
-        "description": "程序化访问、集成接口与配置说明。"
+        "title": "REST API 参考",
+        "description": "程序化管线操作与 API 配置。"
       },
       {
-        "title": "MCP 接入指南",
-        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+        "title": "Remote MCP Server · 公开预览",
+        "description": "管线操作、OAuth、账号级权限范围及当前限制。"
       },
       {
-        "title": "Fivetran Skills",
-        "description": "官方 Agent Skill 或插件的配置与使用说明。"
+        "title": "Fivetran Skills · 公开预览",
+        "description": "领域说明、就绪检查与基于目标端的分析。"
       },
       {
-        "title": "产品概览",
-        "description": "官方产品定位与功能概览。"
+        "title": "Context Layer · 公开预览",
+        "description": "AGENTS Schema、上下文构建及计划、目标端和区域要求。"
+      },
+      {
+        "title": "Agent Context MCP · 公开预览",
+        "description": "独立上下文端点、只读 SQL 工具与反馈工具。"
+      },
+      {
+        "title": "定价与用量",
+        "description": "MAR、模型运行次数、计划差异与官方费用估算器。"
+      },
+      {
+        "title": "开始使用",
+        "description": "连接器、目标端与开发工具的官方配置指南。"
       }
     ]
   },
