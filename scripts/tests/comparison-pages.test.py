@@ -37,6 +37,34 @@ class ComparisonPages(unittest.TestCase):
      self.assertEqual(selected,ids[index] if index<2 else '')
      self.assertEqual(len(select.find_all('option')),report['tools']+1)
     self.assertRegex(content,r'src="/tool-comparison\.js\?v=[a-f0-9]{12}"')
+ def test_comparisons_are_discoverable_from_each_related_profile(self):
+  selection=json.loads((ROOT/'content/comparison-pages.json').read_text())['pairs']
+  for prefix in ('','zh/'):
+   catalog=json.loads((OUT/(prefix+'compare-tools/catalog.json')).read_text())
+   expected={key:set() for key in catalog}
+   for pair in selection:
+    path='/'+prefix+'compare-tools/'+'-vs-'.join(sorted(pair['tools']))
+    for key in pair['tools']: expected[key].add(path)
+   for key,fragment in catalog.items():
+    profile=dom.frag(fragment)[0].find('h2').find('a').attrs['href']
+    parser=dom._P();parser.feed((OUT/(profile.lstrip('/')+'.html')).read_text());root=parser.root
+    section=root.find('section',pred=lambda n:n.attrs.get('id')=='tool-comparisons')
+    navigation=root.find('nav',cls='project-page-nav')
+    if not expected[key]:
+     self.assertIsNone(section,key+' should not show an empty comparison section')
+     self.assertFalse(any(a.attrs.get('href')=='#tool-comparisons' for a in navigation.find_all('a')))
+     continue
+    self.assertIsNotNone(section,key)
+    links=section.find_all('a');self.assertEqual(len(links),len(expected[key]))
+    self.assertEqual({a.attrs['href'] for a in links},expected[key])
+    self.assertEqual(section.attrs['aria-labelledby'],section.find('h2').attrs['id'])
+    self.assertTrue(any(a.attrs.get('href')=='#tool-comparisons' for a in navigation.find_all('a')))
+    for link in links:
+     self.assertTrue(link.has('link-card'));self.assertIn(' vs ',link.find('strong').t())
+     parser=dom._P();parser.feed((OUT/(link.attrs['href'].lstrip('/')+'.html')).read_text());target=parser.root
+     # Each comparison also returns to both complete profiles without JavaScript.
+     table=target.find(cls='comparison-results')
+     self.assertTrue(any(a.attrs.get('href')==profile for a in table.find_all('a')))
  def test_pair_order_and_references(self):
   from comparison_pages import canonical_pair
   self.assertEqual(canonical_pair(['gravitino','basedash']),'basedash-vs-gravitino')
