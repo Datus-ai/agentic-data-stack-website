@@ -6,7 +6,7 @@ const path = require('node:path');
 const settings = require('../../content/analytics-settings.json');
 const source = fs.readFileSync('public/analytics.js', 'utf8');
 
-function browser({host = 'agenticdatastack.org', locale = 'en', canonical = 'https://agenticdatastack.org/newsletter/confirmed?token=private#email', href = canonical, toolProfile = false, id = settings.measurementId} = {}) {
+function browser({host = 'agenticdatastack.org', locale = 'en', canonical = 'https://agenticdatastack.org/newsletter/confirmed?token=private#email', href = canonical, toolProfile = false, framed = false, id = settings.measurementId} = {}) {
   const events = {}, scripts = [];
   const document = {
     currentScript: { getAttribute: name => name === 'data-newsletter' ? 'agentic-data-stack' : id },
@@ -18,6 +18,7 @@ function browser({host = 'agenticdatastack.org', locale = 'en', canonical = 'htt
     addEventListener: (name, handler) => { const previous=events[name]; events[name]=event=>{ if(previous)previous(event); handler(event); }; },
   };
   const window = {};
+  window.self=window;window.top=framed?{}:window;
   const context = vm.createContext({ window, document, URL, Date,
     location: { hostname: host, protocol: 'https:', origin: 'https://' + host, href } });
   vm.runInContext(source, context);
@@ -60,9 +61,18 @@ test('preview hosts and invalid measurement IDs generate no Analytics traffic', 
   }
 });
 
+test('embedded pages never load GA4 or register attribution and submission handlers',()=>{
+ const b=browser({framed:true,canonical:'https://agenticdatastack.org/semantic-layer-example',href:'https://agenticdatastack.org/semantic-layer-example?embed=1&via=embedded-semantic-example'});
+ assert.equal(b.scripts.length,0);
+ assert.equal(b.calls().length,0);
+ assert.equal(b.events.submit,undefined);
+ assert.equal(b.window.adsWebsiteSource,undefined);
+});
+
 test('predeclared distribution links queue static channel labels without forwarding private input', () => {
   for (const [code, channel] of [
     ['linkedin-semantic-example','linkedin'], ['dbt-semantic-example','dbt_community'],
+    ['embedded-semantic-example','community_embed'],
     ['locally-optimistic-semantic-example','locally_optimistic'], ['datatalks-semantic-example','datatalks_club'],
     ['data-engineering-weekly-semantic-example','data_engineering_weekly'],
   ]) {

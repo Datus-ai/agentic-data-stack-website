@@ -1,8 +1,14 @@
 const model=await import('./semantic-layer-example-model.mjs'+new URL(import.meta.url).search);
+const embedding=await import('./semantic-layer-example-embed.mjs'+new URL(import.meta.url).search);
 for(const root of document.querySelectorAll('.semantic-example')) {
   const zh=document.documentElement.lang.startsWith('zh');
   const fields=Object.fromEntries(['date','status','region'].map(name=>[name,root.querySelector(`[name="${name}"]`)]));
   const params=new URLSearchParams(location.search);
+  const embedded=embedding.embeddedMode(params,window.self!==window.top);
+  if(embedded){
+    document.documentElement.classList.add('semantic-example-embedded');
+    for(const detail of root.querySelectorAll('.demo-details details'))detail.open=false;
+  }
   const initial=model.normalize(Object.fromEntries(params));
   for(const [name,field] of Object.entries(fields))field.value=initial[name];
   const number=value=>new Intl.NumberFormat(zh?'zh-CN':'en-US').format(value);
@@ -23,6 +29,8 @@ for(const root of document.querySelectorAll('.semantic-example')) {
     const share=model.shareUrl(root.querySelector('.demo-share-base').value,current.filters);
     root.querySelector('.demo-share-url').value=share;
     root.querySelector('.demo-linkedin').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(share);
+    root.querySelector('.demo-embed-code').value=embedding.embedMarkup(zh?'zh':'en',current.filters);
+    document.querySelector('.demo-embed-open').href=embedding.exampleReturnUrl(zh?'zh':'en',current.filters);
     if(announce)track('semantic_example_change',{date_dimension:current.filters.date,status_scope:current.filters.status,region:current.filters.region});
   }
   root.querySelector('.demo-controls').addEventListener('change',()=>update(true));
@@ -48,9 +56,21 @@ for(const root of document.querySelectorAll('.semantic-example')) {
     }
   });
   root.querySelector('.demo-linkedin').addEventListener('click',()=>track('share',{method:'linkedin',content_type:'semantic_example'}));
+  root.querySelector('.demo-copy-embed').addEventListener('click',async()=>{
+    const field=root.querySelector('.demo-embed-code'),status=root.querySelector('.demo-embed-status');
+    try{
+      await navigator.clipboard.writeText(field.value);
+      status.textContent=zh?'嵌入代码已复制。':'Embed code copied.';
+      track('share',{method:'copy_embed',content_type:'semantic_example'});
+    }catch{
+      field.focus();field.select();
+      status.textContent=zh?'请复制上方已选中的嵌入代码。':'Copy the selected embed code above.';
+    }
+  });
   update();
   for(const field of Object.values(fields))field.disabled=false;
   root.querySelector('.demo-reset').disabled=false;
   root.querySelector('.demo-copy-link').disabled=false;
+  root.querySelector('.demo-copy-embed').disabled=false;
   root.classList.add('is-ready');
 }
