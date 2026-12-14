@@ -55,6 +55,8 @@ test('all predeclared source labels and profile shares remain consistent with GA
  for(const [code,path,channel,campaign] of [
   ['linkedin-metabase-guide','/resources/bi-tools/metabase','linkedin','metabase_guide'],
   ['linkedin-semantic-example','/semantic-layer-example','linkedin','semantic_layer_example'],
+  ['embedded-semantic-example','/semantic-layer-example','community_embed','semantic_layer_example'],
+  ['embedded-semantic-newsletter','/newsletter','community_embed','semantic_layer_example'],
   ['dbt-semantic-example','/semantic-layer-example','dbt_community','semantic_layer_example'],
   ['locally-optimistic-semantic-example','/semantic-layer-example','locally_optimistic','semantic_layer_example'],
   ['datatalks-semantic-example','/semantic-layer-example','datatalks_club','semantic_layer_example'],

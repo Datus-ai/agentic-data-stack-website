@@ -4,6 +4,10 @@ The existing GA4 property is configured in `content/analytics-settings.json`.
 Both the Next.js prototype and the final designer export load the same
 `public/analytics.js`. Production tracking runs only on the HTTPS
 `agenticdatastack.org` hostname. Local and preview hosts do not send events.
+Framed pages do not load GA4, retain attribution or attach form-tracking handlers.
+Embedding the teaching example in another site therefore does not count frame
+impressions as website visits. Only a deliberate opening of the full page or
+newsletter creates a normal top-level visit.
 
 ## Events
 
@@ -15,7 +19,7 @@ Both the Next.js prototype and the final designer export load the same
 | `distribution_landing` | A production page loaded with a recognized public distribution code for that destination. |
 | `semantic_example_change` | A reader changed or reset the interactive example's public filters. |
 | `semantic_definition_download` | A reader requested the current example definition download. |
-| `share` | A reader copied the example link or opened LinkedIn's sharing dialog. |
+| `share` | A reader copied an example link or embed code, or opened LinkedIn's sharing dialog. |
 
 Submission events include `form_location` (`hero`, `article`, `footer`, `page`),
 `form_kind` (`newsletter`, `resources`), `site_language` (`en`, `zh`) and `newsletter_opt_in` (boolean). They do not read
@@ -52,6 +56,8 @@ the next native website form submission. See subscriber source metadata below.
 | --- | --- | --- |
 | LinkedIn: Metabase guide | https://agenticdatastack.org/resources/bi-tools/metabase?via=linkedin-metabase-guide | Live page; LinkedIn publication remains separately authorized. |
 | LinkedIn: semantic example | https://agenticdatastack.org/semantic-layer-example?via=linkedin-semantic-example | Live example; the LinkedIn draft remains unpublished. |
+| Embedded example: open full page | https://agenticdatastack.org/semantic-layer-example?via=embedded-semantic-example | Fixed return link from the embedded teaching example; public filters may also be present. |
+| Embedded example: newsletter | https://agenticdatastack.org/newsletter?via=embedded-semantic-newsletter | Reader-initiated opening of the localized signup page from an embed. |
 | dbt Community | https://agenticdatastack.org/semantic-layer-example?via=dbt-semantic-example | Live example; use the designated sharing channel after approval. |
 | Locally Optimistic | https://agenticdatastack.org/semantic-layer-example?via=locally-optimistic-semantic-example | Live example; use the designated sharing channel after approval. |
 | DataTalks.Club | https://agenticdatastack.org/semantic-layer-example?via=datatalks-semantic-example | Live example; a member must write and review the final post. |

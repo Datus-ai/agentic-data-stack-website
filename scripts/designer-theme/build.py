@@ -15,7 +15,7 @@ SRC = os.path.join(HERE, '..', '..', '.designer-source')
 OUT = os.path.join(HERE, '..', '..', 'out')
 NEWSLETTER = json.load(open(os.path.join(HERE, '..', '..', 'content', 'newsletter-settings.json'), encoding='utf-8'))
 BUTTONDOWN_USERNAME = NEWSLETTER['buttondownUsername']
-SEMANTIC_EXAMPLE_VERSION = sha256(b''.join(open(os.path.join(HERE, '..', '..', 'public', f), 'rb').read() for f in ('semantic-layer-example.mjs', 'semantic-layer-example-model.mjs'))).hexdigest()[:12]
+SEMANTIC_EXAMPLE_VERSION = sha256(b''.join(open(os.path.join(HERE, '..', '..', 'public', f), 'rb').read() for f in ('semantic-layer-example.mjs', 'semantic-layer-example-model.mjs', 'semantic-layer-example-embed.mjs'))).hexdigest()[:12]
 ONTOLOGY_EXAMPLE_VERSION = sha256(b''.join(open(os.path.join(HERE, '..', '..', 'public', f), 'rb').read() for f in ('ontology-example.mjs', 'ontology-example-data.json'))).hexdigest()[:12]
 ANALYTICS = json.load(open(os.path.join(HERE, '..', '..', 'content', 'analytics-settings.json'), encoding='utf-8'))
 CARD_TAGS_VERSION = sha256(open(os.path.join(HERE, '..', '..', 'public', 'card-tag-overflow.js'), 'rb').read()).hexdigest()[:12]
@@ -811,7 +811,7 @@ def build():
               'b3220edf429b4387b6f0cae51866a4a7.txt'):
         if os.path.exists(os.path.join(SRC, f)): shutil.copy(os.path.join(SRC, f), os.path.join(OUT, f))
     shutil.copytree(os.path.join(HERE, 'assets'), os.path.join(OUT, 'assets'))
-    for module in ('semantic-layer-example.mjs', 'semantic-layer-example-model.mjs', 'ontology-example.mjs', 'ontology-example-data.json'):
+    for module in ('semantic-layer-example.mjs', 'semantic-layer-example-model.mjs', 'semantic-layer-example-embed.mjs', 'ontology-example.mjs', 'ontology-example-data.json'):
         shutil.copyfile(os.path.join(SRC, module), os.path.join(OUT, module))
     fd = os.path.join(OUT, 'assets', 'fonts'); os.makedirs(fd, exist_ok=True)
     for f in os.listdir(os.path.join(HERE, 'static')) if os.path.isdir(os.path.join(HERE, 'static')) else []:

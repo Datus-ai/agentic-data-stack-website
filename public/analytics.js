@@ -2,7 +2,7 @@
 // This runs independently of GA4; it never reads subscriber input or sends a request.
 (function () {
   'use strict';
-  if (location.hostname !== 'agenticdatastack.org' || location.protocol !== 'https:' ||
+  if (window.self !== window.top || location.hostname !== 'agenticdatastack.org' || location.protocol !== 'https:' ||
       window.adsSignupSourceLoaded) return;
   window.adsSignupSourceLoaded = true;
   var script = document.currentScript;
@@ -11,6 +11,8 @@
   var distributionLinks = {
     'linkedin-metabase-guide': ['linkedin', 'metabase_guide', '/resources/bi-tools/metabase'],
     'linkedin-semantic-example': ['linkedin', 'semantic_layer_example', '/semantic-layer-example'],
+    'embedded-semantic-example': ['community_embed', 'semantic_layer_example', '/semantic-layer-example'],
+    'embedded-semantic-newsletter': ['community_embed', 'semantic_layer_example', '/newsletter'],
     'dbt-semantic-example': ['dbt_community', 'semantic_layer_example', '/semantic-layer-example'],
     'locally-optimistic-semantic-example': ['locally_optimistic', 'semantic_layer_example', '/semantic-layer-example'],
     'datatalks-semantic-example': ['datatalks_club', 'semantic_layer_example', '/semantic-layer-example'],
@@ -90,7 +92,7 @@
   var script = document.currentScript;
   var id = script && script.getAttribute('data-measurement-id');
   // Preview builds and repeat execution must not generate production traffic.
-  if (location.hostname !== 'agenticdatastack.org' || location.protocol !== 'https:' ||
+  if (window.self !== window.top || location.hostname !== 'agenticdatastack.org' || location.protocol !== 'https:' ||
       !/^G-[A-Z0-9]+$/.test(id || '') || window.adsAnalyticsLoaded) return;
   window.adsAnalyticsLoaded = true;
 

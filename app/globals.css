@@ -448,6 +448,25 @@ a, button, input, summary { -webkit-tap-highlight-color: transparent; }
 .demo-share-status { min-height:1.6em; margin-top:8px; }
 .demo-share-fallback[hidden] { display:none; }
 .semantic-example.is-ready .demo-js-note { display:none; }
+.semantic-embed-heading { display:none; }
+.demo-embed-options>p { margin-block:16px; }
+.demo-embed-options>label { display:block; margin-bottom:8px; }
+.demo-embed-code { display:block; width:100%; padding:16px; margin-bottom:16px; border:1px solid var(--line); border-radius:var(--r-control); background:var(--paper); color:var(--ink); font-family:var(--font-mono); font-size:var(--fs-14); line-height:1.6; resize:vertical; }
+.semantic-example-embedded .site-header,.semantic-example-embedded .site-footer,.semantic-example-embedded .community-footer,.semantic-example-embedded .skip-link,.semantic-example-embedded .semantic-example-hero,.semantic-example-embedded .demo-embed-options,.semantic-example-embedded .demo-share-actions,.semantic-example-embedded .demo-share-status,.semantic-example-embedded .demo-share-fallback,.semantic-example-embedded .demo-downloads { display:none; }
+.semantic-example-embedded main>.site-section:not(.semantic-example-workspace) { display:none; }
+.semantic-example-embedded .semantic-embed-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:24px; padding-block:24px; border-bottom:1px solid var(--line); }
+.semantic-embed-heading p { font-size:var(--fs-14); color:var(--muted); margin-top:8px; }
+.semantic-embed-heading nav { display:flex; flex-wrap:wrap; gap:16px; font-size:var(--fs-14); }
+.semantic-example-embedded .semantic-example-workspace { padding-block:24px; }
+@media(max-width:600px) { .semantic-example-embedded .semantic-embed-heading { flex-direction:column; gap:16px; } }
+@media(max-width:760px) {
+  .semantic-example-embedded .demo-results { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .semantic-example-embedded .demo-results>div { min-width:0; padding:16px 8px; }
+  .semantic-example-embedded .demo-results>div+div { border-top:0; border-left:1px solid var(--line); }
+  .semantic-example-embedded .demo-results h3 { font-size:var(--fs-14); }
+  .semantic-example-embedded .demo-results strong { font-size:var(--fs-28); }
+  .semantic-example-embedded .demo-results p { font-size:var(--fs-12); }
+}
 .semantic-example-entry { margin-top:32px; padding:24px; border:1px solid var(--line,#ccd4d6); background:var(--surface,#edf1f1); }
 .semantic-example-entry h2 { font-size:24px; line-height:1.3; }
 .semantic-example-entry p { margin:12px 0; }
