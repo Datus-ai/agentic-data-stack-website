@@ -234,7 +234,7 @@ export const additionalProjects: Record<string, ComponentInfo[]> = {
     {
       "name": "Fivetran",
       "slug": "fivetran",
-      "description": "Managed data movement platform for syncing operational sources into analytical destinations.",
+      "description": "Fivetran explained: managed ELT, pipeline MCP, business context and analytical Skills for data agents, with preview limits and pricing considerations.",
       "website": "https://www.fivetran.com/",
       "stackBlocks": [
         "etl-tools"
@@ -670,7 +670,7 @@ export const additionalComponentZh: Record<string,string> = {
   "motherduck": "基于 DuckDB 的托管分析平台，连接本地探索与云端 SQL 工作负载。",
   "alation": "帮助发现、记录和理解企业数据的数据目录与治理平台。",
   "unstructured": "将非结构化内容转换为 AI 应用可用数据的文档处理工具与流水线。",
-  "fivetran": "将业务数据源同步到分析系统的托管数据集成平台。",
+  "fivetran": "了解 Fivetran 的托管 ELT、管线 MCP、业务上下文与分析 Skills，以及公开预览限制和费用评估。",
   "apache-kafka": "用于发布、存储和处理事件流的分布式流平台。",
   "llamaparse": "面向 AI 工作流的文档解析与信息抽取平台。",
   "qdrant": "支持相似性检索、过滤与 AI 应用的向量搜索引擎。",

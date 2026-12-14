@@ -251,13 +251,13 @@
   },
   "/resources/etl-elt-tools/fivetran": {
     "image": "/images/tool-profiles/fivetran-en.png",
-    "sourceHash": "e6343719e949d2c2fc6bb467982c1cc46f2ced5ef14473a3883449f66343ff37",
-    "pngHash": "a822a9ae6fce1f72765d29d5a7a6d0e3332e8aafa3c969b2d69d75356eb871c0"
+    "sourceHash": "94eb51087e984b7575f71f34e39d5aadd4c93f77ae22be418d88bd78f3118e14",
+    "pngHash": "6d2212ef22871a95b740857bf0d6f7e21d09dad6e847b7bb29c0af1834879198"
   },
   "/zh/resources/etl-elt-tools/fivetran": {
     "image": "/images/tool-profiles/fivetran-zh.png",
-    "sourceHash": "b1ba9b5658db47059903fee5021eea6ee8276bc4a968f0a2fcb4dfd70f13ff90",
-    "pngHash": "670b83e4f187e5eebe4c2f576ab8d137367d57fd824d2bcdc60bad180edd8d0d"
+    "sourceHash": "9f8f821f134ac5cd71236b16e6590e4394e60112de55f6a691ccf45712e4cb44",
+    "pngHash": "dbbf52ec7a8a3a69f6be115c293b8222997d7239d75a7716fe557bdf115d3a92"
   },
   "/resources/etl-elt-tools/apache-kafka": {
     "image": "/images/tool-profiles/apache-kafka-en.png",

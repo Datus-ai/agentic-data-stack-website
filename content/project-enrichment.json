@@ -541,7 +541,7 @@
     }
   },
   "fivetran": {
-    "reviewedAt": "2026-12-03",
+    "reviewedAt": "2026-12-14",
     "docsUrl": "https://fivetran.com/docs/getting-started",
     "apiDocsUrl": "https://fivetran.com/docs/rest-api",
     "mcpSupport": true,
@@ -556,55 +556,100 @@
     "cliSupport": false,
     "integrationNotes": {
       "mcp": {
-        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
-        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+        "en": "Remote MCP Server is Public Preview at https://api.fivetran.com/mcp, using OAuth plus account-wide scope and user-role permissions. Agent Context MCP is a separate Public Preview endpoint at https://api.fivetran.ai/mcp and requires an existing Context Layer. See Agent interfaces for the distinct prerequisites.",
+        "zh": "Remote MCP Server 为公开预览，端点为 https://api.fivetran.com/mcp，使用 OAuth，并受账号级 scope 与用户角色共同限制。Agent Context MCP 是另一个公开预览端点 https://api.fivetran.ai/mcp，需要已有 Context Layer。具体差异见正文 Agent 接入方式。"
       },
       "cli": {
-        "en": "Use the documented API or SDK for integration. A standalone project CLI was not verified in the reviewed sources.",
-        "zh": "可通过已收录的 API 或 SDK 集成；本次查阅资料尚未核实独立的项目 CLI。"
+        "en": "The platform is managed through its dashboard and REST API. Analytical Skills use the supported destination’s CLI and your configured credentials; this is not a Fivetran server-start command.",
+        "zh": "平台通过控制台和 REST API 管理。分析 Skills 使用受支持目标端的 CLI 与你配置的凭据，这不是启动 Fivetran 服务的命令。"
       },
       "skills": {
-        "en": "The linked skill or plugin comes from the project’s official documentation or organization. Follow its own setup instructions.",
-        "zh": "所列 Skill 或插件来自项目官方文档或组织，使用时按其安装说明配置。"
+        "en": "Fivetran Skills are open-source analytical plugins in Public Preview. Setup discovers connections through the Fivetran API; analysis queries already-synced data through the destination CLI. Supports BigQuery, Databricks and Snowflake.",
+        "zh": "Fivetran Skills 是公开预览中的开源分析插件。初始化通过 Fivetran API 发现连接；分析通过目标端 CLI 查询已同步数据。目前支持 BigQuery、Databricks 和 Snowflake。"
       }
     },
     "mainFeatures": [
-      "Synchronize operational sources into analytical destinations",
-      "Automate connector operation and incremental data movement",
-      "Build custom sources using the Connector SDK",
-      "Manage data movement with APIs, MCP and documented agent skills"
+      "Replicate source data into analytical destinations through managed connectors; connector-specific sync behavior and plan limits apply.",
+      "Use destination-side transformations and dbt-compatible models; validate joins and business definitions for your own use case.",
+      "Build custom integrations with Connector SDK when a prebuilt connector does not cover the source.",
+      "Operate pipelines through the Remote MCP Server (Public Preview), using OAuth, account-wide MCP scope and the connecting user’s permissions.",
+      "Build a Context Layer and expose it through Agent Context MCP (Public Preview); eligible destinations, regions and plans are required.",
+      "Use open-source Fivetran Skills (Public Preview) for domain analysis of already-synced destination data, with configured destination credentials."
     ],
     "externalLinks": [
       {
-        "title": "Fivetran documentation",
-        "url": "https://fivetran.com/docs/getting-started",
-        "description": "Product concepts, setup and supported workflows."
+        "title": "How Fivetran works",
+        "url": "https://fivetran.com/docs/core-concepts",
+        "description": "ELT, schemas, transformations and the shared responsibility model."
       },
       {
-        "title": "API and SDK reference",
+        "title": "REST API reference",
         "url": "https://fivetran.com/docs/rest-api",
-        "description": "Programmatic access, integration interfaces and configuration."
+        "description": "Programmatic pipeline operations and API configuration."
       },
       {
-        "title": "MCP integration guide",
+        "title": "Remote MCP Server · Public Preview",
         "url": "https://fivetran.com/docs/mcp-server",
-        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+        "description": "Pipeline operations, OAuth, account-wide scopes and current limitations."
       },
       {
-        "title": "Fivetran Skills",
+        "title": "Fivetran Skills · Public Preview",
         "url": "https://fivetran.com/docs/fivetran-skills",
-        "description": "Official agent skill or plugin setup and usage."
+        "description": "Domain instructions, readiness checks and destination-based analysis."
       },
       {
-        "title": "Product overview",
-        "url": "https://www.fivetran.com/",
-        "description": "Official product positioning and feature overview."
+        "title": "Context Layer · Public Preview",
+        "url": "https://fivetran.com/docs/context-layer",
+        "description": "AGENTS schema, context construction, eligible plans, destinations and regions."
+      },
+      {
+        "title": "Agent Context MCP · Public Preview",
+        "url": "https://fivetran.com/docs/context-layer/agent-context-mcp",
+        "description": "The separate context endpoint, read-only SQL tool and feedback tool."
+      },
+      {
+        "title": "Pricing and usage",
+        "url": "https://www.fivetran.com/pricing",
+        "description": "MAR, model runs, plan differences and the official pricing estimator."
+      },
+      {
+        "title": "Getting started",
+        "url": "https://fivetran.com/docs/getting-started",
+        "description": "Official setup guides for connectors, destinations and developer tools."
       }
     ],
     "overview": {
-      "en": "Managed data movement platform for syncing operational sources into analytical destinations. Synchronize operational sources into analytical destinations. Build custom sources using the Connector SDK.",
-      "zh": "将业务数据源同步到分析系统，自动运行连接器并增量同步数据。使用 Connector SDK 构建自定义数据源。"
-    }
+      "en": "Fivetran is a commercial data integration platform that replicates data from operational sources into analytical destinations, then supports transformations in the destination. In an Agentic Data Stack, it supplies the data movement foundation. Its Public Preview agent capabilities add separate paths for pipeline operations, business context and domain analysis.",
+      "zh": "Fivetran 是商业数据集成平台，将业务数据源复制到分析目标，再支持在目标端进行转换。在 Agentic Data Stack 中，它承担数据接入与同步；公开预览中的 Agent 能力分别提供管线运维、业务上下文与领域分析的接入路径。"
+    },
+    "seoTitle": {
+      "en": "What Is Fivetran? ELT, MCP & Agent Context",
+      "zh": "Fivetran 是什么？ELT、MCP 与 Agent 上下文"
+    },
+    "relatedResources": [
+      {
+        "title": {
+          "en": "Semantic layers for data agents",
+          "zh": "面向 Data Agent 的语义层"
+        },
+        "description": {
+          "en": "Explore shared business definitions, metrics and governed query access.",
+          "zh": "了解共享业务定义、指标与受治理的查询接入。"
+        },
+        "href": "/resources/semantic-layer"
+      },
+      {
+        "title": {
+          "en": "Get the biweekly Data Agent digest",
+          "zh": "接收 Data Agent 双周简报"
+        },
+        "description": {
+          "en": "Selected releases, open-source progress and practical lessons by email.",
+          "zh": "通过邮件接收精选产品发布、开源进展与实践经验。"
+        },
+        "href": "/newsletter"
+      }
+    ]
   },
   "apache-kafka": {
     "reviewedAt": "2026-12-03",

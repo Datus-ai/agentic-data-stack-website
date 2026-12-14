@@ -84,6 +84,7 @@ test('every bilingual tool page offers only working page anchors for its actual 
   assert(html.indexOf(nav)<html.indexOf('class="tool-main"'),label+' navigation precedes detailed content');
   const expected=[
    project.mainFeatures?.length?'tool-features':null,
+   ...(project.slug==='fivetran'?['fivetran-workflow','fivetran-agent-interfaces','fivetran-faq']:[]),
    project.commandExamples?.length?'tool-commands':null,
    project.externalLinks?.length?'tool-references':null,
    html.includes('class="project-updates"')?'tool-updates':null,
