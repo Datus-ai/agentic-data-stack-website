@@ -4,12 +4,12 @@ import {categories,projectCategorySlugs,type Category,type ComponentInfo} from '
 import {categoryZh,componentZh} from '@/lib/zh-resources';
 import {projectDetails,cliSetup} from '@/lib/project-details';
 import {getToolLearningLinks} from '@/lib/tool-learning-paths';
+import FivetranGuide from './FivetranGuide';
 import {getProjectUpdates} from '@/lib/project-updates';
 import ToolUpdates from '@/components/resources/ToolUpdates';
 import OntologyStatus from '@/components/resources/OntologyStatus';
 import ToolShare from './ToolShare';
 import ToolOffering from './ToolOffering';
-import FivetranGuide from './FivetranGuide';
 function shortUrl(url:string){try{const parsed=new URL(url);return parsed.hostname.replace(/^www\./,'')+(parsed.hostname==='github.com'?parsed.pathname:'')}catch{return url}}
 export default function ProjectDetail({component,category,locale}:{component:ComponentInfo;category:Category;locale:Locale}){
  const zh=locale==='zh';const {features,links}=projectDetails(component,locale);const setup=cliSetup(component,locale);
