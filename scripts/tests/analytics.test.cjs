@@ -182,7 +182,7 @@ test('invalid, unrelated and cancelled forms are not counted', () => {
   assert.equal(b.calls().filter(call => call[0] === 'event').length, 0);
 });
 
-test('final content pages load one shared tracker; immediate redirect stubs remain untracked', () => {
+test('published content loads one shared tracker while retired comparison-index redirects do not track', () => {
   function htmlFiles(dir) {
     return fs.readdirSync(dir, {withFileTypes: true}).flatMap(entry => {
       const file = path.join(dir, entry.name);
@@ -193,8 +193,11 @@ test('final content pages load one shared tracker; immediate redirect stubs rema
   assert(files.length > 200);
   for (const file of files) {
     const html = fs.readFileSync(file, 'utf8');
-    if(/<meta\s+http-equiv="refresh"/i.test(html)){
-      assert(!html.includes('src="/analytics.js'),file+' immediate redirects must not inflate visits');
+    if (['out/compare-tools/pairs.html', 'out/zh/compare-tools/pairs.html'].includes(file)) {
+      const target = file.includes('/zh/') ? '/zh/agentic-data-tools' : '/agentic-data-tools';
+      assert(html.includes('name="robots" content="noindex, follow"'), file);
+      assert(html.includes('http-equiv="refresh" content="0; url=' + target + '"'), file);
+      assert(!html.includes('/analytics.js'), file + ' redirect must not add a second pageview');
       continue;
     }
     assert.equal((html.match(/src="\/analytics.js\?v=[a-f0-9]+"/g) || []).length, 1, file);
