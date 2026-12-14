@@ -1,3 +1,4 @@
+import {querio} from './querio';
 // Curated from the supplied market map and candidate list; verified against official sources.
 import {streamkap} from './streamkap';
 import type {Category, ComponentInfo} from './categories';
@@ -9,6 +10,7 @@ import {graphiti} from './graphiti';
 
 export const additionalProjects: Record<string, ComponentInfo[]> = {
   "data-agents": [
+    querio,
     {
       "name": "Basedash",
       "slug": "basedash",
