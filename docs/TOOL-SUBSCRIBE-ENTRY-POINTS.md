@@ -25,3 +25,7 @@ The effective newsletter count continues to mean confirmed, deliverable Buttondo
 ## Review after deployment
 
 Check GA4 event ingestion and the optional `form_location` custom dimension. Compare the new entry points against the same period's production audience; do not treat lifetime subscriber totals divided by recent visitors as conversion. Confirm growth through Buttondown's consented, activated subscriber state and keep resource-only requests separate.
+
+## Current designer baseline
+
+The tool box uses the shared surface and paper colors, card radius, typography tokens and 48px controls. These replace the earlier ad hoc 4px radius, white input, 13px text and reduced-height controls. Keep this block aligned with the current website design standards when integrating it with newer page changes.
