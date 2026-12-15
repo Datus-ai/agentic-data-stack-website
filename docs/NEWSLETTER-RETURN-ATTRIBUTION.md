@@ -41,3 +41,17 @@ These are link labels, not verified identities: forwarded newsletters can genera
 GA4's separate `newsletter_signup_submit` key-event registration is still needed for the intent funnel; this code does not change account settings or historical data. The source/medium/campaign dimensions above are standard GA4 dimensions and do not require new custom dimensions.
 
 Reference: [Google's GA4 campaign configuration fields](https://developers.google.com/analytics/devguides/collection/ga4/reference/config#campaign_source).
+
+## Owner setup: the subscription key event
+
+1. In GA4, choose the **AgenticDataStack** property. Confirm its web stream uses the published measurement ID `G-ZC8VS99QS0` before changing settings.
+2. Open **Admin → Data display → Events**. If `newsletter_signup_submit` already appears, mark that event as a key event.
+3. If it does not appear yet, use **+ Create event**. Enter `newsletter_signup_submit`, enable **Mark as key event**, select **Create with code**, and create it. The website already emits this event; this registers it in GA4 and does not require adding another website tracker or event.
+4. Keep the counting method at **Once per event**, with no monetary value assigned. Read it as subscription applications, including possible repeats, rather than distinct or confirmed subscribers.
+5. Re-read measurement health through OpenSEO to confirm the exact event name is listed. Check actual collection after a legitimate submission; configuration visibility alone does not prove collection. Marking a key event does not backfill historical key-event counts.
+
+Do not create a `page_view` rule based on a confirmation URL for this purpose. Confirmation pages can also serve resource requests, repeat visits or reloads. The existing website submission event uses explicit newsletter intent and native validation; effective subscriber growth is still verified separately in Buttondown.
+
+If entry-point comparisons are needed, register `form_location` and `site_language` as event-scoped custom dimensions. The fixed newsletter source/medium/campaign fields above do not depend on these custom definitions.
+
+Reference: [Google's instructions for existing events and the Create with code option](https://support.google.com/analytics/answer/12844695?hl=en).
