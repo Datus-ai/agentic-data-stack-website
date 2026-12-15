@@ -19,3 +19,7 @@ Scope: the entire Agentic Data Stack website repository.
 - Keep independent requests on separate `codex/` branches and PRs, with English PR descriptions. The owner reviews/merges unless explicitly authorizing a merge; an authorization for named PRs does not authorize unrelated merges or bypassing branch protection.
 
 [`agent.md`](agent.md) is a compatibility entry point to this file. Keep the detailed visual rules in one place: `docs/DESIGN-STANDARDS.md`.
+
+## Newsletter preparation
+
+Before creating or updating a newsletter draft, follow [Newsletter return links](docs/NEWSLETTER-RETURN-ATTRIBUTION.md) to prepare its website text links and review the resulting Markdown. Do not modify images or already-sent emails. Draft preparation does not authorize sending or external publication.

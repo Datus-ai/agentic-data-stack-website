@@ -9,6 +9,7 @@
   var newsletter = script && script.getAttribute('data-newsletter');
   var key = 'ads-website-source-v1', ttl = 30 * 60 * 1000;
   var distributionLinks = {
+    'biweekly-newsletter': ['newsletter', 'biweekly_digest', null],
     'linkedin-metabase-guide': ['linkedin', 'metabase_guide', '/resources/bi-tools/metabase'],
     'linkedin-semantic-example': ['linkedin', 'semantic_layer_example', '/semantic-layer-example'],
     'embedded-semantic-example': ['community_embed', 'semantic_layer_example', '/semantic-layer-example'],
@@ -18,6 +19,12 @@
     'datatalks-semantic-example': ['datatalks_club', 'semantic_layer_example', '/semantic-layer-example'],
     'data-engineering-weekly-semantic-example': ['data_engineering_weekly', 'semantic_layer_example', '/semantic-layer-example']
   };
+  // Keep these public page families aligned with scripts/prepare-newsletter-links.mjs.
+  // Confirmation/redirect endpoints, assets and free-form destinations are excluded.
+  function newsletterDestination(path) {
+    return /^(?:|\/(?:about|cfp|events|insights|newsletter|resources|stack|agentic-data-tools|compare-tools|semantic-layer-example|ontology-example))$/.test(path) ||
+      /^\/(?:blog|resources|events|speakers|compare-tools)\/(?:[a-z0-9-]+\/)*[a-z0-9-]+$/.test(path);
+  }
   function labels(code) {
     if (code === 'tool-profile-share') return ['reader_share', 'tool_profiles'];
     return Object.prototype.hasOwnProperty.call(distributionLinks, code) ? distributionLinks[code].slice(0, 2) : null;
@@ -34,12 +41,13 @@
     var page = canonical && new URL(canonical.href);
     var codes = arrival.searchParams.getAll('via');
     var code = codes.length === 1 ? codes[0] : '';
-    var path = arrival.pathname.replace(/^\/zh(?=\/)/, '').replace(/\/$/, '');
-    var pagePath = page && page.pathname.replace(/^\/zh(?=\/)/, '').replace(/\/$/, '');
+    var path = arrival.pathname.replace(/^\/zh(?=\/|$)/, '').replace(/\/$/, '');
+    var pagePath = page && page.pathname.replace(/^\/zh(?=\/|$)/, '').replace(/\/$/, '');
     var known = Object.prototype.hasOwnProperty.call(distributionLinks, code) ? distributionLinks[code] : null;
     var tool = code === 'tool-profile-share' && /^\/resources\/[a-z0-9-]+\/[a-z0-9-]+$/.test(path) &&
       !!document.querySelector('.tool-share');
-    if (page && page.origin === arrival.origin && path === pagePath && (tool || (known && path === known[2]))) {
+    var newsletterLink = code === 'biweekly-newsletter' && newsletterDestination(path);
+    if (page && page.origin === arrival.origin && path === pagePath && (tool || newsletterLink || (known && path === known[2]))) {
       var pair = labels(code);
       current = {channel: pair[0], campaign: pair[1]};
       if (tool) current.itemId = path;
@@ -109,11 +117,19 @@
   var referrer = '';
   try { referrer = new URL(document.referrer).origin + '/'; } catch {}
   window.gtag('js', new Date());
-  window.gtag('config', id, {page_location: page.href, page_referrer: referrer});
+  var distribution = null;
+  try { distribution = window.adsWebsiteSource && window.adsWebsiteSource.current(); } catch {}
+  var configuration = {page_location: page.href, page_referrer: referrer};
+  // Fixed email campaign fields survive the sanitized page URL. Never use raw UTMs.
+  if (distribution && distribution.channel === 'newsletter' && distribution.campaign === 'biweekly_digest') {
+    configuration.campaign_source = 'agentic_data_stack';
+    configuration.campaign_medium = 'email';
+    configuration.campaign_name = 'biweekly_digest';
+  }
+  window.gtag('config', id, configuration);
   // Public, predeclared distribution links only. Never forward arbitrary query
   // values, including free-form UTM values, tokens or email addresses.
   try {
-    var distribution = window.adsWebsiteSource && window.adsWebsiteSource.current();
     if (distribution) {
       var payload = {distribution_channel: distribution.channel, content_campaign: distribution.campaign,
         site_language: document.documentElement.lang.startsWith('zh') ? 'zh' : 'en'};
