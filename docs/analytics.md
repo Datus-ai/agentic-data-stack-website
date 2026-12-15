@@ -70,8 +70,8 @@ company, recipient IDs or tokens to these links. Do not add distribution tags to
 internal navigation. The event carries static registry labels, never the raw
 code, arbitrary query values or form fields.
 
-These labels are custom event parameters. They do not override GA4's standard
-source/medium or restore UTM attribution. A tagged link can be forwarded or
+The community and tool-sharing labels are custom event parameters. They do not override GA4's standard
+source/medium or restore UTM attribution. Newsletter links are the explicit exception described below. A tagged link can be forwarded or
 copied, so the label identifies the link used, not a verified referral or a
 community endorsement. Untagged referrals remain outside this event.
 
@@ -148,8 +148,8 @@ adds four hidden fields on production only:
 
 | Metadata key | Meaning / values |
 | --- | --- |
-| `website_source` | Last recognized public link label in this tab: `linkedin`, `dbt_community`, `locally_optimistic`, `datatalks_club`, `data_engineering_weekly`, `reader_share`; otherwise `unattributed`. |
-| `website_campaign` | The fixed campaign for that label: `metabase_guide`, `semantic_layer_example`, `tool_profiles`; otherwise `none`. |
+| `website_source` | Last recognized public link label in this tab: `linkedin`, `dbt_community`, `locally_optimistic`, `datatalks_club`, `data_engineering_weekly`, `reader_share`, `community_embed`, `newsletter`; otherwise `unattributed`. |
+| `website_campaign` | The fixed campaign for that label: `metabase_guide`, `semantic_layer_example`, `tool_profiles`, `biweekly_digest`; otherwise `none`. |
 | `website_form_location` | The submitting form's placement: `hero`, `article`, `footer`, `page`, `tool_sidebar`, `tool_intro`. |
 | `website_form_kind` | `newsletter` or `resources`. This does not express newsletter consent. |
 
@@ -214,3 +214,9 @@ Reference: [Buttondown HTML embeds and hidden subscriber metadata](https://docs.
 Tool profiles offer a native newsletter form in the desktop sidebar (`tool_sidebar`) and an early mobile form (`tool_intro`). CSS exposes one of these placements at a time. Both retain explicit newsletter consent and the page language. The same bounded location is attached to GA4 submission events and Buttondown last-submission metadata, without forwarding email or other personal fields to analytics. These are attempts, not confirmed subscriber growth; repeated submissions can update the last location.
 
 GA4 key-event registration is a separate account setting. Zero key events do not establish zero submissions if the newsletter event has not been registered. Register `newsletter_signup_submit` as an intent-level key event and `form_location` as an event-scoped custom dimension in GA4 to compare these entry points after deployment. This code does not change the GA4 account configuration or backfill historical events. Effective newsletter growth still comes from confirmed Buttondown subscribers with explicit consent.
+
+## Newsletter return links
+
+Future biweekly drafts can use `via=biweekly-newsletter` on public website page links. On a matching top-level production page, the loader sets fixed standard GA4 campaign fields (`campaign_source=agentic_data_stack`, `campaign_medium=email`, `campaign_name=biweekly_digest`) before its one pageview. Query strings remain excluded from page location; arbitrary UTM values are never forwarded. These standard dimensions can be read through OpenSEO without custom-dimension registration. Untagged and internal navigation do not reapply campaign fields; all iframe/preview exclusions remain in place.
+
+The label also participates in the same 30-minute last-submission metadata flow, without changing consent or language. It identifies a link, not a recipient, verified referrer or new subscriber. See [draft preparation, boundaries and post-deployment validation](NEWSLETTER-RETURN-ATTRIBUTION.md). This does not reattribute old traffic, change sent emails or register GA4 key events.

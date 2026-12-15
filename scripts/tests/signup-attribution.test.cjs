@@ -51,6 +51,23 @@ test('recognized link survives internal navigation and reaches the native form, 
   assert.equal(next.calls(),'[]');assert(!JSON.stringify([...first.storage]).includes('private'));assert(!JSON.stringify(data(f)).includes('SECRET'));
  }
 });
+
+test('newsletter labels survive navigation without changing consent, language or later GA4 source',()=>{
+ for(const locale of ['en','zh']){
+  const prefix=locale==='zh'?'/zh':'';
+  const first=browser({path:prefix+'/resources/semantic-layer/cube',query:'?via=biweekly-newsletter',locale});
+  const next=browser({path:prefix+'/newsletter',storage:first.storage,locale,id:'G-ZC8VS99QS0'});
+  const f=form({locale});next.submit(f);
+  assert.equal(data(f).metadata__website_source,'newsletter');
+  assert.equal(data(f).metadata__website_campaign,'biweekly_digest');
+  assert.equal(f.fields.get('metadata__lang').value,locale==='zh'?'chinese':'english');
+  assert.equal(f.fields.get('metadata__newsletter_consent').value,'agreed');
+  const config=next.window.dataLayer.map(x=>Array.from(x)).find(x=>x[0]==='config')[2];
+  assert.equal(config.campaign_source,undefined,'Internal navigation must not reattribute the visit');
+  const resource=form({resource:true,consent:false,locale});next.submit(resource);
+  assert.equal(resource.fields.get('metadata__newsletter_consent').checked,false);
+ }
+});
 test('all predeclared source labels and profile shares remain consistent with GA4',()=>{
  for(const [code,path,channel,campaign] of [
   ['linkedin-metabase-guide','/resources/bi-tools/metabase','linkedin','metabase_guide'],

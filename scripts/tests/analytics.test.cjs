@@ -110,6 +110,38 @@ test('unknown, duplicate, prototype and wrong-destination distribution codes are
   }
 });
 
+test('newsletter arrivals use fixed GA4 email campaign fields while keeping URLs sanitized', () => {
+  for (const prefix of ['', '/zh']) for (const path of ['/blog/example', '/resources/semantic-layer/cube', '/semantic-layer-example', '/newsletter', '']) {
+    const canonical='https://agenticdatastack.org'+prefix+path;
+    const b=browser({canonical,href:canonical+'?via=biweekly-newsletter&email=private@example.org&utm_source=PRIVATE_SOURCE#PRIVATE_TOKEN'});
+    const config=b.calls().find(c=>c[0]==='config')[2];
+    assert.equal(config.campaign_source,'agentic_data_stack');
+    assert.equal(config.campaign_medium,'email');
+    assert.equal(config.campaign_name,'biweekly_digest');
+    assert(!JSON.stringify(b.calls()).includes('PRIVATE'));
+    assert(!JSON.stringify(b.calls()).includes('private@example'));
+    assert(!config.page_location.includes('?'));
+    const landing=b.calls().filter(c=>c[1]==='distribution_landing');
+    assert.equal(landing.length,1);assert.equal(landing[0][2].distribution_channel,'newsletter');
+    assert.equal(landing[0][2].content_campaign,'biweekly_digest');
+    assert(!b.calls().some(c=>c[1]==='newsletter_signup_submit'));
+  }
+  for (const path of ['/newsletter/confirmed','/newsletter/submitted','/404','/images/card.png','/analytics.js']) {
+    const canonical='https://agenticdatastack.org'+path;
+    const b=browser({canonical,href:canonical+'?via=biweekly-newsletter'});
+    assert.equal(b.calls().find(c=>c[0]==='config')[2].campaign_source,undefined);
+    assert(!b.calls().some(c=>c[1]==='distribution_landing'));
+  }
+  for (const options of [{framed:true},{host:'localhost'}]) {
+    const b=browser({...options,canonical:'https://agenticdatastack.org/newsletter',href:'https://agenticdatastack.org/newsletter?via=biweekly-newsletter'});
+    assert.equal(b.calls().length,0);
+  }
+  const duplicate=browser({canonical:'https://agenticdatastack.org/newsletter',href:'https://agenticdatastack.org/newsletter?via=biweekly-newsletter&via=biweekly-newsletter'});
+  assert.equal(duplicate.calls().find(c=>c[0]==='config')[2].campaign_source,undefined);
+  const mismatch=browser({canonical:'https://agenticdatastack.org/newsletter',href:'https://agenticdatastack.org/blog/example?via=biweekly-newsletter'});
+  assert.equal(mismatch.calls().find(c=>c[0]==='config')[2].campaign_source,undefined);
+});
+
 test('a tagged preview remains silent and a tagged page does not create a signup', () => {
   const href='https://agenticdatastack.org/semantic-layer-example?via=linkedin-semantic-example';
   const local=browser({host:'localhost',canonical:href,href});
