@@ -750,5 +750,59 @@
     "cliVerified": true,
     "skillsVerified": false,
     "runtimeTested": false
+  },
+  "aiven-context": {
+    "reviewedAt": "2026-12-16",
+    "sourceUrls": [
+      "https://aiven.io/docs/products/context",
+      "https://aiven.io/docs/products/context/use-mcp",
+      "https://aiven.io/docs/products/context/enable",
+      "https://aiven.io/docs/tools/mcp-server"
+    ],
+    "mcpRole": "server",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "mcp-console": {
+    "reviewedAt": "2026-12-16",
+    "sourceUrls": [
+      "https://posit-dev.github.io/mcp-console/getting-started/",
+      "https://github.com/posit-dev/mcp-console",
+      "https://github.com/posit-dev/mcp-console/blob/main/LICENSE",
+      "https://opensource.posit.co/blog/2026-12-04_announcing-mcp-console/"
+    ],
+    "mcpRole": "server",
+    "cliVerified": true,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "grafana-agent-observability": {
+    "reviewedAt": "2026-12-16",
+    "sourceUrls": [
+      "https://grafana.com/docs/grafana-cloud/observe-and-act/agent-observability/",
+      "https://grafana.com/docs/grafana-cloud/observe-and-act/agent-observability/evaluate-and-improve/set-up-human-review/",
+      "https://grafana.com/docs/grafana-cloud/observe-and-act/agent-observability/reference/",
+      "https://grafana.com/docs/grafana-cloud/observe-and-act/agent-observability/pricing/",
+      "https://github.com/grafana/gcx"
+    ],
+    "mcpRole": "unverified",
+    "cliVerified": true,
+    "skillsVerified": false,
+    "runtimeTested": false
+  },
+  "gedo-memory": {
+    "reviewedAt": "2026-12-16",
+    "sourceUrls": [
+      "https://github.com/GedoLabs/gedo-memory/blob/v0.1.0/docs/quickstart.md",
+      "https://gedo.ai/labs/gedo-memory-open-source",
+      "https://github.com/GedoLabs/gedo-memory/blob/v0.1.0/core/memory/openapi.yaml",
+      "https://github.com/GedoLabs/gedo-memory/blob/v0.1.0/docs/configuration.md",
+      "https://github.com/GedoLabs/gedo-memory/tree/v0.1.0/specs/gmp"
+    ],
+    "mcpRole": "unverified",
+    "cliVerified": false,
+    "skillsVerified": false,
+    "runtimeTested": false
   }
 }

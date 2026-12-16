@@ -1716,6 +1716,50 @@
           "detail": "Carry forward the explicit native ontology evidence already recorded in lib/nvidia-auto-ontology.ts on 2026-12-09; no new feature assertion."
         }
       ]
+    },
+    {
+      "id": "catalog-service/aiven-context",
+      "decision": "not_verified",
+      "reason": "Reviewed sources describe catalog metadata, execution, evaluation or memory; explicit ontology modeling or an ontology integration was not verified.",
+      "sources": [
+        {
+          "url": "https://aiven.io/docs/products/context",
+          "detail": "Reviewed December 16, 2026; do not infer ontology from context, graphs, tracing or memory alone."
+        }
+      ]
+    },
+    {
+      "id": "agent-sandbox/mcp-console",
+      "decision": "not_verified",
+      "reason": "Reviewed sources describe catalog metadata, execution, evaluation or memory; explicit ontology modeling or an ontology integration was not verified.",
+      "sources": [
+        {
+          "url": "https://posit-dev.github.io/mcp-console/getting-started/",
+          "detail": "Reviewed December 16, 2026; do not infer ontology from context, graphs, tracing or memory alone."
+        }
+      ]
+    },
+    {
+      "id": "agent-observability/grafana-agent-observability",
+      "decision": "not_verified",
+      "reason": "Reviewed sources describe catalog metadata, execution, evaluation or memory; explicit ontology modeling or an ontology integration was not verified.",
+      "sources": [
+        {
+          "url": "https://grafana.com/docs/grafana-cloud/observe-and-act/agent-observability/",
+          "detail": "Reviewed December 16, 2026; do not infer ontology from context, graphs, tracing or memory alone."
+        }
+      ]
+    },
+    {
+      "id": "agent-memory/gedo-memory",
+      "decision": "not_verified",
+      "reason": "Reviewed sources describe catalog metadata, execution, evaluation or memory; explicit ontology modeling or an ontology integration was not verified.",
+      "sources": [
+        {
+          "url": "https://github.com/GedoLabs/gedo-memory/blob/v0.1.0/docs/quickstart.md",
+          "detail": "Reviewed December 16, 2026; do not infer ontology from context, graphs, tracing or memory alone."
+        }
+      ]
     }
   ],
   "releasePolicy": {
