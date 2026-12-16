@@ -6,10 +6,10 @@ export const weeklyToolAdditions: Record<string, ComponentInfo[]> = {
     {
       "name": "Aiven Context",
       "slug": "aiven-context",
-      "description": "Early availability: metadata discovery, lineage and catalog annotations for agents through Aiven MCP.",
+      "description": "Early availability: an Aiven platform metadata catalog for its managed services, searchable and annotatable through MCP.",
       "overview": {
-        "en": "Aiven Context is an early-availability metadata catalog for supported services in an Aiven organization. Agents can discover tables, topics and relationships through Aiven MCP, while administrators maintain descriptions and tags. It suits teams that need context about their Aiven estate. Coverage, daily refresh and organization-wide metadata visibility should be assessed before adoption.",
-        "zh": "Aiven Context 是处于早期开放阶段的元数据目录，为 Aiven 组织内受支持的服务编目。Agent 可通过 Aiven MCP 发现表、主题及其关系，管理员可维护描述与标签。它适合需要了解现有 Aiven 数据资产的团队；采用前应评估服务覆盖、每日刷新与组织范围的元数据可见性。"
+        "en": "Aiven Context is an early-availability catalog feature within the Aiven platform, covering metadata from supported Aiven-managed services. Agents can discover tables, topics and relationships through Aiven MCP, while administrators maintain descriptions and tags. It suits teams that need context about their Aiven estate. Coverage, daily refresh and organization-wide metadata visibility should be assessed before adoption.",
+        "zh": "Aiven Context 是 Aiven 平台内处于早期开放阶段的目录功能，为组织中受支持的 Aiven 托管服务采集元数据。Agent 可通过 Aiven MCP 发现表、主题及其关系，管理员可维护描述与标签。它适合需要了解现有 Aiven 数据资产的团队；采用前应评估服务覆盖、每日刷新与组织范围的元数据可见性。"
       },
       "website": "https://aiven.io/docs/products/context",
       "docsUrl": "https://aiven.io/docs/products/context",
@@ -93,10 +93,10 @@ export const weeklyToolAdditions: Record<string, ComponentInfo[]> = {
     {
       "name": "Posit MCP Console",
       "slug": "mcp-console",
-      "description": "Development preview: persistent R, Python and SQL sessions with sandboxed execution and reviewable recordings.",
+      "description": "Development preview: a standalone interactive data workbench for agents, with persistent R, Python and SQL sessions and OS-level sandboxing.",
       "overview": {
-        "en": "MCP Console, previously mcp-repl, gives agents a persistent data-analysis session through MCP. R, Python and SQL can share work in one process, while sandbox policies constrain access and recordings retain the analysis. The project is MIT-licensed and in development preview. A recording preserves code and output, not live objects after a restart; host-file reads and client-specific permission defaults require review.",
-        "zh": "MCP Console 原名 mcp-repl，通过 MCP 为 Agent 提供持续的数据分析会话。R、Python 与 SQL 可在同一进程中协作，沙箱策略约束访问，录制功能保存分析过程。项目采用 MIT 许可，目前为开发预览。录制保留代码与输出，重启后不会保留活动对象；使用前需核对主机文件读取范围及不同客户端的默认权限。"
+        "en": "Posit MCP Console, previously mcp-repl, is a standalone interactive data workbench for agents, distributed as a binary and exposed through MCP. R, Python and SQL can share work in one process, while sandbox policies constrain access and recordings retain the analysis. The project is MIT-licensed and in development preview. A recording preserves code and output, not live objects after a restart; host-file reads and client-specific permission defaults require review.",
+        "zh": "Posit MCP Console 原名 mcp-repl，是独立分发的 Agent 交互式数据工作台，通过 MCP 提供有状态的数据分析会话。R、Python 与 SQL 可在同一进程中协作，沙箱策略约束访问，录制功能保存分析过程。项目采用 MIT 许可，目前为开发预览。录制保留代码与输出，重启后不会保留活动对象；使用前需核对主机文件读取范围及不同客户端的默认权限。"
       },
       "website": "https://posit-dev.github.io/mcp-console/",
       "docsUrl": "https://posit-dev.github.io/mcp-console/getting-started/",
@@ -209,10 +209,10 @@ export const weeklyToolAdditions: Record<string, ComponentInfo[]> = {
     {
       "name": "Grafana Cloud Agent Observability",
       "slug": "grafana-agent-observability",
-      "description": "Trace and evaluate agent conversations in Grafana Cloud, with public-preview human review queues.",
+      "description": "A Grafana Cloud capability for agent tracing and quality evaluation, with public-preview human review queues.",
       "overview": {
-        "en": "Grafana Cloud Agent Observability connects agent conversations and generations with OpenTelemetry traces, costs and quality evaluation. Teams can compare agent versions and combine automated scores with expert review. This entry covers the managed Cloud product. Human review is in Public Preview; its questions run in review queues rather than directly inside online evaluations or experiments.",
-        "zh": "Grafana Cloud Agent Observability 将 Agent 会话与生成记录关联到 OpenTelemetry 追踪、成本和质量评估。团队可比较 Agent 版本，并将自动评分与专家评审结合。本条目介绍 Cloud 托管产品。人工评审目前处于公开预览，其问题用于评审队列，不会直接在在线评估或实验中运行。"
+        "en": "Grafana Cloud Agent Observability is a tracing and quality-evaluation capability within Grafana Cloud, connecting agent conversations and generations with OpenTelemetry traces and cost data. Teams can compare agent versions and combine automated scores with expert review. This entry covers the managed Cloud product. Human review is in Public Preview; its questions run in review queues rather than directly inside online evaluations or experiments.",
+        "zh": "Grafana Cloud Agent Observability 是 Grafana Cloud 内的 Agent 追踪与质量评估能力，将会话和生成记录关联到 OpenTelemetry 追踪与成本数据。团队可比较 Agent 版本，并将自动评分与专家评审结合。本条目介绍 Cloud 托管产品。人工评审目前处于公开预览，其问题用于评审队列，不会直接在在线评估或实验中运行。"
       },
       "website": "https://grafana.com/docs/grafana-cloud/observe-and-act/agent-observability/",
       "docsUrl": "https://grafana.com/docs/grafana-cloud/observe-and-act/agent-observability/",
@@ -302,7 +302,7 @@ export const weeklyToolAdditions: Record<string, ComponentInfo[]> = {
     {
       "name": "Gedo Memory",
       "slug": "gedo-memory",
-      "description": "Initial v0.1.0 open-source release: self-hosted memory with provenance, review queues and portable .gmp exports.",
+      "description": "Initial v0.1.0 release: Gedo's self-hostable memory engine, with provenance, review queues and portable .gmp exports.",
       "overview": {
         "en": "Gedo Memory releases the memory engine behind Gedo as a self-hosted service. It combines a verbatim archive with facts carrying provenance and time, supports reviewed corrections, and exports portable .gmp packs. The initial v0.1.0 engine and kernel use AGPL-3.0-only with commercial licensing available; the format specification uses Apache-2.0. The hosted Gedo application is outside this release.",
         "zh": "Gedo Memory 将 Gedo 的记忆引擎作为可自托管服务发布，结合原始记录存档、带来源与时间信息的事实、人工确认的修订流程及可迁移的 .gmp 导出包。首个开源版本 v0.1.0 的引擎和内核采用 AGPL-3.0-only，并提供商业许可；格式规范采用 Apache-2.0。此次发布不包含 Gedo 托管应用。"
@@ -419,8 +419,8 @@ export const weeklyToolAdditions: Record<string, ComponentInfo[]> = {
 };
 
 export const weeklyComponentZh: Record<string, string> = {
-  "aiven-context": "早期开放：通过 Aiven MCP 为 Agent 提供元数据发现、血缘和目录注释。",
-  "mcp-console": "开发预览：在沙箱中提供持续的 R、Python、SQL 会话及可复查的执行记录。",
-  "grafana-agent-observability": "在 Grafana Cloud 中追踪与评估 Agent 会话，并提供公开预览的人工评审队列。",
-  "gedo-memory": "首个开源版本 v0.1.0：可自托管的记忆引擎，支持来源追溯、确认队列和 .gmp 导出。"
+  "aiven-context": "早期开放：Aiven 平台内的托管服务元数据目录，通过 MCP 提供发现、血缘和目录注释。",
+  "mcp-console": "开发预览：独立的 Agent 交互式数据工作台，提供有状态的 R、Python、SQL 会话及操作系统级沙箱。",
+  "grafana-agent-observability": "Grafana Cloud 内的 Agent 追踪与质量评估能力，人工评审功能处于公开预览。",
+  "gedo-memory": "首个版本 v0.1.0：从 Gedo 独立发布的可自托管记忆引擎，支持来源追溯、确认队列和 .gmp 导出。"
 };

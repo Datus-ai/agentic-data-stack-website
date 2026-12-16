@@ -11,6 +11,13 @@ The owner approved this discovery batch for the bilingual directory. Each profil
 
 Source evidence is recorded in `content/project-research-sources.json`, with localized feature and reference copy in `content/zh/project-details.json`. Publisher icon provenance is in `docs/ASSET-SOURCES.md`. No ontology capability was established for these entries, so none is listed under Ontology.
 
+## Core positioning review
+
+- Aiven Context is a feature within Aiven, covering supported Aiven-managed services. Its primary category is Catalog service; using MCP does not make it a general-purpose protocol platform or a separate database.
+- Posit MCP Console is an independently distributed interactive data workbench for agents. Persistent execution and OS-level sandboxing place it in the current Agent Sandbox category, with its narrower analytical-workbench scope stated in the card and hero. It does not require a Posit commercial parent product.
+- Grafana Cloud Agent Observability is a capability within Grafana Cloud for tracing and evaluating agent applications. The entry covers that capability rather than all of Grafana or its auxiliary gcx CLI.
+- Gedo Memory is the independently deployable memory engine extracted from Gedo. The entry covers the published engine, rather than the full hosted personal-AI application. Its kernel alone does not justify runtime, model-routing or identity categories.
+
 Integration boundaries are explicit: Aiven Context and MCP Console expose documented MCP tools; Grafana's shared `gcx` client does not make the managed product open source; Gedo's initial standalone release provides REST rather than an MCP endpoint. MCP Console recordings preserve analysis output rather than live state across restarts. Gedo's hosted application is outside the standalone release.
 
 ## Validation

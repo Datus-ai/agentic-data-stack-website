@@ -791,42 +791,42 @@
   },
   "/resources/catalog-service/aiven-context": {
     "image": "/images/tool-profiles/aiven-context-en.png",
-    "sourceHash": "b115ee199c4c72bb9eda2384b5461edfb5c478c72ceb779d7ab0da129275e029",
-    "pngHash": "4da0f36f5d8950e2f9e2e97ad72154d21d95bb1346b5d907445bf5b28655efff"
+    "sourceHash": "a2991733359a6bd6918a28f25c4cabc46cbe614d80726533aefe10ff39ecb502",
+    "pngHash": "6ff690b5f0735d0118cb8c8453624e3d855a8bcd0bd47992f56b7c81fc7a3fe6"
   },
   "/zh/resources/catalog-service/aiven-context": {
     "image": "/images/tool-profiles/aiven-context-zh.png",
-    "sourceHash": "0697eddb552f8eae22e5e741be9a4f7c9dc4a9337ba9574fd51942604aecfb1a",
-    "pngHash": "d535078a443d4b82fb296ec328db48b96e6d75bc87bcc633025140f26b4cd314"
+    "sourceHash": "804f9263fea3bdc42e7b77c74bae64ba04c0d6d2053c59116c903ad6538119d2",
+    "pngHash": "998da66da9d36180261f37631e66a6f4dcde02f616240c092b42f1520eccf739"
   },
   "/resources/agent-memory/gedo-memory": {
     "image": "/images/tool-profiles/gedo-memory-en.png",
-    "sourceHash": "d4d89836a38ca99b277c646e324647f97cdbfd1c037bb83aae8bad86277075be",
-    "pngHash": "4e11f192bf35c04fbf70ef3c4405be20977ed4ee81a7a39d16e9e531edbbba19"
+    "sourceHash": "e1155967029ae796c0b52479e84c0524c73ae8000ce695cb8110f5ccaeee00be",
+    "pngHash": "321e06a2989882ec7b05ed6eb1d2894b4775a4d101a114c99fe75a1273ee0f35"
   },
   "/zh/resources/agent-memory/gedo-memory": {
     "image": "/images/tool-profiles/gedo-memory-zh.png",
-    "sourceHash": "464560d0c4f380b19e7e9db7fb669c715a4468d012ecc72c5a6a2f22a431592a",
-    "pngHash": "11e3eb53041a03cf09dbfe12218046464b188ebc0dc2190f049e3e9a6f55f8ad"
+    "sourceHash": "0240706785f061b1a53acb8a6104929d4229844d1accf9d75466885b5cd229b3",
+    "pngHash": "45d5e15edaac3fe3925b07082fbe7ad8e120ee0248995237456d450406e62d12"
   },
   "/resources/agent-sandbox/mcp-console": {
     "image": "/images/tool-profiles/mcp-console-en.png",
-    "sourceHash": "6d90737bae1f789311cba592f24382425b89552d292c5764dc400cc5a2b36bd3",
-    "pngHash": "4a49311ff5408ec84c0242da847e9071b23a31ec2839e2a981cc7cce469ee1b4"
+    "sourceHash": "84c2e1120275b5d9af287fa5a741e3bdc4b26b8233893af2d4132f710cf38dd0",
+    "pngHash": "2970ed5ca8c323c7e75202cd34d913192152607968b070a15bde990f92676d96"
   },
   "/zh/resources/agent-sandbox/mcp-console": {
     "image": "/images/tool-profiles/mcp-console-zh.png",
-    "sourceHash": "68bef1366a3659a2d5bc0009b150d103588b898f0b2b7c92b40db003869f2592",
-    "pngHash": "d19187ac7086ac68bafe63c10870f779f109b9c75091ef7f399aecdc605b96b6"
+    "sourceHash": "56a1e989bc82ac0ce6c5f37489552ec6b28bd66f7dfd5b035583c95b092ed6a2",
+    "pngHash": "3639d259cd31ddfbb94abf3f4777d921e1af065b574943b84135fcc5f85763ac"
   },
   "/resources/agent-observability/grafana-agent-observability": {
     "image": "/images/tool-profiles/grafana-agent-observability-en.png",
-    "sourceHash": "ac0d5f30528f06e2c16d6c7552d45f6b0fafa19285ecdcea9a4febd4d8a73325",
-    "pngHash": "e84a8cfe1049dd8a76fba049f735508d5356f8747a716f302f78e54fb340b86d"
+    "sourceHash": "44522450eeac3d711d9293aa1662149dedc5ed0b7867facd84da4184f76a4bc8",
+    "pngHash": "9178b50cbf90998edb89d7425e55e840c4d34b4e4f189f38f3d09591e790acbe"
   },
   "/zh/resources/agent-observability/grafana-agent-observability": {
     "image": "/images/tool-profiles/grafana-agent-observability-zh.png",
-    "sourceHash": "268417c84c5d3e2a94ca3a83ebff4f93c1fb860ea2a6746eb648bfa7fe1bf83f",
-    "pngHash": "c53ef07b9cbe670a1067e824ceb039c3c1b3f4dfb979278acaa89d65ad0cec04"
+    "sourceHash": "429c063b268fcc69cf8c89761a180a0297427deeb06c4f13425c3f3989b30216",
+    "pngHash": "bf22d855102ffe593e02749402bdcfb26ac4a2f7881f25ce41fe204e87c618e2"
   }
 }
