@@ -1,3 +1,4 @@
+import {weeklyToolAdditions, weeklyComponentZh} from './weekly-tool-additions';
 import {querio} from './querio';
 // Curated from the supplied market map and candidate list; verified against official sources.
 import {streamkap} from './streamkap';
@@ -391,6 +392,11 @@ export const additionalProjects: Record<string, ComponentInfo[]> = {
   ]
 };
 
+// Approved weekly projects retain the existing canonical category layout.
+for (const [category, projects] of Object.entries(weeklyToolAdditions)) {
+  additionalProjects[category] = [...(additionalProjects[category] || []), ...projects];
+}
+
 export const additionalCategories: Category[] = [
   {
     "title": "Data Platforms",
@@ -659,6 +665,7 @@ export const additionalCategoryZh = {
 };
 
 export const additionalComponentZh: Record<string,string> = {
+  ...weeklyComponentZh,
   "basedash": "融合对话分析、仪表盘与共享语义上下文的 AI 分析平台。",
   "hex": "提供协作式 Notebook、对话分析与上下文管理的分析平台。",
   "julius-ai": "用于探索数据集、分析电子表格和生成可视化报告的 AI 助手。",

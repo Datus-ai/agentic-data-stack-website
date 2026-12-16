@@ -2795,5 +2795,133 @@
         "description": "采集／CLI 包采用 Collate Community License，与 Apache-2.0 核心分开。"
       }
     ]
+  },
+  "aiven-context": {
+    "mainFeatures": [
+      "为 Aiven 组织内受支持的 PostgreSQL、MySQL、ClickHouse、OpenSearch、Kafka 和 Kafka Connect 服务编录元数据。",
+      "通过 MCP 的 search_assets 按自然语言问题与资产类型查找目录资产。",
+      "通过 get_lineage 查看资产关系，包括文档说明的表引用关系。",
+      "由获授权的管理员更新目录描述与标签；这些注释不会修改源表或主题。",
+      "目录每日刷新，已关闭的服务会被跳过，需结合刷新时间判断资产信息。",
+      "遵守早期开放限制：每服务最多 4,000 个资产，数据库数量和 Schema Registry 另有上限。",
+      "启用后组织成员及其 Agent 可读取目录元数据；注释写入还需要管理员角色与 MCP 写权限设置。",
+      "由组织管理员申请启用，并分别核对服务覆盖、目录权限和底层数据库访问权限。"
+    ],
+    "externalLinks": [
+      {
+        "title": "目录覆盖与限制",
+        "description": "受支持服务、每日刷新和早期开放限制。"
+      },
+      {
+        "title": "Context MCP 工具",
+        "description": "搜索、血缘、描述、标签及角色要求。"
+      },
+      {
+        "title": "启用 Context",
+        "description": "组织管理员申请及元数据可见性。"
+      },
+      {
+        "title": "Aiven MCP 访问控制",
+        "description": "完整 MCP 服务的只读设置与服务作用域。"
+      }
+    ]
+  },
+  "mcp-console": {
+    "mainFeatures": [
+      "在运行中的会话保留数据与中间对象，后续分析可复用已有计算。",
+      "在同一进程中使用 R、Python 和 SQL；默认 SQL 接口采用内存 DuckDB 数据库。",
+      "向 Codex、Claude Code 等兼容客户端提供 MCP 服务，也可通过 R 和 Python 包集成。",
+      "由操作系统沙箱限制运行时代码与子进程；内置 read_only 策略仍允许读取当前账户可读的主机文件。",
+      "将依赖准备与运行时执行分开，并可在保留会话状态时添加兼容包。",
+      "通过面向 Agent 的接口查看运行状态、检查图表，并使用语言帮助与调试能力。",
+      "记录代码、输出、图表与笔记供复查；本地录制未经脱敏，也不会在重启后恢复活动对象。",
+      "按接口可能变化的开发预览评估；R 需另行安装，沙箱前提和默认权限因平台与客户端而异。"
+    ],
+    "externalLinks": [
+      {
+        "title": "快速开始",
+        "description": "客户端注册、分析示例和录制限制。"
+      },
+      {
+        "title": "源码与支持状态",
+        "description": "开发预览、运行时设计与 mcp-repl 旧名。"
+      },
+      {
+        "title": "MIT 许可证",
+        "description": "Console 项目的许可文件。"
+      },
+      {
+        "title": "项目公告",
+        "description": "持续 Agent 会话、沙箱策略和分析复查。"
+      }
+    ]
+  },
+  "grafana-agent-observability": {
+    "mainFeatures": [
+      "通过 SDK 和受支持框架的埋点采集生成记录、工具调用、工作流步骤、Token 用量及成本。",
+      "将会话检查关联到 OpenTelemetry 追踪与指标，调查延迟、失败和 Agent 行为。",
+      "在 Grafana Cloud 中比较 Agent 版本、提示词变化、质量评分及成本趋势。",
+      "配置在线评估和防护规则，并使用保存的测试用例开展离线实验。",
+      "使用公开预览的人工评审队列，收集专家的结构化回答和可选笔记，并与自动评分一起查看。",
+      "人工评审问题仅用于评审队列，不能直接作为在线评估、防护、实验或测试套件的执行评分器。",
+      "区分遥测上报凭据和配置权限；配置变更受 Grafana 应用角色及服务账户权限控制。",
+      "发送会话前核对 Cloud 计费、采集、保留及区域处理；此服务与 Grafana OSS 的许可范围分开评估。"
+    ],
+    "externalLinks": [
+      {
+        "title": "Agent Observability 概览",
+        "description": "埋点、会话、追踪与质量工作流。"
+      },
+      {
+        "title": "人工评审文档",
+        "description": "公开预览状态、角色、队列及执行限制。"
+      },
+      {
+        "title": "API 与 SDK",
+        "description": "生成记录上报、评估、防护与实验 API。"
+      },
+      {
+        "title": "Cloud 计费",
+        "description": "核对托管服务的计费模型和用量。"
+      },
+      {
+        "title": "Grafana gcx 命令行工具",
+        "description": "Grafana 通用客户端；配置仍受产品权限约束。"
+      }
+    ]
+  },
+  "gedo-memory": {
+    "mainFeatures": [
+      "在存档中保留原始记录，并使用带来源与时间信息的提取事实进行召回。",
+      "通过替代关系表达事实变化，而不是静默覆盖先前的值。",
+      "执行写入接纳检查，将修正或不确定材料留待所有者确认。",
+      "提供独立 REST 服务处理召回与会话写入，并区分所有者和 Agent 的令牌角色。",
+      "按 Apache-2.0 的 .gmp 格式规范导出和导入 Gedo Memory Pack 文件。",
+      "支持 Docker、Compose 或 Node.js；不配置模型时可回退到规则提取，召回可回退到关键词检索。",
+      "按首发版本的限制评估：没有 MCP 端点，没有内置静态加密，测试主要覆盖单进程 JSON 文件存储。",
+      "区分引擎、内核、格式规范与 Gedo 托管应用的许可范围；生产采用前需验证真实模型行为及部署隔离。"
+    ],
+    "externalLinks": [
+      {
+        "title": "v0.1.0 范围与限制",
+        "description": "12 月 11 日公告、许可范围和暂不支持的能力。"
+      },
+      {
+        "title": "版本化快速开始",
+        "description": "服务启动、账户令牌、召回和 .gmp 导出。"
+      },
+      {
+        "title": "OpenAPI 参考",
+        "description": "独立记忆服务的接口契约。"
+      },
+      {
+        "title": "服务配置",
+        "description": "存储、模型及嵌入端点设置。"
+      },
+      {
+        "title": "Memory Pack 格式规范",
+        "description": "采用独立 Apache-2.0 许可的记忆迁移格式。"
+      }
+    ]
   }
 }

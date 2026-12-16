@@ -788,5 +788,45 @@
     "image": "/images/tool-profiles/openmetadata-zh.png",
     "sourceHash": "c6e6fac6cba78e9d6995f0e85ee3a5d846ca2fe065c3d03243653dabda503f10",
     "pngHash": "5cd106f547ad2c36dbc989546494614d442321c638208abe60e4589412cc4005"
+  },
+  "/resources/catalog-service/aiven-context": {
+    "image": "/images/tool-profiles/aiven-context-en.png",
+    "sourceHash": "a2991733359a6bd6918a28f25c4cabc46cbe614d80726533aefe10ff39ecb502",
+    "pngHash": "6ff690b5f0735d0118cb8c8453624e3d855a8bcd0bd47992f56b7c81fc7a3fe6"
+  },
+  "/zh/resources/catalog-service/aiven-context": {
+    "image": "/images/tool-profiles/aiven-context-zh.png",
+    "sourceHash": "804f9263fea3bdc42e7b77c74bae64ba04c0d6d2053c59116c903ad6538119d2",
+    "pngHash": "998da66da9d36180261f37631e66a6f4dcde02f616240c092b42f1520eccf739"
+  },
+  "/resources/agent-memory/gedo-memory": {
+    "image": "/images/tool-profiles/gedo-memory-en.png",
+    "sourceHash": "e1155967029ae796c0b52479e84c0524c73ae8000ce695cb8110f5ccaeee00be",
+    "pngHash": "321e06a2989882ec7b05ed6eb1d2894b4775a4d101a114c99fe75a1273ee0f35"
+  },
+  "/zh/resources/agent-memory/gedo-memory": {
+    "image": "/images/tool-profiles/gedo-memory-zh.png",
+    "sourceHash": "0240706785f061b1a53acb8a6104929d4229844d1accf9d75466885b5cd229b3",
+    "pngHash": "45d5e15edaac3fe3925b07082fbe7ad8e120ee0248995237456d450406e62d12"
+  },
+  "/resources/agent-sandbox/mcp-console": {
+    "image": "/images/tool-profiles/mcp-console-en.png",
+    "sourceHash": "84c2e1120275b5d9af287fa5a741e3bdc4b26b8233893af2d4132f710cf38dd0",
+    "pngHash": "2970ed5ca8c323c7e75202cd34d913192152607968b070a15bde990f92676d96"
+  },
+  "/zh/resources/agent-sandbox/mcp-console": {
+    "image": "/images/tool-profiles/mcp-console-zh.png",
+    "sourceHash": "56a1e989bc82ac0ce6c5f37489552ec6b28bd66f7dfd5b035583c95b092ed6a2",
+    "pngHash": "3639d259cd31ddfbb94abf3f4777d921e1af065b574943b84135fcc5f85763ac"
+  },
+  "/resources/agent-observability/grafana-agent-observability": {
+    "image": "/images/tool-profiles/grafana-agent-observability-en.png",
+    "sourceHash": "44522450eeac3d711d9293aa1662149dedc5ed0b7867facd84da4184f76a4bc8",
+    "pngHash": "9178b50cbf90998edb89d7425e55e840c4d34b4e4f189f38f3d09591e790acbe"
+  },
+  "/zh/resources/agent-observability/grafana-agent-observability": {
+    "image": "/images/tool-profiles/grafana-agent-observability-zh.png",
+    "sourceHash": "429c063b268fcc69cf8c89761a180a0297427deeb06c4f13425c3f3989b30216",
+    "pngHash": "bf22d855102ffe593e02749402bdcfb26ac4a2f7881f25ce41fe204e87c618e2"
   }
 }

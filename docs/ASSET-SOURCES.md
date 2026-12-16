@@ -81,3 +81,12 @@ Four original, unmodified PNG product figures are stored in `public/images/blog/
 - `2026-12-cube-certified-content.png`: Cube — https://cube.dev/changelog/2026-12-04-changelog-certification-and-governance
 - `2026-12-hex-evals.png`: Hex — https://learn.hex.tech/changelog/2026-12-08
 - `2026-12-llamaparse-evaluate.png`: LlamaParse — https://www.llamaindex.ai/blog/introducing-evaluate-run-your-own-document-ai-evals
+
+## December 16 tool additions
+
+Official publisher icons identify Aiven Context (Aiven), MCP Console (Posit), Grafana Cloud Agent Observability (Grafana), and Gedo Memory (GedoLabs). No separate product-specific logo was invented; original image bytes are retained.
+
+- `public/images/projects/aiven-context.png`: https://avatars.githubusercontent.com/u/14290521?v=4
+- `public/images/projects/mcp-console.png`: https://avatars.githubusercontent.com/u/107264312?v=4
+- `public/images/projects/gedo-memory.png`: https://avatars.githubusercontent.com/u/304062840?v=4
+- `public/images/projects/grafana-agent-observability.png`: https://avatars.githubusercontent.com/u/7195757?v=4

@@ -982,5 +982,52 @@
       "en": "OpenMetadata core is Apache-2.0. The ingestion/CLI package uses the source-available Collate Community License. The commercial label refers to the separate Collate managed platform; its Ontology Studio is not implied by the core license.",
       "zh": "OpenMetadata 核心采用 Apache-2.0；采集／CLI 包使用源码可见的 Collate Community License。商业标签指独立的 Collate 托管平台，其 Ontology Studio 不由核心许可自动涵盖。"
     }
+  },
+  "aiven-context": {
+    "kind": "commercial",
+    "license": "Commercial managed service",
+    "sourceUrl": "https://aiven.io/docs/products/context",
+    "reviewedAt": "2026-12-16",
+    "note": {
+      "en": "The label covers this managed service; an open-source client or underlying technology does not license the Cloud feature.",
+      "zh": "标签对应此托管服务；开源客户端或底层技术的许可不能代表 Cloud 功能。"
+    }
+  },
+  "mcp-console": {
+    "kind": "open-source",
+    "license": "MIT",
+    "sourceUrl": "https://github.com/posit-dev/mcp-console/blob/main/LICENSE",
+    "reviewedAt": "2026-12-16",
+    "note": {
+      "en": "MIT covers MCP Console; no separate commercial Console edition was verified.",
+      "zh": "MIT 许可对应 MCP Console；尚未核实独立的商业 Console 版本。"
+    }
+  },
+  "grafana-agent-observability": {
+    "kind": "commercial",
+    "license": "Commercial managed service",
+    "sourceUrl": "https://grafana.com/docs/grafana-cloud/observe-and-act/agent-observability/",
+    "reviewedAt": "2026-12-16",
+    "note": {
+      "en": "The label covers this managed service; an open-source client or underlying technology does not license the Cloud feature.",
+      "zh": "标签对应此托管服务；开源客户端或底层技术的许可不能代表 Cloud 功能。"
+    }
+  },
+  "gedo-memory": {
+    "kind": "open-source",
+    "license": "AGPL-3.0-only; commercial license available",
+    "sourceUrl": "https://github.com/GedoLabs/gedo-memory/blob/v0.1.0/LICENSE",
+    "reviewedAt": "2026-12-16",
+    "note": {
+      "en": "Engine and kernel: AGPL-3.0-only with commercial licensing available. The .gmp specification is Apache-2.0; the hosted Gedo app is outside this release.",
+      "zh": "引擎与内核采用 AGPL-3.0-only，并提供商业许可；.gmp 规范采用 Apache-2.0，Gedo 托管应用不在此次发布范围内。"
+    },
+    "additionalKinds": [
+      "commercial"
+    ],
+    "commercialEdition": {
+      "name": "Gedo Memory commercial license",
+      "sourceUrl": "https://gedo.ai/labs/gedo-memory-open-source"
+    }
   }
 }
