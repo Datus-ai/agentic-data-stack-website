@@ -699,18 +699,18 @@
   "letta": {
     "kind": "open-source",
     "license": "Apache-2.0",
-    "sourceUrl": "https://github.com/letta-ai/letta/blob/main/LICENSE",
-    "reviewedAt": "2026-12-09",
+    "sourceUrl": "https://github.com/letta-ai/letta-code/blob/main/LICENSE",
+    "reviewedAt": "2026-12-17",
     "note": {
-      "en": "The listed repository is the open-source project; managed or enterprise products are separate offerings. Commercial offering: Letta Cloud. The project license does not cover every hosted or enterprise capability.",
-      "zh": "此标签指所列仓库中的开源项目；托管或企业产品另行提供。 商业产品：Letta Cloud。项目许可证不代表全部托管或企业功能采用相同许可。"
+      "en": "The current Letta Code runtime is Apache-2.0; its license excludes brand assets. Letta Cloud is a separate commercial offering. Model providers and hosted services have their own usage terms.",
+      "zh": "当前 Letta Code 运行时采用 Apache-2.0，许可不包含品牌资产。Letta Cloud 是独立商业产品；模型提供方与托管服务另有用量条款。"
     },
     "additionalKinds": [
       "commercial"
     ],
     "commercialEdition": {
       "name": "Letta Cloud",
-      "sourceUrl": "https://www.letta.com/pricing"
+      "sourceUrl": "https://docs.letta.com/pricing"
     }
   },
   "graphiti": {
