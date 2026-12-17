@@ -8,6 +8,11 @@ const {componentZh}=load('lib/zh-resources.ts');
 const {projectDetails}=load('lib/project-details.ts');
 const comparisonTools=new Set(require('../../content/comparison-pages.json').pairs.flatMap(pair=>pair.tools));
 const translated=JSON.parse(fs.readFileSync('content/zh/project-details.json','utf8'));
+// Marketing references retain their destination after the reviewed export-only UTM labels.
+function hasReference(html, expected){
+ if(!/^https:\/\/(www\.)?datus\.ai(?:\/|$)/.test(expected))return html.includes('href="'+esc(expected)+'"');
+ return [...html.matchAll(/href="([^"]+)"/g)].some(([,href])=>{try{const u=new URL(href.replaceAll('&amp;','&'));if(u.searchParams.get('utm_source')==='agentic_data_stack')for(const key of ['utm_source','utm_medium','utm_campaign','utm_content'])u.searchParams.delete(key);return u.href===new URL(expected).href;}catch{return false;}});
+}
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll("'",'&#x27;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const plain=s=>s.replace(/<[^>]*>/g,'').replace(/&#x([\da-f]+);/gi,(_,hex)=>String.fromCodePoint(parseInt(hex,16))).replace(/&#(\d+);/g,(_,number)=>String.fromCodePoint(Number(number))).replace(/&(amp|quot|apos|lt|gt|nbsp);/g,(_,name)=>({amp:'&',quot:'"',apos:"'",lt:'<',gt:'>',nbsp:' '})[name]).replace(/\s+/g,' ').trim();
 test('every project exposes the same features and reference destinations in both languages',()=>{
@@ -19,7 +24,7 @@ test('every project exposes the same features and reference destinations in both
   assert.equal(counts(en),project.mainFeatures?.length||0,project.slug+' English features');
   assert.equal(counts(zh),counts(en),project.slug+' Chinese features');
   for(const feature of translated[project.slug]?.mainFeatures||[])assert(zh.includes(esc(feature)),project.slug+' translated feature');
-  for(const reference of project.externalLinks||[])for(const html of [en,zh])assert(html.includes('href="'+esc(reference.url)+'"'),project.slug+' '+reference.url);
+  for(const reference of project.externalLinks||[])for(const html of [en,zh])assert(hasReference(html,reference.url),project.slug+' '+reference.url);
  }
 });
 test('Gravitino separates server startup from read-only CLI examples and setup prose',()=>{
