@@ -55,3 +55,7 @@ Only explicitly associated updates referenced by a published, non-future digest 
 Each entry shows its date/type, title, summary, source and digest coverage. The digest link lands on that update's stable section anchor. The panel follows the technical features and reference resources, and is omitted when no eligible updates exist. The tool's page navigation includes a Latest updates link only when the panel is present. The original technical details, references and Continue learning panel remain intact.
 
 The November backfill has ten records. Exact current tool associations are Snowflake, Databricks and LangSmith; the other announcements remain available in the digests without being attached to neighboring tools.
+
+## Tool RSS
+
+Publishing an eligible record also updates its explicitly associated tools’ localized RSS feeds on the next build. No additional feed field is required. Draft, future and Chinese-edition checks match the profile updates section; the feed includes at most 50 selected records. See [Tool update RSS](TOOL-UPDATE-RSS.md).

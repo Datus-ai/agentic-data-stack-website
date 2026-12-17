@@ -3,6 +3,7 @@ export interface RssEntry {
   description: string;
   url: string;
   publishedAt?: string;
+  sourceUrl?: string;
   author: string;
   language: 'en' | 'zh-CN';
   tags: string[];
@@ -39,8 +40,11 @@ export function renderRss(channel: RssChannel, entries: RssEntry[], now = Date.n
 <atom:link href="${escapeXml(channel.feedUrl)}" rel="self" type="application/rss+xml"/>
 ${items[0]?.publishedAt ? `<lastBuildDate>${new Date(items[0].publishedAt).toUTCString()}</lastBuildDate>` : ''}
 ${items.map(entry => {
+    if(entry.sourceUrl){const source=new URL(entry.sourceUrl);if(source.protocol!=='https:'||source.username||source.password)throw new Error('RSS source requires HTTPS');}
+    const sourceLabel=entry.language==='zh-CN'?'原始来源':'Original source';
+    const sourceLink=entry.sourceUrl?` · <a href="${escapeXml(entry.sourceUrl)}">${sourceLabel}</a>`:'';
     const read = entry.language === 'zh-CN' ? '阅读全文' : 'Read the full article';
-    const summary = `<p>${escapeXml(entry.description)}</p><p><a href="${escapeXml(entry.url)}">${read}</a> · <a href="${escapeXml(channel.newsletterUrl)}">${subscribe}</a></p>`;
+    const summary = `<p>${escapeXml(entry.description)}</p><p><a href="${escapeXml(entry.url)}">${read}</a>${sourceLink} · <a href="${escapeXml(channel.newsletterUrl)}">${subscribe}</a></p>`;
     return `<item>
 <title>${escapeXml(entry.title)}</title>
 <link>${escapeXml(entry.url)}</link>

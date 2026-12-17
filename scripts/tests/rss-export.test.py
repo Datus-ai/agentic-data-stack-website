@@ -32,8 +32,21 @@ class RssExportTests(unittest.TestCase):
         pages = list(ROOT.rglob('*.html'))
         self.assertGreater(len(pages), 200)
         for page in pages:
-            links = Links(page.read_text())
-            self.assertEqual(sorted(x['href'] for x in links.rss), sorted(FEEDS), str(page))
+            text = page.read_text()
+            # Retired pair-index redirects are not content pages with feed discovery.
+            if page.relative_to(ROOT).as_posix() in ('compare-tools/pairs.html','zh/compare-tools/pairs.html'):
+                self.assertIn('noindex', text)
+                self.assertIn('http-equiv="refresh"', text)
+                continue
+            links = Links(text)
+            self.assertTrue(set(FEEDS).issubset({x['href'] for x in links.rss}), str(page))
+            extra=[x['href'] for x in links.rss if x['href'] not in FEEDS]
+            self.assertLessEqual(len(extra),1,str(page))
+            for href in extra:
+                parsed=urlsplit(href)
+                self.assertIn(parsed.netloc, ('','agenticdatastack.org'))
+                self.assertTrue(parsed.path.startswith('/feeds/tools/') or parsed.path.startswith('/zh/feeds/tools/'),str(page))
+                self.assertTrue((ROOT/parsed.path.lstrip('/')).is_file(),href)
             self.assertTrue(all(x.get('rel') == 'alternate' for x in links.rss))
 
     def test_insights_and_footer_provide_visible_feed_and_email_links(self):

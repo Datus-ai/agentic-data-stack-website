@@ -800,6 +800,11 @@ def build():
         target = os.path.join(OUT, feed)
         os.makedirs(os.path.dirname(target), exist_ok=True)
         shutil.copyfile(os.path.join(SRC, feed), target)
+    # Preserve generated tool feeds through the designer export as XML, not pages.
+    for locale_prefix in ('', 'zh'):
+        feed_source = os.path.join(SRC, locale_prefix, 'feeds')
+        if os.path.isdir(feed_source):
+            shutil.copytree(feed_source, os.path.join(OUT, locale_prefix, 'feeds'), dirs_exist_ok=True)
     # static files
     shutil.copytree(os.path.join(SRC, 'images'), os.path.join(OUT, 'images'))
     for directory in ('downloads', 'contribute', 'ontology-example-attribution'):

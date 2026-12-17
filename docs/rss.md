@@ -1,6 +1,6 @@
 # RSS distribution
 
-Three feeds are generated from the existing published content at build time:
+Three global feeds are generated from the existing published content at build time:
 
 | Path | Contents |
 | --- | --- |
@@ -37,3 +37,7 @@ exercise escaping and publication-date filtering, and confirm language fallback.
 They do not establish feed-reader adoption or traffic growth; those need to be
 measured after launch. No feed has been submitted to an external directory or
 used to trigger email automation by this change.
+
+## Follow one tool
+
+Tool profiles with published updates also expose a localized RSS feed beside Latest updates. See [Tool update RSS](TOOL-UPDATE-RSS.md) for stable URLs, shared publication rules, empty feeds and validation. These feeds reuse the existing update records and return readers to the original digest sections.
