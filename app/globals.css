@@ -365,6 +365,11 @@ a, button, input, summary { -webkit-tap-highlight-color: transparent; }
 .project-content-section .project-command{margin-top:22px}
 .project-content-section .tool-main>section,.project-content-section .tool-aside{scroll-margin-top:16px}
 @media(max-width:760px){.project-detail-hero{padding-top:24px;padding-bottom:20px}.project-detail-hero>.hero-copy{font-size:16px;line-height:1.7}.project-page-nav ul{gap:0 16px}.project-content-section{padding-top:24px;padding-bottom:40px}.project-content-section .tool-layout{gap:32px}.project-content-section .tool-main>section+section{margin-top:28px}}
+/* Tool update feeds reuse the existing section heading and link treatment. */
+.project-updates-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px 24px; margin-bottom:24px; }
+.project-updates-heading .subheading { margin:0; }
+.project-updates-feed { font-size:var(--fs-14); }
+
 .project-update-list{list-style:none;padding:0;margin:1.3rem 0 2rem;border-top:1px solid var(--line,#cad7dc)}
 .project-update-list>li{padding:22px 0;border-bottom:1px solid var(--line,#cad7dc)}
 .project-update-list h3{font-size:1.25rem;line-height:1.4;margin:.5rem 0 .65rem}

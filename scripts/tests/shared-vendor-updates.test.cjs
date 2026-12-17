@@ -411,12 +411,16 @@ test('expanded bilingual editions organize exact update records by the changed c
 
 test('coverage review accounts for its catalog snapshot without manufacturing news for later additions', () => {
   const review=JSON.parse(fs.readFileSync('content/november-2026-tool-coverage.json','utf8'));
-  // Later additions are not retroactively claimed to have been researched for this digest.
-  const expected=categories.flatMap(c=>c.components.filter(p=>!p.reviewedAt||p.reviewedAt<=review.reviewedAt).map(p=>`${c.slug}/${p.slug}`)).sort();
-  assert.deepEqual(review.projects.map(p=>p.projectId).sort(),expected);
-  assert.equal(new Set(review.projects.map(p=>p.projectId)).size,expected.length);
+  // The recorded review is a historical catalog snapshot. A later reviewedAt
+  // is not a creation date: refreshing Fivetran does not remove it from November.
+  const current=new Set(categories.flatMap(c=>c.components.map(p=>`${c.slug}/${p.slug}`)));
+  const snapshot=new Set(review.projects.map(p=>p.projectId));
+  assert.equal(snapshot.size,review.projects.length);
+  for(const id of snapshot)assert(current.has(id),id);
   const records=getAllUpdateRecords();
   const novemberSlugs = new Set(migration.digests.map(digest => digest.slug));
+  for(const record of records.filter(r=>novemberSlugs.has(r.digestSlug)))
+    for(const id of record.projectIds)assert(snapshot.has(id),'November target missing from historical review: '+id);
   for(const project of review.projects){
     const matches=records.filter(r=>novemberSlugs.has(r.digestSlug)&&r.projectIds.includes(project.projectId));
     if(project.status==='included')assert.deepEqual(project.updateIds.slice().sort(),matches.map(r=>r.id).sort());
