@@ -10,6 +10,18 @@
 
 @font-face{font-family:"ADS Han Sans SC";src:url("/assets/fonts/ads-han-sans-sc.woff2?v=d47e17f11c38") format("woff2");font-weight:250 900;font-style:normal;font-display:swap;unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF,U+20000-323AF}
 
+/* Discovery sharing stays beside the result count, outside the compact hero. */
+.discovery-results-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:18px 0}
+.discovery-results-bar .discovery-count{margin:0;margin-right:auto}
+.discovery-share-button{background:transparent;border:0;padding:8px 0;font:inherit;font-size:13px;cursor:pointer;color:var(--ink);text-underline-offset:3px}
+.discovery-share-button:hover{text-decoration:underline}
+.discovery-share-button:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+.discovery-share-button[hidden],.discovery-share-manual[hidden]{display:none}
+.discovery-share-status{font-size:13px;color:var(--muted)}
+.discovery-share-status:empty{display:none}
+.discovery-share-manual{display:grid;gap:8px;margin:0 0 20px;font-size:13px;color:var(--muted)}
+.discovery-share-manual input{width:100%;min-width:0;padding:12px;border:1px solid var(--line-strong);border-radius:var(--r-control);background:var(--paper);color:var(--ink);font:inherit}
+
 /* ---------- tokens */
 :root{
   --ink:#132B38; --paper:#F5F6F1; --signal:#F16C36; --tint:#92C6D0;

@@ -20,6 +20,7 @@ ONTOLOGY_EXAMPLE_VERSION = sha256(b''.join(open(os.path.join(HERE, '..', '..', '
 ANALYTICS = json.load(open(os.path.join(HERE, '..', '..', 'content', 'analytics-settings.json'), encoding='utf-8'))
 CARD_TAGS_VERSION = sha256(open(os.path.join(HERE, '..', '..', 'public', 'card-tag-overflow.js'), 'rb').read()).hexdigest()[:12]
 COMPARISON_VERSION = sha256(open(os.path.join(HERE, '..', '..', 'public', 'tool-comparison.js'), 'rb').read()).hexdigest()[:12]
+DISCOVERY_SHARE_VERSION = sha256(open(os.path.join(HERE, '..', '..', 'public', 'discovery-share.js'), 'rb').read()).hexdigest()[:12]
 ANALYTICS_VERSION = sha256(open(os.path.join(HERE, '..', '..', 'public', 'analytics.js'), 'rb').read()).hexdigest()[:12]
 ASSET_VERSION = sha256(b''.join(open(os.path.join(HERE, 'assets', f), 'rb').read() for f in ('site.css', 'site.js')) + open(os.path.join(HERE, '..', '..', 'app', 'globals.css'), 'rb').read()).hexdigest()[:12]
 E = lambda s: html.escape(str(s), quote=True)
@@ -216,6 +217,7 @@ def page(rel, title, meta, body, body_cls=''):
 {ontology_module}
 {f'<script src="/tool-comparison.js?v={COMPARISON_VERSION}" defer></script>' if strip_loc(rel) == 'compare-tools.html' else ''}
 {f'<script src="/card-tag-overflow.js?v={CARD_TAGS_VERSION}" defer></script>' if strip_loc(rel) in ('insights.html', 'blog.html') else ''}
+{f'<script src="/discovery-share.js?v={DISCOVERY_SHARE_VERSION}" defer></script>' if strip_loc(rel) in ('agentic-data-tools.html', 'insights.html', 'resources.html') else ''}
 </body>
 </html>
 '''
@@ -806,7 +808,7 @@ def build():
         if os.path.isdir(os.path.join(SRC, directory)):
             shutil.copytree(os.path.join(SRC, directory), os.path.join(OUT, directory))
     # Keep root IndexNow verification files in the final designer export.
-    for f in ('CNAME', 'robots.txt', 'sitemap.xml', 'preview.py', 'analytics.js', 'tool-comparison.js', 'card-tag-overflow.js',
+    for f in ('CNAME', 'robots.txt', 'sitemap.xml', 'preview.py', 'analytics.js', 'tool-comparison.js', 'card-tag-overflow.js', 'discovery-share.js',
               '8fab83347c1146fc8b954570c1038852.txt',
               'b3220edf429b4387b6f0cae51866a4a7.txt'):
         if os.path.exists(os.path.join(SRC, f)): shutil.copy(os.path.join(SRC, f), os.path.join(OUT, f))
