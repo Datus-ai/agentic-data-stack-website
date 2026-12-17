@@ -771,3 +771,11 @@ body:has(.hub-ecosystem) .discovery-hero .button { min-height:38px; padding:8px 
 .tool-offering-badges{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:100%}
 .discovery-card>.tool-offering-badges,.tool-card>.tool-offering-badges,.topic-card>.tool-offering-badges{margin:0 0 10px}
 .tool-offering-details .tool-offering-badges{margin-bottom:8px}
+
+/* A single contextual newsletter entry after an interactive example result. */
+.example-subscribe-box { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,400px); align-items:center; gap:24px; margin:32px 0; padding:24px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.example-subscribe-box h3 { font-size:var(--fs-22); line-height:1.35; margin:0 0 8px; }
+.example-subscribe-box p { font-size:var(--fs-14); line-height:1.6; color:var(--muted); margin:0; }
+.example-subscribe-box .compact-subscribe { min-width:0; }
+.semantic-example-embedded .example-subscribe-box { display:none; }
+@media(max-width:760px) { .example-subscribe-box { grid-template-columns:minmax(0,1fr); gap:16px; } }
