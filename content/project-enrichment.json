@@ -1487,11 +1487,11 @@
     }
   },
   "letta": {
-    "reviewedAt": "2026-12-03",
+    "reviewedAt": "2026-12-17",
     "docsUrl": "https://docs.letta.com/",
-    "apiDocsUrl": "https://docs.letta.com/quickstart",
+    "apiDocsUrl": "https://docs.letta.com/agent-sdk",
     "cliSupport": true,
-    "cliName": "letta",
+    "cliName": "Letta Code · letta",
     "cliDocsUrl": "https://docs.letta.com/platform/cli",
     "cliInstall": "npm install -g @letta-ai/letta-code",
     "mcpSupport": true,
@@ -1499,66 +1499,145 @@
     "mcpServerUrl": "https://docs.letta.com/platform/hosted-mcp",
     "agentSkills": [
       {
-        "name": "Letta skills",
+        "name": "Letta Code Agent Skills",
         "url": "https://docs.letta.com/configuration/skills"
       }
     ],
     "integrationNotes": {
       "mcp": {
-        "en": "See the linked official setup guide for authentication, permissions and supported tools.",
-        "zh": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+        "en": "The hosted server at https://api.letta.com/mcp lets external clients create and message stateful agents, using a Letta API key as a bearer token. This is separate from outbound MCP tools attached to an Agent SDK session. Hosted messages execute tools without approval prompts; review the execution environment before delegating work.",
+        "zh": "托管服务 https://api.letta.com/mcp 让外部客户端创建有状态 Agent 并发送消息，使用 Letta API Key 作为 Bearer Token。这与 Agent SDK 会话接入外部 MCP 工具是两个方向。托管消息执行工具时没有审批提示，委派任务前需核对执行环境。"
       },
       "cli": {
-        "en": "This is a client or development tool. Installation does not start the product service; configure authentication and runtime prerequisites using the linked guide.",
-        "zh": "这是客户端或开发工具；安装不等于启动产品服务。认证与运行前置条件请按所链接的文档配置。"
+        "en": "Letta Code requires Node.js 22.19+ for the npm installation below. Running letta opens the terminal client and initially creates a local agent without a Letta login; use /connect for a model provider. The separate letta server command starts the App Server. Cloud backup and cross-device access require optional sign-in.",
+        "zh": "下方 npm 安装方式需要 Node.js 22.19+。运行 letta 打开终端客户端，初次使用会创建本地 Agent，无需先登录 Letta；通过 /connect 配置模型提供方。letta server 是单独的 App Server 启动命令。云端备份与跨设备访问需要另行登录。"
       },
       "skills": {
-        "en": "Letta supports skills loaded by its agents. This guide describes runtime skill support, rather than a standalone Letta development skill pack.",
-        "zh": "Letta 支持由 Agent 加载的 Skills。此文档介绍运行时技能支持，并非独立的 Letta 开发技能包。"
+        "en": "Letta Code implements the Agent Skills standard. Skills can come from a project, the computer or the agent’s MemFS repository. Agent-scoped skills travel with its memory; scripts still depend on the selected computer’s tools and credentials.",
+        "zh": "Letta Code 实现 Agent Skills 标准，支持项目、计算机与 Agent 的 MemFS 仓库三种来源。Agent 范围的 Skills 随其记忆保存；脚本执行仍依赖所选计算机上的工具与凭据。"
       }
     },
     "mainFeatures": [
-      "Maintain stateful agents with persistent memory across conversations",
-      "Manage agent context and shared memory explicitly",
-      "Run agents through the web application or Letta Code CLI",
-      "Delegate to stateful agents through the hosted MCP server"
+      "Keep agent identity and durable context across conversations, rather than rebuilding a new agent for each request.",
+      "Use MemFS to version memory in an agent-owned git repository; committed and pushed changes follow the agent across computers.",
+      "Keep essential memory in the active context and read deeper reference files when needed, instead of loading every stored file on every turn.",
+      "Configure dreaming to consolidate lessons from conversations in the background; memory changes still need task-specific validation.",
+      "Build TypeScript applications with the Agent SDK, or run the current Letta Code terminal and App Server from the active runtime repository.",
+      "Let external MCP clients delegate to stateful agents through the hosted Letta MCP server, with separate conversations sharing the agent’s memory.",
+      "Attach stdio, HTTP or SSE MCP tools to an Agent SDK session. Connections and credentials belong to the SDK host and close with that session.",
+      "Load project, computer and agent-scoped Skills; portable instructions do not remove the need to configure tools, credentials and permissions."
     ],
     "externalLinks": [
       {
-        "title": "Letta documentation",
-        "url": "https://docs.letta.com/",
-        "description": "Product concepts, setup and supported workflows."
+        "title": "Current Letta runtime",
+        "url": "https://github.com/letta-ai/letta-code",
+        "description": "Active agent harness, terminal and App Server source; the older letta repository points here."
       },
       {
-        "title": "API and SDK reference",
-        "url": "https://docs.letta.com/quickstart",
-        "description": "Programmatic access, integration interfaces and configuration."
+        "title": "MemFS memory model",
+        "url": "https://docs.letta.com/concepts/memfs",
+        "description": "Agent-owned memory, git synchronization and selective context loading."
       },
       {
-        "title": "MCP integration guide",
+        "title": "Agent SDK memory and dreaming",
+        "url": "https://docs.letta.com/agent-sdk/memory",
+        "description": "Memory at agent creation and configurable background consolidation."
+      },
+      {
+        "title": "Agent SDK overview",
+        "url": "https://docs.letta.com/agent-sdk",
+        "description": "Current TypeScript integration; V1 SDK documentation is labeled legacy."
+      },
+      {
+        "title": "Hosted Letta MCP server",
         "url": "https://docs.letta.com/platform/hosted-mcp",
-        "description": "See the linked official setup guide for authentication, permissions and supported tools."
+        "description": "Inbound delegation, bearer authentication, run status and execution behavior."
       },
       {
-        "title": "Command-line reference",
+        "title": "Agent SDK MCP and client tools",
+        "url": "https://docs.letta.com/agent-sdk/mcp",
+        "description": "Outbound tools, session lifetime, host filesystem and credential boundaries."
+      },
+      {
+        "title": "Letta Code CLI",
         "url": "https://docs.letta.com/platform/cli",
-        "description": "Client setup, authentication and command usage."
+        "description": "Installation prerequisites, local-first operation, model connection and optional cloud login."
       },
       {
-        "title": "Letta skills",
+        "title": "Agent Skills",
         "url": "https://docs.letta.com/configuration/skills",
-        "description": "Letta supports skills loaded by its agents. This guide describes runtime skill support, rather than a standalone Letta development skill pack."
+        "description": "Project, computer and agent-scoped skills with portable instructions."
       },
       {
-        "title": "Product overview",
-        "url": "https://www.letta.com/",
-        "description": "Official product positioning and feature overview."
+        "title": "Historical Letta source",
+        "url": "https://github.com/letta-ai/letta",
+        "description": "Migration notice and the archive branch for the retired V1 API server."
+      },
+      {
+        "title": "Cloud plans and usage",
+        "url": "https://docs.letta.com/pricing",
+        "description": "Managed account features and model/tool usage terms, separate from the runtime license."
       }
     ],
     "overview": {
-      "en": "Stateful agents with persistent memory and programmable context management. Maintain stateful agents with persistent memory across conversations. Run agents through the web application or Letta Code CLI.",
-      "zh": "让有状态 Agent 在不同会话间保留持久记忆，显式管理 Agent 上下文与共享记忆。通过 Web 应用或 Letta Code CLI 运行 Agent。"
-    }
+      "en": "Letta is a platform for stateful agents that retain memory and identity across conversations. Its current open-source runtime is Letta Code, available through a terminal, application interfaces and the Agent SDK. In an Agentic Data Stack, it manages agent state and durable context; connected data tools still provide the database access and query execution.",
+      "zh": "Letta 是有状态 Agent 平台，让 Agent 在不同会话之间保留记忆与身份。当前开源运行时为 Letta Code，可通过终端、应用界面与 Agent SDK 使用。在 Agentic Data Stack 中，它承担 Agent 状态与持久上下文管理；数据库访问与查询执行仍由接入的数据工具提供。"
+    },
+    "github": "https://github.com/letta-ai/letta-code",
+    "seoTitle": {
+      "en": "What Is Letta? Agent Memory, MemFS & MCP",
+      "zh": "Letta 是什么？Agent 记忆、MemFS 与 MCP"
+    },
+    "commandExamples": [
+      {
+        "title": {
+          "en": "Install and open the terminal client",
+          "zh": "安装并打开终端客户端"
+        },
+        "description": {
+          "en": "Requires Node.js 22.19+. After launch, /connect configures a model provider. This opens the client; it does not start the App Server.",
+          "zh": "需要 Node.js 22.19+。启动后通过 /connect 配置模型提供方。这一步打开客户端，不会启动 App Server。"
+        },
+        "code": "npm install -g @letta-ai/letta-code\nletta",
+        "sourceUrl": "https://docs.letta.com/platform/cli"
+      },
+      {
+        "title": {
+          "en": "Start the local App Server",
+          "zh": "启动本地 App Server"
+        },
+        "description": {
+          "en": "After installing the same package, this separate command starts the server for local or self-hosted agents. Follow the current deployment guide for its environment and access configuration.",
+          "zh": "安装同一软件包后，此独立命令为本地或自托管 Agent 启动服务。环境与访问配置请按当前部署文档完成。"
+        },
+        "code": "letta server",
+        "sourceUrl": "https://github.com/letta-ai/letta-code"
+      }
+    ],
+    "relatedResources": [
+      {
+        "href": "/resources/agent-memory#memory-guide-title",
+        "title": {
+          "en": "Choose an Agent Memory architecture",
+          "zh": "选择 Agent Memory 架构"
+        },
+        "description": {
+          "en": "Compare memory types, online recall and offline consolidation for your data workflow.",
+          "zh": "结合数据工作流比较记忆类型、在线召回与离线整理。"
+        }
+      },
+      {
+        "href": "/resources/agent-memory/graphiti",
+        "title": {
+          "en": "Graphiti: temporal context graphs",
+          "zh": "Graphiti：时序上下文图"
+        },
+        "description": {
+          "en": "Explore a separate framework for facts and relationships that change over time.",
+          "zh": "了解记录事实与关系随时间变化的另一类框架。"
+        }
+      }
+    ]
   },
   "zep": {
     "reviewedAt": "2026-12-03",

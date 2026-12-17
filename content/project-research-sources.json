@@ -358,19 +358,25 @@
     "runtimeTested": false
   },
   "letta": {
-    "reviewedAt": "2026-12-03",
+    "reviewedAt": "2026-12-17",
     "sourceUrls": [
       "https://docs.letta.com/",
-      "https://docs.letta.com/configuration/skills",
-      "https://docs.letta.com/platform/cli",
+      "https://github.com/letta-ai/letta-code",
+      "https://docs.letta.com/concepts/memfs",
+      "https://docs.letta.com/agent-sdk/memory",
+      "https://docs.letta.com/agent-sdk",
       "https://docs.letta.com/platform/hosted-mcp",
-      "https://docs.letta.com/quickstart",
-      "https://www.letta.com/"
+      "https://docs.letta.com/agent-sdk/mcp",
+      "https://docs.letta.com/platform/cli",
+      "https://docs.letta.com/configuration/skills",
+      "https://github.com/letta-ai/letta",
+      "https://docs.letta.com/pricing"
     ],
     "mcpRole": "server",
     "cliVerified": true,
     "skillsVerified": true,
-    "runtimeTested": false
+    "runtimeTested": false,
+    "verificationNote": "Official documentation and repository review only. The active source is letta-code; the former letta V1 server is archived. Neither the CLI, App Server, hosted MCP endpoint nor model calls were executed."
   },
   "graphiti": {
     "reviewedAt": "2026-12-10",

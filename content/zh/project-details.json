@@ -2005,35 +2005,55 @@
   },
   "letta": {
     "mainFeatures": [
-      "让有状态 Agent 在不同会话间保留持久记忆",
-      "显式管理 Agent 上下文与共享记忆",
-      "通过 Web 应用或 Letta Code CLI 运行 Agent",
-      "通过托管 MCP 服务将任务委派给有状态 Agent"
+      "跨会话保留 Agent 身份与持久上下文，而不是每次请求都重新创建一个 Agent。",
+      "通过 MemFS 在 Agent 自己的 Git 仓库中管理记忆版本；提交并推送后的变更可随 Agent 在不同计算机间使用。",
+      "将关键记忆保留在当前上下文，按需读取更深层参考文件，避免每轮加载全部已保存内容。",
+      "配置 Dreaming 在后台从会话中整理经验；记忆变更仍需结合具体任务验证。",
+      "使用 Agent SDK 构建 TypeScript 应用，或从当前运行时仓库使用 Letta Code 终端与 App Server。",
+      "让外部 MCP 客户端通过 Letta 托管服务向有状态 Agent 委派任务，不同会话可以共享同一 Agent 的记忆。",
+      "为 Agent SDK 会话接入 stdio、HTTP 或 SSE MCP 工具；连接与凭据属于 SDK 宿主，随该会话关闭。",
+      "加载项目、计算机和 Agent 范围的 Skills；指令可移植不代表工具、凭据与权限无需配置。"
     ],
     "externalLinks": [
       {
-        "title": "Letta 官方文档",
-        "description": "产品概念、开始使用与支持工作流的官方说明。"
+        "title": "当前 Letta 运行时",
+        "description": "活跃的 Agent 运行时、终端与 App Server 源码；旧 letta 仓库已指向此处。"
       },
       {
-        "title": "API 与 SDK 参考",
-        "description": "程序化访问、集成接口与配置说明。"
+        "title": "MemFS 记忆模型",
+        "description": "Agent 自己的记忆仓库、Git 同步与按需加载上下文。"
       },
       {
-        "title": "MCP 接入指南",
-        "description": "认证、权限与可用工具请参阅所链接的官方接入文档。"
+        "title": "Agent SDK 记忆与 Dreaming",
+        "description": "创建 Agent 时配置记忆，以及可配置的后台经验整理。"
       },
       {
-        "title": "命令行参考",
-        "description": "客户端配置、认证与命令使用说明。"
+        "title": "Agent SDK 概览",
+        "description": "当前 TypeScript 接入方式；V1 SDK 文档被单独标为旧版。"
       },
       {
-        "title": "Letta skills",
-        "description": "Letta 支持由 Agent 加载的 Skills。此文档介绍运行时技能支持，并非独立的 Letta 开发技能包。"
+        "title": "Letta 托管 MCP 服务",
+        "description": "外部任务委派、Bearer 认证、运行状态与执行行为。"
       },
       {
-        "title": "产品概览",
-        "description": "官方产品定位与功能概览。"
+        "title": "Agent SDK 的 MCP 与客户端工具",
+        "description": "外部工具接入、会话生命周期、宿主文件系统与凭据边界。"
+      },
+      {
+        "title": "Letta Code CLI",
+        "description": "安装前置条件、本地运行、模型连接与可选云端登录。"
+      },
+      {
+        "title": "Agent Skills",
+        "description": "项目、计算机与 Agent 范围的技能及可移植指令。"
+      },
+      {
+        "title": "Letta 历史源码",
+        "description": "源码迁移说明，以及保留历史 V1 API 服务源码的 archive 分支。"
+      },
+      {
+        "title": "云端套餐与用量",
+        "description": "托管账号能力与模型、工具用量条款，和运行时许可分别说明。"
       }
     ]
   },
