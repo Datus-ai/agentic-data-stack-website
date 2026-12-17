@@ -28,13 +28,16 @@
     "runtimeTested": false
   },
   "dosi": {
-    "reviewedAt": "2026-12-03",
+    "reviewedAt": "2026-12-17",
     "sourceUrls": [
       "https://dosi.datus.ai/",
       "https://dosi.datus.ai/agents/plugin/",
       "https://dosi.datus.ai/cli/",
       "https://dosi.datus.ai/mcp/",
-      "https://dosi.datus.ai/rest-api/"
+      "https://dosi.datus.ai/rest-api/",
+      "https://pypi.org/project/dosi-engine/0.2.4/",
+      "https://dosi.datus.ai/release-notes/",
+      "https://github.com/Datus-ai/lakeshore-retail-dosi-demo"
     ],
     "mcpRole": "server",
     "cliVerified": true,

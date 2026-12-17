@@ -1334,7 +1334,7 @@
       "release": {
         "status": "experimental",
         "sourceUrl": "https://dosi.datus.ai/release-notes/#0114",
-        "note": "DOSI 0.1.14 publicly published October 23, 2026 includes mapping-document loading and Python concept browsing/path queries; 0.2.0 publicly published October 28 adds derived ontology subtypes; current public wheel 0.2.2 dated November 18."
+        "note": "DOSI 0.1.14 publicly published October 23, 2026 includes mapping-document loading and Python concept browsing/path queries; 0.2.0 publicly published October 28 adds derived ontology subtypes; Python package 0.2.4 was published on PyPI December 14, 2026 (checked December 17); ontology support remains experimental."
       },
       "status": "experimental"
     },
