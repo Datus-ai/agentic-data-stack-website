@@ -147,6 +147,17 @@ Interface stability anchors the lifecycle. If every minor version changes CLI fl
 
 **Test**: Mission completion rate despite failures. Auto-recovery rate. Breaking interface changes per year (target: 0).
 
+## Download the evaluation worksheet
+
+Use the templates to record evidence from your own deployment and representative missions. Agree on acceptance criteria with the people who own the work, then record the component version, execution role, expected and actual results, evidence, follow-up and owner. Checks start **Unverified**; explain the reason when a check is **Not applicable**.
+
+- [Download the complete worksheet bundle (ZIP)](/downloads/agent-readiness/agent-readiness-en.zip): the assessment, mission log and Markdown template.
+- [Assessment table (CSV)](/downloads/agent-readiness/assessment-en.csv): six principles with test prompts and space for your observations.
+- [Mission log (CSV)](/downloads/agent-readiness/mission-log-en.csv): blank records for your team's tasks and results.
+- [Worksheet and instructions (Markdown)](/downloads/agent-readiness/worksheet-en.md): a versionable record to keep alongside your project.
+
+The files are freely available without signing up. Complete your team's copy after running the tests, and revisit the observations when the deployment changes. [Subscribe to the biweekly digest](/newsletter) for future industry updates and practical guides.
+
 ## The 6-Principle Checklist
 
 | # | Principle | Core Question |
@@ -162,4 +173,4 @@ Agent-readiness isn't about features or UI polish. It's whether agents can **con
 
 **Read more**: [Agentic Data Stack Evaluation FAQ](/blog/agentic-data-stack-evaluation-faq) — practical Q&A for platform teams evaluating agent-readiness.
 
-**Explore the stack**: Browse 27+ open-source components in our [Resource Hub](/resources) — with MCP support, CLI interfaces, and agent skills tracked for each.
+**Explore the stack**: Browse open-source projects and managed tools in our [tools directory](/agentic-data-tools), with references for their MCP, CLI and agent skill interfaces.

@@ -1,0 +1,13 @@
+Principle ID,Principle,Suggested check,Task ID(s),Representative task,Component and version,Agent/model and configuration version,Execution role and permissions,Environment and data version,Expected result and team acceptance criteria,Actual result,Evidence reference,Status,Not applicable reason,Next action,Owner,Reviewer,Tested at (include time zone)
+P1,Well-Designed CLI/MCP,"Confirm that the required workflow steps are available through CLI/MCP with typed inputs, structured outputs and actionable errors.
+Check repeat calls for idempotency and preview state-changing operations.",,,,,,,,,,Unverified,,,,,
+P2,Progressive Exposure — Skills & Docs,"Start with the quickstart and consult the cookbook, reference and troubleshooting material as needed.
+Record which reusable skills or documented recovery paths the task needs.",,,,,,,,,,Unverified,,,,,
+P3,Versioning & Rollback,"Record the data, code, metric and configuration versions used by the task.
+Compare a controlled change with the previous version, restore the prior state and check a repeat run.",,,,,,,,,,Unverified,,,,,
+P4,Lightweight Client & Serverless Scalability,"Record setup dependencies and time to the first successful operation.
+At team-agreed concurrency levels, record capacity behavior and costs on a consistent basis.",,,,,,,,,,Unverified,,,,,
+P5,Low Latency & Cost-Effective Modes,"Run a representative task in the interactive and batch modes relevant to your workflow.
+Record latency, cost basis, output agreement and the changes needed to switch modes.",,,,,,,,,,Unverified,,,,,
+P6,Stability & Robustness,"In an agreed test environment, introduce a controlled transient failure and observe retry, partial-failure status and recovery.
+Check interface compatibility against the recorded version.",,,,,,,,,,Unverified,,,,,
