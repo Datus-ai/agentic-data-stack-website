@@ -190,7 +190,7 @@
     }
   },
   "dosi": {
-    "reviewedAt": "2026-12-03",
+    "reviewedAt": "2026-12-17",
     "docsUrl": "https://dosi.datus.ai/",
     "apiDocsUrl": "https://dosi.datus.ai/rest-api/",
     "cliSupport": true,
@@ -250,6 +250,21 @@
         "title": "Dosi plugin",
         "url": "https://dosi.datus.ai/agents/plugin/",
         "description": "Official agent skill or plugin setup and usage."
+      },
+      {
+        "title": "Run the Lakeshore Retail demo locally",
+        "url": "https://github.com/Datus-ai/lakeshore-retail-dosi-demo",
+        "description": "Bundled DuckDB data, semantic model, ontology and saved dashboard/report outputs. Follow the README to run fresh queries; no cloud warehouse account is required."
+      },
+      {
+        "title": "dosi-engine 0.2.4 on PyPI",
+        "url": "https://pypi.org/project/dosi-engine/0.2.4/",
+        "description": "Python bindings released December 14, 2026; requires Python 3.12+. The package version is separate from the scope of the functional release notes."
+      },
+      {
+        "title": "DOSI 0.2.3 functional release notes",
+        "url": "https://dosi.datus.ai/release-notes/#023",
+        "description": "Documented planner, modeling and compatibility changes."
       }
     ],
     "overview": {
@@ -270,7 +285,7 @@
       "ontology"
     ],
     "ontologyEvidence": {
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-17",
       "mode": "native",
       "sources": [
         {
@@ -291,8 +306,8 @@
             "zh": "本体能力公开发布依据"
           },
           "description": {
-            "en": "DOSI 0.1.14 publicly published October 23, 2026 includes mapping-document loading and Python concept browsing/path queries; 0.2.0 publicly published October 28 adds derived ontology subtypes; current public wheel 0.2.2 dated November 18.",
-            "zh": "DOSI 0.1.14、0.2.0 等公开发行版本已包含实验性本体加载、概念映射和概念路径查询。"
+            "en": "DOSI 0.1.14 and 0.2.0 introduced the published experimental ontology capabilities. As checked on December 17, 2026, the latest dosi-engine Python package on PyPI is 0.2.4 (December 14); the functional release notes currently cover 0.2.3.",
+            "zh": "DOSI 0.1.14 与 0.2.0 已公开提供实验性本体能力。截至 2026 年 12 月 17 日，PyPI 最新 dosi-engine Python 包为 0.2.4（12 月 14 日发布）；功能发布说明目前列到 0.2.3。"
           }
         }
       ],
@@ -300,10 +315,37 @@
       "release": {
         "status": "experimental",
         "sourceUrl": "https://dosi.datus.ai/release-notes/#0114",
-        "note": "DOSI 0.1.14 publicly published October 23, 2026 includes mapping-document loading and Python concept browsing/path queries; 0.2.0 publicly published October 28 adds derived ontology subtypes; current public wheel 0.2.2 dated November 18."
+        "note": "DOSI 0.1.14 and 0.2.0 introduced the published experimental ontology capabilities. As checked on December 17, 2026, the latest dosi-engine Python package on PyPI is 0.2.4 (December 14); the functional release notes currently cover 0.2.3."
       },
       "status": "experimental"
-    }
+    },
+    "relatedResources": [
+      {
+        "href": "/resources/data-agents/datusai",
+        "title": {
+          "en": "Datus Agent: planning and semantic modeling",
+          "zh": "Datus Agent：规划与语义建模"
+        },
+        "description": {
+          "en": "See how the data agent authors and uses semantic models.",
+          "zh": "了解 Data Agent 如何编写与使用语义模型。"
+        }
+      }
+    ],
+    "commandExamples": [
+      {
+        "title": {
+          "en": "Install the Python bindings",
+          "zh": "安装 Python 绑定"
+        },
+        "description": {
+          "en": "Requires Python 3.12+. This installs the in-process Python package, not the separate DOSI CLI or server.",
+          "zh": "需要 Python 3.12+。此命令安装进程内 Python 包，不会安装独立的 DOSI CLI 或服务。"
+        },
+        "code": "python -m pip install dosi-engine==0.2.4",
+        "sourceUrl": "https://pypi.org/project/dosi-engine/0.2.4/"
+      }
+    ]
   },
   "honeydew": {
     "reviewedAt": "2026-12-03",
@@ -3125,9 +3167,27 @@
         "title": "Datus Agent 0.4.6 release",
         "url": "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.6",
         "description": "Published release containing semantic, report, dashboard and pipeline subagents."
+      },
+      {
+        "title": "Run the Lakeshore Retail demo locally",
+        "url": "https://github.com/Datus-ai/lakeshore-retail-dosi-demo",
+        "description": "Bundled DuckDB data, semantic model, ontology and saved dashboard/report outputs. Follow the README to run fresh queries; no cloud warehouse account is required."
       }
     ],
-    "license": "Apache-2.0"
+    "license": "Apache-2.0",
+    "relatedResources": [
+      {
+        "href": "/resources/semantic-layer/dosi",
+        "title": {
+          "en": "DOSI: semantic queries and ontology",
+          "zh": "DOSI：语义查询与本体"
+        },
+        "description": {
+          "en": "Explore the engine used to validate models and compile metric queries.",
+          "zh": "了解模型校验与指标查询编译所使用的引擎。"
+        }
+      }
+    ]
   },
   "langchain": {
     "categorySlugs": [

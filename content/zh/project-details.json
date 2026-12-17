@@ -468,6 +468,18 @@
       {
         "title": "Dosi plugin",
         "description": "官方 Agent Skill 或插件的配置与使用说明。"
+      },
+      {
+        "title": "在本地运行 Lakeshore Retail 示例",
+        "description": "包含 DuckDB 样例、语义模型、本体和已保存的仪表盘与报告。按 README 执行实时查询，无需云端数据仓库账号。"
+      },
+      {
+        "title": "PyPI：dosi-engine 0.2.4",
+        "description": "2026 年 12 月 14 日发布的 Python 绑定，需要 Python 3.12+。包版本与功能发布说明的覆盖范围分别列示。"
+      },
+      {
+        "title": "DOSI 0.2.3 功能发布说明",
+        "description": "查询规划、建模与兼容性变更的官方说明。"
       }
     ]
   },
@@ -914,6 +926,10 @@
       {
         "title": "Datus Agent 0.4.6 发行版",
         "description": "包含语义、报告、仪表盘与流水线子 Agent 的公开发行版。"
+      },
+      {
+        "title": "在本地运行 Lakeshore Retail 示例",
+        "description": "包含 DuckDB 样例、语义模型、本体和已保存的仪表盘与报告。按 README 执行实时查询，无需云端数据仓库账号。"
       }
     ]
   },
