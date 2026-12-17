@@ -27,7 +27,9 @@ test('custom related resources are retained without repeating their destinations
  for(const category of categories)for(const project of category.components){
   const related=new Set((project.relatedResources||[]).map(link=>destination(link.href)));
   const links=getToolLearningLinks(category.slug,project.relatedResources);
-  assert(links.some(link=>link.href!=='/newsletter'),project.slug+' reading destination');
+  // A guide already present in the main related-resources section need not
+  // be repeated in the sidebar (for example DataHub's catalog guide).
+  assert([...links,...(project.relatedResources||[])].some(link=>link.href!=='/newsletter'),project.slug+' reading destination');
   assert.equal(new Set(links.map(link=>destination(link.href))).size,links.length,project.slug+' unique links');
   for(const link of links)assert(!related.has(destination(link.href)),project.slug+' no duplicate '+link.href);
  }
