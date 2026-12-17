@@ -4,6 +4,7 @@ import shutil, re, json
 import build
 from static_routes import add_static_routes
 from comparison_pages import add_comparison_pages
+from datus_links import add_datus_links
 ROOT = Path(__file__).resolve().parents[2]
 source = ROOT / '.designer-source'
 output = ROOT / 'out'
@@ -23,6 +24,7 @@ try:
 
     add_static_routes(output)
     add_comparison_pages(output)
+    add_datus_links(output, ROOT)
 except Exception:
     if output.exists():shutil.rmtree(output)
     shutil.copytree(source,output)
