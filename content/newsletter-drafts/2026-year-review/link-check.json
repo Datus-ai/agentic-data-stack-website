@@ -1,0 +1,382 @@
+{
+  "checkedDate": "2026-12-18",
+  "method": "HEAD only; no form submissions, tracking clicks, or media downloads",
+  "results": [
+    {
+      "url": "https://agenticdatastack.org/agentic-data-tools",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/agentic-data-tools",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/events/hangzhou/2026",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/events/hangzhou/2026",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/images/blog/biweekly-digest/databricks-genie-ontology.png",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/images/blog/biweekly-digest/databricks-genie-ontology.png",
+      "type": "image/png"
+    },
+    {
+      "url": "https://agenticdatastack.org/newsletter",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/newsletter",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/ontology-example",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/ontology-example",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/resources/agent-memory/mem0",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/resources/agent-memory/mem0",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/resources/agent-memory/zep",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/resources/agent-memory/zep",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/resources/agent-observability/langsmith",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/resources/agent-observability/langsmith",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/resources/catalog-service/gravitino",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/resources/catalog-service/gravitino",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/resources/data-agents/datusai",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/resources/data-agents/datusai",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/resources/data-platforms/databricks",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/resources/data-platforms/databricks",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/resources/data-platforms/motherduck",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/resources/data-platforms/motherduck",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/resources/data-platforms/snowflake",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/resources/data-platforms/snowflake",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/resources/events/hangzhou/2026",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/resources/events/hangzhou/2026",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/resources/ontology/nvidia-auto-ontology",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/resources/ontology/nvidia-auto-ontology",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/resources/scheduler/dagster",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/resources/scheduler/dagster",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/resources/semantic-layer/cube",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/resources/semantic-layer/cube",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/resources/semantic-layer/dosi",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/resources/semantic-layer/dosi",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/semantic-layer-example",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/semantic-layer-example",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/agentic-data-tools",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/agentic-data-tools",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/events/hangzhou/2026",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/events/hangzhou/2026",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/newsletter",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/newsletter",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/ontology-example",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/ontology-example",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/resources/agent-memory/mem0",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/resources/agent-memory/mem0",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/resources/agent-memory/zep",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/resources/agent-memory/zep",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/resources/agent-observability/langsmith",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/resources/agent-observability/langsmith",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/resources/catalog-service/gravitino",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/resources/catalog-service/gravitino",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/resources/data-agents/datusai",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/resources/data-agents/datusai",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/resources/data-platforms/databricks",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/resources/data-platforms/databricks",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/resources/data-platforms/motherduck",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/resources/data-platforms/motherduck",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/resources/data-platforms/snowflake",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/resources/data-platforms/snowflake",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/resources/events/hangzhou/2026",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/resources/events/hangzhou/2026",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/resources/ontology/nvidia-auto-ontology",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/resources/ontology/nvidia-auto-ontology",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/resources/scheduler/dagster",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/resources/scheduler/dagster",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/resources/semantic-layer/cube",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/resources/semantic-layer/cube",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/resources/semantic-layer/dosi",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/resources/semantic-layer/dosi",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://agenticdatastack.org/zh/semantic-layer-example",
+      "status": 200,
+      "finalUrl": "https://agenticdatastack.org/zh/semantic-layer-example",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ab3f15f85ef091b655a542b_agent%20development%20lifecycle.png",
+      "status": 200,
+      "finalUrl": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ab3f15f85ef091b655a542b_agent%20development%20lifecycle.png",
+      "type": "image/png"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/data-analytics/knowledge-catalog-self-learning-context-enrichment-for-ai-agents",
+      "status": 200,
+      "finalUrl": "https://cloud.google.com/blog/products/data-analytics/knowledge-catalog-self-learning-context-enrichment-for-ai-agents",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://cloud.google.com/blog/products/data-analytics/whats-new-in-the-agentic-data-cloud",
+      "status": 200,
+      "finalUrl": "https://cloud.google.com/blog/products/data-analytics/whats-new-in-the-agentic-data-cloud",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://cube.dev/blog/cube-automations",
+      "status": 200,
+      "finalUrl": "https://cube.dev/blog/cube-automations",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://dagster.io/blog/dagster-1-13-octopuss-garden",
+      "status": 200,
+      "finalUrl": "https://dagster.io/blog/dagster-1-13-octopuss-garden",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://dosi.datus.ai/release-notes/#023",
+      "status": 200,
+      "finalUrl": "https://dosi.datus.ai/release-notes/#023",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.7",
+      "status": 200,
+      "finalUrl": "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.7",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://github.com/Datus-ai/lakeshore-retail-dosi-demo",
+      "status": 200,
+      "finalUrl": "https://github.com/Datus-ai/lakeshore-retail-dosi-demo",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://github.com/NVIDIA/auto-ontology/releases/tag/v1.4.0",
+      "status": 200,
+      "finalUrl": "https://github.com/NVIDIA/auto-ontology/releases/tag/v1.4.0",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://gravitino.apache.org/blog/gravitino-2-0-0-release-notes/",
+      "status": 200,
+      "finalUrl": "https://gravitino.apache.org/blog/gravitino-2-0-0-release-notes/",
+      "type": "text/html"
+    },
+    {
+      "url": "https://mem0.ai/blog/introducing-memory-decay-in-mem0",
+      "status": 200,
+      "finalUrl": "https://mem0.ai/blog/introducing-memory-decay-in-mem0",
+      "type": "text/html"
+    },
+    {
+      "url": "https://motherduck-com-web-prod.s3.us-east-1.amazonaws.com/assets/img/articles/introducing-flights/images/flights_architecture_v3_6436d8e01c.png",
+      "status": 200,
+      "finalUrl": "https://motherduck-com-web-prod.s3.us-east-1.amazonaws.com/assets/img/articles/introducing-flights/images/flights_architecture_v3_6436d8e01c.png",
+      "type": "image/png"
+    },
+    {
+      "url": "https://motherduck.com/blog/flights-agent-native-ingest/",
+      "status": 200,
+      "finalUrl": "https://motherduck.com/blog/flights-agent-native-ingest/",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://openai.com/index/put-data-to-work/",
+      "status": 200,
+      "finalUrl": "https://openai.com/index/put-data-to-work/",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://pypi.org/project/dosi-engine/0.2.4/",
+      "status": 200,
+      "finalUrl": "https://pypi.org/project/dosi-engine/0.2.4/",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://storage.googleapis.com/gweb-cloudblog-publish/original_images/4-Navigating_the_context_graph_visually_in_Knowledge_Studio.gif",
+      "status": 200,
+      "finalUrl": "https://storage.googleapis.com/gweb-cloudblog-publish/original_images/4-Navigating_the_context_graph_visually_in_Knowledge_Studio.gif",
+      "type": "image/gif"
+    },
+    {
+      "url": "https://www.anthropic.com/news/introducing-anthropic-labs",
+      "status": 200,
+      "finalUrl": "https://www.anthropic.com/news/introducing-anthropic-labs",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://www.databricks.com/blog/announcing-ga-genie-ontology",
+      "status": 200,
+      "finalUrl": "https://www.databricks.com/blog/announcing-ga-genie-ontology",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://www.databricks.com/blog/databricks-lakebase-generally-available",
+      "status": 200,
+      "finalUrl": "https://www.databricks.com/blog/databricks-lakebase-generally-available",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://www.databricks.com/blog/introducing-genie-code",
+      "status": 200,
+      "finalUrl": "https://www.databricks.com/blog/introducing-genie-code",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://www.getzep.com/blog/coding-agents-can-design-your-zep-implementation/",
+      "status": 200,
+      "finalUrl": "https://www.getzep.com/blog/coding-agents-can-design-your-zep-implementation/",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://www.getzep.com/blog/context-graph-setup-agent/",
+      "status": 200,
+      "finalUrl": "https://www.getzep.com/blog/context-graph-setup-agent/",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://www.langchain.com/blog/august-2026-langchain-newsletter",
+      "status": 200,
+      "finalUrl": "https://www.langchain.com/blog/august-2026-langchain-newsletter",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://www.langchain.com/blog/langsmith-engine-v2-redteam",
+      "status": 200,
+      "finalUrl": "https://www.langchain.com/blog/langsmith-engine-v2-redteam",
+      "type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://www.snowflake.com/en/blog/business-ontology-context/",
+      "status": 403,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.snowflake.com/en/blog/cortex-code-cli-expands-support/",
+      "status": 403,
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ]
+}

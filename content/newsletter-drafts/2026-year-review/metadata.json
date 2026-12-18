@@ -1,0 +1,20 @@
+{
+  "status": "editorial-review-only",
+  "plannedSendDate": "2026-12-21",
+  "sendScheduled": false,
+  "coverageStart": "2026-01-01",
+  "coverageEnd": "2026-12-18",
+  "proposedSlug": "2026-agentic-data-stack-year-in-review",
+  "en": {
+    "seoTitle": "2026 Agentic Data Stack Review: Agents, Ontology & Memory",
+    "description": "Review 2026 data agent developments across ontology, semantic layers, memory, pipelines and evaluation, with official sources and practical community examples.",
+    "subject": "2026 in review: the data systems behind more capable agents",
+    "preheader": "Data agents, ontology, memory and the execution loops that changed this year. Sources through December 18."
+  },
+  "zh": {
+    "seoTitle": "2026 Agentic Data Stack 年度回顾：Data Agent、本体与记忆",
+    "description": "回顾 2026 年 Data Agent、本体、语义层、记忆、数据流水线与评估的代表性进展，结合官方来源与社区交互示例，资料核实截至 12 月 18 日。",
+    "subject": "2026 年度回顾：更强 Agent 背后的数据系统",
+    "preheader": "从 Data Agent、本体和记忆到执行与评估，回顾今年的数据系统变化。资料截至 12 月 18 日。"
+  }
+}

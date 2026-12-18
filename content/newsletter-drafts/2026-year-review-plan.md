@@ -1,8 +1,10 @@
 # 2026 年度回顾：编辑计划
 
-状态：Pending / 尚未备齐；PR #86 保持草稿，暂不合并。
+状态：Pending / 已于 12 月 18 日下午准备首轮完整中英文审阅稿；PR #86 保持草稿，暂不合并。
+
+审阅入口：[交付说明与待确认事项](2026-year-review/README.md) · [English article](2026-year-review/web.en.md) · [中文文章](2026-year-review/web.zh.md) · [English email](2026-year-review/email.en.md) · [中文邮件](2026-year-review/email.zh.md)。
 计划发送：2026 年 12 月 21 日（Asia/Shanghai）。这不是已设置的发送任务。
-建议资料截止：12 月 20 日；最终稿注明实际核实到的截止日期。不能覆盖或预测 12 月 21–31 日尚未发生的事件。
+当前稿实际资料截止：12 月 18 日（Asia/Shanghai），不安排周日 12 月 20 日的准备工作。若发前新增资料，再更新实际截止日期；不能覆盖或预测尚未发生的年底事件。
 
 ## 选题
 

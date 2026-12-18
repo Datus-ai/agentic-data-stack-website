@@ -1,0 +1,60 @@
+{
+  "checkedAt": "2026-12-18T15:20+08:00",
+  "policy": "Source figures selected for web review; no image downloads, edits or email attachments. Original repository assets unchanged.",
+  "images": [
+    {
+      "after": "google-knowledge-catalog",
+      "id": "google-context-graph",
+      "asset": "https://storage.googleapis.com/gweb-cloudblog-publish/original_images/4-Navigating_the_context_graph_visually_in_Knowledge_Studio.gif",
+      "source": "https://cloud.google.com/blog/products/data-analytics/knowledge-catalog-self-learning-context-enrichment-for-ai-agents",
+      "alt_en": "Knowledge Studio product view of a context graph connecting business knowledge and data assets",
+      "alt_zh": "Knowledge Studio 中连接业务知识和数据资产的上下文图产品界面",
+      "caption_en": "Knowledge Studio context graph, in preview. Source: Google Cloud.",
+      "caption_zh": "Knowledge Studio 上下文图，预览功能。来源：Google Cloud。",
+      "head_status": 200,
+      "bytes": 9208636,
+      "email": "Do not embed this 9.2 MB GIF in email. Keep the source text link; a mail-sized approved derivative would be separate work."
+    },
+    {
+      "after": "databricks-genie-ontology",
+      "id": "databricks-ontology",
+      "asset": "https://agenticdatastack.org/images/blog/biweekly-digest/databricks-genie-ontology.png",
+      "source": "https://www.databricks.com/blog/announcing-ga-genie-ontology",
+      "original": "https://www.databricks.com/sites/default/files/inline-images/2026-product-genie-ontology-architecture-white-bg-final_0.png?v=1794246590",
+      "alt_en": "Databricks diagram showing learned and modeled knowledge in Genie Ontology",
+      "alt_zh": "Databricks 图示：Genie Ontology 中学习得到的知识与建模知识",
+      "caption_en": "Learned and modeled knowledge in Genie Ontology. Source: Databricks.",
+      "caption_zh": "Genie Ontology 中学习得到的知识与建模知识。来源：Databricks。",
+      "width": 1424,
+      "height": 1052,
+      "bytes": 52952,
+      "email": "Existing asset is 1424px wide. Do not reuse as an email attachment without resolving the 1200px recommendation. Original file unchanged."
+    },
+    {
+      "after": "motherduck-flights",
+      "id": "motherduck-flights",
+      "asset": "https://motherduck-com-web-prod.s3.us-east-1.amazonaws.com/assets/img/articles/introducing-flights/images/flights_architecture_v3_6436d8e01c.png",
+      "source": "https://motherduck.com/blog/flights-agent-native-ingest/",
+      "alt_en": "MotherDuck Flights architecture connecting sources, the Python runtime, databases and clients",
+      "alt_zh": "MotherDuck Flights 架构：数据源、Python 运行环境、数据库和客户端之间的连接",
+      "caption_en": "Flights execution architecture at its public-preview launch. Source: MotherDuck.",
+      "caption_zh": "Flights 公开预览发布时的执行架构。来源：MotherDuck。",
+      "head_status": 200,
+      "bytes": 31509,
+      "email": "Linked from the email as a source; no attachment or asset mutation."
+    },
+    {
+      "after": "langsmith-engine",
+      "id": "langsmith-lifecycle",
+      "asset": "https://cdn.prod.website-files.com/65c81e88c254bb0f97633a71/6ab3f15f85ef091b655a542b_agent%20development%20lifecycle.png",
+      "source": "https://www.langchain.com/blog/langsmith-engine-v2-redteam",
+      "alt_en": "LangSmith diagram showing the agent development lifecycle",
+      "alt_zh": "LangSmith 的 Agent 开发生命周期图",
+      "caption_en": "The agent development lifecycle. Source: LangChain.",
+      "caption_zh": "Agent 开发生命周期。来源：LangChain。",
+      "head_status": 200,
+      "bytes": 318656,
+      "email": "Linked from the email as a source; no attachment or asset mutation."
+    }
+  ]
+}
