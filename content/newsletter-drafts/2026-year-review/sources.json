@@ -1,0 +1,257 @@
+{
+  "checkedAt": "2026-12-18T15:20+08:00",
+  "coverageStart": "2026-01-01",
+  "coverageEnd": "2026-12-18",
+  "status": "review-only; no publication or sending authorized",
+  "entries": [
+    {
+      "id": "anthropic-cowork",
+      "category": "agents",
+      "date": "2026-01-12",
+      "name": "Anthropic Cowork",
+      "status": "Research preview at launch",
+      "boundary": "Desktop agent product; not a database or semantic engine",
+      "source": "https://www.anthropic.com/news/introducing-anthropic-labs",
+      "secondary": [],
+      "profile": null,
+      "caveat": "Launch date is derived from the January 13 announcement saying yesterday. No claim about current GA."
+    },
+    {
+      "id": "snowflake-cortex-cli",
+      "category": "agents",
+      "date": "2026-02-23",
+      "name": "Snowflake Cortex Code CLI",
+      "status": "CLI GA; February expansion",
+      "boundary": "Data engineering agent within the Snowflake offering; not dbt or Airflow themselves",
+      "source": "https://www.snowflake.com/en/blog/cortex-code-cli-expands-support/",
+      "secondary": [],
+      "profile": "/resources/data-platforms/snowflake",
+      "caveat": "Do not describe February as the first launch of Cortex Code; the source specifically dates CLI GA and this expansion."
+    },
+    {
+      "id": "databricks-genie-code",
+      "category": "agents",
+      "date": "2026-03-11",
+      "name": "Databricks Genie Code",
+      "status": "GA in the March announcement",
+      "boundary": "Data engineering agent; separate from Genie Ontology and Lakebase",
+      "source": "https://www.databricks.com/blog/introducing-genie-code",
+      "secondary": [],
+      "profile": "/resources/data-platforms/databricks",
+      "caveat": ""
+    },
+    {
+      "id": "openai-data-agent",
+      "category": "agents",
+      "date": "2026-09-10",
+      "name": "OpenAI Data agent",
+      "status": "Introduced in ChatGPT Work; admin-controlled access",
+      "boundary": "Analytical agent product; source systems retain their own access controls",
+      "source": "https://openai.com/index/put-data-to-work/",
+      "secondary": [],
+      "profile": null,
+      "caveat": ""
+    },
+    {
+      "id": "datus-047",
+      "category": "agents",
+      "date": "2026-12-11",
+      "name": "Datus Agent 0.4.7",
+      "status": "Published release",
+      "boundary": "Data agent; adapters are extensions, DOSI is a separate semantic engine",
+      "source": "https://github.com/Datus-ai/Datus-agent/releases/tag/v0.4.7",
+      "secondary": [],
+      "profile": "/resources/data-agents/datusai",
+      "caveat": "Catch-up from December 11, not a new December 18–21 release. Candidate selection remains subject to Joanna review."
+    },
+    {
+      "id": "google-knowledge-catalog",
+      "category": "context",
+      "date": "2026-04-22",
+      "name": "Google Cloud Knowledge Catalog",
+      "status": "April architecture announcement; October enrichment and Knowledge Studio previews",
+      "boundary": "Governed context/catalog service, not a blanket GA claim for the Agentic Data Cloud suite",
+      "source": "https://cloud.google.com/blog/products/data-analytics/whats-new-in-the-agentic-data-cloud",
+      "secondary": [
+        "https://cloud.google.com/blog/products/data-analytics/knowledge-catalog-self-learning-context-enrichment-for-ai-agents"
+      ],
+      "profile": null,
+      "caveat": "October 22 previews are distinct from the April architecture announcement. Auto-publishing can be configured; do not imply every proposal always requires manual approval."
+    },
+    {
+      "id": "nvidia-auto-ontology",
+      "category": "context",
+      "date": "2026-12-09",
+      "name": "NVIDIA Auto Ontology 1.4",
+      "status": "Published project release",
+      "boundary": "Auto Ontology project capabilities; not all NVIDIA products; no unsupported GA or license assertion",
+      "source": "https://github.com/NVIDIA/auto-ontology/releases/tag/v1.4.0",
+      "secondary": [],
+      "profile": "/resources/ontology/nvidia-auto-ontology",
+      "caveat": ""
+    },
+    {
+      "id": "databricks-genie-ontology",
+      "category": "context",
+      "date": "2026-11-11",
+      "name": "Databricks Genie Ontology",
+      "status": "GA announced November 11",
+      "boundary": "Context/ontology layer within Databricks; distinct from Genie Code",
+      "source": "https://www.databricks.com/blog/announcing-ga-genie-ontology",
+      "secondary": [],
+      "profile": "/resources/data-platforms/databricks",
+      "caveat": ""
+    },
+    {
+      "id": "snowflake-business-ontology",
+      "category": "context",
+      "date": "2026-11-03",
+      "name": "Snowflake Business Ontology",
+      "status": "Announcement; source says public preview forthcoming",
+      "boundary": "Business concept/metric governance within Horizon Context; not GA",
+      "source": "https://www.snowflake.com/en/blog/business-ontology-context/",
+      "secondary": [],
+      "profile": "/resources/data-platforms/snowflake",
+      "caveat": "Source wording on December 18 is public preview soon, not private preview or GA. Earlier newsletter copy is not used as authority and sent email is not edited."
+    },
+    {
+      "id": "zep-setup-agent",
+      "category": "context",
+      "date": "2026-12-08",
+      "name": "Zep Setup Agent",
+      "status": "Available on Zep accounts, with launch restrictions",
+      "boundary": "Hosted graph-setup agent; not the open-source Graphiti runtime",
+      "source": "https://www.getzep.com/blog/context-graph-setup-agent/",
+      "secondary": [],
+      "profile": "/resources/agent-memory/zep",
+      "caveat": ""
+    },
+    {
+      "id": "gravitino-200",
+      "category": "context",
+      "date": "2026-12-07",
+      "name": "Apache Gravitino 2.0",
+      "status": "Published open-source release",
+      "boundary": "Metadata/semantic governance catalog, not a universal query execution engine",
+      "source": "https://gravitino.apache.org/blog/gravitino-2-0-0-release-notes/",
+      "secondary": [],
+      "profile": "/resources/catalog-service/gravitino",
+      "caveat": "Do not present the November merged PR as a release. This entry cites the separate December 7 release announcement."
+    },
+    {
+      "id": "cube-automations",
+      "category": "semantics",
+      "date": "2026-12-10",
+      "name": "Cube Automations",
+      "status": "Product launch; no additional GA label inferred",
+      "boundary": "Hosted product workflow; not proof of Cube Core open-source feature parity",
+      "source": "https://cube.dev/blog/cube-automations",
+      "secondary": [
+        "https://cube.dev/changelog/2026-12-11-changelog-automations"
+      ],
+      "profile": "/resources/semantic-layer/cube",
+      "caveat": ""
+    },
+    {
+      "id": "dosi-023",
+      "category": "semantics",
+      "date": "2026-12-10",
+      "name": "DOSI 0.2.3 / Python 0.2.4",
+      "status": "Published engine/package releases; Ossie input revision is 0.3.0.dev0",
+      "boundary": "Semantic compiler/execution engine; not the Datus agent or a catalog",
+      "source": "https://dosi.datus.ai/release-notes/#023",
+      "secondary": [
+        "https://pypi.org/project/dosi-engine/0.2.3/",
+        "https://pypi.org/project/dosi-engine/0.2.4/"
+      ],
+      "profile": "/resources/semantic-layer/dosi",
+      "caveat": "Live release notes now also contain a 0.2.4 section. This draft deliberately attributes the described planner to 0.2.3; no extra behavior is inferred solely from PyPI. 0.3.0.dev0 is a development revision, not stable Ossie 0.3 GA."
+    },
+    {
+      "id": "mem0-decay",
+      "category": "memory",
+      "date": "2026-05-08",
+      "name": "Mem0 Memory Decay",
+      "status": "Announced feature; article updated September 3",
+      "boundary": "Project-level managed feature described in the announcement; no OSS parity assertion",
+      "source": "https://mem0.ai/blog/introducing-memory-decay-in-mem0",
+      "secondary": [],
+      "profile": "/resources/agent-memory/mem0",
+      "caveat": "Original date May 8; page says updated September 3. Do not represent every current detail as proved to have shipped in May."
+    },
+    {
+      "id": "zep-plugin",
+      "category": "memory",
+      "date": "2026-07-30",
+      "name": "Zep Build with Zep plugin",
+      "status": "Published integration plugin",
+      "boundary": "Documentation MCP plus design skill; distinct from Memory MCP and Zep hosting",
+      "source": "https://www.getzep.com/blog/coding-agents-can-design-your-zep-implementation/",
+      "secondary": [],
+      "profile": "/resources/agent-memory/zep",
+      "caveat": ""
+    },
+    {
+      "id": "lakebase",
+      "category": "storage",
+      "date": "2026-02-02",
+      "name": "Databricks Lakebase",
+      "status": "February announcement: GA in selected AWS regions; Azure beta",
+      "boundary": "Managed operational Postgres; not an ontology or generic long-term memory system",
+      "source": "https://www.databricks.com/blog/databricks-lakebase-generally-available",
+      "secondary": [],
+      "profile": "/resources/data-platforms/databricks",
+      "caveat": "Use the February 2 blog date, not an asserted first GA date; release notes separately date a January 22 rollout. Regional/cloud state refers to that announcement, not all regions as of December."
+    },
+    {
+      "id": "motherduck-flights",
+      "category": "pipelines",
+      "date": "2026-06-10",
+      "name": "MotherDuck Flights",
+      "status": "Public preview at June launch",
+      "boundary": "Managed Python pipeline runtime in MotherDuck; distinct from open-source DuckDB",
+      "source": "https://motherduck.com/blog/flights-agent-native-ingest/",
+      "secondary": [],
+      "profile": "/resources/data-platforms/motherduck",
+      "caveat": ""
+    },
+    {
+      "id": "dagster-skills",
+      "category": "pipelines",
+      "date": "2026-04-09",
+      "name": "Dagster 1.13 and Dagster skills",
+      "status": "Released framework features and open-source skills; virtual assets separately preview",
+      "boundary": "Orchestration framework and companion skills; not a new hosted autonomous agent",
+      "source": "https://dagster.io/blog/dagster-1-13-octopuss-garden",
+      "secondary": [],
+      "profile": "/resources/scheduler/dagster",
+      "caveat": ""
+    },
+    {
+      "id": "langchain-managed",
+      "category": "runtime",
+      "date": "2026-08-26",
+      "name": "LangSmith Managed Deep Agents",
+      "status": "Public beta reported in August newsletter; May private beta",
+      "boundary": "Managed runtime around the open-source Deep Agents harness; separate offerings",
+      "source": "https://www.langchain.com/blog/august-2026-langchain-newsletter",
+      "secondary": [
+        "https://www.langchain.com/blog/introducing-managed-deep-agents"
+      ],
+      "profile": null,
+      "caveat": "The introduction page was updated November 2 and says private beta began May 13. Cite dated August newsletter for August beta; do not backdate current API samples to May."
+    },
+    {
+      "id": "langsmith-engine",
+      "category": "observability",
+      "date": "2026-09-24",
+      "name": "LangSmith Engine v2",
+      "status": "Published product update; no unsupported GA label",
+      "boundary": "Agent-improvement feature within LangSmith; not the LangGraph runtime",
+      "source": "https://www.langchain.com/blog/langsmith-engine-v2-redteam",
+      "secondary": [],
+      "profile": "/resources/agent-observability/langsmith",
+      "caveat": ""
+    }
+  ]
+}
